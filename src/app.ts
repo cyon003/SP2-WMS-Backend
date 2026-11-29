@@ -3,7 +3,7 @@ import express from "express";
 import cors from "cors";
 import helmet from "helmet";
 import { prisma } from "./lib/prisma.js";
-import { checkAIHealth } from "./services/ai.service.ts";
+import { checkAIHealth } from "./services/ai.service.js";
 const app = express();
 
 // Security middleware
