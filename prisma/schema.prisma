@@ -1,7 +1,7 @@
 generator client {
-  provider = "prisma-client"
-  output   = "../src/generated/prisma"
-  moduleFormat = "esm"
+  provider            = "prisma-client"
+  output              = "../src/generated/prisma"
+  moduleFormat        = "esm"
   importFileExtension = "js"
 }
 
@@ -10,10 +10,199 @@ datasource db {
 }
 
 model User {
-  id        String   @id @default(uuid())
-  name      String
-  email     String   @unique
-  role      String   @default("STAFF")
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  id               Int      @id @default(autoincrement()) @map("user_id")
+  fullName         String   @map("full_name") @db.VarChar(150)
+  email            String   @unique @db.VarChar(255)
+  passwordHash     String   @map("password_hash") @db.VarChar
+  pinHash          String?  @map("pin_hash") @db.VarChar
+  status           String   @default("ACTIVE") @db.VarChar(30)
+  createdAt        DateTime @default(now()) @map("created_at")
+  twoFactorEnabled Boolean  @default(false) @map("two_factor_enabled")
+
+  userRoles          UserRole[]
+  auditLogs          AuditLog[]
+  requestedApprovals ApprovalRequest[] @relation("ApprovalRequester")
+  approvedApprovals  ApprovalRequest[] @relation("ApprovalApprover")
+
+  @@map("Users")
+}
+
+model Role {
+  id          Int     @id @default(autoincrement()) @map("role_id")
+  roleName    String  @unique @map("role_name") @db.VarChar
+  description String? @db.Text
+
+  userRoles       UserRole[]
+  rolePermissions RolePermission[]
+
+  @@map("Roles")
+}
+
+model Permission {
+  id             Int     @id @default(autoincrement()) @map("permission_id")
+  permissionName String  @unique @map("permission_name") @db.VarChar
+  description    String? @db.Text
+
+  rolePermissions RolePermission[]
+
+  @@map("Permissions")
+}
+
+model UserRole {
+  userId Int @map("user_id")
+  roleId Int @map("role_id")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  role Role @relation(fields: [roleId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+
+  @@id([userId, roleId])
+  @@index([roleId])
+  @@map("User_Roles")
+}
+
+model RolePermission {
+  roleId       Int @map("role_id")
+  permissionId Int @map("permission_id")
+
+  role       Role       @relation(fields: [roleId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  permission Permission @relation(fields: [permissionId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+
+  @@id([roleId, permissionId])
+  @@index([permissionId])
+  @@map("Role_Permissions")
+}
+
+model AuditLog {
+  id         Int      @id @default(autoincrement()) @map("log_id")
+  userId     Int      @map("user_id")
+  actionType String   @map("action_type") @db.VarChar(50)
+  tableName  String   @map("table_name") @db.VarChar(100)
+  recordId   Int      @map("record_id")
+  oldValues  Json?    @map("old_values") @db.Json
+  newValues  Json?    @map("new_values") @db.Json
+  createdAt  DateTime @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+
+  @@index([userId])
+  @@index([tableName, recordId])
+  @@index([createdAt])
+  @@map("audit_logs")
+}
+
+model ApprovalRequest {
+  id            Int       @id @default(autoincrement()) @map("approval_id")
+  requestedById Int       @map("requested_by")
+  approvedById  Int?      @map("approved_by")
+  requestType   String    @map("request_type") @db.VarChar(50)
+  referenceId   Int       @map("reference_id")
+  reason        String?   @db.Text
+  status        String    @default("PENDING") @db.VarChar(30)
+  requestedAt   DateTime  @default(now()) @map("requested_at")
+  approvedAt    DateTime? @map("approved_at")
+
+  requestedBy User  @relation("ApprovalRequester", fields: [requestedById], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  approvedBy  User? @relation("ApprovalApprover", fields: [approvedById], references: [id], onDelete: Restrict, onUpdate: Cascade)
+
+  @@index([requestedById])
+  @@index([approvedById])
+  @@index([requestType, referenceId])
+  @@index([status])
+  @@map("approval_requests")
+}
+
+model ProductOwner {
+  id        Int      @id @default(autoincrement()) @map("owner_id")
+  ownerName String   @map("owner_name") @db.VarChar(150)
+  address   String?  @db.Text
+  createdAt DateTime @default(now()) @map("created_at")
+
+  onlineStores OnlineStore[]
+  products     Product[]
+
+  @@map("Product_Owners")
+}
+
+model OnlineStore {
+  id        Int    @id @default(autoincrement()) @map("store_id")
+  ownerId   Int    @map("owner_id")
+  storeName String @map("store_name") @db.VarChar(150)
+  platform  String @db.VarChar(100)
+
+  owner ProductOwner @relation(fields: [ownerId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+
+  @@index([ownerId])
+  @@map("Online_Stores")
+}
+
+model Product {
+  id            Int      @id @default(autoincrement()) @map("product_id")
+  ownerId       Int      @map("owner_id")
+  sku           String   @db.VarChar(100)
+  productName   String   @map("product_name") @db.VarChar(255)
+  unit          String   @db.VarChar(50)
+  weight        Decimal? @db.Decimal(10, 2)
+  tracksLot     Boolean  @default(false) @map("tracks_lot")
+  tracksExpiry  Boolean  @default(false) @map("tracks_expiry")
+  minStockLevel Int      @default(0) @map("min_stock_level")
+
+  owner    ProductOwner     @relation(fields: [ownerId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  barcodes ProductBarcode[]
+
+  @@unique([ownerId, sku])
+  @@index([sku])
+  @@map("Products")
+}
+
+model ProductBarcode {
+  id           Int    @id @default(autoincrement()) @map("barcode_id")
+  productId    Int    @map("product_id")
+  barcodeValue String @unique @map("barcode_value") @db.VarChar(150)
+
+  product Product @relation(fields: [productId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  @@index([productId])
+  @@map("Product_Barcodes")
+}
+
+model Warehouse {
+  id            Int      @id @default(autoincrement()) @map("warehouse_id")
+  warehouseName String   @map("warehouse_name") @db.VarChar
+  address       String?  @db.Text
+  createdAt     DateTime @default(now()) @map("created_at")
+
+  zones WarehouseZone[]
+
+  @@map("WAREHOUSES")
+}
+
+model WarehouseZone {
+  id          Int     @id @default(autoincrement()) @map("zone_id")
+  warehouseId Int     @map("warehouse_id")
+  zoneName    String  @map("zone_name") @db.VarChar
+  description String? @db.Text
+
+  warehouse Warehouse         @relation(fields: [warehouseId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  locations StorageLocation[]
+
+  @@unique([warehouseId, zoneName])
+  @@index([warehouseId])
+  @@map("WAREHOUSE_ZONES")
+}
+
+model StorageLocation {
+  id           Int     @id @default(autoincrement()) @map("location_id")
+  zoneId       Int     @map("zone_id")
+  locationCode String  @unique @map("location_code") @db.VarChar
+  rowNo        String? @map("row_no") @db.VarChar
+  levelNo      String? @map("level_no") @db.VarChar
+  bayNo        String? @map("bay_no") @db.VarChar
+  capacity     Int?
+  locationType String  @map("location_type") @db.VarChar
+
+  zone WarehouseZone @relation(fields: [zoneId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+
+  @@index([zoneId])
+  @@index([locationType])
+  @@map("STORAGE_LOCATIONS")
 }
