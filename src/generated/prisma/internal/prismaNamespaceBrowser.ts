@@ -51,7 +51,20 @@ export const AnyNull = runtime.AnyNull
 
 
 export const ModelName = {
-  User: 'User'
+  User: 'User',
+  Role: 'Role',
+  Permission: 'Permission',
+  UserRole: 'UserRole',
+  RolePermission: 'RolePermission',
+  AuditLog: 'AuditLog',
+  ApprovalRequest: 'ApprovalRequest',
+  ProductOwner: 'ProductOwner',
+  OnlineStore: 'OnlineStore',
+  Product: 'Product',
+  ProductBarcode: 'ProductBarcode',
+  Warehouse: 'Warehouse',
+  WarehouseZone: 'WarehouseZone',
+  StorageLocation: 'StorageLocation'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -72,14 +85,157 @@ export type TransactionIsolationLevel = (typeof TransactionIsolationLevel)[keyof
 
 export const UserScalarFieldEnum = {
   id: 'id',
-  name: 'name',
+  fullName: 'fullName',
   email: 'email',
-  role: 'role',
+  passwordHash: 'passwordHash',
+  pinHash: 'pinHash',
+  status: 'status',
   createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
+  twoFactorEnabled: 'twoFactorEnabled'
 } as const
 
 export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
+
+
+export const RoleScalarFieldEnum = {
+  id: 'id',
+  roleName: 'roleName',
+  description: 'description'
+} as const
+
+export type RoleScalarFieldEnum = (typeof RoleScalarFieldEnum)[keyof typeof RoleScalarFieldEnum]
+
+
+export const PermissionScalarFieldEnum = {
+  id: 'id',
+  permissionName: 'permissionName',
+  description: 'description'
+} as const
+
+export type PermissionScalarFieldEnum = (typeof PermissionScalarFieldEnum)[keyof typeof PermissionScalarFieldEnum]
+
+
+export const UserRoleScalarFieldEnum = {
+  userId: 'userId',
+  roleId: 'roleId'
+} as const
+
+export type UserRoleScalarFieldEnum = (typeof UserRoleScalarFieldEnum)[keyof typeof UserRoleScalarFieldEnum]
+
+
+export const RolePermissionScalarFieldEnum = {
+  roleId: 'roleId',
+  permissionId: 'permissionId'
+} as const
+
+export type RolePermissionScalarFieldEnum = (typeof RolePermissionScalarFieldEnum)[keyof typeof RolePermissionScalarFieldEnum]
+
+
+export const AuditLogScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  actionType: 'actionType',
+  tableName: 'tableName',
+  recordId: 'recordId',
+  oldValues: 'oldValues',
+  newValues: 'newValues',
+  createdAt: 'createdAt'
+} as const
+
+export type AuditLogScalarFieldEnum = (typeof AuditLogScalarFieldEnum)[keyof typeof AuditLogScalarFieldEnum]
+
+
+export const ApprovalRequestScalarFieldEnum = {
+  id: 'id',
+  requestedById: 'requestedById',
+  approvedById: 'approvedById',
+  requestType: 'requestType',
+  referenceId: 'referenceId',
+  reason: 'reason',
+  status: 'status',
+  requestedAt: 'requestedAt',
+  approvedAt: 'approvedAt'
+} as const
+
+export type ApprovalRequestScalarFieldEnum = (typeof ApprovalRequestScalarFieldEnum)[keyof typeof ApprovalRequestScalarFieldEnum]
+
+
+export const ProductOwnerScalarFieldEnum = {
+  id: 'id',
+  ownerName: 'ownerName',
+  address: 'address',
+  createdAt: 'createdAt'
+} as const
+
+export type ProductOwnerScalarFieldEnum = (typeof ProductOwnerScalarFieldEnum)[keyof typeof ProductOwnerScalarFieldEnum]
+
+
+export const OnlineStoreScalarFieldEnum = {
+  id: 'id',
+  ownerId: 'ownerId',
+  storeName: 'storeName',
+  platform: 'platform'
+} as const
+
+export type OnlineStoreScalarFieldEnum = (typeof OnlineStoreScalarFieldEnum)[keyof typeof OnlineStoreScalarFieldEnum]
+
+
+export const ProductScalarFieldEnum = {
+  id: 'id',
+  ownerId: 'ownerId',
+  sku: 'sku',
+  productName: 'productName',
+  unit: 'unit',
+  weight: 'weight',
+  tracksLot: 'tracksLot',
+  tracksExpiry: 'tracksExpiry',
+  minStockLevel: 'minStockLevel'
+} as const
+
+export type ProductScalarFieldEnum = (typeof ProductScalarFieldEnum)[keyof typeof ProductScalarFieldEnum]
+
+
+export const ProductBarcodeScalarFieldEnum = {
+  id: 'id',
+  productId: 'productId',
+  barcodeValue: 'barcodeValue'
+} as const
+
+export type ProductBarcodeScalarFieldEnum = (typeof ProductBarcodeScalarFieldEnum)[keyof typeof ProductBarcodeScalarFieldEnum]
+
+
+export const WarehouseScalarFieldEnum = {
+  id: 'id',
+  warehouseName: 'warehouseName',
+  address: 'address',
+  createdAt: 'createdAt'
+} as const
+
+export type WarehouseScalarFieldEnum = (typeof WarehouseScalarFieldEnum)[keyof typeof WarehouseScalarFieldEnum]
+
+
+export const WarehouseZoneScalarFieldEnum = {
+  id: 'id',
+  warehouseId: 'warehouseId',
+  zoneName: 'zoneName',
+  description: 'description'
+} as const
+
+export type WarehouseZoneScalarFieldEnum = (typeof WarehouseZoneScalarFieldEnum)[keyof typeof WarehouseZoneScalarFieldEnum]
+
+
+export const StorageLocationScalarFieldEnum = {
+  id: 'id',
+  zoneId: 'zoneId',
+  locationCode: 'locationCode',
+  rowNo: 'rowNo',
+  levelNo: 'levelNo',
+  bayNo: 'bayNo',
+  capacity: 'capacity',
+  locationType: 'locationType'
+} as const
+
+export type StorageLocationScalarFieldEnum = (typeof StorageLocationScalarFieldEnum)[keyof typeof StorageLocationScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -90,10 +246,35 @@ export const SortOrder = {
 export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
 
 
+export const NullableJsonNullValueInput = {
+  DbNull: DbNull,
+  JsonNull: JsonNull
+} as const
+
+export type NullableJsonNullValueInput = (typeof NullableJsonNullValueInput)[keyof typeof NullableJsonNullValueInput]
+
+
 export const QueryMode = {
   default: 'default',
   insensitive: 'insensitive'
 } as const
 
 export type QueryMode = (typeof QueryMode)[keyof typeof QueryMode]
+
+
+export const NullsOrder = {
+  first: 'first',
+  last: 'last'
+} as const
+
+export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
+
+
+export const JsonNullValueFilter = {
+  DbNull: DbNull,
+  JsonNull: JsonNull,
+  AnyNull: AnyNull
+} as const
+
+export type JsonNullValueFilter = (typeof JsonNullValueFilter)[keyof typeof JsonNullValueFilter]
 
