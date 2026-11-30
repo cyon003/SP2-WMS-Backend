@@ -248,6 +248,10 @@ export type StorageLocationWhereInput = {
   bayNo?: Prisma.StringNullableFilter<"StorageLocation"> | string | null
   capacity?: Prisma.IntNullableFilter<"StorageLocation"> | number | null
   locationType?: Prisma.StringFilter<"StorageLocation"> | string
+  balances?: Prisma.InventoryBalanceListRelationFilter
+  putawayTasks?: Prisma.PutawayTaskListRelationFilter
+  movementsFrom?: Prisma.StockMovementListRelationFilter
+  movementsTo?: Prisma.StockMovementListRelationFilter
   zone?: Prisma.XOR<Prisma.WarehouseZoneScalarRelationFilter, Prisma.WarehouseZoneWhereInput>
 }
 
@@ -260,6 +264,10 @@ export type StorageLocationOrderByWithRelationInput = {
   bayNo?: Prisma.SortOrderInput | Prisma.SortOrder
   capacity?: Prisma.SortOrderInput | Prisma.SortOrder
   locationType?: Prisma.SortOrder
+  balances?: Prisma.InventoryBalanceOrderByRelationAggregateInput
+  putawayTasks?: Prisma.PutawayTaskOrderByRelationAggregateInput
+  movementsFrom?: Prisma.StockMovementOrderByRelationAggregateInput
+  movementsTo?: Prisma.StockMovementOrderByRelationAggregateInput
   zone?: Prisma.WarehouseZoneOrderByWithRelationInput
 }
 
@@ -275,6 +283,10 @@ export type StorageLocationWhereUniqueInput = Prisma.AtLeast<{
   bayNo?: Prisma.StringNullableFilter<"StorageLocation"> | string | null
   capacity?: Prisma.IntNullableFilter<"StorageLocation"> | number | null
   locationType?: Prisma.StringFilter<"StorageLocation"> | string
+  balances?: Prisma.InventoryBalanceListRelationFilter
+  putawayTasks?: Prisma.PutawayTaskListRelationFilter
+  movementsFrom?: Prisma.StockMovementListRelationFilter
+  movementsTo?: Prisma.StockMovementListRelationFilter
   zone?: Prisma.XOR<Prisma.WarehouseZoneScalarRelationFilter, Prisma.WarehouseZoneWhereInput>
 }, "id" | "locationCode">
 
@@ -315,6 +327,10 @@ export type StorageLocationCreateInput = {
   bayNo?: string | null
   capacity?: number | null
   locationType: string
+  balances?: Prisma.InventoryBalanceCreateNestedManyWithoutLocationInput
+  putawayTasks?: Prisma.PutawayTaskCreateNestedManyWithoutLocationInput
+  movementsFrom?: Prisma.StockMovementCreateNestedManyWithoutFromLocationInput
+  movementsTo?: Prisma.StockMovementCreateNestedManyWithoutToLocationInput
   zone: Prisma.WarehouseZoneCreateNestedOneWithoutLocationsInput
 }
 
@@ -327,6 +343,10 @@ export type StorageLocationUncheckedCreateInput = {
   bayNo?: string | null
   capacity?: number | null
   locationType: string
+  balances?: Prisma.InventoryBalanceUncheckedCreateNestedManyWithoutLocationInput
+  putawayTasks?: Prisma.PutawayTaskUncheckedCreateNestedManyWithoutLocationInput
+  movementsFrom?: Prisma.StockMovementUncheckedCreateNestedManyWithoutFromLocationInput
+  movementsTo?: Prisma.StockMovementUncheckedCreateNestedManyWithoutToLocationInput
 }
 
 export type StorageLocationUpdateInput = {
@@ -336,6 +356,10 @@ export type StorageLocationUpdateInput = {
   bayNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   capacity?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   locationType?: Prisma.StringFieldUpdateOperationsInput | string
+  balances?: Prisma.InventoryBalanceUpdateManyWithoutLocationNestedInput
+  putawayTasks?: Prisma.PutawayTaskUpdateManyWithoutLocationNestedInput
+  movementsFrom?: Prisma.StockMovementUpdateManyWithoutFromLocationNestedInput
+  movementsTo?: Prisma.StockMovementUpdateManyWithoutToLocationNestedInput
   zone?: Prisma.WarehouseZoneUpdateOneRequiredWithoutLocationsNestedInput
 }
 
@@ -348,6 +372,10 @@ export type StorageLocationUncheckedUpdateInput = {
   bayNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   capacity?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   locationType?: Prisma.StringFieldUpdateOperationsInput | string
+  balances?: Prisma.InventoryBalanceUncheckedUpdateManyWithoutLocationNestedInput
+  putawayTasks?: Prisma.PutawayTaskUncheckedUpdateManyWithoutLocationNestedInput
+  movementsFrom?: Prisma.StockMovementUncheckedUpdateManyWithoutFromLocationNestedInput
+  movementsTo?: Prisma.StockMovementUncheckedUpdateManyWithoutToLocationNestedInput
 }
 
 export type StorageLocationCreateManyInput = {
@@ -436,6 +464,16 @@ export type StorageLocationSumOrderByAggregateInput = {
   capacity?: Prisma.SortOrder
 }
 
+export type StorageLocationScalarRelationFilter = {
+  is?: Prisma.StorageLocationWhereInput
+  isNot?: Prisma.StorageLocationWhereInput
+}
+
+export type StorageLocationNullableScalarRelationFilter = {
+  is?: Prisma.StorageLocationWhereInput | null
+  isNot?: Prisma.StorageLocationWhereInput | null
+}
+
 export type StorageLocationCreateNestedManyWithoutZoneInput = {
   create?: Prisma.XOR<Prisma.StorageLocationCreateWithoutZoneInput, Prisma.StorageLocationUncheckedCreateWithoutZoneInput> | Prisma.StorageLocationCreateWithoutZoneInput[] | Prisma.StorageLocationUncheckedCreateWithoutZoneInput[]
   connectOrCreate?: Prisma.StorageLocationCreateOrConnectWithoutZoneInput | Prisma.StorageLocationCreateOrConnectWithoutZoneInput[]
@@ -478,6 +516,66 @@ export type StorageLocationUncheckedUpdateManyWithoutZoneNestedInput = {
   deleteMany?: Prisma.StorageLocationScalarWhereInput | Prisma.StorageLocationScalarWhereInput[]
 }
 
+export type StorageLocationCreateNestedOneWithoutBalancesInput = {
+  create?: Prisma.XOR<Prisma.StorageLocationCreateWithoutBalancesInput, Prisma.StorageLocationUncheckedCreateWithoutBalancesInput>
+  connectOrCreate?: Prisma.StorageLocationCreateOrConnectWithoutBalancesInput
+  connect?: Prisma.StorageLocationWhereUniqueInput
+}
+
+export type StorageLocationUpdateOneRequiredWithoutBalancesNestedInput = {
+  create?: Prisma.XOR<Prisma.StorageLocationCreateWithoutBalancesInput, Prisma.StorageLocationUncheckedCreateWithoutBalancesInput>
+  connectOrCreate?: Prisma.StorageLocationCreateOrConnectWithoutBalancesInput
+  upsert?: Prisma.StorageLocationUpsertWithoutBalancesInput
+  connect?: Prisma.StorageLocationWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.StorageLocationUpdateToOneWithWhereWithoutBalancesInput, Prisma.StorageLocationUpdateWithoutBalancesInput>, Prisma.StorageLocationUncheckedUpdateWithoutBalancesInput>
+}
+
+export type StorageLocationCreateNestedOneWithoutMovementsFromInput = {
+  create?: Prisma.XOR<Prisma.StorageLocationCreateWithoutMovementsFromInput, Prisma.StorageLocationUncheckedCreateWithoutMovementsFromInput>
+  connectOrCreate?: Prisma.StorageLocationCreateOrConnectWithoutMovementsFromInput
+  connect?: Prisma.StorageLocationWhereUniqueInput
+}
+
+export type StorageLocationCreateNestedOneWithoutMovementsToInput = {
+  create?: Prisma.XOR<Prisma.StorageLocationCreateWithoutMovementsToInput, Prisma.StorageLocationUncheckedCreateWithoutMovementsToInput>
+  connectOrCreate?: Prisma.StorageLocationCreateOrConnectWithoutMovementsToInput
+  connect?: Prisma.StorageLocationWhereUniqueInput
+}
+
+export type StorageLocationUpdateOneWithoutMovementsFromNestedInput = {
+  create?: Prisma.XOR<Prisma.StorageLocationCreateWithoutMovementsFromInput, Prisma.StorageLocationUncheckedCreateWithoutMovementsFromInput>
+  connectOrCreate?: Prisma.StorageLocationCreateOrConnectWithoutMovementsFromInput
+  upsert?: Prisma.StorageLocationUpsertWithoutMovementsFromInput
+  disconnect?: Prisma.StorageLocationWhereInput | boolean
+  delete?: Prisma.StorageLocationWhereInput | boolean
+  connect?: Prisma.StorageLocationWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.StorageLocationUpdateToOneWithWhereWithoutMovementsFromInput, Prisma.StorageLocationUpdateWithoutMovementsFromInput>, Prisma.StorageLocationUncheckedUpdateWithoutMovementsFromInput>
+}
+
+export type StorageLocationUpdateOneWithoutMovementsToNestedInput = {
+  create?: Prisma.XOR<Prisma.StorageLocationCreateWithoutMovementsToInput, Prisma.StorageLocationUncheckedCreateWithoutMovementsToInput>
+  connectOrCreate?: Prisma.StorageLocationCreateOrConnectWithoutMovementsToInput
+  upsert?: Prisma.StorageLocationUpsertWithoutMovementsToInput
+  disconnect?: Prisma.StorageLocationWhereInput | boolean
+  delete?: Prisma.StorageLocationWhereInput | boolean
+  connect?: Prisma.StorageLocationWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.StorageLocationUpdateToOneWithWhereWithoutMovementsToInput, Prisma.StorageLocationUpdateWithoutMovementsToInput>, Prisma.StorageLocationUncheckedUpdateWithoutMovementsToInput>
+}
+
+export type StorageLocationCreateNestedOneWithoutPutawayTasksInput = {
+  create?: Prisma.XOR<Prisma.StorageLocationCreateWithoutPutawayTasksInput, Prisma.StorageLocationUncheckedCreateWithoutPutawayTasksInput>
+  connectOrCreate?: Prisma.StorageLocationCreateOrConnectWithoutPutawayTasksInput
+  connect?: Prisma.StorageLocationWhereUniqueInput
+}
+
+export type StorageLocationUpdateOneRequiredWithoutPutawayTasksNestedInput = {
+  create?: Prisma.XOR<Prisma.StorageLocationCreateWithoutPutawayTasksInput, Prisma.StorageLocationUncheckedCreateWithoutPutawayTasksInput>
+  connectOrCreate?: Prisma.StorageLocationCreateOrConnectWithoutPutawayTasksInput
+  upsert?: Prisma.StorageLocationUpsertWithoutPutawayTasksInput
+  connect?: Prisma.StorageLocationWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.StorageLocationUpdateToOneWithWhereWithoutPutawayTasksInput, Prisma.StorageLocationUpdateWithoutPutawayTasksInput>, Prisma.StorageLocationUncheckedUpdateWithoutPutawayTasksInput>
+}
+
 export type StorageLocationCreateWithoutZoneInput = {
   locationCode: string
   rowNo?: string | null
@@ -485,6 +583,10 @@ export type StorageLocationCreateWithoutZoneInput = {
   bayNo?: string | null
   capacity?: number | null
   locationType: string
+  balances?: Prisma.InventoryBalanceCreateNestedManyWithoutLocationInput
+  putawayTasks?: Prisma.PutawayTaskCreateNestedManyWithoutLocationInput
+  movementsFrom?: Prisma.StockMovementCreateNestedManyWithoutFromLocationInput
+  movementsTo?: Prisma.StockMovementCreateNestedManyWithoutToLocationInput
 }
 
 export type StorageLocationUncheckedCreateWithoutZoneInput = {
@@ -495,6 +597,10 @@ export type StorageLocationUncheckedCreateWithoutZoneInput = {
   bayNo?: string | null
   capacity?: number | null
   locationType: string
+  balances?: Prisma.InventoryBalanceUncheckedCreateNestedManyWithoutLocationInput
+  putawayTasks?: Prisma.PutawayTaskUncheckedCreateNestedManyWithoutLocationInput
+  movementsFrom?: Prisma.StockMovementUncheckedCreateNestedManyWithoutFromLocationInput
+  movementsTo?: Prisma.StockMovementUncheckedCreateNestedManyWithoutToLocationInput
 }
 
 export type StorageLocationCreateOrConnectWithoutZoneInput = {
@@ -537,6 +643,286 @@ export type StorageLocationScalarWhereInput = {
   locationType?: Prisma.StringFilter<"StorageLocation"> | string
 }
 
+export type StorageLocationCreateWithoutBalancesInput = {
+  locationCode: string
+  rowNo?: string | null
+  levelNo?: string | null
+  bayNo?: string | null
+  capacity?: number | null
+  locationType: string
+  putawayTasks?: Prisma.PutawayTaskCreateNestedManyWithoutLocationInput
+  movementsFrom?: Prisma.StockMovementCreateNestedManyWithoutFromLocationInput
+  movementsTo?: Prisma.StockMovementCreateNestedManyWithoutToLocationInput
+  zone: Prisma.WarehouseZoneCreateNestedOneWithoutLocationsInput
+}
+
+export type StorageLocationUncheckedCreateWithoutBalancesInput = {
+  id?: number
+  zoneId: number
+  locationCode: string
+  rowNo?: string | null
+  levelNo?: string | null
+  bayNo?: string | null
+  capacity?: number | null
+  locationType: string
+  putawayTasks?: Prisma.PutawayTaskUncheckedCreateNestedManyWithoutLocationInput
+  movementsFrom?: Prisma.StockMovementUncheckedCreateNestedManyWithoutFromLocationInput
+  movementsTo?: Prisma.StockMovementUncheckedCreateNestedManyWithoutToLocationInput
+}
+
+export type StorageLocationCreateOrConnectWithoutBalancesInput = {
+  where: Prisma.StorageLocationWhereUniqueInput
+  create: Prisma.XOR<Prisma.StorageLocationCreateWithoutBalancesInput, Prisma.StorageLocationUncheckedCreateWithoutBalancesInput>
+}
+
+export type StorageLocationUpsertWithoutBalancesInput = {
+  update: Prisma.XOR<Prisma.StorageLocationUpdateWithoutBalancesInput, Prisma.StorageLocationUncheckedUpdateWithoutBalancesInput>
+  create: Prisma.XOR<Prisma.StorageLocationCreateWithoutBalancesInput, Prisma.StorageLocationUncheckedCreateWithoutBalancesInput>
+  where?: Prisma.StorageLocationWhereInput
+}
+
+export type StorageLocationUpdateToOneWithWhereWithoutBalancesInput = {
+  where?: Prisma.StorageLocationWhereInput
+  data: Prisma.XOR<Prisma.StorageLocationUpdateWithoutBalancesInput, Prisma.StorageLocationUncheckedUpdateWithoutBalancesInput>
+}
+
+export type StorageLocationUpdateWithoutBalancesInput = {
+  locationCode?: Prisma.StringFieldUpdateOperationsInput | string
+  rowNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  levelNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bayNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  capacity?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  locationType?: Prisma.StringFieldUpdateOperationsInput | string
+  putawayTasks?: Prisma.PutawayTaskUpdateManyWithoutLocationNestedInput
+  movementsFrom?: Prisma.StockMovementUpdateManyWithoutFromLocationNestedInput
+  movementsTo?: Prisma.StockMovementUpdateManyWithoutToLocationNestedInput
+  zone?: Prisma.WarehouseZoneUpdateOneRequiredWithoutLocationsNestedInput
+}
+
+export type StorageLocationUncheckedUpdateWithoutBalancesInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  zoneId?: Prisma.IntFieldUpdateOperationsInput | number
+  locationCode?: Prisma.StringFieldUpdateOperationsInput | string
+  rowNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  levelNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bayNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  capacity?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  locationType?: Prisma.StringFieldUpdateOperationsInput | string
+  putawayTasks?: Prisma.PutawayTaskUncheckedUpdateManyWithoutLocationNestedInput
+  movementsFrom?: Prisma.StockMovementUncheckedUpdateManyWithoutFromLocationNestedInput
+  movementsTo?: Prisma.StockMovementUncheckedUpdateManyWithoutToLocationNestedInput
+}
+
+export type StorageLocationCreateWithoutMovementsFromInput = {
+  locationCode: string
+  rowNo?: string | null
+  levelNo?: string | null
+  bayNo?: string | null
+  capacity?: number | null
+  locationType: string
+  balances?: Prisma.InventoryBalanceCreateNestedManyWithoutLocationInput
+  putawayTasks?: Prisma.PutawayTaskCreateNestedManyWithoutLocationInput
+  movementsTo?: Prisma.StockMovementCreateNestedManyWithoutToLocationInput
+  zone: Prisma.WarehouseZoneCreateNestedOneWithoutLocationsInput
+}
+
+export type StorageLocationUncheckedCreateWithoutMovementsFromInput = {
+  id?: number
+  zoneId: number
+  locationCode: string
+  rowNo?: string | null
+  levelNo?: string | null
+  bayNo?: string | null
+  capacity?: number | null
+  locationType: string
+  balances?: Prisma.InventoryBalanceUncheckedCreateNestedManyWithoutLocationInput
+  putawayTasks?: Prisma.PutawayTaskUncheckedCreateNestedManyWithoutLocationInput
+  movementsTo?: Prisma.StockMovementUncheckedCreateNestedManyWithoutToLocationInput
+}
+
+export type StorageLocationCreateOrConnectWithoutMovementsFromInput = {
+  where: Prisma.StorageLocationWhereUniqueInput
+  create: Prisma.XOR<Prisma.StorageLocationCreateWithoutMovementsFromInput, Prisma.StorageLocationUncheckedCreateWithoutMovementsFromInput>
+}
+
+export type StorageLocationCreateWithoutMovementsToInput = {
+  locationCode: string
+  rowNo?: string | null
+  levelNo?: string | null
+  bayNo?: string | null
+  capacity?: number | null
+  locationType: string
+  balances?: Prisma.InventoryBalanceCreateNestedManyWithoutLocationInput
+  putawayTasks?: Prisma.PutawayTaskCreateNestedManyWithoutLocationInput
+  movementsFrom?: Prisma.StockMovementCreateNestedManyWithoutFromLocationInput
+  zone: Prisma.WarehouseZoneCreateNestedOneWithoutLocationsInput
+}
+
+export type StorageLocationUncheckedCreateWithoutMovementsToInput = {
+  id?: number
+  zoneId: number
+  locationCode: string
+  rowNo?: string | null
+  levelNo?: string | null
+  bayNo?: string | null
+  capacity?: number | null
+  locationType: string
+  balances?: Prisma.InventoryBalanceUncheckedCreateNestedManyWithoutLocationInput
+  putawayTasks?: Prisma.PutawayTaskUncheckedCreateNestedManyWithoutLocationInput
+  movementsFrom?: Prisma.StockMovementUncheckedCreateNestedManyWithoutFromLocationInput
+}
+
+export type StorageLocationCreateOrConnectWithoutMovementsToInput = {
+  where: Prisma.StorageLocationWhereUniqueInput
+  create: Prisma.XOR<Prisma.StorageLocationCreateWithoutMovementsToInput, Prisma.StorageLocationUncheckedCreateWithoutMovementsToInput>
+}
+
+export type StorageLocationUpsertWithoutMovementsFromInput = {
+  update: Prisma.XOR<Prisma.StorageLocationUpdateWithoutMovementsFromInput, Prisma.StorageLocationUncheckedUpdateWithoutMovementsFromInput>
+  create: Prisma.XOR<Prisma.StorageLocationCreateWithoutMovementsFromInput, Prisma.StorageLocationUncheckedCreateWithoutMovementsFromInput>
+  where?: Prisma.StorageLocationWhereInput
+}
+
+export type StorageLocationUpdateToOneWithWhereWithoutMovementsFromInput = {
+  where?: Prisma.StorageLocationWhereInput
+  data: Prisma.XOR<Prisma.StorageLocationUpdateWithoutMovementsFromInput, Prisma.StorageLocationUncheckedUpdateWithoutMovementsFromInput>
+}
+
+export type StorageLocationUpdateWithoutMovementsFromInput = {
+  locationCode?: Prisma.StringFieldUpdateOperationsInput | string
+  rowNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  levelNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bayNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  capacity?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  locationType?: Prisma.StringFieldUpdateOperationsInput | string
+  balances?: Prisma.InventoryBalanceUpdateManyWithoutLocationNestedInput
+  putawayTasks?: Prisma.PutawayTaskUpdateManyWithoutLocationNestedInput
+  movementsTo?: Prisma.StockMovementUpdateManyWithoutToLocationNestedInput
+  zone?: Prisma.WarehouseZoneUpdateOneRequiredWithoutLocationsNestedInput
+}
+
+export type StorageLocationUncheckedUpdateWithoutMovementsFromInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  zoneId?: Prisma.IntFieldUpdateOperationsInput | number
+  locationCode?: Prisma.StringFieldUpdateOperationsInput | string
+  rowNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  levelNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bayNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  capacity?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  locationType?: Prisma.StringFieldUpdateOperationsInput | string
+  balances?: Prisma.InventoryBalanceUncheckedUpdateManyWithoutLocationNestedInput
+  putawayTasks?: Prisma.PutawayTaskUncheckedUpdateManyWithoutLocationNestedInput
+  movementsTo?: Prisma.StockMovementUncheckedUpdateManyWithoutToLocationNestedInput
+}
+
+export type StorageLocationUpsertWithoutMovementsToInput = {
+  update: Prisma.XOR<Prisma.StorageLocationUpdateWithoutMovementsToInput, Prisma.StorageLocationUncheckedUpdateWithoutMovementsToInput>
+  create: Prisma.XOR<Prisma.StorageLocationCreateWithoutMovementsToInput, Prisma.StorageLocationUncheckedCreateWithoutMovementsToInput>
+  where?: Prisma.StorageLocationWhereInput
+}
+
+export type StorageLocationUpdateToOneWithWhereWithoutMovementsToInput = {
+  where?: Prisma.StorageLocationWhereInput
+  data: Prisma.XOR<Prisma.StorageLocationUpdateWithoutMovementsToInput, Prisma.StorageLocationUncheckedUpdateWithoutMovementsToInput>
+}
+
+export type StorageLocationUpdateWithoutMovementsToInput = {
+  locationCode?: Prisma.StringFieldUpdateOperationsInput | string
+  rowNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  levelNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bayNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  capacity?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  locationType?: Prisma.StringFieldUpdateOperationsInput | string
+  balances?: Prisma.InventoryBalanceUpdateManyWithoutLocationNestedInput
+  putawayTasks?: Prisma.PutawayTaskUpdateManyWithoutLocationNestedInput
+  movementsFrom?: Prisma.StockMovementUpdateManyWithoutFromLocationNestedInput
+  zone?: Prisma.WarehouseZoneUpdateOneRequiredWithoutLocationsNestedInput
+}
+
+export type StorageLocationUncheckedUpdateWithoutMovementsToInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  zoneId?: Prisma.IntFieldUpdateOperationsInput | number
+  locationCode?: Prisma.StringFieldUpdateOperationsInput | string
+  rowNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  levelNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bayNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  capacity?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  locationType?: Prisma.StringFieldUpdateOperationsInput | string
+  balances?: Prisma.InventoryBalanceUncheckedUpdateManyWithoutLocationNestedInput
+  putawayTasks?: Prisma.PutawayTaskUncheckedUpdateManyWithoutLocationNestedInput
+  movementsFrom?: Prisma.StockMovementUncheckedUpdateManyWithoutFromLocationNestedInput
+}
+
+export type StorageLocationCreateWithoutPutawayTasksInput = {
+  locationCode: string
+  rowNo?: string | null
+  levelNo?: string | null
+  bayNo?: string | null
+  capacity?: number | null
+  locationType: string
+  balances?: Prisma.InventoryBalanceCreateNestedManyWithoutLocationInput
+  movementsFrom?: Prisma.StockMovementCreateNestedManyWithoutFromLocationInput
+  movementsTo?: Prisma.StockMovementCreateNestedManyWithoutToLocationInput
+  zone: Prisma.WarehouseZoneCreateNestedOneWithoutLocationsInput
+}
+
+export type StorageLocationUncheckedCreateWithoutPutawayTasksInput = {
+  id?: number
+  zoneId: number
+  locationCode: string
+  rowNo?: string | null
+  levelNo?: string | null
+  bayNo?: string | null
+  capacity?: number | null
+  locationType: string
+  balances?: Prisma.InventoryBalanceUncheckedCreateNestedManyWithoutLocationInput
+  movementsFrom?: Prisma.StockMovementUncheckedCreateNestedManyWithoutFromLocationInput
+  movementsTo?: Prisma.StockMovementUncheckedCreateNestedManyWithoutToLocationInput
+}
+
+export type StorageLocationCreateOrConnectWithoutPutawayTasksInput = {
+  where: Prisma.StorageLocationWhereUniqueInput
+  create: Prisma.XOR<Prisma.StorageLocationCreateWithoutPutawayTasksInput, Prisma.StorageLocationUncheckedCreateWithoutPutawayTasksInput>
+}
+
+export type StorageLocationUpsertWithoutPutawayTasksInput = {
+  update: Prisma.XOR<Prisma.StorageLocationUpdateWithoutPutawayTasksInput, Prisma.StorageLocationUncheckedUpdateWithoutPutawayTasksInput>
+  create: Prisma.XOR<Prisma.StorageLocationCreateWithoutPutawayTasksInput, Prisma.StorageLocationUncheckedCreateWithoutPutawayTasksInput>
+  where?: Prisma.StorageLocationWhereInput
+}
+
+export type StorageLocationUpdateToOneWithWhereWithoutPutawayTasksInput = {
+  where?: Prisma.StorageLocationWhereInput
+  data: Prisma.XOR<Prisma.StorageLocationUpdateWithoutPutawayTasksInput, Prisma.StorageLocationUncheckedUpdateWithoutPutawayTasksInput>
+}
+
+export type StorageLocationUpdateWithoutPutawayTasksInput = {
+  locationCode?: Prisma.StringFieldUpdateOperationsInput | string
+  rowNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  levelNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bayNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  capacity?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  locationType?: Prisma.StringFieldUpdateOperationsInput | string
+  balances?: Prisma.InventoryBalanceUpdateManyWithoutLocationNestedInput
+  movementsFrom?: Prisma.StockMovementUpdateManyWithoutFromLocationNestedInput
+  movementsTo?: Prisma.StockMovementUpdateManyWithoutToLocationNestedInput
+  zone?: Prisma.WarehouseZoneUpdateOneRequiredWithoutLocationsNestedInput
+}
+
+export type StorageLocationUncheckedUpdateWithoutPutawayTasksInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  zoneId?: Prisma.IntFieldUpdateOperationsInput | number
+  locationCode?: Prisma.StringFieldUpdateOperationsInput | string
+  rowNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  levelNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bayNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  capacity?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  locationType?: Prisma.StringFieldUpdateOperationsInput | string
+  balances?: Prisma.InventoryBalanceUncheckedUpdateManyWithoutLocationNestedInput
+  movementsFrom?: Prisma.StockMovementUncheckedUpdateManyWithoutFromLocationNestedInput
+  movementsTo?: Prisma.StockMovementUncheckedUpdateManyWithoutToLocationNestedInput
+}
+
 export type StorageLocationCreateManyZoneInput = {
   id?: number
   locationCode: string
@@ -554,6 +940,10 @@ export type StorageLocationUpdateWithoutZoneInput = {
   bayNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   capacity?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   locationType?: Prisma.StringFieldUpdateOperationsInput | string
+  balances?: Prisma.InventoryBalanceUpdateManyWithoutLocationNestedInput
+  putawayTasks?: Prisma.PutawayTaskUpdateManyWithoutLocationNestedInput
+  movementsFrom?: Prisma.StockMovementUpdateManyWithoutFromLocationNestedInput
+  movementsTo?: Prisma.StockMovementUpdateManyWithoutToLocationNestedInput
 }
 
 export type StorageLocationUncheckedUpdateWithoutZoneInput = {
@@ -564,6 +954,10 @@ export type StorageLocationUncheckedUpdateWithoutZoneInput = {
   bayNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   capacity?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   locationType?: Prisma.StringFieldUpdateOperationsInput | string
+  balances?: Prisma.InventoryBalanceUncheckedUpdateManyWithoutLocationNestedInput
+  putawayTasks?: Prisma.PutawayTaskUncheckedUpdateManyWithoutLocationNestedInput
+  movementsFrom?: Prisma.StockMovementUncheckedUpdateManyWithoutFromLocationNestedInput
+  movementsTo?: Prisma.StockMovementUncheckedUpdateManyWithoutToLocationNestedInput
 }
 
 export type StorageLocationUncheckedUpdateManyWithoutZoneInput = {
@@ -577,6 +971,62 @@ export type StorageLocationUncheckedUpdateManyWithoutZoneInput = {
 }
 
 
+/**
+ * Count Type StorageLocationCountOutputType
+ */
+
+export type StorageLocationCountOutputType = {
+  balances: number
+  putawayTasks: number
+  movementsFrom: number
+  movementsTo: number
+}
+
+export type StorageLocationCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  balances?: boolean | StorageLocationCountOutputTypeCountBalancesArgs
+  putawayTasks?: boolean | StorageLocationCountOutputTypeCountPutawayTasksArgs
+  movementsFrom?: boolean | StorageLocationCountOutputTypeCountMovementsFromArgs
+  movementsTo?: boolean | StorageLocationCountOutputTypeCountMovementsToArgs
+}
+
+/**
+ * StorageLocationCountOutputType without action
+ */
+export type StorageLocationCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the StorageLocationCountOutputType
+   */
+  select?: Prisma.StorageLocationCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * StorageLocationCountOutputType without action
+ */
+export type StorageLocationCountOutputTypeCountBalancesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.InventoryBalanceWhereInput
+}
+
+/**
+ * StorageLocationCountOutputType without action
+ */
+export type StorageLocationCountOutputTypeCountPutawayTasksArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PutawayTaskWhereInput
+}
+
+/**
+ * StorageLocationCountOutputType without action
+ */
+export type StorageLocationCountOutputTypeCountMovementsFromArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.StockMovementWhereInput
+}
+
+/**
+ * StorageLocationCountOutputType without action
+ */
+export type StorageLocationCountOutputTypeCountMovementsToArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.StockMovementWhereInput
+}
+
 
 export type StorageLocationSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -587,7 +1037,12 @@ export type StorageLocationSelect<ExtArgs extends runtime.Types.Extensions.Inter
   bayNo?: boolean
   capacity?: boolean
   locationType?: boolean
+  balances?: boolean | Prisma.StorageLocation$balancesArgs<ExtArgs>
+  putawayTasks?: boolean | Prisma.StorageLocation$putawayTasksArgs<ExtArgs>
+  movementsFrom?: boolean | Prisma.StorageLocation$movementsFromArgs<ExtArgs>
+  movementsTo?: boolean | Prisma.StorageLocation$movementsToArgs<ExtArgs>
   zone?: boolean | Prisma.WarehouseZoneDefaultArgs<ExtArgs>
+  _count?: boolean | Prisma.StorageLocationCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["storageLocation"]>
 
 export type StorageLocationSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -627,7 +1082,12 @@ export type StorageLocationSelectScalar = {
 
 export type StorageLocationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "zoneId" | "locationCode" | "rowNo" | "levelNo" | "bayNo" | "capacity" | "locationType", ExtArgs["result"]["storageLocation"]>
 export type StorageLocationInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  balances?: boolean | Prisma.StorageLocation$balancesArgs<ExtArgs>
+  putawayTasks?: boolean | Prisma.StorageLocation$putawayTasksArgs<ExtArgs>
+  movementsFrom?: boolean | Prisma.StorageLocation$movementsFromArgs<ExtArgs>
+  movementsTo?: boolean | Prisma.StorageLocation$movementsToArgs<ExtArgs>
   zone?: boolean | Prisma.WarehouseZoneDefaultArgs<ExtArgs>
+  _count?: boolean | Prisma.StorageLocationCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type StorageLocationIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   zone?: boolean | Prisma.WarehouseZoneDefaultArgs<ExtArgs>
@@ -639,6 +1099,10 @@ export type StorageLocationIncludeUpdateManyAndReturn<ExtArgs extends runtime.Ty
 export type $StorageLocationPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "StorageLocation"
   objects: {
+    balances: Prisma.$InventoryBalancePayload<ExtArgs>[]
+    putawayTasks: Prisma.$PutawayTaskPayload<ExtArgs>[]
+    movementsFrom: Prisma.$StockMovementPayload<ExtArgs>[]
+    movementsTo: Prisma.$StockMovementPayload<ExtArgs>[]
     zone: Prisma.$WarehouseZonePayload<ExtArgs>
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
@@ -1044,6 +1508,10 @@ readonly fields: StorageLocationFieldRefs;
  */
 export interface Prisma__StorageLocationClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  balances<T extends Prisma.StorageLocation$balancesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.StorageLocation$balancesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InventoryBalancePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  putawayTasks<T extends Prisma.StorageLocation$putawayTasksArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.StorageLocation$putawayTasksArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PutawayTaskPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  movementsFrom<T extends Prisma.StorageLocation$movementsFromArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.StorageLocation$movementsFromArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StockMovementPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  movementsTo<T extends Prisma.StorageLocation$movementsToArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.StorageLocation$movementsToArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StockMovementPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   zone<T extends Prisma.WarehouseZoneDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.WarehouseZoneDefaultArgs<ExtArgs>>): Prisma.Prisma__WarehouseZoneClient<runtime.Types.Result.GetResult<Prisma.$WarehouseZonePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -1480,6 +1948,102 @@ export type StorageLocationDeleteManyArgs<ExtArgs extends runtime.Types.Extensio
    * Limit how many StorageLocations to delete.
    */
   limit?: number
+}
+
+/**
+ * StorageLocation.balances
+ */
+export type StorageLocation$balancesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the InventoryBalance
+   */
+  select?: Prisma.InventoryBalanceSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the InventoryBalance
+   */
+  omit?: Prisma.InventoryBalanceOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.InventoryBalanceInclude<ExtArgs> | null
+  where?: Prisma.InventoryBalanceWhereInput
+  orderBy?: Prisma.InventoryBalanceOrderByWithRelationInput | Prisma.InventoryBalanceOrderByWithRelationInput[]
+  cursor?: Prisma.InventoryBalanceWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.InventoryBalanceScalarFieldEnum | Prisma.InventoryBalanceScalarFieldEnum[]
+}
+
+/**
+ * StorageLocation.putawayTasks
+ */
+export type StorageLocation$putawayTasksArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PutawayTask
+   */
+  select?: Prisma.PutawayTaskSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PutawayTask
+   */
+  omit?: Prisma.PutawayTaskOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PutawayTaskInclude<ExtArgs> | null
+  where?: Prisma.PutawayTaskWhereInput
+  orderBy?: Prisma.PutawayTaskOrderByWithRelationInput | Prisma.PutawayTaskOrderByWithRelationInput[]
+  cursor?: Prisma.PutawayTaskWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PutawayTaskScalarFieldEnum | Prisma.PutawayTaskScalarFieldEnum[]
+}
+
+/**
+ * StorageLocation.movementsFrom
+ */
+export type StorageLocation$movementsFromArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the StockMovement
+   */
+  select?: Prisma.StockMovementSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the StockMovement
+   */
+  omit?: Prisma.StockMovementOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.StockMovementInclude<ExtArgs> | null
+  where?: Prisma.StockMovementWhereInput
+  orderBy?: Prisma.StockMovementOrderByWithRelationInput | Prisma.StockMovementOrderByWithRelationInput[]
+  cursor?: Prisma.StockMovementWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.StockMovementScalarFieldEnum | Prisma.StockMovementScalarFieldEnum[]
+}
+
+/**
+ * StorageLocation.movementsTo
+ */
+export type StorageLocation$movementsToArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the StockMovement
+   */
+  select?: Prisma.StockMovementSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the StockMovement
+   */
+  omit?: Prisma.StockMovementOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.StockMovementInclude<ExtArgs> | null
+  where?: Prisma.StockMovementWhereInput
+  orderBy?: Prisma.StockMovementOrderByWithRelationInput | Prisma.StockMovementOrderByWithRelationInput[]
+  cursor?: Prisma.StockMovementWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.StockMovementScalarFieldEnum | Prisma.StockMovementScalarFieldEnum[]
 }
 
 /**

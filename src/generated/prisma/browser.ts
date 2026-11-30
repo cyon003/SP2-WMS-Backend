@@ -87,3 +87,38 @@ export type WarehouseZone = Prisma.WarehouseZoneModel
  * 
  */
 export type StorageLocation = Prisma.StorageLocationModel
+/**
+ * Model GoodsReceipt
+ * 
+ */
+export type GoodsReceipt = Prisma.GoodsReceiptModel
+/**
+ * Model GoodsReceiptItem
+ * 
+ */
+export type GoodsReceiptItem = Prisma.GoodsReceiptItemModel
+/**
+ * Model InventoryLot
+ * 
+ */
+export type InventoryLot = Prisma.InventoryLotModel
+/**
+ * Model InventoryBalance
+ * 
+ */
+export type InventoryBalance = Prisma.InventoryBalanceModel
+/**
+ * Model StockMovement
+ * 
+ */
+export type StockMovement = Prisma.StockMovementModel
+/**
+ * Model PutawayTask
+ * 
+ */
+export type PutawayTask = Prisma.PutawayTaskModel
+/**
+ * Model InventoryRequest
+ * 
+ */
+export type InventoryRequest = Prisma.InventoryRequestModel

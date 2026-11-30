@@ -260,6 +260,10 @@ export type ProductWhereInput = {
   tracksLot?: Prisma.BoolFilter<"Product"> | boolean
   tracksExpiry?: Prisma.BoolFilter<"Product"> | boolean
   minStockLevel?: Prisma.IntFilter<"Product"> | number
+  receiptItems?: Prisma.GoodsReceiptItemListRelationFilter
+  lots?: Prisma.InventoryLotListRelationFilter
+  balances?: Prisma.InventoryBalanceListRelationFilter
+  stockMovements?: Prisma.StockMovementListRelationFilter
   owner?: Prisma.XOR<Prisma.ProductOwnerScalarRelationFilter, Prisma.ProductOwnerWhereInput>
   barcodes?: Prisma.ProductBarcodeListRelationFilter
 }
@@ -274,6 +278,10 @@ export type ProductOrderByWithRelationInput = {
   tracksLot?: Prisma.SortOrder
   tracksExpiry?: Prisma.SortOrder
   minStockLevel?: Prisma.SortOrder
+  receiptItems?: Prisma.GoodsReceiptItemOrderByRelationAggregateInput
+  lots?: Prisma.InventoryLotOrderByRelationAggregateInput
+  balances?: Prisma.InventoryBalanceOrderByRelationAggregateInput
+  stockMovements?: Prisma.StockMovementOrderByRelationAggregateInput
   owner?: Prisma.ProductOwnerOrderByWithRelationInput
   barcodes?: Prisma.ProductBarcodeOrderByRelationAggregateInput
 }
@@ -292,6 +300,10 @@ export type ProductWhereUniqueInput = Prisma.AtLeast<{
   tracksLot?: Prisma.BoolFilter<"Product"> | boolean
   tracksExpiry?: Prisma.BoolFilter<"Product"> | boolean
   minStockLevel?: Prisma.IntFilter<"Product"> | number
+  receiptItems?: Prisma.GoodsReceiptItemListRelationFilter
+  lots?: Prisma.InventoryLotListRelationFilter
+  balances?: Prisma.InventoryBalanceListRelationFilter
+  stockMovements?: Prisma.StockMovementListRelationFilter
   owner?: Prisma.XOR<Prisma.ProductOwnerScalarRelationFilter, Prisma.ProductOwnerWhereInput>
   barcodes?: Prisma.ProductBarcodeListRelationFilter
 }, "id" | "ownerId_sku">
@@ -336,6 +348,10 @@ export type ProductCreateInput = {
   tracksLot?: boolean
   tracksExpiry?: boolean
   minStockLevel?: number
+  receiptItems?: Prisma.GoodsReceiptItemCreateNestedManyWithoutProductInput
+  lots?: Prisma.InventoryLotCreateNestedManyWithoutProductInput
+  balances?: Prisma.InventoryBalanceCreateNestedManyWithoutProductInput
+  stockMovements?: Prisma.StockMovementCreateNestedManyWithoutProductInput
   owner: Prisma.ProductOwnerCreateNestedOneWithoutProductsInput
   barcodes?: Prisma.ProductBarcodeCreateNestedManyWithoutProductInput
 }
@@ -350,6 +366,10 @@ export type ProductUncheckedCreateInput = {
   tracksLot?: boolean
   tracksExpiry?: boolean
   minStockLevel?: number
+  receiptItems?: Prisma.GoodsReceiptItemUncheckedCreateNestedManyWithoutProductInput
+  lots?: Prisma.InventoryLotUncheckedCreateNestedManyWithoutProductInput
+  balances?: Prisma.InventoryBalanceUncheckedCreateNestedManyWithoutProductInput
+  stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutProductInput
   barcodes?: Prisma.ProductBarcodeUncheckedCreateNestedManyWithoutProductInput
 }
 
@@ -361,6 +381,10 @@ export type ProductUpdateInput = {
   tracksLot?: Prisma.BoolFieldUpdateOperationsInput | boolean
   tracksExpiry?: Prisma.BoolFieldUpdateOperationsInput | boolean
   minStockLevel?: Prisma.IntFieldUpdateOperationsInput | number
+  receiptItems?: Prisma.GoodsReceiptItemUpdateManyWithoutProductNestedInput
+  lots?: Prisma.InventoryLotUpdateManyWithoutProductNestedInput
+  balances?: Prisma.InventoryBalanceUpdateManyWithoutProductNestedInput
+  stockMovements?: Prisma.StockMovementUpdateManyWithoutProductNestedInput
   owner?: Prisma.ProductOwnerUpdateOneRequiredWithoutProductsNestedInput
   barcodes?: Prisma.ProductBarcodeUpdateManyWithoutProductNestedInput
 }
@@ -375,6 +399,10 @@ export type ProductUncheckedUpdateInput = {
   tracksLot?: Prisma.BoolFieldUpdateOperationsInput | boolean
   tracksExpiry?: Prisma.BoolFieldUpdateOperationsInput | boolean
   minStockLevel?: Prisma.IntFieldUpdateOperationsInput | number
+  receiptItems?: Prisma.GoodsReceiptItemUncheckedUpdateManyWithoutProductNestedInput
+  lots?: Prisma.InventoryLotUncheckedUpdateManyWithoutProductNestedInput
+  balances?: Prisma.InventoryBalanceUncheckedUpdateManyWithoutProductNestedInput
+  stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutProductNestedInput
   barcodes?: Prisma.ProductBarcodeUncheckedUpdateManyWithoutProductNestedInput
 }
 
@@ -546,6 +574,62 @@ export type ProductUpdateOneRequiredWithoutBarcodesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.ProductUpdateToOneWithWhereWithoutBarcodesInput, Prisma.ProductUpdateWithoutBarcodesInput>, Prisma.ProductUncheckedUpdateWithoutBarcodesInput>
 }
 
+export type ProductCreateNestedOneWithoutReceiptItemsInput = {
+  create?: Prisma.XOR<Prisma.ProductCreateWithoutReceiptItemsInput, Prisma.ProductUncheckedCreateWithoutReceiptItemsInput>
+  connectOrCreate?: Prisma.ProductCreateOrConnectWithoutReceiptItemsInput
+  connect?: Prisma.ProductWhereUniqueInput
+}
+
+export type ProductUpdateOneRequiredWithoutReceiptItemsNestedInput = {
+  create?: Prisma.XOR<Prisma.ProductCreateWithoutReceiptItemsInput, Prisma.ProductUncheckedCreateWithoutReceiptItemsInput>
+  connectOrCreate?: Prisma.ProductCreateOrConnectWithoutReceiptItemsInput
+  upsert?: Prisma.ProductUpsertWithoutReceiptItemsInput
+  connect?: Prisma.ProductWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ProductUpdateToOneWithWhereWithoutReceiptItemsInput, Prisma.ProductUpdateWithoutReceiptItemsInput>, Prisma.ProductUncheckedUpdateWithoutReceiptItemsInput>
+}
+
+export type ProductCreateNestedOneWithoutLotsInput = {
+  create?: Prisma.XOR<Prisma.ProductCreateWithoutLotsInput, Prisma.ProductUncheckedCreateWithoutLotsInput>
+  connectOrCreate?: Prisma.ProductCreateOrConnectWithoutLotsInput
+  connect?: Prisma.ProductWhereUniqueInput
+}
+
+export type ProductUpdateOneRequiredWithoutLotsNestedInput = {
+  create?: Prisma.XOR<Prisma.ProductCreateWithoutLotsInput, Prisma.ProductUncheckedCreateWithoutLotsInput>
+  connectOrCreate?: Prisma.ProductCreateOrConnectWithoutLotsInput
+  upsert?: Prisma.ProductUpsertWithoutLotsInput
+  connect?: Prisma.ProductWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ProductUpdateToOneWithWhereWithoutLotsInput, Prisma.ProductUpdateWithoutLotsInput>, Prisma.ProductUncheckedUpdateWithoutLotsInput>
+}
+
+export type ProductCreateNestedOneWithoutBalancesInput = {
+  create?: Prisma.XOR<Prisma.ProductCreateWithoutBalancesInput, Prisma.ProductUncheckedCreateWithoutBalancesInput>
+  connectOrCreate?: Prisma.ProductCreateOrConnectWithoutBalancesInput
+  connect?: Prisma.ProductWhereUniqueInput
+}
+
+export type ProductUpdateOneRequiredWithoutBalancesNestedInput = {
+  create?: Prisma.XOR<Prisma.ProductCreateWithoutBalancesInput, Prisma.ProductUncheckedCreateWithoutBalancesInput>
+  connectOrCreate?: Prisma.ProductCreateOrConnectWithoutBalancesInput
+  upsert?: Prisma.ProductUpsertWithoutBalancesInput
+  connect?: Prisma.ProductWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ProductUpdateToOneWithWhereWithoutBalancesInput, Prisma.ProductUpdateWithoutBalancesInput>, Prisma.ProductUncheckedUpdateWithoutBalancesInput>
+}
+
+export type ProductCreateNestedOneWithoutStockMovementsInput = {
+  create?: Prisma.XOR<Prisma.ProductCreateWithoutStockMovementsInput, Prisma.ProductUncheckedCreateWithoutStockMovementsInput>
+  connectOrCreate?: Prisma.ProductCreateOrConnectWithoutStockMovementsInput
+  connect?: Prisma.ProductWhereUniqueInput
+}
+
+export type ProductUpdateOneRequiredWithoutStockMovementsNestedInput = {
+  create?: Prisma.XOR<Prisma.ProductCreateWithoutStockMovementsInput, Prisma.ProductUncheckedCreateWithoutStockMovementsInput>
+  connectOrCreate?: Prisma.ProductCreateOrConnectWithoutStockMovementsInput
+  upsert?: Prisma.ProductUpsertWithoutStockMovementsInput
+  connect?: Prisma.ProductWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ProductUpdateToOneWithWhereWithoutStockMovementsInput, Prisma.ProductUpdateWithoutStockMovementsInput>, Prisma.ProductUncheckedUpdateWithoutStockMovementsInput>
+}
+
 export type ProductCreateWithoutOwnerInput = {
   sku: string
   productName: string
@@ -554,6 +638,10 @@ export type ProductCreateWithoutOwnerInput = {
   tracksLot?: boolean
   tracksExpiry?: boolean
   minStockLevel?: number
+  receiptItems?: Prisma.GoodsReceiptItemCreateNestedManyWithoutProductInput
+  lots?: Prisma.InventoryLotCreateNestedManyWithoutProductInput
+  balances?: Prisma.InventoryBalanceCreateNestedManyWithoutProductInput
+  stockMovements?: Prisma.StockMovementCreateNestedManyWithoutProductInput
   barcodes?: Prisma.ProductBarcodeCreateNestedManyWithoutProductInput
 }
 
@@ -566,6 +654,10 @@ export type ProductUncheckedCreateWithoutOwnerInput = {
   tracksLot?: boolean
   tracksExpiry?: boolean
   minStockLevel?: number
+  receiptItems?: Prisma.GoodsReceiptItemUncheckedCreateNestedManyWithoutProductInput
+  lots?: Prisma.InventoryLotUncheckedCreateNestedManyWithoutProductInput
+  balances?: Prisma.InventoryBalanceUncheckedCreateNestedManyWithoutProductInput
+  stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutProductInput
   barcodes?: Prisma.ProductBarcodeUncheckedCreateNestedManyWithoutProductInput
 }
 
@@ -618,6 +710,10 @@ export type ProductCreateWithoutBarcodesInput = {
   tracksLot?: boolean
   tracksExpiry?: boolean
   minStockLevel?: number
+  receiptItems?: Prisma.GoodsReceiptItemCreateNestedManyWithoutProductInput
+  lots?: Prisma.InventoryLotCreateNestedManyWithoutProductInput
+  balances?: Prisma.InventoryBalanceCreateNestedManyWithoutProductInput
+  stockMovements?: Prisma.StockMovementCreateNestedManyWithoutProductInput
   owner: Prisma.ProductOwnerCreateNestedOneWithoutProductsInput
 }
 
@@ -631,6 +727,10 @@ export type ProductUncheckedCreateWithoutBarcodesInput = {
   tracksLot?: boolean
   tracksExpiry?: boolean
   minStockLevel?: number
+  receiptItems?: Prisma.GoodsReceiptItemUncheckedCreateNestedManyWithoutProductInput
+  lots?: Prisma.InventoryLotUncheckedCreateNestedManyWithoutProductInput
+  balances?: Prisma.InventoryBalanceUncheckedCreateNestedManyWithoutProductInput
+  stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutProductInput
 }
 
 export type ProductCreateOrConnectWithoutBarcodesInput = {
@@ -657,6 +757,10 @@ export type ProductUpdateWithoutBarcodesInput = {
   tracksLot?: Prisma.BoolFieldUpdateOperationsInput | boolean
   tracksExpiry?: Prisma.BoolFieldUpdateOperationsInput | boolean
   minStockLevel?: Prisma.IntFieldUpdateOperationsInput | number
+  receiptItems?: Prisma.GoodsReceiptItemUpdateManyWithoutProductNestedInput
+  lots?: Prisma.InventoryLotUpdateManyWithoutProductNestedInput
+  balances?: Prisma.InventoryBalanceUpdateManyWithoutProductNestedInput
+  stockMovements?: Prisma.StockMovementUpdateManyWithoutProductNestedInput
   owner?: Prisma.ProductOwnerUpdateOneRequiredWithoutProductsNestedInput
 }
 
@@ -670,6 +774,322 @@ export type ProductUncheckedUpdateWithoutBarcodesInput = {
   tracksLot?: Prisma.BoolFieldUpdateOperationsInput | boolean
   tracksExpiry?: Prisma.BoolFieldUpdateOperationsInput | boolean
   minStockLevel?: Prisma.IntFieldUpdateOperationsInput | number
+  receiptItems?: Prisma.GoodsReceiptItemUncheckedUpdateManyWithoutProductNestedInput
+  lots?: Prisma.InventoryLotUncheckedUpdateManyWithoutProductNestedInput
+  balances?: Prisma.InventoryBalanceUncheckedUpdateManyWithoutProductNestedInput
+  stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutProductNestedInput
+}
+
+export type ProductCreateWithoutReceiptItemsInput = {
+  sku: string
+  productName: string
+  unit: string
+  weight?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  tracksLot?: boolean
+  tracksExpiry?: boolean
+  minStockLevel?: number
+  lots?: Prisma.InventoryLotCreateNestedManyWithoutProductInput
+  balances?: Prisma.InventoryBalanceCreateNestedManyWithoutProductInput
+  stockMovements?: Prisma.StockMovementCreateNestedManyWithoutProductInput
+  owner: Prisma.ProductOwnerCreateNestedOneWithoutProductsInput
+  barcodes?: Prisma.ProductBarcodeCreateNestedManyWithoutProductInput
+}
+
+export type ProductUncheckedCreateWithoutReceiptItemsInput = {
+  id?: number
+  ownerId: number
+  sku: string
+  productName: string
+  unit: string
+  weight?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  tracksLot?: boolean
+  tracksExpiry?: boolean
+  minStockLevel?: number
+  lots?: Prisma.InventoryLotUncheckedCreateNestedManyWithoutProductInput
+  balances?: Prisma.InventoryBalanceUncheckedCreateNestedManyWithoutProductInput
+  stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutProductInput
+  barcodes?: Prisma.ProductBarcodeUncheckedCreateNestedManyWithoutProductInput
+}
+
+export type ProductCreateOrConnectWithoutReceiptItemsInput = {
+  where: Prisma.ProductWhereUniqueInput
+  create: Prisma.XOR<Prisma.ProductCreateWithoutReceiptItemsInput, Prisma.ProductUncheckedCreateWithoutReceiptItemsInput>
+}
+
+export type ProductUpsertWithoutReceiptItemsInput = {
+  update: Prisma.XOR<Prisma.ProductUpdateWithoutReceiptItemsInput, Prisma.ProductUncheckedUpdateWithoutReceiptItemsInput>
+  create: Prisma.XOR<Prisma.ProductCreateWithoutReceiptItemsInput, Prisma.ProductUncheckedCreateWithoutReceiptItemsInput>
+  where?: Prisma.ProductWhereInput
+}
+
+export type ProductUpdateToOneWithWhereWithoutReceiptItemsInput = {
+  where?: Prisma.ProductWhereInput
+  data: Prisma.XOR<Prisma.ProductUpdateWithoutReceiptItemsInput, Prisma.ProductUncheckedUpdateWithoutReceiptItemsInput>
+}
+
+export type ProductUpdateWithoutReceiptItemsInput = {
+  sku?: Prisma.StringFieldUpdateOperationsInput | string
+  productName?: Prisma.StringFieldUpdateOperationsInput | string
+  unit?: Prisma.StringFieldUpdateOperationsInput | string
+  weight?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  tracksLot?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  tracksExpiry?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  minStockLevel?: Prisma.IntFieldUpdateOperationsInput | number
+  lots?: Prisma.InventoryLotUpdateManyWithoutProductNestedInput
+  balances?: Prisma.InventoryBalanceUpdateManyWithoutProductNestedInput
+  stockMovements?: Prisma.StockMovementUpdateManyWithoutProductNestedInput
+  owner?: Prisma.ProductOwnerUpdateOneRequiredWithoutProductsNestedInput
+  barcodes?: Prisma.ProductBarcodeUpdateManyWithoutProductNestedInput
+}
+
+export type ProductUncheckedUpdateWithoutReceiptItemsInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  ownerId?: Prisma.IntFieldUpdateOperationsInput | number
+  sku?: Prisma.StringFieldUpdateOperationsInput | string
+  productName?: Prisma.StringFieldUpdateOperationsInput | string
+  unit?: Prisma.StringFieldUpdateOperationsInput | string
+  weight?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  tracksLot?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  tracksExpiry?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  minStockLevel?: Prisma.IntFieldUpdateOperationsInput | number
+  lots?: Prisma.InventoryLotUncheckedUpdateManyWithoutProductNestedInput
+  balances?: Prisma.InventoryBalanceUncheckedUpdateManyWithoutProductNestedInput
+  stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutProductNestedInput
+  barcodes?: Prisma.ProductBarcodeUncheckedUpdateManyWithoutProductNestedInput
+}
+
+export type ProductCreateWithoutLotsInput = {
+  sku: string
+  productName: string
+  unit: string
+  weight?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  tracksLot?: boolean
+  tracksExpiry?: boolean
+  minStockLevel?: number
+  receiptItems?: Prisma.GoodsReceiptItemCreateNestedManyWithoutProductInput
+  balances?: Prisma.InventoryBalanceCreateNestedManyWithoutProductInput
+  stockMovements?: Prisma.StockMovementCreateNestedManyWithoutProductInput
+  owner: Prisma.ProductOwnerCreateNestedOneWithoutProductsInput
+  barcodes?: Prisma.ProductBarcodeCreateNestedManyWithoutProductInput
+}
+
+export type ProductUncheckedCreateWithoutLotsInput = {
+  id?: number
+  ownerId: number
+  sku: string
+  productName: string
+  unit: string
+  weight?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  tracksLot?: boolean
+  tracksExpiry?: boolean
+  minStockLevel?: number
+  receiptItems?: Prisma.GoodsReceiptItemUncheckedCreateNestedManyWithoutProductInput
+  balances?: Prisma.InventoryBalanceUncheckedCreateNestedManyWithoutProductInput
+  stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutProductInput
+  barcodes?: Prisma.ProductBarcodeUncheckedCreateNestedManyWithoutProductInput
+}
+
+export type ProductCreateOrConnectWithoutLotsInput = {
+  where: Prisma.ProductWhereUniqueInput
+  create: Prisma.XOR<Prisma.ProductCreateWithoutLotsInput, Prisma.ProductUncheckedCreateWithoutLotsInput>
+}
+
+export type ProductUpsertWithoutLotsInput = {
+  update: Prisma.XOR<Prisma.ProductUpdateWithoutLotsInput, Prisma.ProductUncheckedUpdateWithoutLotsInput>
+  create: Prisma.XOR<Prisma.ProductCreateWithoutLotsInput, Prisma.ProductUncheckedCreateWithoutLotsInput>
+  where?: Prisma.ProductWhereInput
+}
+
+export type ProductUpdateToOneWithWhereWithoutLotsInput = {
+  where?: Prisma.ProductWhereInput
+  data: Prisma.XOR<Prisma.ProductUpdateWithoutLotsInput, Prisma.ProductUncheckedUpdateWithoutLotsInput>
+}
+
+export type ProductUpdateWithoutLotsInput = {
+  sku?: Prisma.StringFieldUpdateOperationsInput | string
+  productName?: Prisma.StringFieldUpdateOperationsInput | string
+  unit?: Prisma.StringFieldUpdateOperationsInput | string
+  weight?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  tracksLot?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  tracksExpiry?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  minStockLevel?: Prisma.IntFieldUpdateOperationsInput | number
+  receiptItems?: Prisma.GoodsReceiptItemUpdateManyWithoutProductNestedInput
+  balances?: Prisma.InventoryBalanceUpdateManyWithoutProductNestedInput
+  stockMovements?: Prisma.StockMovementUpdateManyWithoutProductNestedInput
+  owner?: Prisma.ProductOwnerUpdateOneRequiredWithoutProductsNestedInput
+  barcodes?: Prisma.ProductBarcodeUpdateManyWithoutProductNestedInput
+}
+
+export type ProductUncheckedUpdateWithoutLotsInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  ownerId?: Prisma.IntFieldUpdateOperationsInput | number
+  sku?: Prisma.StringFieldUpdateOperationsInput | string
+  productName?: Prisma.StringFieldUpdateOperationsInput | string
+  unit?: Prisma.StringFieldUpdateOperationsInput | string
+  weight?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  tracksLot?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  tracksExpiry?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  minStockLevel?: Prisma.IntFieldUpdateOperationsInput | number
+  receiptItems?: Prisma.GoodsReceiptItemUncheckedUpdateManyWithoutProductNestedInput
+  balances?: Prisma.InventoryBalanceUncheckedUpdateManyWithoutProductNestedInput
+  stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutProductNestedInput
+  barcodes?: Prisma.ProductBarcodeUncheckedUpdateManyWithoutProductNestedInput
+}
+
+export type ProductCreateWithoutBalancesInput = {
+  sku: string
+  productName: string
+  unit: string
+  weight?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  tracksLot?: boolean
+  tracksExpiry?: boolean
+  minStockLevel?: number
+  receiptItems?: Prisma.GoodsReceiptItemCreateNestedManyWithoutProductInput
+  lots?: Prisma.InventoryLotCreateNestedManyWithoutProductInput
+  stockMovements?: Prisma.StockMovementCreateNestedManyWithoutProductInput
+  owner: Prisma.ProductOwnerCreateNestedOneWithoutProductsInput
+  barcodes?: Prisma.ProductBarcodeCreateNestedManyWithoutProductInput
+}
+
+export type ProductUncheckedCreateWithoutBalancesInput = {
+  id?: number
+  ownerId: number
+  sku: string
+  productName: string
+  unit: string
+  weight?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  tracksLot?: boolean
+  tracksExpiry?: boolean
+  minStockLevel?: number
+  receiptItems?: Prisma.GoodsReceiptItemUncheckedCreateNestedManyWithoutProductInput
+  lots?: Prisma.InventoryLotUncheckedCreateNestedManyWithoutProductInput
+  stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutProductInput
+  barcodes?: Prisma.ProductBarcodeUncheckedCreateNestedManyWithoutProductInput
+}
+
+export type ProductCreateOrConnectWithoutBalancesInput = {
+  where: Prisma.ProductWhereUniqueInput
+  create: Prisma.XOR<Prisma.ProductCreateWithoutBalancesInput, Prisma.ProductUncheckedCreateWithoutBalancesInput>
+}
+
+export type ProductUpsertWithoutBalancesInput = {
+  update: Prisma.XOR<Prisma.ProductUpdateWithoutBalancesInput, Prisma.ProductUncheckedUpdateWithoutBalancesInput>
+  create: Prisma.XOR<Prisma.ProductCreateWithoutBalancesInput, Prisma.ProductUncheckedCreateWithoutBalancesInput>
+  where?: Prisma.ProductWhereInput
+}
+
+export type ProductUpdateToOneWithWhereWithoutBalancesInput = {
+  where?: Prisma.ProductWhereInput
+  data: Prisma.XOR<Prisma.ProductUpdateWithoutBalancesInput, Prisma.ProductUncheckedUpdateWithoutBalancesInput>
+}
+
+export type ProductUpdateWithoutBalancesInput = {
+  sku?: Prisma.StringFieldUpdateOperationsInput | string
+  productName?: Prisma.StringFieldUpdateOperationsInput | string
+  unit?: Prisma.StringFieldUpdateOperationsInput | string
+  weight?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  tracksLot?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  tracksExpiry?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  minStockLevel?: Prisma.IntFieldUpdateOperationsInput | number
+  receiptItems?: Prisma.GoodsReceiptItemUpdateManyWithoutProductNestedInput
+  lots?: Prisma.InventoryLotUpdateManyWithoutProductNestedInput
+  stockMovements?: Prisma.StockMovementUpdateManyWithoutProductNestedInput
+  owner?: Prisma.ProductOwnerUpdateOneRequiredWithoutProductsNestedInput
+  barcodes?: Prisma.ProductBarcodeUpdateManyWithoutProductNestedInput
+}
+
+export type ProductUncheckedUpdateWithoutBalancesInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  ownerId?: Prisma.IntFieldUpdateOperationsInput | number
+  sku?: Prisma.StringFieldUpdateOperationsInput | string
+  productName?: Prisma.StringFieldUpdateOperationsInput | string
+  unit?: Prisma.StringFieldUpdateOperationsInput | string
+  weight?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  tracksLot?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  tracksExpiry?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  minStockLevel?: Prisma.IntFieldUpdateOperationsInput | number
+  receiptItems?: Prisma.GoodsReceiptItemUncheckedUpdateManyWithoutProductNestedInput
+  lots?: Prisma.InventoryLotUncheckedUpdateManyWithoutProductNestedInput
+  stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutProductNestedInput
+  barcodes?: Prisma.ProductBarcodeUncheckedUpdateManyWithoutProductNestedInput
+}
+
+export type ProductCreateWithoutStockMovementsInput = {
+  sku: string
+  productName: string
+  unit: string
+  weight?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  tracksLot?: boolean
+  tracksExpiry?: boolean
+  minStockLevel?: number
+  receiptItems?: Prisma.GoodsReceiptItemCreateNestedManyWithoutProductInput
+  lots?: Prisma.InventoryLotCreateNestedManyWithoutProductInput
+  balances?: Prisma.InventoryBalanceCreateNestedManyWithoutProductInput
+  owner: Prisma.ProductOwnerCreateNestedOneWithoutProductsInput
+  barcodes?: Prisma.ProductBarcodeCreateNestedManyWithoutProductInput
+}
+
+export type ProductUncheckedCreateWithoutStockMovementsInput = {
+  id?: number
+  ownerId: number
+  sku: string
+  productName: string
+  unit: string
+  weight?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  tracksLot?: boolean
+  tracksExpiry?: boolean
+  minStockLevel?: number
+  receiptItems?: Prisma.GoodsReceiptItemUncheckedCreateNestedManyWithoutProductInput
+  lots?: Prisma.InventoryLotUncheckedCreateNestedManyWithoutProductInput
+  balances?: Prisma.InventoryBalanceUncheckedCreateNestedManyWithoutProductInput
+  barcodes?: Prisma.ProductBarcodeUncheckedCreateNestedManyWithoutProductInput
+}
+
+export type ProductCreateOrConnectWithoutStockMovementsInput = {
+  where: Prisma.ProductWhereUniqueInput
+  create: Prisma.XOR<Prisma.ProductCreateWithoutStockMovementsInput, Prisma.ProductUncheckedCreateWithoutStockMovementsInput>
+}
+
+export type ProductUpsertWithoutStockMovementsInput = {
+  update: Prisma.XOR<Prisma.ProductUpdateWithoutStockMovementsInput, Prisma.ProductUncheckedUpdateWithoutStockMovementsInput>
+  create: Prisma.XOR<Prisma.ProductCreateWithoutStockMovementsInput, Prisma.ProductUncheckedCreateWithoutStockMovementsInput>
+  where?: Prisma.ProductWhereInput
+}
+
+export type ProductUpdateToOneWithWhereWithoutStockMovementsInput = {
+  where?: Prisma.ProductWhereInput
+  data: Prisma.XOR<Prisma.ProductUpdateWithoutStockMovementsInput, Prisma.ProductUncheckedUpdateWithoutStockMovementsInput>
+}
+
+export type ProductUpdateWithoutStockMovementsInput = {
+  sku?: Prisma.StringFieldUpdateOperationsInput | string
+  productName?: Prisma.StringFieldUpdateOperationsInput | string
+  unit?: Prisma.StringFieldUpdateOperationsInput | string
+  weight?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  tracksLot?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  tracksExpiry?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  minStockLevel?: Prisma.IntFieldUpdateOperationsInput | number
+  receiptItems?: Prisma.GoodsReceiptItemUpdateManyWithoutProductNestedInput
+  lots?: Prisma.InventoryLotUpdateManyWithoutProductNestedInput
+  balances?: Prisma.InventoryBalanceUpdateManyWithoutProductNestedInput
+  owner?: Prisma.ProductOwnerUpdateOneRequiredWithoutProductsNestedInput
+  barcodes?: Prisma.ProductBarcodeUpdateManyWithoutProductNestedInput
+}
+
+export type ProductUncheckedUpdateWithoutStockMovementsInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  ownerId?: Prisma.IntFieldUpdateOperationsInput | number
+  sku?: Prisma.StringFieldUpdateOperationsInput | string
+  productName?: Prisma.StringFieldUpdateOperationsInput | string
+  unit?: Prisma.StringFieldUpdateOperationsInput | string
+  weight?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  tracksLot?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  tracksExpiry?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  minStockLevel?: Prisma.IntFieldUpdateOperationsInput | number
+  receiptItems?: Prisma.GoodsReceiptItemUncheckedUpdateManyWithoutProductNestedInput
+  lots?: Prisma.InventoryLotUncheckedUpdateManyWithoutProductNestedInput
+  balances?: Prisma.InventoryBalanceUncheckedUpdateManyWithoutProductNestedInput
+  barcodes?: Prisma.ProductBarcodeUncheckedUpdateManyWithoutProductNestedInput
 }
 
 export type ProductCreateManyOwnerInput = {
@@ -691,6 +1111,10 @@ export type ProductUpdateWithoutOwnerInput = {
   tracksLot?: Prisma.BoolFieldUpdateOperationsInput | boolean
   tracksExpiry?: Prisma.BoolFieldUpdateOperationsInput | boolean
   minStockLevel?: Prisma.IntFieldUpdateOperationsInput | number
+  receiptItems?: Prisma.GoodsReceiptItemUpdateManyWithoutProductNestedInput
+  lots?: Prisma.InventoryLotUpdateManyWithoutProductNestedInput
+  balances?: Prisma.InventoryBalanceUpdateManyWithoutProductNestedInput
+  stockMovements?: Prisma.StockMovementUpdateManyWithoutProductNestedInput
   barcodes?: Prisma.ProductBarcodeUpdateManyWithoutProductNestedInput
 }
 
@@ -703,6 +1127,10 @@ export type ProductUncheckedUpdateWithoutOwnerInput = {
   tracksLot?: Prisma.BoolFieldUpdateOperationsInput | boolean
   tracksExpiry?: Prisma.BoolFieldUpdateOperationsInput | boolean
   minStockLevel?: Prisma.IntFieldUpdateOperationsInput | number
+  receiptItems?: Prisma.GoodsReceiptItemUncheckedUpdateManyWithoutProductNestedInput
+  lots?: Prisma.InventoryLotUncheckedUpdateManyWithoutProductNestedInput
+  balances?: Prisma.InventoryBalanceUncheckedUpdateManyWithoutProductNestedInput
+  stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutProductNestedInput
   barcodes?: Prisma.ProductBarcodeUncheckedUpdateManyWithoutProductNestedInput
 }
 
@@ -723,10 +1151,18 @@ export type ProductUncheckedUpdateManyWithoutOwnerInput = {
  */
 
 export type ProductCountOutputType = {
+  receiptItems: number
+  lots: number
+  balances: number
+  stockMovements: number
   barcodes: number
 }
 
 export type ProductCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  receiptItems?: boolean | ProductCountOutputTypeCountReceiptItemsArgs
+  lots?: boolean | ProductCountOutputTypeCountLotsArgs
+  balances?: boolean | ProductCountOutputTypeCountBalancesArgs
+  stockMovements?: boolean | ProductCountOutputTypeCountStockMovementsArgs
   barcodes?: boolean | ProductCountOutputTypeCountBarcodesArgs
 }
 
@@ -738,6 +1174,34 @@ export type ProductCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Exte
    * Select specific fields to fetch from the ProductCountOutputType
    */
   select?: Prisma.ProductCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * ProductCountOutputType without action
+ */
+export type ProductCountOutputTypeCountReceiptItemsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.GoodsReceiptItemWhereInput
+}
+
+/**
+ * ProductCountOutputType without action
+ */
+export type ProductCountOutputTypeCountLotsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.InventoryLotWhereInput
+}
+
+/**
+ * ProductCountOutputType without action
+ */
+export type ProductCountOutputTypeCountBalancesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.InventoryBalanceWhereInput
+}
+
+/**
+ * ProductCountOutputType without action
+ */
+export type ProductCountOutputTypeCountStockMovementsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.StockMovementWhereInput
 }
 
 /**
@@ -758,6 +1222,10 @@ export type ProductSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   tracksLot?: boolean
   tracksExpiry?: boolean
   minStockLevel?: boolean
+  receiptItems?: boolean | Prisma.Product$receiptItemsArgs<ExtArgs>
+  lots?: boolean | Prisma.Product$lotsArgs<ExtArgs>
+  balances?: boolean | Prisma.Product$balancesArgs<ExtArgs>
+  stockMovements?: boolean | Prisma.Product$stockMovementsArgs<ExtArgs>
   owner?: boolean | Prisma.ProductOwnerDefaultArgs<ExtArgs>
   barcodes?: boolean | Prisma.Product$barcodesArgs<ExtArgs>
   _count?: boolean | Prisma.ProductCountOutputTypeDefaultArgs<ExtArgs>
@@ -803,6 +1271,10 @@ export type ProductSelectScalar = {
 
 export type ProductOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "ownerId" | "sku" | "productName" | "unit" | "weight" | "tracksLot" | "tracksExpiry" | "minStockLevel", ExtArgs["result"]["product"]>
 export type ProductInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  receiptItems?: boolean | Prisma.Product$receiptItemsArgs<ExtArgs>
+  lots?: boolean | Prisma.Product$lotsArgs<ExtArgs>
+  balances?: boolean | Prisma.Product$balancesArgs<ExtArgs>
+  stockMovements?: boolean | Prisma.Product$stockMovementsArgs<ExtArgs>
   owner?: boolean | Prisma.ProductOwnerDefaultArgs<ExtArgs>
   barcodes?: boolean | Prisma.Product$barcodesArgs<ExtArgs>
   _count?: boolean | Prisma.ProductCountOutputTypeDefaultArgs<ExtArgs>
@@ -817,6 +1289,10 @@ export type ProductIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Exte
 export type $ProductPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Product"
   objects: {
+    receiptItems: Prisma.$GoodsReceiptItemPayload<ExtArgs>[]
+    lots: Prisma.$InventoryLotPayload<ExtArgs>[]
+    balances: Prisma.$InventoryBalancePayload<ExtArgs>[]
+    stockMovements: Prisma.$StockMovementPayload<ExtArgs>[]
     owner: Prisma.$ProductOwnerPayload<ExtArgs>
     barcodes: Prisma.$ProductBarcodePayload<ExtArgs>[]
   }
@@ -1224,6 +1700,10 @@ readonly fields: ProductFieldRefs;
  */
 export interface Prisma__ProductClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  receiptItems<T extends Prisma.Product$receiptItemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Product$receiptItemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$GoodsReceiptItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  lots<T extends Prisma.Product$lotsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Product$lotsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InventoryLotPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  balances<T extends Prisma.Product$balancesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Product$balancesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InventoryBalancePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  stockMovements<T extends Prisma.Product$stockMovementsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Product$stockMovementsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StockMovementPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   owner<T extends Prisma.ProductOwnerDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ProductOwnerDefaultArgs<ExtArgs>>): Prisma.Prisma__ProductOwnerClient<runtime.Types.Result.GetResult<Prisma.$ProductOwnerPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   barcodes<T extends Prisma.Product$barcodesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Product$barcodesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProductBarcodePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
@@ -1662,6 +2142,102 @@ export type ProductDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Inter
    * Limit how many Products to delete.
    */
   limit?: number
+}
+
+/**
+ * Product.receiptItems
+ */
+export type Product$receiptItemsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the GoodsReceiptItem
+   */
+  select?: Prisma.GoodsReceiptItemSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the GoodsReceiptItem
+   */
+  omit?: Prisma.GoodsReceiptItemOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.GoodsReceiptItemInclude<ExtArgs> | null
+  where?: Prisma.GoodsReceiptItemWhereInput
+  orderBy?: Prisma.GoodsReceiptItemOrderByWithRelationInput | Prisma.GoodsReceiptItemOrderByWithRelationInput[]
+  cursor?: Prisma.GoodsReceiptItemWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.GoodsReceiptItemScalarFieldEnum | Prisma.GoodsReceiptItemScalarFieldEnum[]
+}
+
+/**
+ * Product.lots
+ */
+export type Product$lotsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the InventoryLot
+   */
+  select?: Prisma.InventoryLotSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the InventoryLot
+   */
+  omit?: Prisma.InventoryLotOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.InventoryLotInclude<ExtArgs> | null
+  where?: Prisma.InventoryLotWhereInput
+  orderBy?: Prisma.InventoryLotOrderByWithRelationInput | Prisma.InventoryLotOrderByWithRelationInput[]
+  cursor?: Prisma.InventoryLotWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.InventoryLotScalarFieldEnum | Prisma.InventoryLotScalarFieldEnum[]
+}
+
+/**
+ * Product.balances
+ */
+export type Product$balancesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the InventoryBalance
+   */
+  select?: Prisma.InventoryBalanceSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the InventoryBalance
+   */
+  omit?: Prisma.InventoryBalanceOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.InventoryBalanceInclude<ExtArgs> | null
+  where?: Prisma.InventoryBalanceWhereInput
+  orderBy?: Prisma.InventoryBalanceOrderByWithRelationInput | Prisma.InventoryBalanceOrderByWithRelationInput[]
+  cursor?: Prisma.InventoryBalanceWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.InventoryBalanceScalarFieldEnum | Prisma.InventoryBalanceScalarFieldEnum[]
+}
+
+/**
+ * Product.stockMovements
+ */
+export type Product$stockMovementsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the StockMovement
+   */
+  select?: Prisma.StockMovementSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the StockMovement
+   */
+  omit?: Prisma.StockMovementOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.StockMovementInclude<ExtArgs> | null
+  where?: Prisma.StockMovementWhereInput
+  orderBy?: Prisma.StockMovementOrderByWithRelationInput | Prisma.StockMovementOrderByWithRelationInput[]
+  cursor?: Prisma.StockMovementWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.StockMovementScalarFieldEnum | Prisma.StockMovementScalarFieldEnum[]
 }
 
 /**

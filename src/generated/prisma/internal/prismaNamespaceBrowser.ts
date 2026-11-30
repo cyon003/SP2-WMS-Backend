@@ -64,7 +64,14 @@ export const ModelName = {
   ProductBarcode: 'ProductBarcode',
   Warehouse: 'Warehouse',
   WarehouseZone: 'WarehouseZone',
-  StorageLocation: 'StorageLocation'
+  StorageLocation: 'StorageLocation',
+  GoodsReceipt: 'GoodsReceipt',
+  GoodsReceiptItem: 'GoodsReceiptItem',
+  InventoryLot: 'InventoryLot',
+  InventoryBalance: 'InventoryBalance',
+  StockMovement: 'StockMovement',
+  PutawayTask: 'PutawayTask',
+  InventoryRequest: 'InventoryRequest'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -238,6 +245,110 @@ export const StorageLocationScalarFieldEnum = {
 export type StorageLocationScalarFieldEnum = (typeof StorageLocationScalarFieldEnum)[keyof typeof StorageLocationScalarFieldEnum]
 
 
+export const GoodsReceiptScalarFieldEnum = {
+  id: 'id',
+  ownerId: 'ownerId',
+  warehouseId: 'warehouseId',
+  referenceNo: 'referenceNo',
+  status: 'status',
+  createdById: 'createdById',
+  receivedById: 'receivedById',
+  notes: 'notes',
+  receivedAt: 'receivedAt',
+  completedAt: 'completedAt',
+  createdAt: 'createdAt'
+} as const
+
+export type GoodsReceiptScalarFieldEnum = (typeof GoodsReceiptScalarFieldEnum)[keyof typeof GoodsReceiptScalarFieldEnum]
+
+
+export const GoodsReceiptItemScalarFieldEnum = {
+  id: 'id',
+  receiptId: 'receiptId',
+  productId: 'productId',
+  lotId: 'lotId',
+  expectedQuantity: 'expectedQuantity',
+  receivedQuantity: 'receivedQuantity',
+  acceptedQuantity: 'acceptedQuantity',
+  rejectedQuantity: 'rejectedQuantity',
+  damagedQuantity: 'damagedQuantity',
+  inspectionComplete: 'inspectionComplete',
+  inspectionNotes: 'inspectionNotes',
+  damageReason: 'damageReason',
+  condition: 'condition',
+  approvalId: 'approvalId'
+} as const
+
+export type GoodsReceiptItemScalarFieldEnum = (typeof GoodsReceiptItemScalarFieldEnum)[keyof typeof GoodsReceiptItemScalarFieldEnum]
+
+
+export const InventoryLotScalarFieldEnum = {
+  id: 'id',
+  productId: 'productId',
+  lotNumber: 'lotNumber',
+  expiryDate: 'expiryDate'
+} as const
+
+export type InventoryLotScalarFieldEnum = (typeof InventoryLotScalarFieldEnum)[keyof typeof InventoryLotScalarFieldEnum]
+
+
+export const InventoryBalanceScalarFieldEnum = {
+  id: 'id',
+  productId: 'productId',
+  locationId: 'locationId',
+  lotId: 'lotId',
+  quantityOnHand: 'quantityOnHand',
+  quantityAllocated: 'quantityAllocated',
+  updatedAt: 'updatedAt'
+} as const
+
+export type InventoryBalanceScalarFieldEnum = (typeof InventoryBalanceScalarFieldEnum)[keyof typeof InventoryBalanceScalarFieldEnum]
+
+
+export const StockMovementScalarFieldEnum = {
+  id: 'id',
+  productId: 'productId',
+  lotId: 'lotId',
+  fromLocationId: 'fromLocationId',
+  toLocationId: 'toLocationId',
+  quantity: 'quantity',
+  movementType: 'movementType',
+  referenceType: 'referenceType',
+  referenceId: 'referenceId',
+  createdById: 'createdById',
+  reason: 'reason',
+  createdAt: 'createdAt'
+} as const
+
+export type StockMovementScalarFieldEnum = (typeof StockMovementScalarFieldEnum)[keyof typeof StockMovementScalarFieldEnum]
+
+
+export const PutawayTaskScalarFieldEnum = {
+  id: 'id',
+  receiptItemId: 'receiptItemId',
+  locationId: 'locationId',
+  assignedToId: 'assignedToId',
+  quantity: 'quantity',
+  status: 'status',
+  completedAt: 'completedAt'
+} as const
+
+export type PutawayTaskScalarFieldEnum = (typeof PutawayTaskScalarFieldEnum)[keyof typeof PutawayTaskScalarFieldEnum]
+
+
+export const InventoryRequestScalarFieldEnum = {
+  id: 'id',
+  key: 'key',
+  actorId: 'actorId',
+  operation: 'operation',
+  payloadHash: 'payloadHash',
+  result: 'result',
+  createdAt: 'createdAt'
+} as const
+
+export type InventoryRequestScalarFieldEnum = (typeof InventoryRequestScalarFieldEnum)[keyof typeof InventoryRequestScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -252,6 +363,13 @@ export const NullableJsonNullValueInput = {
 } as const
 
 export type NullableJsonNullValueInput = (typeof NullableJsonNullValueInput)[keyof typeof NullableJsonNullValueInput]
+
+
+export const JsonNullValueInput = {
+  JsonNull: JsonNull
+} as const
+
+export type JsonNullValueInput = (typeof JsonNullValueInput)[keyof typeof JsonNullValueInput]
 
 
 export const QueryMode = {

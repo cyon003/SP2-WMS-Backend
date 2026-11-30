@@ -260,6 +260,7 @@ export type ApprovalRequestWhereInput = {
   status?: Prisma.StringFilter<"ApprovalRequest"> | string
   requestedAt?: Prisma.DateTimeFilter<"ApprovalRequest"> | Date | string
   approvedAt?: Prisma.DateTimeNullableFilter<"ApprovalRequest"> | Date | string | null
+  receivingItem?: Prisma.XOR<Prisma.GoodsReceiptItemNullableScalarRelationFilter, Prisma.GoodsReceiptItemWhereInput> | null
   requestedBy?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   approvedBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
 }
@@ -274,6 +275,7 @@ export type ApprovalRequestOrderByWithRelationInput = {
   status?: Prisma.SortOrder
   requestedAt?: Prisma.SortOrder
   approvedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  receivingItem?: Prisma.GoodsReceiptItemOrderByWithRelationInput
   requestedBy?: Prisma.UserOrderByWithRelationInput
   approvedBy?: Prisma.UserOrderByWithRelationInput
 }
@@ -291,6 +293,7 @@ export type ApprovalRequestWhereUniqueInput = Prisma.AtLeast<{
   status?: Prisma.StringFilter<"ApprovalRequest"> | string
   requestedAt?: Prisma.DateTimeFilter<"ApprovalRequest"> | Date | string
   approvedAt?: Prisma.DateTimeNullableFilter<"ApprovalRequest"> | Date | string | null
+  receivingItem?: Prisma.XOR<Prisma.GoodsReceiptItemNullableScalarRelationFilter, Prisma.GoodsReceiptItemWhereInput> | null
   requestedBy?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   approvedBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
 }, "id">
@@ -334,6 +337,7 @@ export type ApprovalRequestCreateInput = {
   status?: string
   requestedAt?: Date | string
   approvedAt?: Date | string | null
+  receivingItem?: Prisma.GoodsReceiptItemCreateNestedOneWithoutApprovalInput
   requestedBy: Prisma.UserCreateNestedOneWithoutRequestedApprovalsInput
   approvedBy?: Prisma.UserCreateNestedOneWithoutApprovedApprovalsInput
 }
@@ -348,6 +352,7 @@ export type ApprovalRequestUncheckedCreateInput = {
   status?: string
   requestedAt?: Date | string
   approvedAt?: Date | string | null
+  receivingItem?: Prisma.GoodsReceiptItemUncheckedCreateNestedOneWithoutApprovalInput
 }
 
 export type ApprovalRequestUpdateInput = {
@@ -357,6 +362,7 @@ export type ApprovalRequestUpdateInput = {
   status?: Prisma.StringFieldUpdateOperationsInput | string
   requestedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  receivingItem?: Prisma.GoodsReceiptItemUpdateOneWithoutApprovalNestedInput
   requestedBy?: Prisma.UserUpdateOneRequiredWithoutRequestedApprovalsNestedInput
   approvedBy?: Prisma.UserUpdateOneWithoutApprovedApprovalsNestedInput
 }
@@ -371,6 +377,7 @@ export type ApprovalRequestUncheckedUpdateInput = {
   status?: Prisma.StringFieldUpdateOperationsInput | string
   requestedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  receivingItem?: Prisma.GoodsReceiptItemUncheckedUpdateOneWithoutApprovalNestedInput
 }
 
 export type ApprovalRequestCreateManyInput = {
@@ -464,6 +471,11 @@ export type ApprovalRequestSumOrderByAggregateInput = {
   requestedById?: Prisma.SortOrder
   approvedById?: Prisma.SortOrder
   referenceId?: Prisma.SortOrder
+}
+
+export type ApprovalRequestNullableScalarRelationFilter = {
+  is?: Prisma.ApprovalRequestWhereInput | null
+  isNot?: Prisma.ApprovalRequestWhereInput | null
 }
 
 export type ApprovalRequestCreateNestedManyWithoutRequestedByInput = {
@@ -562,6 +574,22 @@ export type NullableIntFieldUpdateOperationsInput = {
   divide?: number
 }
 
+export type ApprovalRequestCreateNestedOneWithoutReceivingItemInput = {
+  create?: Prisma.XOR<Prisma.ApprovalRequestCreateWithoutReceivingItemInput, Prisma.ApprovalRequestUncheckedCreateWithoutReceivingItemInput>
+  connectOrCreate?: Prisma.ApprovalRequestCreateOrConnectWithoutReceivingItemInput
+  connect?: Prisma.ApprovalRequestWhereUniqueInput
+}
+
+export type ApprovalRequestUpdateOneWithoutReceivingItemNestedInput = {
+  create?: Prisma.XOR<Prisma.ApprovalRequestCreateWithoutReceivingItemInput, Prisma.ApprovalRequestUncheckedCreateWithoutReceivingItemInput>
+  connectOrCreate?: Prisma.ApprovalRequestCreateOrConnectWithoutReceivingItemInput
+  upsert?: Prisma.ApprovalRequestUpsertWithoutReceivingItemInput
+  disconnect?: Prisma.ApprovalRequestWhereInput | boolean
+  delete?: Prisma.ApprovalRequestWhereInput | boolean
+  connect?: Prisma.ApprovalRequestWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ApprovalRequestUpdateToOneWithWhereWithoutReceivingItemInput, Prisma.ApprovalRequestUpdateWithoutReceivingItemInput>, Prisma.ApprovalRequestUncheckedUpdateWithoutReceivingItemInput>
+}
+
 export type ApprovalRequestCreateWithoutRequestedByInput = {
   requestType: string
   referenceId: number
@@ -569,6 +597,7 @@ export type ApprovalRequestCreateWithoutRequestedByInput = {
   status?: string
   requestedAt?: Date | string
   approvedAt?: Date | string | null
+  receivingItem?: Prisma.GoodsReceiptItemCreateNestedOneWithoutApprovalInput
   approvedBy?: Prisma.UserCreateNestedOneWithoutApprovedApprovalsInput
 }
 
@@ -581,6 +610,7 @@ export type ApprovalRequestUncheckedCreateWithoutRequestedByInput = {
   status?: string
   requestedAt?: Date | string
   approvedAt?: Date | string | null
+  receivingItem?: Prisma.GoodsReceiptItemUncheckedCreateNestedOneWithoutApprovalInput
 }
 
 export type ApprovalRequestCreateOrConnectWithoutRequestedByInput = {
@@ -600,6 +630,7 @@ export type ApprovalRequestCreateWithoutApprovedByInput = {
   status?: string
   requestedAt?: Date | string
   approvedAt?: Date | string | null
+  receivingItem?: Prisma.GoodsReceiptItemCreateNestedOneWithoutApprovalInput
   requestedBy: Prisma.UserCreateNestedOneWithoutRequestedApprovalsInput
 }
 
@@ -612,6 +643,7 @@ export type ApprovalRequestUncheckedCreateWithoutApprovedByInput = {
   status?: string
   requestedAt?: Date | string
   approvedAt?: Date | string | null
+  receivingItem?: Prisma.GoodsReceiptItemUncheckedCreateNestedOneWithoutApprovalInput
 }
 
 export type ApprovalRequestCreateOrConnectWithoutApprovedByInput = {
@@ -671,6 +703,68 @@ export type ApprovalRequestUpdateManyWithWhereWithoutApprovedByInput = {
   data: Prisma.XOR<Prisma.ApprovalRequestUpdateManyMutationInput, Prisma.ApprovalRequestUncheckedUpdateManyWithoutApprovedByInput>
 }
 
+export type ApprovalRequestCreateWithoutReceivingItemInput = {
+  requestType: string
+  referenceId: number
+  reason?: string | null
+  status?: string
+  requestedAt?: Date | string
+  approvedAt?: Date | string | null
+  requestedBy: Prisma.UserCreateNestedOneWithoutRequestedApprovalsInput
+  approvedBy?: Prisma.UserCreateNestedOneWithoutApprovedApprovalsInput
+}
+
+export type ApprovalRequestUncheckedCreateWithoutReceivingItemInput = {
+  id?: number
+  requestedById: number
+  approvedById?: number | null
+  requestType: string
+  referenceId: number
+  reason?: string | null
+  status?: string
+  requestedAt?: Date | string
+  approvedAt?: Date | string | null
+}
+
+export type ApprovalRequestCreateOrConnectWithoutReceivingItemInput = {
+  where: Prisma.ApprovalRequestWhereUniqueInput
+  create: Prisma.XOR<Prisma.ApprovalRequestCreateWithoutReceivingItemInput, Prisma.ApprovalRequestUncheckedCreateWithoutReceivingItemInput>
+}
+
+export type ApprovalRequestUpsertWithoutReceivingItemInput = {
+  update: Prisma.XOR<Prisma.ApprovalRequestUpdateWithoutReceivingItemInput, Prisma.ApprovalRequestUncheckedUpdateWithoutReceivingItemInput>
+  create: Prisma.XOR<Prisma.ApprovalRequestCreateWithoutReceivingItemInput, Prisma.ApprovalRequestUncheckedCreateWithoutReceivingItemInput>
+  where?: Prisma.ApprovalRequestWhereInput
+}
+
+export type ApprovalRequestUpdateToOneWithWhereWithoutReceivingItemInput = {
+  where?: Prisma.ApprovalRequestWhereInput
+  data: Prisma.XOR<Prisma.ApprovalRequestUpdateWithoutReceivingItemInput, Prisma.ApprovalRequestUncheckedUpdateWithoutReceivingItemInput>
+}
+
+export type ApprovalRequestUpdateWithoutReceivingItemInput = {
+  requestType?: Prisma.StringFieldUpdateOperationsInput | string
+  referenceId?: Prisma.IntFieldUpdateOperationsInput | number
+  reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  requestedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  requestedBy?: Prisma.UserUpdateOneRequiredWithoutRequestedApprovalsNestedInput
+  approvedBy?: Prisma.UserUpdateOneWithoutApprovedApprovalsNestedInput
+}
+
+export type ApprovalRequestUncheckedUpdateWithoutReceivingItemInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  requestedById?: Prisma.IntFieldUpdateOperationsInput | number
+  approvedById?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  requestType?: Prisma.StringFieldUpdateOperationsInput | string
+  referenceId?: Prisma.IntFieldUpdateOperationsInput | number
+  reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  requestedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+}
+
 export type ApprovalRequestCreateManyRequestedByInput = {
   id?: number
   approvedById?: number | null
@@ -700,6 +794,7 @@ export type ApprovalRequestUpdateWithoutRequestedByInput = {
   status?: Prisma.StringFieldUpdateOperationsInput | string
   requestedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  receivingItem?: Prisma.GoodsReceiptItemUpdateOneWithoutApprovalNestedInput
   approvedBy?: Prisma.UserUpdateOneWithoutApprovedApprovalsNestedInput
 }
 
@@ -712,6 +807,7 @@ export type ApprovalRequestUncheckedUpdateWithoutRequestedByInput = {
   status?: Prisma.StringFieldUpdateOperationsInput | string
   requestedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  receivingItem?: Prisma.GoodsReceiptItemUncheckedUpdateOneWithoutApprovalNestedInput
 }
 
 export type ApprovalRequestUncheckedUpdateManyWithoutRequestedByInput = {
@@ -732,6 +828,7 @@ export type ApprovalRequestUpdateWithoutApprovedByInput = {
   status?: Prisma.StringFieldUpdateOperationsInput | string
   requestedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  receivingItem?: Prisma.GoodsReceiptItemUpdateOneWithoutApprovalNestedInput
   requestedBy?: Prisma.UserUpdateOneRequiredWithoutRequestedApprovalsNestedInput
 }
 
@@ -744,6 +841,7 @@ export type ApprovalRequestUncheckedUpdateWithoutApprovedByInput = {
   status?: Prisma.StringFieldUpdateOperationsInput | string
   requestedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  receivingItem?: Prisma.GoodsReceiptItemUncheckedUpdateOneWithoutApprovalNestedInput
 }
 
 export type ApprovalRequestUncheckedUpdateManyWithoutApprovedByInput = {
@@ -769,6 +867,7 @@ export type ApprovalRequestSelect<ExtArgs extends runtime.Types.Extensions.Inter
   status?: boolean
   requestedAt?: boolean
   approvedAt?: boolean
+  receivingItem?: boolean | Prisma.ApprovalRequest$receivingItemArgs<ExtArgs>
   requestedBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   approvedBy?: boolean | Prisma.ApprovalRequest$approvedByArgs<ExtArgs>
 }, ExtArgs["result"]["approvalRequest"]>
@@ -815,6 +914,7 @@ export type ApprovalRequestSelectScalar = {
 
 export type ApprovalRequestOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "requestedById" | "approvedById" | "requestType" | "referenceId" | "reason" | "status" | "requestedAt" | "approvedAt", ExtArgs["result"]["approvalRequest"]>
 export type ApprovalRequestInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  receivingItem?: boolean | Prisma.ApprovalRequest$receivingItemArgs<ExtArgs>
   requestedBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   approvedBy?: boolean | Prisma.ApprovalRequest$approvedByArgs<ExtArgs>
 }
@@ -830,6 +930,7 @@ export type ApprovalRequestIncludeUpdateManyAndReturn<ExtArgs extends runtime.Ty
 export type $ApprovalRequestPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "ApprovalRequest"
   objects: {
+    receivingItem: Prisma.$GoodsReceiptItemPayload<ExtArgs> | null
     requestedBy: Prisma.$UserPayload<ExtArgs>
     approvedBy: Prisma.$UserPayload<ExtArgs> | null
   }
@@ -1237,6 +1338,7 @@ readonly fields: ApprovalRequestFieldRefs;
  */
 export interface Prisma__ApprovalRequestClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  receivingItem<T extends Prisma.ApprovalRequest$receivingItemArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ApprovalRequest$receivingItemArgs<ExtArgs>>): Prisma.Prisma__GoodsReceiptItemClient<runtime.Types.Result.GetResult<Prisma.$GoodsReceiptItemPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   requestedBy<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   approvedBy<T extends Prisma.ApprovalRequest$approvedByArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ApprovalRequest$approvedByArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
@@ -1675,6 +1777,25 @@ export type ApprovalRequestDeleteManyArgs<ExtArgs extends runtime.Types.Extensio
    * Limit how many ApprovalRequests to delete.
    */
   limit?: number
+}
+
+/**
+ * ApprovalRequest.receivingItem
+ */
+export type ApprovalRequest$receivingItemArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the GoodsReceiptItem
+   */
+  select?: Prisma.GoodsReceiptItemSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the GoodsReceiptItem
+   */
+  omit?: Prisma.GoodsReceiptItemOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.GoodsReceiptItemInclude<ExtArgs> | null
+  where?: Prisma.GoodsReceiptItemWhereInput
 }
 
 /**
