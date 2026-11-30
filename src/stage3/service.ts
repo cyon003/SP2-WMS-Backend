@@ -1,0 +1,1485 @@
+import { createHash } from "node:crypto";
+import { Prisma, PrismaClient } from "../generated/prisma/client.js";
+import { z } from "zod";
+import {
+  DomainError,
+  requireThat,
+  parse,
+  id,
+  keySchema,
+  receiptInput,
+  inspectionInput,
+  putawayInput,
+  completePutawayInput,
+  transferInput,
+  adjustmentInput,
+  filterInput,
+  expiryState,
+  validDate,
+  text,
+} from "./validation.js";
+type Tx = Prisma.TransactionClient;
+/** INTERNAL ONLY. Must be constructed by a future verified session adapter, never a request body/header. */
+export interface Actor {
+  userId: number;
+}
+interface Options {
+  now?: () => Date;
+  /** No seller access by default. Future adapter must derive ownership from trusted server data. */
+  ownerIdsForUser?: (userId: number, tx: Tx) => Promise<number[]>;
+}
+const office = ["OFFICE_STAFF"];
+const supervisors = ["SUPERVISOR", "ADMIN"];
+const warehouse = ["WAREHOUSE_STAFF"];
+const readers = [...office, ...supervisors, ...warehouse, "SELLER"];
+function canonical(value: unknown): string {
+  if (Array.isArray(value)) return `[${value.map(canonical).join(",")}]`;
+  if (value && typeof value === "object")
+    return `{${Object.entries(value)
+      .sort(([a], [b]) => a.localeCompare(b))
+      .map(([k, v]) => `${JSON.stringify(k)}:${canonical(v)}`)
+      .join(",")}}`;
+  return JSON.stringify(value) ?? "null";
+}
+const json = (value: unknown): Prisma.InputJsonValue =>
+  JSON.parse(JSON.stringify(value));
+
+/** Transactional domain implementation. Deliberately not mounted in Express until authentication exists. */
+export class Stage3Service {
+  private now: () => Date;
+  constructor(
+    private db: PrismaClient,
+    private options: Options = {},
+  ) {
+    this.now = options.now ?? (() => new Date());
+  }
+  private async authorize(tx: Tx, actor: Actor, allowed: string[]) {
+    requireThat(
+      actor && Number.isSafeInteger(actor.userId) && actor.userId > 0,
+      "Authenticated identity required",
+      "UNAUTHENTICATED",
+      401,
+    );
+    const user = await tx.user.findUnique({
+      where: { id: actor.userId },
+      include: { userRoles: { include: { role: true } } },
+    });
+    requireThat(
+      user?.status === "ACTIVE",
+      "Active account required",
+      "UNAUTHENTICATED",
+      401,
+    );
+    const roles = user.userRoles.map((r) =>
+      r.role.roleName.toUpperCase().replaceAll(" ", "_"),
+    );
+    requireThat(
+      roles.some((r) => allowed.includes(r)),
+      "Operation is not permitted",
+      "FORBIDDEN",
+      403,
+    );
+    return roles;
+  }
+  private async audit(
+    tx: Tx,
+    actor: Actor,
+    action: string,
+    table: string,
+    recordId: number,
+    values: unknown,
+  ) {
+    await tx.auditLog.create({
+      data: {
+        userId: actor.userId,
+        actionType: action,
+        tableName: table,
+        recordId,
+        newValues: json(values),
+        createdAt: this.now(),
+      },
+    });
+  }
+  private async command<T>(
+    actor: Actor,
+    allowed: string[],
+    operation: string,
+    key: string,
+    input: unknown,
+    work: (tx: Tx) => Promise<T>,
+  ): Promise<T> {
+    parse(keySchema, key);
+    const hash = createHash("sha256").update(canonical(input)).digest("hex");
+    try {
+      return await this.db.$transaction(
+        async (tx) => {
+          // Coarse transaction lock is intentional for this internal MVP: all Stage 3 writers serialize.
+          await tx.$queryRaw`SELECT pg_advisory_xact_lock(31003, 1)::text`;
+          await this.authorize(tx, actor, allowed);
+          const previous = await tx.inventoryRequest.findUnique({
+            where: { key },
+          });
+          if (previous) {
+            requireThat(
+              previous.actorId === actor.userId &&
+                previous.operation === operation &&
+                previous.payloadHash === hash,
+              "Request key already used for different input",
+              "IDEMPOTENCY_CONFLICT",
+            );
+            return previous.result as T;
+          }
+          const result = await work(tx);
+          const saved = json(result);
+          await tx.inventoryRequest.create({
+            data: {
+              key,
+              actorId: actor.userId,
+              operation,
+              payloadHash: hash,
+              result: saved,
+            },
+          });
+          return saved as T;
+        },
+        { isolationLevel: "ReadCommitted", maxWait: 10000, timeout: 20000 },
+      );
+    } catch (error) {
+      if (
+        error instanceof Prisma.PrismaClientKnownRequestError &&
+        error.code === "P2002"
+      )
+        throw new DomainError(
+          "DUPLICATE",
+          "Reference or unique value already exists",
+          409,
+        );
+      throw error;
+    }
+  }
+  private async staff(tx: Tx, userId: number) {
+    await this.authorize(tx, { userId }, warehouse);
+  }
+  private async receipt(tx: Tx, receiptId: number) {
+    const receipt = await tx.goodsReceipt.findUnique({
+      where: { id: parse(id, receiptId) },
+      include: {
+        items: {
+          include: {
+            product: true,
+            lot: true,
+            approval: true,
+            putawayTasks: true,
+          },
+        },
+      },
+    });
+    requireThat(receipt, "Receiving record not found", "NOT_FOUND", 404);
+    return receipt;
+  }
+  private async createInside(
+    tx: Tx,
+    actor: Actor,
+    input: z.output<typeof receiptInput>,
+  ) {
+    requireThat(
+      await tx.productOwner.findUnique({ where: { id: input.ownerId } }),
+      "Product owner not found",
+      "VALIDATION",
+      422,
+    );
+    requireThat(
+      await tx.warehouse.findUnique({ where: { id: input.warehouseId } }),
+      "Warehouse not found",
+      "VALIDATION",
+      422,
+    );
+    requireThat(
+      new Set(input.items.map((i) => i.sku)).size === input.items.length,
+      "Duplicate SKU in receipt",
+      "VALIDATION",
+      422,
+    );
+    const items: { productId: number; expectedQuantity: number }[] = [];
+    for (const item of input.items) {
+      const product = await tx.product.findUnique({
+        where: { ownerId_sku: { ownerId: input.ownerId, sku: item.sku } },
+      });
+      requireThat(
+        product,
+        `SKU ${item.sku} does not belong to this owner`,
+        "VALIDATION",
+        422,
+      );
+      items.push({
+        productId: product.id,
+        expectedQuantity: item.expectedQuantity,
+      });
+    }
+    const receipt = await tx.goodsReceipt.create({
+      data: {
+        ownerId: input.ownerId,
+        warehouseId: input.warehouseId,
+        referenceNo: input.referenceNo,
+        notes: input.notes,
+        status: input.draft ? "DRAFT" : "PENDING",
+        createdById: actor.userId,
+        items: { create: items },
+      },
+      include: { items: true },
+    });
+    await this.audit(
+      tx,
+      actor,
+      "RECEIPT_CREATED",
+      "Goods_Receipts",
+      receipt.id,
+      input,
+    );
+    return receipt;
+  }
+  createReceipt(actor: Actor, key: string, raw: unknown) {
+    const input = parse(receiptInput, raw);
+    return this.command(actor, office, "CREATE_RECEIPT", key, input, (tx) =>
+      this.createInside(tx, actor, input),
+    );
+  }
+  importReceipts(actor: Actor, key: string, raw: unknown) {
+    const input = parse(z.array(receiptInput).min(1).max(2000), raw);
+    requireThat(
+      input.reduce((n, r) => n + r.items.length, 0) <= 2000,
+      "Import exceeds 2000 rows",
+      "VALIDATION",
+      422,
+    );
+    return this.command(
+      actor,
+      office,
+      "IMPORT_RECEIPTS",
+      key,
+      input,
+      async (tx) => {
+        const records = [];
+        for (const [index, row] of input.entries()) {
+          try {
+            records.push(await this.createInside(tx, actor, row));
+          } catch (error) {
+            if (error instanceof DomainError)
+              throw new DomainError(
+                error.code,
+                `Record ${index + 1}: ${error.message}`,
+                error.status,
+              );
+            throw error;
+          }
+        }
+        return { records, count: records.length };
+      },
+    );
+  }
+  updateDraft(actor: Actor, key: string, receiptId: number, raw: unknown) {
+    const input = parse(receiptInput, raw);
+    return this.command(
+      actor,
+      office,
+      "UPDATE_DRAFT",
+      key,
+      { receiptId, input },
+      async (tx) => {
+        const receipt = await this.receipt(tx, receiptId);
+        requireThat(receipt.status === "DRAFT", "Only drafts may be edited");
+        requireThat(
+          input.ownerId === receipt.ownerId &&
+            input.warehouseId === receipt.warehouseId &&
+            input.referenceNo === receipt.referenceNo,
+          "Owner, warehouse and reference cannot change on a draft",
+        );
+        requireThat(
+          new Set(input.items.map((i) => i.sku)).size === input.items.length,
+          "Duplicate SKU",
+          "VALIDATION",
+          422,
+        );
+        const items = [];
+        for (const line of input.items) {
+          const product = await tx.product.findUnique({
+            where: { ownerId_sku: { ownerId: receipt.ownerId, sku: line.sku } },
+          });
+          requireThat(product, "Invalid owner SKU", "VALIDATION", 422);
+          items.push({
+            productId: product.id,
+            expectedQuantity: line.expectedQuantity,
+          });
+        }
+        await tx.goodsReceiptItem.deleteMany({ where: { receiptId } });
+        const result = await tx.goodsReceipt.update({
+          where: { id: receiptId },
+          data: {
+            notes: input.notes,
+            status: input.draft ? "DRAFT" : "PENDING",
+            items: { create: items },
+          },
+          include: { items: true },
+        });
+        await this.audit(
+          tx,
+          actor,
+          "DRAFT_UPDATED",
+          "Goods_Receipts",
+          receiptId,
+          input,
+        );
+        return result;
+      },
+    );
+  }
+  assignReceipt(
+    actor: Actor,
+    key: string,
+    receiptId: number,
+    assignedToId: number,
+  ) {
+    parse(id, assignedToId);
+    return this.command(
+      actor,
+      supervisors,
+      "ASSIGN_RECEIPT",
+      key,
+      { receiptId, assignedToId },
+      async (tx) => {
+        const receipt = await this.receipt(tx, receiptId);
+        requireThat(
+          ["PENDING", "ASSIGNED", "RECEIVING", "AWAITING_APPROVAL"].includes(
+            receipt.status,
+          ),
+          "Receipt cannot be assigned in this state",
+        );
+        await this.staff(tx, assignedToId);
+        const result = await tx.goodsReceipt.update({
+          where: { id: receiptId },
+          data: {
+            receivedById: assignedToId,
+            status: receipt.status === "PENDING" ? "ASSIGNED" : receipt.status,
+          },
+        });
+        await this.audit(
+          tx,
+          actor,
+          "RECEIPT_ASSIGNED",
+          "Goods_Receipts",
+          receiptId,
+          { assignedToId },
+        );
+        return result;
+      },
+    );
+  }
+  private async resolveLot(
+    tx: Tx,
+    product: { id: number; tracksLot: boolean; tracksExpiry: boolean },
+    number?: string,
+    date?: string,
+  ) {
+    requireThat(
+      !(product.tracksLot || product.tracksExpiry) || !!number,
+      "Lot number required",
+      "VALIDATION",
+      422,
+    );
+    requireThat(
+      !product.tracksExpiry || !!date,
+      "Expiry date required",
+      "VALIDATION",
+      422,
+    );
+    requireThat(
+      !date || !!number,
+      "Expiry requires a lot number",
+      "VALIDATION",
+      422,
+    );
+    if (!number) return null;
+    const expiryDate = date ? validDate(date) : null;
+    const existing = await tx.inventoryLot.findUnique({
+      where: {
+        productId_lotNumber: { productId: product.id, lotNumber: number },
+      },
+    });
+    if (existing) {
+      requireThat(
+        existing.expiryDate?.toISOString() === expiryDate?.toISOString(),
+        "Existing lot has a different expiry date",
+        "LOT_CONFLICT",
+      );
+      return existing;
+    }
+    return tx.inventoryLot.create({
+      data: { productId: product.id, lotNumber: number, expiryDate },
+    });
+  }
+  receive(actor: Actor, key: string, receiptId: number, raw: unknown) {
+    const input = parse(inspectionInput, raw);
+    return this.command(
+      actor,
+      warehouse,
+      "RECEIVE",
+      key,
+      { receiptId, input },
+      async (tx) => {
+        const receipt = await this.receipt(tx, receiptId);
+        requireThat(
+          receipt.receivedById === actor.userId,
+          "Only assigned warehouse staff may receive",
+          "FORBIDDEN",
+          403,
+        );
+        requireThat(
+          ["ASSIGNED", "RECEIVING", "AWAITING_APPROVAL"].includes(
+            receipt.status,
+          ),
+          "Receipt is not open for receiving",
+        );
+        const item = receipt.items.find((i) => i.id === input.itemId);
+        requireThat(item, "Item does not belong to receipt", "VALIDATION", 422);
+        requireThat(!item.inspectionComplete, "Inspection is already final");
+        const barcode = await tx.productBarcode.findUnique({
+          where: { barcodeValue: input.barcode },
+        });
+        requireThat(
+          barcode?.productId === item.productId,
+          "Barcode does not match receiving product",
+          "VALIDATION",
+          422,
+        );
+        requireThat(
+          item.product.ownerId === receipt.ownerId,
+          "Product owner mismatch",
+          "VALIDATION",
+          422,
+        );
+        requireThat(
+          input.receivedQuantity ===
+            input.acceptedQuantity +
+              input.rejectedQuantity +
+              input.damagedQuantity,
+          "Received must equal accepted + rejected + damaged",
+          "VALIDATION",
+          422,
+        );
+        requireThat(
+          input.receivedQuantity >= item.receivedQuantity,
+          "Cumulative receiving quantity cannot decrease",
+        );
+        requireThat(
+          !input.damagedQuantity || !!input.damageReason,
+          "Damage reason required",
+          "VALIDATION",
+          422,
+        );
+        const lot = await this.resolveLot(
+          tx,
+          item.product,
+          input.lotNumber,
+          input.expiryDate,
+        );
+        requireThat(
+          !item.receivedQuantity || item.lotId === (lot?.id ?? null),
+          "Cannot change the lot after receiving begins",
+        );
+        const expired =
+          expiryState(lot?.expiryDate ?? null, this.now()) === "EXPIRED";
+        requireThat(
+          (!expired && input.condition === "GOOD") ||
+            input.acceptedQuantity === 0,
+          "Expired, wrong-batch or incorrect products cannot be accepted",
+          "VALIDATION",
+          422,
+        );
+        const discrepancy =
+          input.receivedQuantity !== item.expectedQuantity ||
+          input.rejectedQuantity > 0 ||
+          input.damagedQuantity > 0 ||
+          input.condition !== "GOOD" ||
+          expired;
+        let approvalId: number | null = null;
+        if (input.final && discrepancy) {
+          const approval = await tx.approvalRequest.create({
+            data: {
+              requestedById: actor.userId,
+              requestType: "RECEIVING_DISCREPANCY",
+              referenceId: item.id,
+              reason:
+                input.inspectionNotes ??
+                `Expected ${item.expectedQuantity}; received ${input.receivedQuantity}; damaged ${input.damagedQuantity}`,
+              status: "PENDING",
+            },
+          });
+          approvalId = approval.id;
+        }
+        const updated = await tx.goodsReceiptItem.update({
+          where: { id: item.id },
+          data: {
+            lotId: lot?.id,
+            receivedQuantity: input.receivedQuantity,
+            acceptedQuantity: input.acceptedQuantity,
+            rejectedQuantity: input.rejectedQuantity,
+            damagedQuantity: input.damagedQuantity,
+            inspectionComplete: input.final,
+            inspectionNotes: input.inspectionNotes,
+            damageReason: input.damageReason,
+            condition: expired ? "EXPIRED" : input.condition,
+            approvalId,
+          },
+        });
+        await tx.goodsReceipt.update({
+          where: { id: receiptId },
+          data: {
+            status:
+              approvalId ||
+              receipt.items.some((i) => i.approval?.status === "PENDING")
+                ? "AWAITING_APPROVAL"
+                : "RECEIVING",
+          },
+        });
+        await this.audit(
+          tx,
+          actor,
+          "RECEIVING_INSPECTED",
+          "Goods_Receipt_Items",
+          item.id,
+          input,
+        );
+        return updated;
+      },
+    );
+  }
+  reviewDiscrepancy(
+    actor: Actor,
+    key: string,
+    itemId: number,
+    approve: boolean,
+    reason: string,
+  ) {
+    parse(id, itemId);
+    parse(z.boolean(), approve);
+    parse(text, reason);
+    return this.command(
+      actor,
+      supervisors,
+      "REVIEW_RECEIVING",
+      key,
+      { itemId, approve, reason },
+      async (tx) => {
+        const item = await tx.goodsReceiptItem.findUnique({
+          where: { id: itemId },
+          include: { approval: true, receipt: true },
+        });
+        requireThat(
+          item?.inspectionComplete && item.approval?.status === "PENDING",
+          "No pending inspection approval",
+        );
+        requireThat(
+          item.approval.requestedById !== actor.userId,
+          "Requester cannot approve their own exception",
+          "FORBIDDEN",
+          403,
+        );
+        requireThat(
+          ["AWAITING_APPROVAL", "RECEIVING"].includes(item.receipt.status),
+          "Receipt already finalized",
+        );
+        await tx.approvalRequest.update({
+          where: { id: item.approval.id },
+          data: {
+            status: approve ? "APPROVED" : "REJECTED",
+            approvedById: actor.userId,
+            approvedAt: this.now(),
+          },
+        });
+        if (!approve)
+          await tx.goodsReceiptItem.update({
+            where: { id: item.id },
+            data: {
+              rejectedQuantity: item.rejectedQuantity + item.acceptedQuantity,
+              acceptedQuantity: 0,
+            },
+          });
+        await this.audit(
+          tx,
+          actor,
+          "RECEIVING_REVIEWED",
+          "Goods_Receipt_Items",
+          item.id,
+          { approve, reason },
+        );
+        return { itemId, approve };
+      },
+    );
+  }
+  completeReceiving(actor: Actor, key: string, receiptId: number) {
+    return this.command(
+      actor,
+      [...warehouse, ...supervisors],
+      "COMPLETE_RECEIVING",
+      key,
+      { receiptId },
+      async (tx) => {
+        const receipt = await this.receipt(tx, receiptId);
+        const roles = await this.authorize(tx, actor, [
+          ...warehouse,
+          ...supervisors,
+        ]);
+        requireThat(
+          roles.some((r) => supervisors.includes(r)) ||
+            receipt.receivedById === actor.userId,
+          "Only assigned staff may complete receiving",
+          "FORBIDDEN",
+          403,
+        );
+        requireThat(
+          ["RECEIVING", "AWAITING_APPROVAL"].includes(receipt.status),
+          "Receipt already finalized or not inspected",
+        );
+        requireThat(
+          receipt.items.every(
+            (i) =>
+              i.inspectionComplete &&
+              (!i.approval || i.approval.status !== "PENDING"),
+          ),
+          "All inspections and discrepancy reviews must be completed",
+        );
+        for (const item of receipt.items) {
+          requireThat(
+            !item.acceptedQuantity ||
+              expiryState(item.lot?.expiryDate ?? null, this.now()) !==
+                "EXPIRED",
+            "Accepted stock has expired; receiving must be reviewed",
+          );
+          if (item.acceptedQuantity)
+            await tx.stockMovement.create({
+              data: {
+                productId: item.productId,
+                lotId: item.lotId,
+                quantity: item.acceptedQuantity,
+                movementType: "RECEIVING",
+                referenceType: "Goods_Receipt_Items",
+                referenceId: item.id,
+                createdById: actor.userId,
+              },
+            });
+        }
+        const accepted = receipt.items.some((i) => i.acceptedQuantity > 0);
+        const result = await tx.goodsReceipt.update({
+          where: { id: receiptId },
+          data: {
+            status: accepted ? "READY_FOR_PUTAWAY" : "COMPLETED",
+            receivedAt: this.now(),
+            completedAt: accepted ? null : this.now(),
+          },
+        });
+        await this.audit(
+          tx,
+          actor,
+          "RECEIVING_FINALIZED",
+          "Goods_Receipts",
+          receiptId,
+          { status: result.status },
+        );
+        return result;
+      },
+    );
+  }
+  cancelReceipt(actor: Actor, key: string, receiptId: number) {
+    return this.command(
+      actor,
+      [...office, ...supervisors],
+      "CANCEL_RECEIPT",
+      key,
+      { receiptId },
+      async (tx) => {
+        const receipt = await this.receipt(tx, receiptId);
+        requireThat(
+          ["DRAFT", "PENDING", "ASSIGNED"].includes(receipt.status) &&
+            receipt.items.every(
+              (i) => i.receivedQuantity === 0 && !i.inspectionComplete,
+            ),
+          "Cannot cancel inspected or received stock",
+        );
+        const result = await tx.goodsReceipt.update({
+          where: { id: receiptId },
+          data: { status: "CANCELLED" },
+        });
+        await this.audit(
+          tx,
+          actor,
+          "RECEIPT_CANCELLED",
+          "Goods_Receipts",
+          receiptId,
+          {},
+        );
+        return result;
+      },
+    );
+  }
+  private async location(tx: Tx, locationId: number) {
+    const location = await tx.storageLocation.findUnique({
+      where: { id: parse(id, locationId) },
+      include: { zone: true },
+    });
+    requireThat(location, "Storage location not found", "VALIDATION", 422);
+    return location;
+  }
+  private async capacity(
+    tx: Tx,
+    locationId: number,
+    additional: number,
+    excludeTask?: number,
+  ) {
+    const location = await this.location(tx, locationId);
+    if (location.capacity === null) return;
+    requireThat(
+      location.capacity >= 0,
+      "Location capacity is invalid",
+      "VALIDATION",
+      422,
+    );
+    const onHand = await tx.inventoryBalance.aggregate({
+      where: { locationId },
+      _sum: { quantityOnHand: true },
+    });
+    const reserved = await tx.putawayTask.aggregate({
+      where: {
+        locationId,
+        status: "ASSIGNED",
+        ...(excludeTask ? { id: { not: excludeTask } } : {}),
+      },
+      _sum: { quantity: true },
+    });
+    requireThat(
+      (onHand._sum.quantityOnHand ?? 0) +
+        (reserved._sum.quantity ?? 0) +
+        additional <=
+        location.capacity,
+      "Storage location capacity exceeded",
+      "CAPACITY",
+    );
+  }
+  createPutaway(actor: Actor, key: string, raw: unknown) {
+    const input = parse(putawayInput, raw);
+    return this.command(
+      actor,
+      supervisors,
+      "CREATE_PUTAWAY",
+      key,
+      input,
+      async (tx) => {
+        const item = await tx.goodsReceiptItem.findUnique({
+          where: { id: input.receiptItemId },
+          include: { receipt: true, putawayTasks: true, lot: true },
+        });
+        requireThat(item, "Receiving item not found", "NOT_FOUND", 404);
+        requireThat(
+          ["READY_FOR_PUTAWAY", "PUTAWAY_IN_PROGRESS"].includes(
+            item.receipt.status,
+          ),
+          "Receiving must be finalized before putaway",
+        );
+        requireThat(
+          expiryState(item.lot?.expiryDate ?? null, this.now()) !== "EXPIRED",
+          "Expired stock cannot be put away as sellable stock",
+        );
+        requireThat(
+          item.putawayTasks.reduce((n, t) => n + t.quantity, 0) +
+            input.quantity <=
+            item.acceptedQuantity,
+          "Putaway exceeds accepted quantity",
+        );
+        const location = await this.location(tx, input.locationId);
+        requireThat(
+          location.zone.warehouseId === item.receipt.warehouseId,
+          "Destination is outside receiving warehouse",
+          "VALIDATION",
+          422,
+        );
+        await this.staff(tx, input.assignedToId);
+        await this.capacity(tx, input.locationId, input.quantity);
+        const task = await tx.putawayTask.create({ data: input });
+        await tx.goodsReceipt.update({
+          where: { id: item.receiptId },
+          data: { status: "PUTAWAY_IN_PROGRESS" },
+        });
+        await this.audit(
+          tx,
+          actor,
+          "PUTAWAY_CREATED",
+          "Putaway_Tasks",
+          task.id,
+          input,
+        );
+        return task;
+      },
+    );
+  }
+  assignPutaway(
+    actor: Actor,
+    key: string,
+    taskId: number,
+    assignedToId: number,
+  ) {
+    parse(id, taskId);
+    parse(id, assignedToId);
+    return this.command(
+      actor,
+      supervisors,
+      "ASSIGN_PUTAWAY",
+      key,
+      { taskId, assignedToId },
+      async (tx) => {
+        const task = await tx.putawayTask.findUnique({ where: { id: taskId } });
+        requireThat(task?.status === "ASSIGNED", "Task cannot be reassigned");
+        await this.staff(tx, assignedToId);
+        const result = await tx.putawayTask.update({
+          where: { id: taskId },
+          data: { assignedToId },
+        });
+        await this.audit(
+          tx,
+          actor,
+          "PUTAWAY_ASSIGNED",
+          "Putaway_Tasks",
+          taskId,
+          { assignedToId },
+        );
+        return result;
+      },
+    );
+  }
+  private async balance(
+    tx: Tx,
+    productId: number,
+    locationId: number,
+    lotId: number | null,
+    delta: number,
+  ) {
+    const existing = await tx.inventoryBalance.findFirst({
+      where: { productId, locationId, lotId },
+    });
+    requireThat(
+      (existing?.quantityOnHand ?? 0) + delta >=
+        (existing?.quantityAllocated ?? 0),
+      "Insufficient unallocated stock",
+      "INSUFFICIENT_STOCK",
+    );
+    if (existing)
+      return tx.inventoryBalance.update({
+        where: { id: existing.id },
+        data: { quantityOnHand: { increment: delta } },
+      });
+    requireThat(delta > 0, "Inventory balance not found", "INSUFFICIENT_STOCK");
+    return tx.inventoryBalance.create({
+      data: { productId, locationId, lotId, quantityOnHand: delta },
+    });
+  }
+  completePutaway(actor: Actor, key: string, raw: unknown) {
+    const input = parse(completePutawayInput, raw);
+    return this.command(
+      actor,
+      warehouse,
+      "COMPLETE_PUTAWAY",
+      key,
+      input,
+      async (tx) => {
+        const task = await tx.putawayTask.findUnique({
+          where: { id: input.taskId },
+          include: {
+            item: { include: { lot: true, receipt: true } },
+            location: { include: { zone: true } },
+          },
+        });
+        requireThat(task, "Putaway task not found", "NOT_FOUND", 404);
+        requireThat(
+          task.assignedToId === actor.userId,
+          "Only assigned staff may complete this task",
+          "FORBIDDEN",
+          403,
+        );
+        requireThat(task.status === "ASSIGNED", "Task is already complete");
+        requireThat(
+          input.productId === task.item.productId &&
+            input.lotId === task.item.lotId &&
+            input.locationCode === task.location.locationCode &&
+            input.quantity === task.quantity,
+          "Product, lot, location scan or quantity mismatch",
+          "VALIDATION",
+          422,
+        );
+        requireThat(
+          task.location.zone.warehouseId === task.item.receipt.warehouseId,
+          "Wrong warehouse",
+          "VALIDATION",
+          422,
+        );
+        requireThat(
+          expiryState(task.item.lot?.expiryDate ?? null, this.now()) !==
+            "EXPIRED",
+          "Expired stock cannot become available",
+        );
+        await this.capacity(tx, task.locationId, task.quantity, task.id);
+        await this.balance(
+          tx,
+          task.item.productId,
+          task.locationId,
+          task.item.lotId,
+          task.quantity,
+        );
+        await tx.stockMovement.create({
+          data: {
+            productId: task.item.productId,
+            lotId: task.item.lotId,
+            toLocationId: task.locationId,
+            quantity: task.quantity,
+            movementType: "PUTAWAY",
+            referenceType: "Putaway_Tasks",
+            referenceId: task.id,
+            createdById: actor.userId,
+          },
+        });
+        const result = await tx.putawayTask.update({
+          where: { id: task.id },
+          data: { status: "COMPLETED", completedAt: this.now() },
+        });
+        const receipt = await this.receipt(tx, task.item.receiptId);
+        const allStored = receipt.items.every(
+          (i) =>
+            i.putawayTasks
+              .filter((t) => t.status === "COMPLETED")
+              .reduce((n, t) => n + t.quantity, 0) === i.acceptedQuantity,
+        );
+        if (allStored)
+          await tx.goodsReceipt.update({
+            where: { id: receipt.id },
+            data: { status: "COMPLETED", completedAt: this.now() },
+          });
+        await this.audit(
+          tx,
+          actor,
+          "PUTAWAY_COMPLETED",
+          "Putaway_Tasks",
+          task.id,
+          input,
+        );
+        return result;
+      },
+    );
+  }
+  transfer(actor: Actor, key: string, raw: unknown) {
+    const input = parse(transferInput, raw);
+    return this.command(
+      actor,
+      supervisors,
+      "TRANSFER",
+      key,
+      input,
+      async (tx) => {
+        const source = await tx.inventoryBalance.findUnique({
+          where: { id: input.balanceId },
+        });
+        requireThat(source, "Source balance not found", "NOT_FOUND", 404);
+        requireThat(
+          source.locationId !== input.destinationId,
+          "Source and destination must differ",
+          "VALIDATION",
+          422,
+        );
+        await this.capacity(tx, input.destinationId, input.quantity);
+        await this.balance(
+          tx,
+          source.productId,
+          source.locationId,
+          source.lotId,
+          -input.quantity,
+        );
+        const target = await this.balance(
+          tx,
+          source.productId,
+          input.destinationId,
+          source.lotId,
+          input.quantity,
+        );
+        const movement = await tx.stockMovement.create({
+          data: {
+            productId: source.productId,
+            lotId: source.lotId,
+            fromLocationId: source.locationId,
+            toLocationId: input.destinationId,
+            quantity: input.quantity,
+            movementType: "TRANSFER",
+            referenceType: "Inventory_Balances",
+            referenceId: source.id,
+            createdById: actor.userId,
+            reason: input.reason,
+          },
+        });
+        await this.audit(
+          tx,
+          actor,
+          "STOCK_TRANSFERRED",
+          "Stock_Movements",
+          movement.id,
+          input,
+        );
+        return target;
+      },
+    );
+  }
+  adjust(actor: Actor, key: string, raw: unknown) {
+    const input = parse(adjustmentInput, raw);
+    return this.command(
+      actor,
+      supervisors,
+      "ADJUSTMENT",
+      key,
+      input,
+      async (tx) => {
+        const product = await tx.product.findUnique({
+          where: { id: input.productId },
+        });
+        requireThat(product, "Product not found", "VALIDATION", 422);
+        await this.location(tx, input.locationId);
+        const lot = input.lotId
+          ? await tx.inventoryLot.findUnique({ where: { id: input.lotId } })
+          : null;
+        requireThat(
+          !input.lotId || lot?.productId === product.id,
+          "Lot does not belong to product",
+          "VALIDATION",
+          422,
+        );
+        requireThat(
+          !(product.tracksLot || product.tracksExpiry) || !!lot,
+          "Tracked product requires an existing lot",
+          "VALIDATION",
+          422,
+        );
+        requireThat(!product.tracksExpiry || !!lot?.expiryDate, "Expiry-tracked product requires a dated lot", "VALIDATION", 422);
+        if (input.direction === "IN") {
+          requireThat(
+            expiryState(lot?.expiryDate ?? null, this.now()) !== "EXPIRED",
+            "Expired stock cannot be adjusted into sellable inventory",
+          );
+          await this.capacity(tx, input.locationId, input.quantity);
+        }
+        const balance = await this.balance(
+          tx,
+          input.productId,
+          input.locationId,
+          input.lotId,
+          input.direction === "IN" ? input.quantity : -input.quantity,
+        );
+        const movement = await tx.stockMovement.create({
+          data: {
+            productId: input.productId,
+            lotId: input.lotId,
+            quantity: input.quantity,
+            movementType:
+              input.direction === "IN" ? "ADJUSTMENT_IN" : "ADJUSTMENT_OUT",
+            fromLocationId: input.direction === "OUT" ? input.locationId : null,
+            toLocationId: input.direction === "IN" ? input.locationId : null,
+            referenceType: "Inventory_Balances",
+            referenceId: balance.id,
+            createdById: actor.userId,
+            reason: input.reason,
+          },
+        });
+        await this.audit(
+          tx,
+          actor,
+          "STOCK_ADJUSTED",
+          "Stock_Movements",
+          movement.id,
+          input,
+        );
+        return balance;
+      },
+    );
+  }
+  private async scope(tx: Tx, actor: Actor) {
+    const roles = await this.authorize(tx, actor, readers);
+    if (roles.some((r) => [...office, ...supervisors].includes(r)))
+      return { owners: undefined, assigned: false };
+    if (roles.includes("WAREHOUSE_STAFF"))
+      return { owners: undefined, assigned: true };
+    requireThat(
+      this.options.ownerIdsForUser,
+      "Seller ownership is not configured",
+      "FORBIDDEN",
+      403,
+    );
+    const owners = await this.options.ownerIdsForUser(actor.userId, tx);
+    requireThat(
+      owners.length > 0 &&
+        owners.every((n) => Number.isSafeInteger(n) && n > 0),
+      "No authorized seller ownership",
+      "FORBIDDEN",
+      403,
+    );
+    return { owners, assigned: false };
+  }
+  listReceipts(actor: Actor, raw: unknown = {}) {
+    const filter = parse(
+      z
+        .object({
+          ownerId: id.optional(),
+          status: z.string().max(30).optional(),
+          page: id.default(1),
+          pageSize: id.max(100).default(25),
+        })
+        .strict(),
+      raw,
+    );
+    return this.db.$transaction(
+      async (tx) => {
+        const scope = await this.scope(tx, actor);
+        if (scope.owners && filter.ownerId)
+          requireThat(
+            scope.owners.includes(filter.ownerId),
+            "Seller owner is not authorized",
+            "FORBIDDEN",
+            403,
+          );
+        const where: Prisma.GoodsReceiptWhereInput = {
+          ownerId:
+            filter.ownerId ?? (scope.owners ? { in: scope.owners } : undefined),
+          receivedById: scope.assigned ? actor.userId : undefined,
+          status: filter.status,
+        };
+        return {
+          total: await tx.goodsReceipt.count({ where }),
+          page: filter.page,
+          rows: await tx.goodsReceipt.findMany({
+            where,
+            include: {
+              items: {
+                include: { lot: true, approval: true, putawayTasks: true },
+              },
+            },
+            orderBy: { id: "desc" },
+            skip: (filter.page - 1) * filter.pageSize,
+            take: filter.pageSize,
+          }),
+        };
+      },
+      { isolationLevel: "RepeatableRead" },
+    );
+  }
+  getReceipt(actor: Actor, receiptId: number) {
+    return this.db.$transaction(async (tx) => {
+      const scope = await this.scope(tx, actor);
+      const receipt = await this.receipt(tx, receiptId);
+      requireThat(
+        (!scope.owners || scope.owners.includes(receipt.ownerId)) &&
+          (!scope.assigned || receipt.receivedById === actor.userId),
+        "Receiving record not found",
+        "NOT_FOUND",
+        404,
+      );
+      return receipt;
+    });
+  }
+  listPutaway(actor: Actor, page = 1, pageSize = 25) {
+    parse(id, page);
+    parse(id.max(100), pageSize);
+    return this.db.$transaction(
+      async (tx) => {
+        const scope = await this.scope(tx, actor);
+        const where: Prisma.PutawayTaskWhereInput = {
+          assignedToId: scope.assigned ? actor.userId : undefined,
+          item: scope.owners
+            ? { receipt: { ownerId: { in: scope.owners } } }
+            : undefined,
+        };
+        return {
+          total: await tx.putawayTask.count({ where }),
+          rows: await tx.putawayTask.findMany({
+            where,
+            include: { item: { include: { lot: true } }, location: true },
+            orderBy: { id: "desc" },
+            skip: (page - 1) * pageSize,
+            take: pageSize,
+          }),
+        };
+      },
+      { isolationLevel: "RepeatableRead" },
+    );
+  }
+  resolveBarcode(actor: Actor, receiptId: number, barcode: string) {
+    parse(text, barcode);
+    return this.db.$transaction(async (tx) => {
+      const scope = await this.scope(tx, actor);
+      const receipt = await this.receipt(tx, receiptId);
+      requireThat(
+        (!scope.owners || scope.owners.includes(receipt.ownerId)) &&
+          (!scope.assigned || receipt.receivedById === actor.userId),
+        "Receiving record not found",
+        "NOT_FOUND",
+        404,
+      );
+      const result = await tx.productBarcode.findUnique({
+        where: { barcodeValue: barcode },
+        include: { product: true },
+      });
+      requireThat(
+        result && receipt.items.some((i) => i.productId === result.productId),
+        "Barcode is not part of this receipt",
+        "NOT_FOUND",
+        404,
+      );
+      return result.product;
+    });
+  }
+  inventory(actor: Actor, raw: unknown = {}) {
+    const filter = parse(filterInput, raw);
+    return this.db.$transaction(
+      async (tx) => {
+        const scope = await this.scope(tx, actor);
+        requireThat(
+          !scope.assigned,
+          "Warehouse staff access is limited to assigned tasks",
+          "FORBIDDEN",
+          403,
+        );
+        if (scope.owners && filter.ownerId)
+          requireThat(
+            scope.owners.includes(filter.ownerId),
+            "Seller owner is not authorized",
+            "FORBIDDEN",
+            403,
+          );
+        const where: Prisma.ProductWhereInput = {
+          ownerId:
+            filter.ownerId ?? (scope.owners ? { in: scope.owners } : undefined),
+        };
+        if (filter.search)
+          where.OR = [
+            { productName: { contains: filter.search, mode: "insensitive" } },
+            { sku: { contains: filter.search, mode: "insensitive" } },
+            {
+              barcodes: { some: { barcodeValue: { contains: filter.search } } },
+            },
+          ];
+        const products = await tx.product.findMany({
+          where,
+          include: {
+            balances: {
+              include: { lot: true, location: { include: { zone: true } } },
+            },
+            receiptItems: {
+              include: { receipt: true, lot: true, putawayTasks: true },
+            },
+          },
+        });
+        const rows = products
+          .map((product) => {
+            const balances = product.balances.filter(
+              (b) =>
+                (!filter.warehouseId ||
+                  b.location.zone.warehouseId === filter.warehouseId) &&
+                (!filter.zoneId || b.location.zoneId === filter.zoneId) &&
+                (!filter.locationId || b.locationId === filter.locationId) &&
+                (!filter.batch || b.lot?.lotNumber.includes(filter.batch)) &&
+                (!filter.expiryStatus ||
+                  expiryState(
+                    b.lot?.expiryDate ?? null,
+                    this.now(),
+                    filter.warningDays,
+                  ) === filter.expiryStatus),
+            );
+            const lots = balances.map((b) => ({
+              balanceId: b.id,
+              locationId: b.locationId,
+              locationCode: b.location.locationCode,
+              warehouseId: b.location.zone.warehouseId,
+              zoneId: b.location.zoneId,
+              lotId: b.lotId,
+              lotNumber: b.lot?.lotNumber ?? null,
+              expiryDate: b.lot?.expiryDate?.toISOString().slice(0, 10) ?? null,
+              expiryStatus: expiryState(
+                b.lot?.expiryDate ?? null,
+                this.now(),
+                filter.warningDays,
+              ),
+              onHand: b.quantityOnHand,
+              allocated: b.quantityAllocated,
+              available:
+                expiryState(b.lot?.expiryDate ?? null, this.now()) === "EXPIRED"
+                  ? 0
+                  : b.quantityOnHand - b.quantityAllocated,
+            }));
+            const sum = (field: "onHand" | "allocated" | "available") =>
+              lots.reduce((n, l) => n + l[field], 0);
+            const onHand = sum("onHand"),
+              allocated = sum("allocated"),
+              available = sum("available");
+            const stageItems = product.receiptItems.filter(
+              (i) =>
+                !!i.receipt.receivedAt &&
+                (!filter.warehouseId ||
+                  i.receipt.warehouseId === filter.warehouseId) &&
+                (!filter.batch || i.lot?.lotNumber.includes(filter.batch)) &&
+                (!filter.expiryStatus ||
+                  expiryState(
+                    i.lot?.expiryDate ?? null,
+                    this.now(),
+                    filter.warningDays,
+                  ) === filter.expiryStatus),
+            );
+            // Staging has no storage location until putaway. Never attribute it to a chosen zone/bin.
+            const awaitingPutaway =
+              filter.zoneId || filter.locationId
+                ? null
+                : stageItems.reduce(
+                    (n, i) =>
+                      n +
+                      i.acceptedQuantity -
+                      i.putawayTasks
+                        .filter((t) => t.status === "COMPLETED")
+                        .reduce((a, t) => a + t.quantity, 0),
+                    0,
+                  );
+            const receivingDamaged =
+              filter.zoneId || filter.locationId
+                ? null
+                : stageItems.reduce((n, i) => n + i.damagedQuantity, 0);
+            return {
+              productId: product.id,
+              ownerId: product.ownerId,
+              sku: product.sku,
+              productName: product.productName,
+              minStockLevel: product.minStockLevel,
+              onHand,
+              allocated,
+              available,
+              awaitingPutaway,
+              receivingDamaged,
+              stockStatus:
+                available === 0
+                  ? "OUT"
+                  : available <= product.minStockLevel
+                    ? "LOW"
+                    : "IN_STOCK",
+              lots,
+            };
+          })
+          .filter(
+            (r) =>
+              (!(
+                filter.locationId ||
+                filter.zoneId ||
+                filter.warehouseId ||
+                filter.batch ||
+                filter.expiryStatus
+              ) ||
+                r.lots.length > 0 ||
+                (r.awaitingPutaway ?? 0) > 0) &&
+              (!filter.stockStatus || r.stockStatus === filter.stockStatus),
+          );
+        rows.sort((a, b) => {
+          const n =
+            filter.sort === "available"
+              ? a.available - b.available
+              : filter.sort === "name"
+                ? a.productName.localeCompare(b.productName)
+                : a.sku.localeCompare(b.sku);
+          return (
+            (filter.direction === "asc" ? n : -n) || a.productId - b.productId
+          );
+        });
+        const summary = {
+          products: rows.length,
+          onHand: rows.reduce((n, r) => n + r.onHand, 0),
+          allocated: rows.reduce((n, r) => n + r.allocated, 0),
+          available: rows.reduce((n, r) => n + r.available, 0),
+          lowStock: rows.filter((r) => r.stockStatus === "LOW").length,
+          outOfStock: rows.filter((r) => r.stockStatus === "OUT").length,
+          expiredProducts: rows.filter((r) =>
+            r.lots.some((l) => l.onHand > 0 && l.expiryStatus === "EXPIRED"),
+          ).length,
+          nearExpiryProducts: rows.filter((r) =>
+            r.lots.some((l) => l.onHand > 0 && l.expiryStatus === "NEAR"),
+          ).length,
+        };
+        return {
+          rows: rows.slice(
+            (filter.page - 1) * filter.pageSize,
+            filter.page * filter.pageSize,
+          ),
+          total: rows.length,
+          page: filter.page,
+          pageSize: filter.pageSize,
+          summary,
+        };
+      },
+      { isolationLevel: "RepeatableRead" },
+    );
+  }
+  movements(actor: Actor, raw: unknown = {}) {
+    const filter = parse(
+      z
+        .object({
+          ownerId: id.optional(),
+          productId: id.optional(),
+          lotId: id.optional(),
+          locationId: id.optional(),
+          page: id.default(1),
+          pageSize: id.max(100).default(25),
+        })
+        .strict(),
+      raw,
+    );
+    return this.db.$transaction(
+      async (tx) => {
+        const scope = await this.scope(tx, actor);
+        requireThat(
+          !scope.assigned,
+          "Warehouse staff access is limited to assigned tasks",
+          "FORBIDDEN",
+          403,
+        );
+        if (scope.owners && filter.ownerId)
+          requireThat(
+            scope.owners.includes(filter.ownerId),
+            "Seller owner is not authorized",
+            "FORBIDDEN",
+            403,
+          );
+        const where: Prisma.StockMovementWhereInput = {
+          product: {
+            ownerId:
+              filter.ownerId ??
+              (scope.owners ? { in: scope.owners } : undefined),
+          },
+          productId: filter.productId,
+          lotId: filter.lotId,
+          ...(filter.locationId
+            ? {
+                OR: [
+                  { fromLocationId: filter.locationId },
+                  { toLocationId: filter.locationId },
+                ],
+              }
+            : {}),
+        };
+        return {
+          total: await tx.stockMovement.count({ where }),
+          rows: await tx.stockMovement.findMany({
+            where,
+            orderBy: [{ createdAt: "desc" }, { id: "desc" }],
+            skip: (filter.page - 1) * filter.pageSize,
+            take: filter.pageSize,
+          }),
+        };
+      },
+      { isolationLevel: "RepeatableRead" },
+    );
+  }
+}

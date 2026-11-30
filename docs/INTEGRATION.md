@@ -1,5 +1,7 @@
 # Stage 1–2 integration report — 30 November 2026
 
+> Stage 3 follow-up: [receiving and inventory implementation report](STAGE3.md). This document retains the Stage 1–2 audit as historical evidence.
+
 ## Audit and Git history
 
 Actual repositories are `cyon003/SP2-WHM-Backend` and `cyon003/SP2-WHM-Frontend`, matching the local remotes and supplied commit history. The request's `SP2-WMS-*` spelling differs; remotes were not changed.
