@@ -1,5 +1,7 @@
 # Stage 3 — Receiving and inventory, 1 December 2026
 
+> Subsequent maintenance: [CLEANUP_REPORT.md](CLEANUP_REPORT.md). Historical results below describe their original delivery.
+
 ## Delivery status and audit
 
 **Internal domain implementation tested; not a fully integrated production feature.** No Stage 3 REST routes are mounted. Authentication, authorization middleware, master-data CRUD and a trusted User-to-ProductOwner relationship are still absent. The frontend continues to use its separate development workspace. Do not construct `Actor` from a client-supplied user ID.

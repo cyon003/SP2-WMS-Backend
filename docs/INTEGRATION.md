@@ -1,5 +1,7 @@
 # Stage 1–2 integration report — 30 November 2026
 
+> Subsequent maintenance: [CLEANUP_REPORT.md](CLEANUP_REPORT.md). Historical results below describe their original delivery.
+
 > Stage 3 follow-up: [receiving and inventory implementation report](STAGE3.md). This document retains the Stage 1–2 audit as historical evidence.
 
 ## Audit and Git history
