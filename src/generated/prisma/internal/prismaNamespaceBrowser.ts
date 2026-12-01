@@ -64,7 +64,24 @@ export const ModelName = {
   ProductBarcode: 'ProductBarcode',
   Warehouse: 'Warehouse',
   WarehouseZone: 'WarehouseZone',
-  StorageLocation: 'StorageLocation'
+  StorageLocation: 'StorageLocation',
+  InventoryLot: 'InventoryLot',
+  GoodsReceipt: 'GoodsReceipt',
+  GoodsReceiptItem: 'GoodsReceiptItem',
+  PutawayTask: 'PutawayTask',
+  InventoryBalance: 'InventoryBalance',
+  StockMovement: 'StockMovement',
+  ImportBatch: 'ImportBatch',
+  Order: 'Order',
+  OrderItem: 'OrderItem',
+  StockAllocation: 'StockAllocation',
+  PickTask: 'PickTask',
+  PickTaskItem: 'PickTaskItem',
+  PackingSession: 'PackingSession',
+  PackingItem: 'PackingItem',
+  Parcel: 'Parcel',
+  HandoverDocument: 'HandoverDocument',
+  HandoverParcel: 'HandoverParcel'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -236,6 +253,213 @@ export const StorageLocationScalarFieldEnum = {
 } as const
 
 export type StorageLocationScalarFieldEnum = (typeof StorageLocationScalarFieldEnum)[keyof typeof StorageLocationScalarFieldEnum]
+
+
+export const InventoryLotScalarFieldEnum = {
+  id: 'id',
+  productId: 'productId',
+  lotNumber: 'lotNumber',
+  expiryDate: 'expiryDate'
+} as const
+
+export type InventoryLotScalarFieldEnum = (typeof InventoryLotScalarFieldEnum)[keyof typeof InventoryLotScalarFieldEnum]
+
+
+export const GoodsReceiptScalarFieldEnum = {
+  id: 'id',
+  ownerId: 'ownerId',
+  receivedById: 'receivedById',
+  referenceNo: 'referenceNo',
+  status: 'status',
+  receivedAt: 'receivedAt',
+  createdAt: 'createdAt'
+} as const
+
+export type GoodsReceiptScalarFieldEnum = (typeof GoodsReceiptScalarFieldEnum)[keyof typeof GoodsReceiptScalarFieldEnum]
+
+
+export const GoodsReceiptItemScalarFieldEnum = {
+  id: 'id',
+  grnId: 'grnId',
+  productId: 'productId',
+  lotId: 'lotId',
+  receivedQuantity: 'receivedQuantity'
+} as const
+
+export type GoodsReceiptItemScalarFieldEnum = (typeof GoodsReceiptItemScalarFieldEnum)[keyof typeof GoodsReceiptItemScalarFieldEnum]
+
+
+export const PutawayTaskScalarFieldEnum = {
+  id: 'id',
+  grnItemId: 'grnItemId',
+  locationId: 'locationId',
+  assignedToId: 'assignedToId',
+  quantity: 'quantity',
+  status: 'status',
+  completedAt: 'completedAt'
+} as const
+
+export type PutawayTaskScalarFieldEnum = (typeof PutawayTaskScalarFieldEnum)[keyof typeof PutawayTaskScalarFieldEnum]
+
+
+export const InventoryBalanceScalarFieldEnum = {
+  id: 'id',
+  productId: 'productId',
+  locationId: 'locationId',
+  lotId: 'lotId',
+  quantityOnHand: 'quantityOnHand',
+  quantityAllocated: 'quantityAllocated',
+  updatedAt: 'updatedAt'
+} as const
+
+export type InventoryBalanceScalarFieldEnum = (typeof InventoryBalanceScalarFieldEnum)[keyof typeof InventoryBalanceScalarFieldEnum]
+
+
+export const StockMovementScalarFieldEnum = {
+  id: 'id',
+  productId: 'productId',
+  fromLocationId: 'fromLocationId',
+  toLocationId: 'toLocationId',
+  quantity: 'quantity',
+  movementType: 'movementType',
+  referenceType: 'referenceType',
+  referenceId: 'referenceId',
+  createdById: 'createdById',
+  createdAt: 'createdAt'
+} as const
+
+export type StockMovementScalarFieldEnum = (typeof StockMovementScalarFieldEnum)[keyof typeof StockMovementScalarFieldEnum]
+
+
+export const ImportBatchScalarFieldEnum = {
+  id: 'id',
+  fileName: 'fileName',
+  importedById: 'importedById',
+  importStatus: 'importStatus',
+  importedAt: 'importedAt'
+} as const
+
+export type ImportBatchScalarFieldEnum = (typeof ImportBatchScalarFieldEnum)[keyof typeof ImportBatchScalarFieldEnum]
+
+
+export const OrderScalarFieldEnum = {
+  id: 'id',
+  batchId: 'batchId',
+  ownerId: 'ownerId',
+  orderNumber: 'orderNumber',
+  trackingNumber: 'trackingNumber',
+  status: 'status',
+  createdAt: 'createdAt'
+} as const
+
+export type OrderScalarFieldEnum = (typeof OrderScalarFieldEnum)[keyof typeof OrderScalarFieldEnum]
+
+
+export const OrderItemScalarFieldEnum = {
+  id: 'id',
+  orderId: 'orderId',
+  productId: 'productId',
+  quantity: 'quantity'
+} as const
+
+export type OrderItemScalarFieldEnum = (typeof OrderItemScalarFieldEnum)[keyof typeof OrderItemScalarFieldEnum]
+
+
+export const StockAllocationScalarFieldEnum = {
+  id: 'id',
+  orderItemId: 'orderItemId',
+  balanceId: 'balanceId',
+  allocatedQuantity: 'allocatedQuantity',
+  status: 'status',
+  allocatedAt: 'allocatedAt'
+} as const
+
+export type StockAllocationScalarFieldEnum = (typeof StockAllocationScalarFieldEnum)[keyof typeof StockAllocationScalarFieldEnum]
+
+
+export const PickTaskScalarFieldEnum = {
+  id: 'id',
+  orderId: 'orderId',
+  assignedToId: 'assignedToId',
+  status: 'status',
+  createdAt: 'createdAt',
+  completedAt: 'completedAt'
+} as const
+
+export type PickTaskScalarFieldEnum = (typeof PickTaskScalarFieldEnum)[keyof typeof PickTaskScalarFieldEnum]
+
+
+export const PickTaskItemScalarFieldEnum = {
+  id: 'id',
+  pickTaskId: 'pickTaskId',
+  orderItemId: 'orderItemId',
+  locationId: 'locationId',
+  requiredQuantity: 'requiredQuantity',
+  pickedQuantity: 'pickedQuantity',
+  locationScanSkipped: 'locationScanSkipped',
+  status: 'status'
+} as const
+
+export type PickTaskItemScalarFieldEnum = (typeof PickTaskItemScalarFieldEnum)[keyof typeof PickTaskItemScalarFieldEnum]
+
+
+export const PackingSessionScalarFieldEnum = {
+  id: 'id',
+  orderId: 'orderId',
+  packedById: 'packedById',
+  status: 'status',
+  actualWeight: 'actualWeight',
+  startedAt: 'startedAt',
+  completedAt: 'completedAt'
+} as const
+
+export type PackingSessionScalarFieldEnum = (typeof PackingSessionScalarFieldEnum)[keyof typeof PackingSessionScalarFieldEnum]
+
+
+export const PackingItemScalarFieldEnum = {
+  id: 'id',
+  packingId: 'packingId',
+  orderItemId: 'orderItemId',
+  checkedQuantity: 'checkedQuantity',
+  verificationStatus: 'verificationStatus'
+} as const
+
+export type PackingItemScalarFieldEnum = (typeof PackingItemScalarFieldEnum)[keyof typeof PackingItemScalarFieldEnum]
+
+
+export const ParcelScalarFieldEnum = {
+  id: 'id',
+  packingId: 'packingId',
+  trackingNumber: 'trackingNumber',
+  expectedWeight: 'expectedWeight',
+  actualWeight: 'actualWeight',
+  status: 'status',
+  closedAt: 'closedAt'
+} as const
+
+export type ParcelScalarFieldEnum = (typeof ParcelScalarFieldEnum)[keyof typeof ParcelScalarFieldEnum]
+
+
+export const HandoverDocumentScalarFieldEnum = {
+  id: 'id',
+  courierName: 'courierName',
+  vehicleNumber: 'vehicleNumber',
+  createdById: 'createdById',
+  status: 'status',
+  handedOverAt: 'handedOverAt'
+} as const
+
+export type HandoverDocumentScalarFieldEnum = (typeof HandoverDocumentScalarFieldEnum)[keyof typeof HandoverDocumentScalarFieldEnum]
+
+
+export const HandoverParcelScalarFieldEnum = {
+  id: 'id',
+  handoverId: 'handoverId',
+  parcelId: 'parcelId',
+  scannedAt: 'scannedAt'
+} as const
+
+export type HandoverParcelScalarFieldEnum = (typeof HandoverParcelScalarFieldEnum)[keyof typeof HandoverParcelScalarFieldEnum]
 
 
 export const SortOrder = {
