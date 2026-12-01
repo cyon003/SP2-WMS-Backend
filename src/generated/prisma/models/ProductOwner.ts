@@ -210,6 +210,8 @@ export type ProductOwnerWhereInput = {
   createdAt?: Prisma.DateTimeFilter<"ProductOwner"> | Date | string
   onlineStores?: Prisma.OnlineStoreListRelationFilter
   products?: Prisma.ProductListRelationFilter
+  goodsReceipts?: Prisma.GoodsReceiptListRelationFilter
+  orders?: Prisma.OrderListRelationFilter
 }
 
 export type ProductOwnerOrderByWithRelationInput = {
@@ -219,6 +221,8 @@ export type ProductOwnerOrderByWithRelationInput = {
   createdAt?: Prisma.SortOrder
   onlineStores?: Prisma.OnlineStoreOrderByRelationAggregateInput
   products?: Prisma.ProductOrderByRelationAggregateInput
+  goodsReceipts?: Prisma.GoodsReceiptOrderByRelationAggregateInput
+  orders?: Prisma.OrderOrderByRelationAggregateInput
 }
 
 export type ProductOwnerWhereUniqueInput = Prisma.AtLeast<{
@@ -231,6 +235,8 @@ export type ProductOwnerWhereUniqueInput = Prisma.AtLeast<{
   createdAt?: Prisma.DateTimeFilter<"ProductOwner"> | Date | string
   onlineStores?: Prisma.OnlineStoreListRelationFilter
   products?: Prisma.ProductListRelationFilter
+  goodsReceipts?: Prisma.GoodsReceiptListRelationFilter
+  orders?: Prisma.OrderListRelationFilter
 }, "id">
 
 export type ProductOwnerOrderByWithAggregationInput = {
@@ -261,6 +267,8 @@ export type ProductOwnerCreateInput = {
   createdAt?: Date | string
   onlineStores?: Prisma.OnlineStoreCreateNestedManyWithoutOwnerInput
   products?: Prisma.ProductCreateNestedManyWithoutOwnerInput
+  goodsReceipts?: Prisma.GoodsReceiptCreateNestedManyWithoutOwnerInput
+  orders?: Prisma.OrderCreateNestedManyWithoutOwnerInput
 }
 
 export type ProductOwnerUncheckedCreateInput = {
@@ -270,6 +278,8 @@ export type ProductOwnerUncheckedCreateInput = {
   createdAt?: Date | string
   onlineStores?: Prisma.OnlineStoreUncheckedCreateNestedManyWithoutOwnerInput
   products?: Prisma.ProductUncheckedCreateNestedManyWithoutOwnerInput
+  goodsReceipts?: Prisma.GoodsReceiptUncheckedCreateNestedManyWithoutOwnerInput
+  orders?: Prisma.OrderUncheckedCreateNestedManyWithoutOwnerInput
 }
 
 export type ProductOwnerUpdateInput = {
@@ -278,6 +288,8 @@ export type ProductOwnerUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   onlineStores?: Prisma.OnlineStoreUpdateManyWithoutOwnerNestedInput
   products?: Prisma.ProductUpdateManyWithoutOwnerNestedInput
+  goodsReceipts?: Prisma.GoodsReceiptUpdateManyWithoutOwnerNestedInput
+  orders?: Prisma.OrderUpdateManyWithoutOwnerNestedInput
 }
 
 export type ProductOwnerUncheckedUpdateInput = {
@@ -287,6 +299,8 @@ export type ProductOwnerUncheckedUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   onlineStores?: Prisma.OnlineStoreUncheckedUpdateManyWithoutOwnerNestedInput
   products?: Prisma.ProductUncheckedUpdateManyWithoutOwnerNestedInput
+  goodsReceipts?: Prisma.GoodsReceiptUncheckedUpdateManyWithoutOwnerNestedInput
+  orders?: Prisma.OrderUncheckedUpdateManyWithoutOwnerNestedInput
 }
 
 export type ProductOwnerCreateManyInput = {
@@ -371,11 +385,41 @@ export type ProductOwnerUpdateOneRequiredWithoutProductsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.ProductOwnerUpdateToOneWithWhereWithoutProductsInput, Prisma.ProductOwnerUpdateWithoutProductsInput>, Prisma.ProductOwnerUncheckedUpdateWithoutProductsInput>
 }
 
+export type ProductOwnerCreateNestedOneWithoutGoodsReceiptsInput = {
+  create?: Prisma.XOR<Prisma.ProductOwnerCreateWithoutGoodsReceiptsInput, Prisma.ProductOwnerUncheckedCreateWithoutGoodsReceiptsInput>
+  connectOrCreate?: Prisma.ProductOwnerCreateOrConnectWithoutGoodsReceiptsInput
+  connect?: Prisma.ProductOwnerWhereUniqueInput
+}
+
+export type ProductOwnerUpdateOneRequiredWithoutGoodsReceiptsNestedInput = {
+  create?: Prisma.XOR<Prisma.ProductOwnerCreateWithoutGoodsReceiptsInput, Prisma.ProductOwnerUncheckedCreateWithoutGoodsReceiptsInput>
+  connectOrCreate?: Prisma.ProductOwnerCreateOrConnectWithoutGoodsReceiptsInput
+  upsert?: Prisma.ProductOwnerUpsertWithoutGoodsReceiptsInput
+  connect?: Prisma.ProductOwnerWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ProductOwnerUpdateToOneWithWhereWithoutGoodsReceiptsInput, Prisma.ProductOwnerUpdateWithoutGoodsReceiptsInput>, Prisma.ProductOwnerUncheckedUpdateWithoutGoodsReceiptsInput>
+}
+
+export type ProductOwnerCreateNestedOneWithoutOrdersInput = {
+  create?: Prisma.XOR<Prisma.ProductOwnerCreateWithoutOrdersInput, Prisma.ProductOwnerUncheckedCreateWithoutOrdersInput>
+  connectOrCreate?: Prisma.ProductOwnerCreateOrConnectWithoutOrdersInput
+  connect?: Prisma.ProductOwnerWhereUniqueInput
+}
+
+export type ProductOwnerUpdateOneRequiredWithoutOrdersNestedInput = {
+  create?: Prisma.XOR<Prisma.ProductOwnerCreateWithoutOrdersInput, Prisma.ProductOwnerUncheckedCreateWithoutOrdersInput>
+  connectOrCreate?: Prisma.ProductOwnerCreateOrConnectWithoutOrdersInput
+  upsert?: Prisma.ProductOwnerUpsertWithoutOrdersInput
+  connect?: Prisma.ProductOwnerWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ProductOwnerUpdateToOneWithWhereWithoutOrdersInput, Prisma.ProductOwnerUpdateWithoutOrdersInput>, Prisma.ProductOwnerUncheckedUpdateWithoutOrdersInput>
+}
+
 export type ProductOwnerCreateWithoutOnlineStoresInput = {
   ownerName: string
   address?: string | null
   createdAt?: Date | string
   products?: Prisma.ProductCreateNestedManyWithoutOwnerInput
+  goodsReceipts?: Prisma.GoodsReceiptCreateNestedManyWithoutOwnerInput
+  orders?: Prisma.OrderCreateNestedManyWithoutOwnerInput
 }
 
 export type ProductOwnerUncheckedCreateWithoutOnlineStoresInput = {
@@ -384,6 +428,8 @@ export type ProductOwnerUncheckedCreateWithoutOnlineStoresInput = {
   address?: string | null
   createdAt?: Date | string
   products?: Prisma.ProductUncheckedCreateNestedManyWithoutOwnerInput
+  goodsReceipts?: Prisma.GoodsReceiptUncheckedCreateNestedManyWithoutOwnerInput
+  orders?: Prisma.OrderUncheckedCreateNestedManyWithoutOwnerInput
 }
 
 export type ProductOwnerCreateOrConnectWithoutOnlineStoresInput = {
@@ -407,6 +453,8 @@ export type ProductOwnerUpdateWithoutOnlineStoresInput = {
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   products?: Prisma.ProductUpdateManyWithoutOwnerNestedInput
+  goodsReceipts?: Prisma.GoodsReceiptUpdateManyWithoutOwnerNestedInput
+  orders?: Prisma.OrderUpdateManyWithoutOwnerNestedInput
 }
 
 export type ProductOwnerUncheckedUpdateWithoutOnlineStoresInput = {
@@ -415,6 +463,8 @@ export type ProductOwnerUncheckedUpdateWithoutOnlineStoresInput = {
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   products?: Prisma.ProductUncheckedUpdateManyWithoutOwnerNestedInput
+  goodsReceipts?: Prisma.GoodsReceiptUncheckedUpdateManyWithoutOwnerNestedInput
+  orders?: Prisma.OrderUncheckedUpdateManyWithoutOwnerNestedInput
 }
 
 export type ProductOwnerCreateWithoutProductsInput = {
@@ -422,6 +472,8 @@ export type ProductOwnerCreateWithoutProductsInput = {
   address?: string | null
   createdAt?: Date | string
   onlineStores?: Prisma.OnlineStoreCreateNestedManyWithoutOwnerInput
+  goodsReceipts?: Prisma.GoodsReceiptCreateNestedManyWithoutOwnerInput
+  orders?: Prisma.OrderCreateNestedManyWithoutOwnerInput
 }
 
 export type ProductOwnerUncheckedCreateWithoutProductsInput = {
@@ -430,6 +482,8 @@ export type ProductOwnerUncheckedCreateWithoutProductsInput = {
   address?: string | null
   createdAt?: Date | string
   onlineStores?: Prisma.OnlineStoreUncheckedCreateNestedManyWithoutOwnerInput
+  goodsReceipts?: Prisma.GoodsReceiptUncheckedCreateNestedManyWithoutOwnerInput
+  orders?: Prisma.OrderUncheckedCreateNestedManyWithoutOwnerInput
 }
 
 export type ProductOwnerCreateOrConnectWithoutProductsInput = {
@@ -453,6 +507,8 @@ export type ProductOwnerUpdateWithoutProductsInput = {
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   onlineStores?: Prisma.OnlineStoreUpdateManyWithoutOwnerNestedInput
+  goodsReceipts?: Prisma.GoodsReceiptUpdateManyWithoutOwnerNestedInput
+  orders?: Prisma.OrderUpdateManyWithoutOwnerNestedInput
 }
 
 export type ProductOwnerUncheckedUpdateWithoutProductsInput = {
@@ -461,6 +517,116 @@ export type ProductOwnerUncheckedUpdateWithoutProductsInput = {
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   onlineStores?: Prisma.OnlineStoreUncheckedUpdateManyWithoutOwnerNestedInput
+  goodsReceipts?: Prisma.GoodsReceiptUncheckedUpdateManyWithoutOwnerNestedInput
+  orders?: Prisma.OrderUncheckedUpdateManyWithoutOwnerNestedInput
+}
+
+export type ProductOwnerCreateWithoutGoodsReceiptsInput = {
+  ownerName: string
+  address?: string | null
+  createdAt?: Date | string
+  onlineStores?: Prisma.OnlineStoreCreateNestedManyWithoutOwnerInput
+  products?: Prisma.ProductCreateNestedManyWithoutOwnerInput
+  orders?: Prisma.OrderCreateNestedManyWithoutOwnerInput
+}
+
+export type ProductOwnerUncheckedCreateWithoutGoodsReceiptsInput = {
+  id?: number
+  ownerName: string
+  address?: string | null
+  createdAt?: Date | string
+  onlineStores?: Prisma.OnlineStoreUncheckedCreateNestedManyWithoutOwnerInput
+  products?: Prisma.ProductUncheckedCreateNestedManyWithoutOwnerInput
+  orders?: Prisma.OrderUncheckedCreateNestedManyWithoutOwnerInput
+}
+
+export type ProductOwnerCreateOrConnectWithoutGoodsReceiptsInput = {
+  where: Prisma.ProductOwnerWhereUniqueInput
+  create: Prisma.XOR<Prisma.ProductOwnerCreateWithoutGoodsReceiptsInput, Prisma.ProductOwnerUncheckedCreateWithoutGoodsReceiptsInput>
+}
+
+export type ProductOwnerUpsertWithoutGoodsReceiptsInput = {
+  update: Prisma.XOR<Prisma.ProductOwnerUpdateWithoutGoodsReceiptsInput, Prisma.ProductOwnerUncheckedUpdateWithoutGoodsReceiptsInput>
+  create: Prisma.XOR<Prisma.ProductOwnerCreateWithoutGoodsReceiptsInput, Prisma.ProductOwnerUncheckedCreateWithoutGoodsReceiptsInput>
+  where?: Prisma.ProductOwnerWhereInput
+}
+
+export type ProductOwnerUpdateToOneWithWhereWithoutGoodsReceiptsInput = {
+  where?: Prisma.ProductOwnerWhereInput
+  data: Prisma.XOR<Prisma.ProductOwnerUpdateWithoutGoodsReceiptsInput, Prisma.ProductOwnerUncheckedUpdateWithoutGoodsReceiptsInput>
+}
+
+export type ProductOwnerUpdateWithoutGoodsReceiptsInput = {
+  ownerName?: Prisma.StringFieldUpdateOperationsInput | string
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  onlineStores?: Prisma.OnlineStoreUpdateManyWithoutOwnerNestedInput
+  products?: Prisma.ProductUpdateManyWithoutOwnerNestedInput
+  orders?: Prisma.OrderUpdateManyWithoutOwnerNestedInput
+}
+
+export type ProductOwnerUncheckedUpdateWithoutGoodsReceiptsInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  ownerName?: Prisma.StringFieldUpdateOperationsInput | string
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  onlineStores?: Prisma.OnlineStoreUncheckedUpdateManyWithoutOwnerNestedInput
+  products?: Prisma.ProductUncheckedUpdateManyWithoutOwnerNestedInput
+  orders?: Prisma.OrderUncheckedUpdateManyWithoutOwnerNestedInput
+}
+
+export type ProductOwnerCreateWithoutOrdersInput = {
+  ownerName: string
+  address?: string | null
+  createdAt?: Date | string
+  onlineStores?: Prisma.OnlineStoreCreateNestedManyWithoutOwnerInput
+  products?: Prisma.ProductCreateNestedManyWithoutOwnerInput
+  goodsReceipts?: Prisma.GoodsReceiptCreateNestedManyWithoutOwnerInput
+}
+
+export type ProductOwnerUncheckedCreateWithoutOrdersInput = {
+  id?: number
+  ownerName: string
+  address?: string | null
+  createdAt?: Date | string
+  onlineStores?: Prisma.OnlineStoreUncheckedCreateNestedManyWithoutOwnerInput
+  products?: Prisma.ProductUncheckedCreateNestedManyWithoutOwnerInput
+  goodsReceipts?: Prisma.GoodsReceiptUncheckedCreateNestedManyWithoutOwnerInput
+}
+
+export type ProductOwnerCreateOrConnectWithoutOrdersInput = {
+  where: Prisma.ProductOwnerWhereUniqueInput
+  create: Prisma.XOR<Prisma.ProductOwnerCreateWithoutOrdersInput, Prisma.ProductOwnerUncheckedCreateWithoutOrdersInput>
+}
+
+export type ProductOwnerUpsertWithoutOrdersInput = {
+  update: Prisma.XOR<Prisma.ProductOwnerUpdateWithoutOrdersInput, Prisma.ProductOwnerUncheckedUpdateWithoutOrdersInput>
+  create: Prisma.XOR<Prisma.ProductOwnerCreateWithoutOrdersInput, Prisma.ProductOwnerUncheckedCreateWithoutOrdersInput>
+  where?: Prisma.ProductOwnerWhereInput
+}
+
+export type ProductOwnerUpdateToOneWithWhereWithoutOrdersInput = {
+  where?: Prisma.ProductOwnerWhereInput
+  data: Prisma.XOR<Prisma.ProductOwnerUpdateWithoutOrdersInput, Prisma.ProductOwnerUncheckedUpdateWithoutOrdersInput>
+}
+
+export type ProductOwnerUpdateWithoutOrdersInput = {
+  ownerName?: Prisma.StringFieldUpdateOperationsInput | string
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  onlineStores?: Prisma.OnlineStoreUpdateManyWithoutOwnerNestedInput
+  products?: Prisma.ProductUpdateManyWithoutOwnerNestedInput
+  goodsReceipts?: Prisma.GoodsReceiptUpdateManyWithoutOwnerNestedInput
+}
+
+export type ProductOwnerUncheckedUpdateWithoutOrdersInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  ownerName?: Prisma.StringFieldUpdateOperationsInput | string
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  onlineStores?: Prisma.OnlineStoreUncheckedUpdateManyWithoutOwnerNestedInput
+  products?: Prisma.ProductUncheckedUpdateManyWithoutOwnerNestedInput
+  goodsReceipts?: Prisma.GoodsReceiptUncheckedUpdateManyWithoutOwnerNestedInput
 }
 
 
@@ -471,11 +637,15 @@ export type ProductOwnerUncheckedUpdateWithoutProductsInput = {
 export type ProductOwnerCountOutputType = {
   onlineStores: number
   products: number
+  goodsReceipts: number
+  orders: number
 }
 
 export type ProductOwnerCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   onlineStores?: boolean | ProductOwnerCountOutputTypeCountOnlineStoresArgs
   products?: boolean | ProductOwnerCountOutputTypeCountProductsArgs
+  goodsReceipts?: boolean | ProductOwnerCountOutputTypeCountGoodsReceiptsArgs
+  orders?: boolean | ProductOwnerCountOutputTypeCountOrdersArgs
 }
 
 /**
@@ -502,6 +672,20 @@ export type ProductOwnerCountOutputTypeCountProductsArgs<ExtArgs extends runtime
   where?: Prisma.ProductWhereInput
 }
 
+/**
+ * ProductOwnerCountOutputType without action
+ */
+export type ProductOwnerCountOutputTypeCountGoodsReceiptsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.GoodsReceiptWhereInput
+}
+
+/**
+ * ProductOwnerCountOutputType without action
+ */
+export type ProductOwnerCountOutputTypeCountOrdersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.OrderWhereInput
+}
+
 
 export type ProductOwnerSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -510,6 +694,8 @@ export type ProductOwnerSelect<ExtArgs extends runtime.Types.Extensions.Internal
   createdAt?: boolean
   onlineStores?: boolean | Prisma.ProductOwner$onlineStoresArgs<ExtArgs>
   products?: boolean | Prisma.ProductOwner$productsArgs<ExtArgs>
+  goodsReceipts?: boolean | Prisma.ProductOwner$goodsReceiptsArgs<ExtArgs>
+  orders?: boolean | Prisma.ProductOwner$ordersArgs<ExtArgs>
   _count?: boolean | Prisma.ProductOwnerCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["productOwner"]>
 
@@ -538,6 +724,8 @@ export type ProductOwnerOmit<ExtArgs extends runtime.Types.Extensions.InternalAr
 export type ProductOwnerInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   onlineStores?: boolean | Prisma.ProductOwner$onlineStoresArgs<ExtArgs>
   products?: boolean | Prisma.ProductOwner$productsArgs<ExtArgs>
+  goodsReceipts?: boolean | Prisma.ProductOwner$goodsReceiptsArgs<ExtArgs>
+  orders?: boolean | Prisma.ProductOwner$ordersArgs<ExtArgs>
   _count?: boolean | Prisma.ProductOwnerCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type ProductOwnerIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -548,6 +736,8 @@ export type $ProductOwnerPayload<ExtArgs extends runtime.Types.Extensions.Intern
   objects: {
     onlineStores: Prisma.$OnlineStorePayload<ExtArgs>[]
     products: Prisma.$ProductPayload<ExtArgs>[]
+    goodsReceipts: Prisma.$GoodsReceiptPayload<ExtArgs>[]
+    orders: Prisma.$OrderPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
@@ -950,6 +1140,8 @@ export interface Prisma__ProductOwnerClient<T, Null = never, ExtArgs extends run
   readonly [Symbol.toStringTag]: "PrismaPromise"
   onlineStores<T extends Prisma.ProductOwner$onlineStoresArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ProductOwner$onlineStoresArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OnlineStorePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   products<T extends Prisma.ProductOwner$productsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ProductOwner$productsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProductPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  goodsReceipts<T extends Prisma.ProductOwner$goodsReceiptsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ProductOwner$goodsReceiptsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$GoodsReceiptPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  orders<T extends Prisma.ProductOwner$ordersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ProductOwner$ordersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OrderPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1421,6 +1613,54 @@ export type ProductOwner$productsArgs<ExtArgs extends runtime.Types.Extensions.I
   take?: number
   skip?: number
   distinct?: Prisma.ProductScalarFieldEnum | Prisma.ProductScalarFieldEnum[]
+}
+
+/**
+ * ProductOwner.goodsReceipts
+ */
+export type ProductOwner$goodsReceiptsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the GoodsReceipt
+   */
+  select?: Prisma.GoodsReceiptSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the GoodsReceipt
+   */
+  omit?: Prisma.GoodsReceiptOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.GoodsReceiptInclude<ExtArgs> | null
+  where?: Prisma.GoodsReceiptWhereInput
+  orderBy?: Prisma.GoodsReceiptOrderByWithRelationInput | Prisma.GoodsReceiptOrderByWithRelationInput[]
+  cursor?: Prisma.GoodsReceiptWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.GoodsReceiptScalarFieldEnum | Prisma.GoodsReceiptScalarFieldEnum[]
+}
+
+/**
+ * ProductOwner.orders
+ */
+export type ProductOwner$ordersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Order
+   */
+  select?: Prisma.OrderSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Order
+   */
+  omit?: Prisma.OrderOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.OrderInclude<ExtArgs> | null
+  where?: Prisma.OrderWhereInput
+  orderBy?: Prisma.OrderOrderByWithRelationInput | Prisma.OrderOrderByWithRelationInput[]
+  cursor?: Prisma.OrderWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.OrderScalarFieldEnum | Prisma.OrderScalarFieldEnum[]
 }
 
 /**

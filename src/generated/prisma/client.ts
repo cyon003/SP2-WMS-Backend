@@ -111,3 +111,88 @@ export type WarehouseZone = Prisma.WarehouseZoneModel
  * 
  */
 export type StorageLocation = Prisma.StorageLocationModel
+/**
+ * Model InventoryLot
+ * 
+ */
+export type InventoryLot = Prisma.InventoryLotModel
+/**
+ * Model GoodsReceipt
+ * 
+ */
+export type GoodsReceipt = Prisma.GoodsReceiptModel
+/**
+ * Model GoodsReceiptItem
+ * 
+ */
+export type GoodsReceiptItem = Prisma.GoodsReceiptItemModel
+/**
+ * Model PutawayTask
+ * 
+ */
+export type PutawayTask = Prisma.PutawayTaskModel
+/**
+ * Model InventoryBalance
+ * 
+ */
+export type InventoryBalance = Prisma.InventoryBalanceModel
+/**
+ * Model StockMovement
+ * 
+ */
+export type StockMovement = Prisma.StockMovementModel
+/**
+ * Model ImportBatch
+ * 
+ */
+export type ImportBatch = Prisma.ImportBatchModel
+/**
+ * Model Order
+ * 
+ */
+export type Order = Prisma.OrderModel
+/**
+ * Model OrderItem
+ * 
+ */
+export type OrderItem = Prisma.OrderItemModel
+/**
+ * Model StockAllocation
+ * 
+ */
+export type StockAllocation = Prisma.StockAllocationModel
+/**
+ * Model PickTask
+ * 
+ */
+export type PickTask = Prisma.PickTaskModel
+/**
+ * Model PickTaskItem
+ * 
+ */
+export type PickTaskItem = Prisma.PickTaskItemModel
+/**
+ * Model PackingSession
+ * 
+ */
+export type PackingSession = Prisma.PackingSessionModel
+/**
+ * Model PackingItem
+ * 
+ */
+export type PackingItem = Prisma.PackingItemModel
+/**
+ * Model Parcel
+ * 
+ */
+export type Parcel = Prisma.ParcelModel
+/**
+ * Model HandoverDocument
+ * 
+ */
+export type HandoverDocument = Prisma.HandoverDocumentModel
+/**
+ * Model HandoverParcel
+ * 
+ */
+export type HandoverParcel = Prisma.HandoverParcelModel

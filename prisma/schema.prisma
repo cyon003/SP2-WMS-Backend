@@ -19,10 +19,17 @@ model User {
   createdAt        DateTime @default(now()) @map("created_at")
   twoFactorEnabled Boolean  @default(false) @map("two_factor_enabled")
 
-  userRoles          UserRole[]
-  auditLogs          AuditLog[]
-  requestedApprovals ApprovalRequest[] @relation("ApprovalRequester")
-  approvedApprovals  ApprovalRequest[] @relation("ApprovalApprover")
+  userRoles                UserRole[]
+  auditLogs                AuditLog[]
+  requestedApprovals       ApprovalRequest[]  @relation("ApprovalRequester")
+  approvedApprovals        ApprovalRequest[]  @relation("ApprovalApprover")
+  receivedGoodsReceipts    GoodsReceipt[]
+  assignedPutawayTasks     PutawayTask[]
+  createdStockMovements    StockMovement[]
+  importedBatches          ImportBatch[]
+  assignedPickTasks        PickTask[]
+  packingSessions          PackingSession[]
+  createdHandoverDocuments HandoverDocument[]
 
   @@map("Users")
 }
@@ -117,8 +124,10 @@ model ProductOwner {
   address   String?  @db.Text
   createdAt DateTime @default(now()) @map("created_at")
 
-  onlineStores OnlineStore[]
-  products     Product[]
+  onlineStores  OnlineStore[]
+  products      Product[]
+  goodsReceipts GoodsReceipt[]
+  orders        Order[]
 
   @@map("Product_Owners")
 }
@@ -146,8 +155,13 @@ model Product {
   tracksExpiry  Boolean  @default(false) @map("tracks_expiry")
   minStockLevel Int      @default(0) @map("min_stock_level")
 
-  owner    ProductOwner     @relation(fields: [ownerId], references: [id], onDelete: Restrict, onUpdate: Cascade)
-  barcodes ProductBarcode[]
+  owner             ProductOwner       @relation(fields: [ownerId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  barcodes          ProductBarcode[]
+  inventoryLots     InventoryLot[]
+  goodsReceiptItems GoodsReceiptItem[]
+  inventoryBalances InventoryBalance[]
+  stockMovements    StockMovement[]
+  orderItems        OrderItem[]
 
   @@unique([ownerId, sku])
   @@index([sku])
@@ -200,9 +214,332 @@ model StorageLocation {
   capacity     Int?
   locationType String  @map("location_type") @db.VarChar
 
-  zone WarehouseZone @relation(fields: [zoneId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  zone                   WarehouseZone      @relation(fields: [zoneId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  putawayTasks           PutawayTask[]
+  inventoryBalances      InventoryBalance[]
+  outgoingStockMovements StockMovement[]    @relation("StockMovementFromLocation")
+  incomingStockMovements StockMovement[]    @relation("StockMovementToLocation")
+  pickTaskItems          PickTaskItem[]
 
   @@index([zoneId])
   @@index([locationType])
   @@map("STORAGE_LOCATIONS")
+}
+
+model InventoryLot {
+  id         Int       @id @default(autoincrement()) @map("lot_id")
+  productId  Int       @map("product_id")
+  lotNumber  String    @map("lot_number") @db.VarChar(100)
+  expiryDate DateTime? @map("expiry_date") @db.Date
+
+  product           Product            @relation(fields: [productId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  goodsReceiptItems GoodsReceiptItem[]
+  inventoryBalances InventoryBalance[]
+
+  @@unique([productId, lotNumber])
+  @@index([expiryDate])
+  @@map("Inventory_Lots")
+}
+
+model GoodsReceipt {
+  id           Int       @id @default(autoincrement()) @map("goods_receipt_id")
+  ownerId      Int       @map("owner_id")
+  receivedById Int       @map("received_by")
+  referenceNo  String?   @map("reference_no") @db.VarChar(100)
+  status       String    @default("PENDING") @db.VarChar(30)
+  receivedAt   DateTime? @map("received_at")
+  createdAt    DateTime  @default(now()) @map("created_at")
+
+  owner      ProductOwner       @relation(fields: [ownerId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  receivedBy User               @relation(fields: [receivedById], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  items      GoodsReceiptItem[]
+
+  @@index([ownerId])
+  @@index([receivedById])
+  @@index([referenceNo])
+  @@index([status])
+  @@map("Goods_Receipts")
+}
+
+model GoodsReceiptItem {
+  id               Int  @id @default(autoincrement()) @map("grn_item_id")
+  grnId            Int  @map("grn_id")
+  productId        Int  @map("product_id")
+  lotId            Int? @map("lot_id")
+  receivedQuantity Int  @map("received_quantity")
+
+  goodsReceipt GoodsReceipt  @relation(fields: [grnId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  product      Product       @relation(fields: [productId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  lot          InventoryLot? @relation(fields: [lotId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  putawayTasks PutawayTask[]
+
+  @@index([grnId])
+  @@index([productId])
+  @@index([lotId])
+  @@map("Goods_Receipt_Items")
+}
+
+model PutawayTask {
+  id           Int       @id @default(autoincrement()) @map("putaway_id")
+  grnItemId    Int       @map("grn_item_id")
+  locationId   Int       @map("location_id")
+  assignedToId Int?      @map("assigned_to")
+  quantity     Int
+  status       String    @default("PENDING") @db.VarChar(30)
+  completedAt  DateTime? @map("completed_at")
+
+  goodsReceiptItem GoodsReceiptItem @relation(fields: [grnItemId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  location         StorageLocation  @relation(fields: [locationId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  assignedTo       User?            @relation(fields: [assignedToId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+
+  @@index([grnItemId])
+  @@index([locationId])
+  @@index([assignedToId])
+  @@index([status])
+  @@map("Putaway_Tasks")
+}
+
+model InventoryBalance {
+  id                Int      @id @default(autoincrement()) @map("balance_id")
+  productId         Int      @map("product_id")
+  locationId        Int      @map("location_id")
+  lotId             Int?     @map("lot_id")
+  quantityOnHand    Int      @default(0) @map("quantity_on_hand")
+  quantityAllocated Int      @default(0) @map("quantity_allocated")
+  updatedAt         DateTime @default(now()) @updatedAt @map("updated_at")
+
+  product          Product           @relation(fields: [productId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  location         StorageLocation   @relation(fields: [locationId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  lot              InventoryLot?     @relation(fields: [lotId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  stockAllocations StockAllocation[]
+
+  @@unique([productId, locationId, lotId])
+  @@index([locationId])
+  @@index([lotId])
+  @@map("Inventory_Balances")
+}
+
+model StockMovement {
+  id             Int      @id @default(autoincrement()) @map("movement_id")
+  productId      Int      @map("product_id")
+  fromLocationId Int?     @map("from_location_id")
+  toLocationId   Int?     @map("to_location_id")
+  quantity       Int
+  movementType   String   @map("movement_type") @db.VarChar(50)
+  referenceType  String?  @map("reference_type") @db.VarChar(50)
+  referenceId    Int?     @map("reference_id")
+  createdById    Int      @map("created_by")
+  createdAt      DateTime @default(now()) @map("created_at")
+
+  product      Product          @relation(fields: [productId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  fromLocation StorageLocation? @relation("StockMovementFromLocation", fields: [fromLocationId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  toLocation   StorageLocation? @relation("StockMovementToLocation", fields: [toLocationId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  createdBy    User             @relation(fields: [createdById], references: [id], onDelete: Restrict, onUpdate: Cascade)
+
+  @@index([productId])
+  @@index([fromLocationId])
+  @@index([toLocationId])
+  @@index([movementType])
+  @@index([referenceType, referenceId])
+  @@index([createdById])
+  @@index([createdAt])
+  @@map("Stock_Movements")
+}
+
+model ImportBatch {
+  id           Int      @id @default(autoincrement()) @map("batch_id")
+  fileName     String   @map("file_name") @db.VarChar(255)
+  importedById Int      @map("imported_by")
+  importStatus String   @default("PENDING") @map("import_status") @db.VarChar(30)
+  importedAt   DateTime @default(now()) @map("imported_at")
+
+  importedBy User    @relation(fields: [importedById], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  orders     Order[]
+
+  @@index([importedById])
+  @@index([importStatus])
+  @@index([importedAt])
+  @@map("import_batches")
+}
+
+model Order {
+  id             Int      @id @default(autoincrement()) @map("order_id")
+  batchId        Int?     @map("batch_id")
+  ownerId        Int      @map("owner_id")
+  orderNumber    String   @map("order_number") @db.VarChar(100)
+  trackingNumber String?  @map("tracking_number") @db.VarChar(100)
+  status         String   @default("PENDING") @db.VarChar(30)
+  createdAt      DateTime @default(now()) @map("created_at")
+
+  batch           ImportBatch?     @relation(fields: [batchId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  owner           ProductOwner     @relation(fields: [ownerId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  orderItems      OrderItem[]
+  pickTasks       PickTask[]
+  packingSessions PackingSession[]
+
+  @@unique([ownerId, orderNumber])
+  @@index([batchId])
+  @@index([orderNumber])
+  @@index([trackingNumber])
+  @@index([status])
+  @@index([createdAt])
+  @@map("orders")
+}
+
+model OrderItem {
+  id        Int @id @default(autoincrement()) @map("order_item_id")
+  orderId   Int @map("order_id")
+  productId Int @map("product_id")
+  quantity  Int
+
+  order            Order             @relation(fields: [orderId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  product          Product           @relation(fields: [productId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  stockAllocations StockAllocation[]
+  pickTaskItems    PickTaskItem[]
+  packingItems     PackingItem[]
+
+  @@index([orderId])
+  @@index([productId])
+  @@map("order_items")
+}
+
+model StockAllocation {
+  id                Int      @id @default(autoincrement()) @map("allocation_id")
+  orderItemId       Int      @map("order_item_id")
+  balanceId         Int      @map("balance_id")
+  allocatedQuantity Int      @map("allocated_quantity")
+  status            String   @default("ALLOCATED") @db.VarChar(30)
+  allocatedAt       DateTime @default(now()) @map("allocated_at")
+
+  orderItem OrderItem        @relation(fields: [orderItemId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  balance   InventoryBalance @relation(fields: [balanceId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+
+  @@index([orderItemId])
+  @@index([balanceId])
+  @@index([status])
+  @@map("stock_allocations")
+}
+
+model PickTask {
+  id           Int       @id @default(autoincrement()) @map("pick_task_id")
+  orderId      Int       @map("order_id")
+  assignedToId Int?      @map("assigned_to")
+  status       String    @default("PENDING") @db.VarChar(30)
+  createdAt    DateTime  @default(now()) @map("created_at")
+  completedAt  DateTime? @map("completed_at")
+
+  order         Order          @relation(fields: [orderId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  assignedTo    User?          @relation(fields: [assignedToId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  pickTaskItems PickTaskItem[]
+
+  @@index([orderId])
+  @@index([assignedToId])
+  @@index([status])
+  @@map("pick_tasks")
+}
+
+model PickTaskItem {
+  id                  Int     @id @default(autoincrement()) @map("pick_item_id")
+  pickTaskId          Int     @map("pick_task_id")
+  orderItemId         Int     @map("order_item_id")
+  locationId          Int     @map("location_id")
+  requiredQuantity    Int     @map("required_quantity")
+  pickedQuantity      Int     @default(0) @map("picked_quantity")
+  locationScanSkipped Boolean @default(false) @map("location_scan_skipped")
+  status              String  @default("PENDING") @db.VarChar(30)
+
+  pickTask  PickTask        @relation(fields: [pickTaskId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  orderItem OrderItem       @relation(fields: [orderItemId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  location  StorageLocation @relation(fields: [locationId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+
+  @@index([pickTaskId])
+  @@index([orderItemId])
+  @@index([locationId])
+  @@index([status])
+  @@map("pick_task_items")
+}
+
+model PackingSession {
+  id           Int       @id @default(autoincrement()) @map("packing_id")
+  orderId      Int       @map("order_id")
+  packedById   Int       @map("packed_by")
+  status       String    @default("IN_PROGRESS") @db.VarChar(30)
+  actualWeight Decimal?  @map("actual_weight") @db.Decimal(10, 2)
+  startedAt    DateTime  @default(now()) @map("started_at")
+  completedAt  DateTime? @map("completed_at")
+
+  order        Order         @relation(fields: [orderId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  packedBy     User          @relation(fields: [packedById], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  packingItems PackingItem[]
+  parcels      Parcel[]
+
+  @@index([orderId])
+  @@index([packedById])
+  @@index([status])
+  @@map("packing_sessions")
+}
+
+model PackingItem {
+  id                 Int    @id @default(autoincrement()) @map("packing_item_id")
+  packingId          Int    @map("packing_id")
+  orderItemId        Int    @map("order_item_id")
+  checkedQuantity    Int    @default(0) @map("checked_quantity")
+  verificationStatus String @default("PENDING") @map("verification_status") @db.VarChar(30)
+
+  packingSession PackingSession @relation(fields: [packingId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  orderItem      OrderItem      @relation(fields: [orderItemId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+
+  @@unique([packingId, orderItemId])
+  @@index([orderItemId])
+  @@index([verificationStatus])
+  @@map("packing_items")
+}
+
+model Parcel {
+  id             Int       @id @default(autoincrement()) @map("parcel_id")
+  packingId      Int       @map("packing_id")
+  trackingNumber String?   @unique @map("tracking_number") @db.VarChar(100)
+  expectedWeight Decimal?  @map("expected_weight") @db.Decimal(10, 2)
+  actualWeight   Decimal?  @map("actual_weight") @db.Decimal(10, 2)
+  status         String    @default("OPEN") @db.VarChar(30)
+  closedAt       DateTime? @map("closed_at")
+
+  packingSession  PackingSession   @relation(fields: [packingId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  handoverParcels HandoverParcel[]
+
+  @@index([packingId])
+  @@index([status])
+  @@map("parcels")
+}
+
+model HandoverDocument {
+  id            Int       @id @default(autoincrement()) @map("handover_id")
+  courierName   String    @map("courier_name") @db.VarChar(100)
+  vehicleNumber String?   @map("vehicle_number") @db.VarChar(50)
+  createdById   Int       @map("created_by")
+  status        String    @default("OPEN") @db.VarChar(30)
+  handedOverAt  DateTime? @map("handed_over_at")
+
+  createdBy       User             @relation(fields: [createdById], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  handoverParcels HandoverParcel[]
+
+  @@index([createdById])
+  @@index([courierName])
+  @@index([status])
+  @@index([handedOverAt])
+  @@map("handover_documents")
+}
+
+model HandoverParcel {
+  id         Int      @id @default(autoincrement()) @map("handover_parcel_id")
+  handoverId Int      @map("handover_id")
+  parcelId   Int      @map("parcel_id")
+  scannedAt  DateTime @default(now()) @map("scanned_at")
+
+  handoverDocument HandoverDocument @relation(fields: [handoverId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  parcel           Parcel           @relation(fields: [parcelId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+
+  @@unique([handoverId, parcelId])
+  @@index([parcelId])
+  @@map("handover_parcels")
 }

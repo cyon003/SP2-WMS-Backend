@@ -244,6 +244,13 @@ export type UserWhereInput = {
   auditLogs?: Prisma.AuditLogListRelationFilter
   requestedApprovals?: Prisma.ApprovalRequestListRelationFilter
   approvedApprovals?: Prisma.ApprovalRequestListRelationFilter
+  receivedGoodsReceipts?: Prisma.GoodsReceiptListRelationFilter
+  assignedPutawayTasks?: Prisma.PutawayTaskListRelationFilter
+  createdStockMovements?: Prisma.StockMovementListRelationFilter
+  importedBatches?: Prisma.ImportBatchListRelationFilter
+  assignedPickTasks?: Prisma.PickTaskListRelationFilter
+  packingSessions?: Prisma.PackingSessionListRelationFilter
+  createdHandoverDocuments?: Prisma.HandoverDocumentListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
@@ -259,6 +266,13 @@ export type UserOrderByWithRelationInput = {
   auditLogs?: Prisma.AuditLogOrderByRelationAggregateInput
   requestedApprovals?: Prisma.ApprovalRequestOrderByRelationAggregateInput
   approvedApprovals?: Prisma.ApprovalRequestOrderByRelationAggregateInput
+  receivedGoodsReceipts?: Prisma.GoodsReceiptOrderByRelationAggregateInput
+  assignedPutawayTasks?: Prisma.PutawayTaskOrderByRelationAggregateInput
+  createdStockMovements?: Prisma.StockMovementOrderByRelationAggregateInput
+  importedBatches?: Prisma.ImportBatchOrderByRelationAggregateInput
+  assignedPickTasks?: Prisma.PickTaskOrderByRelationAggregateInput
+  packingSessions?: Prisma.PackingSessionOrderByRelationAggregateInput
+  createdHandoverDocuments?: Prisma.HandoverDocumentOrderByRelationAggregateInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -277,6 +291,13 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   auditLogs?: Prisma.AuditLogListRelationFilter
   requestedApprovals?: Prisma.ApprovalRequestListRelationFilter
   approvedApprovals?: Prisma.ApprovalRequestListRelationFilter
+  receivedGoodsReceipts?: Prisma.GoodsReceiptListRelationFilter
+  assignedPutawayTasks?: Prisma.PutawayTaskListRelationFilter
+  createdStockMovements?: Prisma.StockMovementListRelationFilter
+  importedBatches?: Prisma.ImportBatchListRelationFilter
+  assignedPickTasks?: Prisma.PickTaskListRelationFilter
+  packingSessions?: Prisma.PackingSessionListRelationFilter
+  createdHandoverDocuments?: Prisma.HandoverDocumentListRelationFilter
 }, "id" | "email">
 
 export type UserOrderByWithAggregationInput = {
@@ -321,6 +342,13 @@ export type UserCreateInput = {
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutUserInput
   requestedApprovals?: Prisma.ApprovalRequestCreateNestedManyWithoutRequestedByInput
   approvedApprovals?: Prisma.ApprovalRequestCreateNestedManyWithoutApprovedByInput
+  receivedGoodsReceipts?: Prisma.GoodsReceiptCreateNestedManyWithoutReceivedByInput
+  assignedPutawayTasks?: Prisma.PutawayTaskCreateNestedManyWithoutAssignedToInput
+  createdStockMovements?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
+  importedBatches?: Prisma.ImportBatchCreateNestedManyWithoutImportedByInput
+  assignedPickTasks?: Prisma.PickTaskCreateNestedManyWithoutAssignedToInput
+  packingSessions?: Prisma.PackingSessionCreateNestedManyWithoutPackedByInput
+  createdHandoverDocuments?: Prisma.HandoverDocumentCreateNestedManyWithoutCreatedByInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -336,6 +364,13 @@ export type UserUncheckedCreateInput = {
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutUserInput
   requestedApprovals?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutRequestedByInput
   approvedApprovals?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutApprovedByInput
+  receivedGoodsReceipts?: Prisma.GoodsReceiptUncheckedCreateNestedManyWithoutReceivedByInput
+  assignedPutawayTasks?: Prisma.PutawayTaskUncheckedCreateNestedManyWithoutAssignedToInput
+  createdStockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
+  importedBatches?: Prisma.ImportBatchUncheckedCreateNestedManyWithoutImportedByInput
+  assignedPickTasks?: Prisma.PickTaskUncheckedCreateNestedManyWithoutAssignedToInput
+  packingSessions?: Prisma.PackingSessionUncheckedCreateNestedManyWithoutPackedByInput
+  createdHandoverDocuments?: Prisma.HandoverDocumentUncheckedCreateNestedManyWithoutCreatedByInput
 }
 
 export type UserUpdateInput = {
@@ -350,6 +385,13 @@ export type UserUpdateInput = {
   auditLogs?: Prisma.AuditLogUpdateManyWithoutUserNestedInput
   requestedApprovals?: Prisma.ApprovalRequestUpdateManyWithoutRequestedByNestedInput
   approvedApprovals?: Prisma.ApprovalRequestUpdateManyWithoutApprovedByNestedInput
+  receivedGoodsReceipts?: Prisma.GoodsReceiptUpdateManyWithoutReceivedByNestedInput
+  assignedPutawayTasks?: Prisma.PutawayTaskUpdateManyWithoutAssignedToNestedInput
+  createdStockMovements?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
+  importedBatches?: Prisma.ImportBatchUpdateManyWithoutImportedByNestedInput
+  assignedPickTasks?: Prisma.PickTaskUpdateManyWithoutAssignedToNestedInput
+  packingSessions?: Prisma.PackingSessionUpdateManyWithoutPackedByNestedInput
+  createdHandoverDocuments?: Prisma.HandoverDocumentUpdateManyWithoutCreatedByNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -365,6 +407,13 @@ export type UserUncheckedUpdateInput = {
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutUserNestedInput
   requestedApprovals?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutRequestedByNestedInput
   approvedApprovals?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutApprovedByNestedInput
+  receivedGoodsReceipts?: Prisma.GoodsReceiptUncheckedUpdateManyWithoutReceivedByNestedInput
+  assignedPutawayTasks?: Prisma.PutawayTaskUncheckedUpdateManyWithoutAssignedToNestedInput
+  createdStockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
+  importedBatches?: Prisma.ImportBatchUncheckedUpdateManyWithoutImportedByNestedInput
+  assignedPickTasks?: Prisma.PickTaskUncheckedUpdateManyWithoutAssignedToNestedInput
+  packingSessions?: Prisma.PackingSessionUncheckedUpdateManyWithoutPackedByNestedInput
+  createdHandoverDocuments?: Prisma.HandoverDocumentUncheckedUpdateManyWithoutCreatedByNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -532,6 +581,108 @@ export type UserUpdateOneWithoutApprovedApprovalsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutApprovedApprovalsInput, Prisma.UserUpdateWithoutApprovedApprovalsInput>, Prisma.UserUncheckedUpdateWithoutApprovedApprovalsInput>
 }
 
+export type UserCreateNestedOneWithoutReceivedGoodsReceiptsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutReceivedGoodsReceiptsInput, Prisma.UserUncheckedCreateWithoutReceivedGoodsReceiptsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutReceivedGoodsReceiptsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutReceivedGoodsReceiptsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutReceivedGoodsReceiptsInput, Prisma.UserUncheckedCreateWithoutReceivedGoodsReceiptsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutReceivedGoodsReceiptsInput
+  upsert?: Prisma.UserUpsertWithoutReceivedGoodsReceiptsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutReceivedGoodsReceiptsInput, Prisma.UserUpdateWithoutReceivedGoodsReceiptsInput>, Prisma.UserUncheckedUpdateWithoutReceivedGoodsReceiptsInput>
+}
+
+export type UserCreateNestedOneWithoutAssignedPutawayTasksInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutAssignedPutawayTasksInput, Prisma.UserUncheckedCreateWithoutAssignedPutawayTasksInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutAssignedPutawayTasksInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneWithoutAssignedPutawayTasksNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutAssignedPutawayTasksInput, Prisma.UserUncheckedCreateWithoutAssignedPutawayTasksInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutAssignedPutawayTasksInput
+  upsert?: Prisma.UserUpsertWithoutAssignedPutawayTasksInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutAssignedPutawayTasksInput, Prisma.UserUpdateWithoutAssignedPutawayTasksInput>, Prisma.UserUncheckedUpdateWithoutAssignedPutawayTasksInput>
+}
+
+export type UserCreateNestedOneWithoutCreatedStockMovementsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCreatedStockMovementsInput, Prisma.UserUncheckedCreateWithoutCreatedStockMovementsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCreatedStockMovementsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutCreatedStockMovementsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCreatedStockMovementsInput, Prisma.UserUncheckedCreateWithoutCreatedStockMovementsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCreatedStockMovementsInput
+  upsert?: Prisma.UserUpsertWithoutCreatedStockMovementsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutCreatedStockMovementsInput, Prisma.UserUpdateWithoutCreatedStockMovementsInput>, Prisma.UserUncheckedUpdateWithoutCreatedStockMovementsInput>
+}
+
+export type UserCreateNestedOneWithoutImportedBatchesInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutImportedBatchesInput, Prisma.UserUncheckedCreateWithoutImportedBatchesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutImportedBatchesInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutImportedBatchesNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutImportedBatchesInput, Prisma.UserUncheckedCreateWithoutImportedBatchesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutImportedBatchesInput
+  upsert?: Prisma.UserUpsertWithoutImportedBatchesInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutImportedBatchesInput, Prisma.UserUpdateWithoutImportedBatchesInput>, Prisma.UserUncheckedUpdateWithoutImportedBatchesInput>
+}
+
+export type UserCreateNestedOneWithoutAssignedPickTasksInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutAssignedPickTasksInput, Prisma.UserUncheckedCreateWithoutAssignedPickTasksInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutAssignedPickTasksInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneWithoutAssignedPickTasksNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutAssignedPickTasksInput, Prisma.UserUncheckedCreateWithoutAssignedPickTasksInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutAssignedPickTasksInput
+  upsert?: Prisma.UserUpsertWithoutAssignedPickTasksInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutAssignedPickTasksInput, Prisma.UserUpdateWithoutAssignedPickTasksInput>, Prisma.UserUncheckedUpdateWithoutAssignedPickTasksInput>
+}
+
+export type UserCreateNestedOneWithoutPackingSessionsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutPackingSessionsInput, Prisma.UserUncheckedCreateWithoutPackingSessionsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutPackingSessionsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutPackingSessionsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutPackingSessionsInput, Prisma.UserUncheckedCreateWithoutPackingSessionsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutPackingSessionsInput
+  upsert?: Prisma.UserUpsertWithoutPackingSessionsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutPackingSessionsInput, Prisma.UserUpdateWithoutPackingSessionsInput>, Prisma.UserUncheckedUpdateWithoutPackingSessionsInput>
+}
+
+export type UserCreateNestedOneWithoutCreatedHandoverDocumentsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCreatedHandoverDocumentsInput, Prisma.UserUncheckedCreateWithoutCreatedHandoverDocumentsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCreatedHandoverDocumentsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutCreatedHandoverDocumentsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCreatedHandoverDocumentsInput, Prisma.UserUncheckedCreateWithoutCreatedHandoverDocumentsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCreatedHandoverDocumentsInput
+  upsert?: Prisma.UserUpsertWithoutCreatedHandoverDocumentsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutCreatedHandoverDocumentsInput, Prisma.UserUpdateWithoutCreatedHandoverDocumentsInput>, Prisma.UserUncheckedUpdateWithoutCreatedHandoverDocumentsInput>
+}
+
 export type UserCreateWithoutUserRolesInput = {
   fullName: string
   email: string
@@ -543,6 +694,13 @@ export type UserCreateWithoutUserRolesInput = {
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutUserInput
   requestedApprovals?: Prisma.ApprovalRequestCreateNestedManyWithoutRequestedByInput
   approvedApprovals?: Prisma.ApprovalRequestCreateNestedManyWithoutApprovedByInput
+  receivedGoodsReceipts?: Prisma.GoodsReceiptCreateNestedManyWithoutReceivedByInput
+  assignedPutawayTasks?: Prisma.PutawayTaskCreateNestedManyWithoutAssignedToInput
+  createdStockMovements?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
+  importedBatches?: Prisma.ImportBatchCreateNestedManyWithoutImportedByInput
+  assignedPickTasks?: Prisma.PickTaskCreateNestedManyWithoutAssignedToInput
+  packingSessions?: Prisma.PackingSessionCreateNestedManyWithoutPackedByInput
+  createdHandoverDocuments?: Prisma.HandoverDocumentCreateNestedManyWithoutCreatedByInput
 }
 
 export type UserUncheckedCreateWithoutUserRolesInput = {
@@ -557,6 +715,13 @@ export type UserUncheckedCreateWithoutUserRolesInput = {
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutUserInput
   requestedApprovals?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutRequestedByInput
   approvedApprovals?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutApprovedByInput
+  receivedGoodsReceipts?: Prisma.GoodsReceiptUncheckedCreateNestedManyWithoutReceivedByInput
+  assignedPutawayTasks?: Prisma.PutawayTaskUncheckedCreateNestedManyWithoutAssignedToInput
+  createdStockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
+  importedBatches?: Prisma.ImportBatchUncheckedCreateNestedManyWithoutImportedByInput
+  assignedPickTasks?: Prisma.PickTaskUncheckedCreateNestedManyWithoutAssignedToInput
+  packingSessions?: Prisma.PackingSessionUncheckedCreateNestedManyWithoutPackedByInput
+  createdHandoverDocuments?: Prisma.HandoverDocumentUncheckedCreateNestedManyWithoutCreatedByInput
 }
 
 export type UserCreateOrConnectWithoutUserRolesInput = {
@@ -586,6 +751,13 @@ export type UserUpdateWithoutUserRolesInput = {
   auditLogs?: Prisma.AuditLogUpdateManyWithoutUserNestedInput
   requestedApprovals?: Prisma.ApprovalRequestUpdateManyWithoutRequestedByNestedInput
   approvedApprovals?: Prisma.ApprovalRequestUpdateManyWithoutApprovedByNestedInput
+  receivedGoodsReceipts?: Prisma.GoodsReceiptUpdateManyWithoutReceivedByNestedInput
+  assignedPutawayTasks?: Prisma.PutawayTaskUpdateManyWithoutAssignedToNestedInput
+  createdStockMovements?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
+  importedBatches?: Prisma.ImportBatchUpdateManyWithoutImportedByNestedInput
+  assignedPickTasks?: Prisma.PickTaskUpdateManyWithoutAssignedToNestedInput
+  packingSessions?: Prisma.PackingSessionUpdateManyWithoutPackedByNestedInput
+  createdHandoverDocuments?: Prisma.HandoverDocumentUpdateManyWithoutCreatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutUserRolesInput = {
@@ -600,6 +772,13 @@ export type UserUncheckedUpdateWithoutUserRolesInput = {
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutUserNestedInput
   requestedApprovals?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutRequestedByNestedInput
   approvedApprovals?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutApprovedByNestedInput
+  receivedGoodsReceipts?: Prisma.GoodsReceiptUncheckedUpdateManyWithoutReceivedByNestedInput
+  assignedPutawayTasks?: Prisma.PutawayTaskUncheckedUpdateManyWithoutAssignedToNestedInput
+  createdStockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
+  importedBatches?: Prisma.ImportBatchUncheckedUpdateManyWithoutImportedByNestedInput
+  assignedPickTasks?: Prisma.PickTaskUncheckedUpdateManyWithoutAssignedToNestedInput
+  packingSessions?: Prisma.PackingSessionUncheckedUpdateManyWithoutPackedByNestedInput
+  createdHandoverDocuments?: Prisma.HandoverDocumentUncheckedUpdateManyWithoutCreatedByNestedInput
 }
 
 export type UserCreateWithoutAuditLogsInput = {
@@ -613,6 +792,13 @@ export type UserCreateWithoutAuditLogsInput = {
   userRoles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
   requestedApprovals?: Prisma.ApprovalRequestCreateNestedManyWithoutRequestedByInput
   approvedApprovals?: Prisma.ApprovalRequestCreateNestedManyWithoutApprovedByInput
+  receivedGoodsReceipts?: Prisma.GoodsReceiptCreateNestedManyWithoutReceivedByInput
+  assignedPutawayTasks?: Prisma.PutawayTaskCreateNestedManyWithoutAssignedToInput
+  createdStockMovements?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
+  importedBatches?: Prisma.ImportBatchCreateNestedManyWithoutImportedByInput
+  assignedPickTasks?: Prisma.PickTaskCreateNestedManyWithoutAssignedToInput
+  packingSessions?: Prisma.PackingSessionCreateNestedManyWithoutPackedByInput
+  createdHandoverDocuments?: Prisma.HandoverDocumentCreateNestedManyWithoutCreatedByInput
 }
 
 export type UserUncheckedCreateWithoutAuditLogsInput = {
@@ -627,6 +813,13 @@ export type UserUncheckedCreateWithoutAuditLogsInput = {
   userRoles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
   requestedApprovals?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutRequestedByInput
   approvedApprovals?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutApprovedByInput
+  receivedGoodsReceipts?: Prisma.GoodsReceiptUncheckedCreateNestedManyWithoutReceivedByInput
+  assignedPutawayTasks?: Prisma.PutawayTaskUncheckedCreateNestedManyWithoutAssignedToInput
+  createdStockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
+  importedBatches?: Prisma.ImportBatchUncheckedCreateNestedManyWithoutImportedByInput
+  assignedPickTasks?: Prisma.PickTaskUncheckedCreateNestedManyWithoutAssignedToInput
+  packingSessions?: Prisma.PackingSessionUncheckedCreateNestedManyWithoutPackedByInput
+  createdHandoverDocuments?: Prisma.HandoverDocumentUncheckedCreateNestedManyWithoutCreatedByInput
 }
 
 export type UserCreateOrConnectWithoutAuditLogsInput = {
@@ -656,6 +849,13 @@ export type UserUpdateWithoutAuditLogsInput = {
   userRoles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
   requestedApprovals?: Prisma.ApprovalRequestUpdateManyWithoutRequestedByNestedInput
   approvedApprovals?: Prisma.ApprovalRequestUpdateManyWithoutApprovedByNestedInput
+  receivedGoodsReceipts?: Prisma.GoodsReceiptUpdateManyWithoutReceivedByNestedInput
+  assignedPutawayTasks?: Prisma.PutawayTaskUpdateManyWithoutAssignedToNestedInput
+  createdStockMovements?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
+  importedBatches?: Prisma.ImportBatchUpdateManyWithoutImportedByNestedInput
+  assignedPickTasks?: Prisma.PickTaskUpdateManyWithoutAssignedToNestedInput
+  packingSessions?: Prisma.PackingSessionUpdateManyWithoutPackedByNestedInput
+  createdHandoverDocuments?: Prisma.HandoverDocumentUpdateManyWithoutCreatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAuditLogsInput = {
@@ -670,6 +870,13 @@ export type UserUncheckedUpdateWithoutAuditLogsInput = {
   userRoles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
   requestedApprovals?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutRequestedByNestedInput
   approvedApprovals?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutApprovedByNestedInput
+  receivedGoodsReceipts?: Prisma.GoodsReceiptUncheckedUpdateManyWithoutReceivedByNestedInput
+  assignedPutawayTasks?: Prisma.PutawayTaskUncheckedUpdateManyWithoutAssignedToNestedInput
+  createdStockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
+  importedBatches?: Prisma.ImportBatchUncheckedUpdateManyWithoutImportedByNestedInput
+  assignedPickTasks?: Prisma.PickTaskUncheckedUpdateManyWithoutAssignedToNestedInput
+  packingSessions?: Prisma.PackingSessionUncheckedUpdateManyWithoutPackedByNestedInput
+  createdHandoverDocuments?: Prisma.HandoverDocumentUncheckedUpdateManyWithoutCreatedByNestedInput
 }
 
 export type UserCreateWithoutRequestedApprovalsInput = {
@@ -683,6 +890,13 @@ export type UserCreateWithoutRequestedApprovalsInput = {
   userRoles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutUserInput
   approvedApprovals?: Prisma.ApprovalRequestCreateNestedManyWithoutApprovedByInput
+  receivedGoodsReceipts?: Prisma.GoodsReceiptCreateNestedManyWithoutReceivedByInput
+  assignedPutawayTasks?: Prisma.PutawayTaskCreateNestedManyWithoutAssignedToInput
+  createdStockMovements?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
+  importedBatches?: Prisma.ImportBatchCreateNestedManyWithoutImportedByInput
+  assignedPickTasks?: Prisma.PickTaskCreateNestedManyWithoutAssignedToInput
+  packingSessions?: Prisma.PackingSessionCreateNestedManyWithoutPackedByInput
+  createdHandoverDocuments?: Prisma.HandoverDocumentCreateNestedManyWithoutCreatedByInput
 }
 
 export type UserUncheckedCreateWithoutRequestedApprovalsInput = {
@@ -697,6 +911,13 @@ export type UserUncheckedCreateWithoutRequestedApprovalsInput = {
   userRoles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutUserInput
   approvedApprovals?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutApprovedByInput
+  receivedGoodsReceipts?: Prisma.GoodsReceiptUncheckedCreateNestedManyWithoutReceivedByInput
+  assignedPutawayTasks?: Prisma.PutawayTaskUncheckedCreateNestedManyWithoutAssignedToInput
+  createdStockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
+  importedBatches?: Prisma.ImportBatchUncheckedCreateNestedManyWithoutImportedByInput
+  assignedPickTasks?: Prisma.PickTaskUncheckedCreateNestedManyWithoutAssignedToInput
+  packingSessions?: Prisma.PackingSessionUncheckedCreateNestedManyWithoutPackedByInput
+  createdHandoverDocuments?: Prisma.HandoverDocumentUncheckedCreateNestedManyWithoutCreatedByInput
 }
 
 export type UserCreateOrConnectWithoutRequestedApprovalsInput = {
@@ -715,6 +936,13 @@ export type UserCreateWithoutApprovedApprovalsInput = {
   userRoles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutUserInput
   requestedApprovals?: Prisma.ApprovalRequestCreateNestedManyWithoutRequestedByInput
+  receivedGoodsReceipts?: Prisma.GoodsReceiptCreateNestedManyWithoutReceivedByInput
+  assignedPutawayTasks?: Prisma.PutawayTaskCreateNestedManyWithoutAssignedToInput
+  createdStockMovements?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
+  importedBatches?: Prisma.ImportBatchCreateNestedManyWithoutImportedByInput
+  assignedPickTasks?: Prisma.PickTaskCreateNestedManyWithoutAssignedToInput
+  packingSessions?: Prisma.PackingSessionCreateNestedManyWithoutPackedByInput
+  createdHandoverDocuments?: Prisma.HandoverDocumentCreateNestedManyWithoutCreatedByInput
 }
 
 export type UserUncheckedCreateWithoutApprovedApprovalsInput = {
@@ -729,6 +957,13 @@ export type UserUncheckedCreateWithoutApprovedApprovalsInput = {
   userRoles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutUserInput
   requestedApprovals?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutRequestedByInput
+  receivedGoodsReceipts?: Prisma.GoodsReceiptUncheckedCreateNestedManyWithoutReceivedByInput
+  assignedPutawayTasks?: Prisma.PutawayTaskUncheckedCreateNestedManyWithoutAssignedToInput
+  createdStockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
+  importedBatches?: Prisma.ImportBatchUncheckedCreateNestedManyWithoutImportedByInput
+  assignedPickTasks?: Prisma.PickTaskUncheckedCreateNestedManyWithoutAssignedToInput
+  packingSessions?: Prisma.PackingSessionUncheckedCreateNestedManyWithoutPackedByInput
+  createdHandoverDocuments?: Prisma.HandoverDocumentUncheckedCreateNestedManyWithoutCreatedByInput
 }
 
 export type UserCreateOrConnectWithoutApprovedApprovalsInput = {
@@ -758,6 +993,13 @@ export type UserUpdateWithoutRequestedApprovalsInput = {
   userRoles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutUserNestedInput
   approvedApprovals?: Prisma.ApprovalRequestUpdateManyWithoutApprovedByNestedInput
+  receivedGoodsReceipts?: Prisma.GoodsReceiptUpdateManyWithoutReceivedByNestedInput
+  assignedPutawayTasks?: Prisma.PutawayTaskUpdateManyWithoutAssignedToNestedInput
+  createdStockMovements?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
+  importedBatches?: Prisma.ImportBatchUpdateManyWithoutImportedByNestedInput
+  assignedPickTasks?: Prisma.PickTaskUpdateManyWithoutAssignedToNestedInput
+  packingSessions?: Prisma.PackingSessionUpdateManyWithoutPackedByNestedInput
+  createdHandoverDocuments?: Prisma.HandoverDocumentUpdateManyWithoutCreatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRequestedApprovalsInput = {
@@ -772,6 +1014,13 @@ export type UserUncheckedUpdateWithoutRequestedApprovalsInput = {
   userRoles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutUserNestedInput
   approvedApprovals?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutApprovedByNestedInput
+  receivedGoodsReceipts?: Prisma.GoodsReceiptUncheckedUpdateManyWithoutReceivedByNestedInput
+  assignedPutawayTasks?: Prisma.PutawayTaskUncheckedUpdateManyWithoutAssignedToNestedInput
+  createdStockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
+  importedBatches?: Prisma.ImportBatchUncheckedUpdateManyWithoutImportedByNestedInput
+  assignedPickTasks?: Prisma.PickTaskUncheckedUpdateManyWithoutAssignedToNestedInput
+  packingSessions?: Prisma.PackingSessionUncheckedUpdateManyWithoutPackedByNestedInput
+  createdHandoverDocuments?: Prisma.HandoverDocumentUncheckedUpdateManyWithoutCreatedByNestedInput
 }
 
 export type UserUpsertWithoutApprovedApprovalsInput = {
@@ -796,6 +1045,13 @@ export type UserUpdateWithoutApprovedApprovalsInput = {
   userRoles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutUserNestedInput
   requestedApprovals?: Prisma.ApprovalRequestUpdateManyWithoutRequestedByNestedInput
+  receivedGoodsReceipts?: Prisma.GoodsReceiptUpdateManyWithoutReceivedByNestedInput
+  assignedPutawayTasks?: Prisma.PutawayTaskUpdateManyWithoutAssignedToNestedInput
+  createdStockMovements?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
+  importedBatches?: Prisma.ImportBatchUpdateManyWithoutImportedByNestedInput
+  assignedPickTasks?: Prisma.PickTaskUpdateManyWithoutAssignedToNestedInput
+  packingSessions?: Prisma.PackingSessionUpdateManyWithoutPackedByNestedInput
+  createdHandoverDocuments?: Prisma.HandoverDocumentUpdateManyWithoutCreatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutApprovedApprovalsInput = {
@@ -810,6 +1066,699 @@ export type UserUncheckedUpdateWithoutApprovedApprovalsInput = {
   userRoles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutUserNestedInput
   requestedApprovals?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutRequestedByNestedInput
+  receivedGoodsReceipts?: Prisma.GoodsReceiptUncheckedUpdateManyWithoutReceivedByNestedInput
+  assignedPutawayTasks?: Prisma.PutawayTaskUncheckedUpdateManyWithoutAssignedToNestedInput
+  createdStockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
+  importedBatches?: Prisma.ImportBatchUncheckedUpdateManyWithoutImportedByNestedInput
+  assignedPickTasks?: Prisma.PickTaskUncheckedUpdateManyWithoutAssignedToNestedInput
+  packingSessions?: Prisma.PackingSessionUncheckedUpdateManyWithoutPackedByNestedInput
+  createdHandoverDocuments?: Prisma.HandoverDocumentUncheckedUpdateManyWithoutCreatedByNestedInput
+}
+
+export type UserCreateWithoutReceivedGoodsReceiptsInput = {
+  fullName: string
+  email: string
+  passwordHash: string
+  pinHash?: string | null
+  status?: string
+  createdAt?: Date | string
+  twoFactorEnabled?: boolean
+  userRoles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutUserInput
+  requestedApprovals?: Prisma.ApprovalRequestCreateNestedManyWithoutRequestedByInput
+  approvedApprovals?: Prisma.ApprovalRequestCreateNestedManyWithoutApprovedByInput
+  assignedPutawayTasks?: Prisma.PutawayTaskCreateNestedManyWithoutAssignedToInput
+  createdStockMovements?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
+  importedBatches?: Prisma.ImportBatchCreateNestedManyWithoutImportedByInput
+  assignedPickTasks?: Prisma.PickTaskCreateNestedManyWithoutAssignedToInput
+  packingSessions?: Prisma.PackingSessionCreateNestedManyWithoutPackedByInput
+  createdHandoverDocuments?: Prisma.HandoverDocumentCreateNestedManyWithoutCreatedByInput
+}
+
+export type UserUncheckedCreateWithoutReceivedGoodsReceiptsInput = {
+  id?: number
+  fullName: string
+  email: string
+  passwordHash: string
+  pinHash?: string | null
+  status?: string
+  createdAt?: Date | string
+  twoFactorEnabled?: boolean
+  userRoles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutUserInput
+  requestedApprovals?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutRequestedByInput
+  approvedApprovals?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutApprovedByInput
+  assignedPutawayTasks?: Prisma.PutawayTaskUncheckedCreateNestedManyWithoutAssignedToInput
+  createdStockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
+  importedBatches?: Prisma.ImportBatchUncheckedCreateNestedManyWithoutImportedByInput
+  assignedPickTasks?: Prisma.PickTaskUncheckedCreateNestedManyWithoutAssignedToInput
+  packingSessions?: Prisma.PackingSessionUncheckedCreateNestedManyWithoutPackedByInput
+  createdHandoverDocuments?: Prisma.HandoverDocumentUncheckedCreateNestedManyWithoutCreatedByInput
+}
+
+export type UserCreateOrConnectWithoutReceivedGoodsReceiptsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutReceivedGoodsReceiptsInput, Prisma.UserUncheckedCreateWithoutReceivedGoodsReceiptsInput>
+}
+
+export type UserUpsertWithoutReceivedGoodsReceiptsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutReceivedGoodsReceiptsInput, Prisma.UserUncheckedUpdateWithoutReceivedGoodsReceiptsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutReceivedGoodsReceiptsInput, Prisma.UserUncheckedCreateWithoutReceivedGoodsReceiptsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutReceivedGoodsReceiptsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutReceivedGoodsReceiptsInput, Prisma.UserUncheckedUpdateWithoutReceivedGoodsReceiptsInput>
+}
+
+export type UserUpdateWithoutReceivedGoodsReceiptsInput = {
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  pinHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  twoFactorEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  userRoles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutUserNestedInput
+  requestedApprovals?: Prisma.ApprovalRequestUpdateManyWithoutRequestedByNestedInput
+  approvedApprovals?: Prisma.ApprovalRequestUpdateManyWithoutApprovedByNestedInput
+  assignedPutawayTasks?: Prisma.PutawayTaskUpdateManyWithoutAssignedToNestedInput
+  createdStockMovements?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
+  importedBatches?: Prisma.ImportBatchUpdateManyWithoutImportedByNestedInput
+  assignedPickTasks?: Prisma.PickTaskUpdateManyWithoutAssignedToNestedInput
+  packingSessions?: Prisma.PackingSessionUpdateManyWithoutPackedByNestedInput
+  createdHandoverDocuments?: Prisma.HandoverDocumentUpdateManyWithoutCreatedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutReceivedGoodsReceiptsInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  pinHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  twoFactorEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  userRoles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutUserNestedInput
+  requestedApprovals?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutRequestedByNestedInput
+  approvedApprovals?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutApprovedByNestedInput
+  assignedPutawayTasks?: Prisma.PutawayTaskUncheckedUpdateManyWithoutAssignedToNestedInput
+  createdStockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
+  importedBatches?: Prisma.ImportBatchUncheckedUpdateManyWithoutImportedByNestedInput
+  assignedPickTasks?: Prisma.PickTaskUncheckedUpdateManyWithoutAssignedToNestedInput
+  packingSessions?: Prisma.PackingSessionUncheckedUpdateManyWithoutPackedByNestedInput
+  createdHandoverDocuments?: Prisma.HandoverDocumentUncheckedUpdateManyWithoutCreatedByNestedInput
+}
+
+export type UserCreateWithoutAssignedPutawayTasksInput = {
+  fullName: string
+  email: string
+  passwordHash: string
+  pinHash?: string | null
+  status?: string
+  createdAt?: Date | string
+  twoFactorEnabled?: boolean
+  userRoles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutUserInput
+  requestedApprovals?: Prisma.ApprovalRequestCreateNestedManyWithoutRequestedByInput
+  approvedApprovals?: Prisma.ApprovalRequestCreateNestedManyWithoutApprovedByInput
+  receivedGoodsReceipts?: Prisma.GoodsReceiptCreateNestedManyWithoutReceivedByInput
+  createdStockMovements?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
+  importedBatches?: Prisma.ImportBatchCreateNestedManyWithoutImportedByInput
+  assignedPickTasks?: Prisma.PickTaskCreateNestedManyWithoutAssignedToInput
+  packingSessions?: Prisma.PackingSessionCreateNestedManyWithoutPackedByInput
+  createdHandoverDocuments?: Prisma.HandoverDocumentCreateNestedManyWithoutCreatedByInput
+}
+
+export type UserUncheckedCreateWithoutAssignedPutawayTasksInput = {
+  id?: number
+  fullName: string
+  email: string
+  passwordHash: string
+  pinHash?: string | null
+  status?: string
+  createdAt?: Date | string
+  twoFactorEnabled?: boolean
+  userRoles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutUserInput
+  requestedApprovals?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutRequestedByInput
+  approvedApprovals?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutApprovedByInput
+  receivedGoodsReceipts?: Prisma.GoodsReceiptUncheckedCreateNestedManyWithoutReceivedByInput
+  createdStockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
+  importedBatches?: Prisma.ImportBatchUncheckedCreateNestedManyWithoutImportedByInput
+  assignedPickTasks?: Prisma.PickTaskUncheckedCreateNestedManyWithoutAssignedToInput
+  packingSessions?: Prisma.PackingSessionUncheckedCreateNestedManyWithoutPackedByInput
+  createdHandoverDocuments?: Prisma.HandoverDocumentUncheckedCreateNestedManyWithoutCreatedByInput
+}
+
+export type UserCreateOrConnectWithoutAssignedPutawayTasksInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutAssignedPutawayTasksInput, Prisma.UserUncheckedCreateWithoutAssignedPutawayTasksInput>
+}
+
+export type UserUpsertWithoutAssignedPutawayTasksInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutAssignedPutawayTasksInput, Prisma.UserUncheckedUpdateWithoutAssignedPutawayTasksInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutAssignedPutawayTasksInput, Prisma.UserUncheckedCreateWithoutAssignedPutawayTasksInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutAssignedPutawayTasksInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutAssignedPutawayTasksInput, Prisma.UserUncheckedUpdateWithoutAssignedPutawayTasksInput>
+}
+
+export type UserUpdateWithoutAssignedPutawayTasksInput = {
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  pinHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  twoFactorEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  userRoles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutUserNestedInput
+  requestedApprovals?: Prisma.ApprovalRequestUpdateManyWithoutRequestedByNestedInput
+  approvedApprovals?: Prisma.ApprovalRequestUpdateManyWithoutApprovedByNestedInput
+  receivedGoodsReceipts?: Prisma.GoodsReceiptUpdateManyWithoutReceivedByNestedInput
+  createdStockMovements?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
+  importedBatches?: Prisma.ImportBatchUpdateManyWithoutImportedByNestedInput
+  assignedPickTasks?: Prisma.PickTaskUpdateManyWithoutAssignedToNestedInput
+  packingSessions?: Prisma.PackingSessionUpdateManyWithoutPackedByNestedInput
+  createdHandoverDocuments?: Prisma.HandoverDocumentUpdateManyWithoutCreatedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutAssignedPutawayTasksInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  pinHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  twoFactorEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  userRoles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutUserNestedInput
+  requestedApprovals?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutRequestedByNestedInput
+  approvedApprovals?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutApprovedByNestedInput
+  receivedGoodsReceipts?: Prisma.GoodsReceiptUncheckedUpdateManyWithoutReceivedByNestedInput
+  createdStockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
+  importedBatches?: Prisma.ImportBatchUncheckedUpdateManyWithoutImportedByNestedInput
+  assignedPickTasks?: Prisma.PickTaskUncheckedUpdateManyWithoutAssignedToNestedInput
+  packingSessions?: Prisma.PackingSessionUncheckedUpdateManyWithoutPackedByNestedInput
+  createdHandoverDocuments?: Prisma.HandoverDocumentUncheckedUpdateManyWithoutCreatedByNestedInput
+}
+
+export type UserCreateWithoutCreatedStockMovementsInput = {
+  fullName: string
+  email: string
+  passwordHash: string
+  pinHash?: string | null
+  status?: string
+  createdAt?: Date | string
+  twoFactorEnabled?: boolean
+  userRoles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutUserInput
+  requestedApprovals?: Prisma.ApprovalRequestCreateNestedManyWithoutRequestedByInput
+  approvedApprovals?: Prisma.ApprovalRequestCreateNestedManyWithoutApprovedByInput
+  receivedGoodsReceipts?: Prisma.GoodsReceiptCreateNestedManyWithoutReceivedByInput
+  assignedPutawayTasks?: Prisma.PutawayTaskCreateNestedManyWithoutAssignedToInput
+  importedBatches?: Prisma.ImportBatchCreateNestedManyWithoutImportedByInput
+  assignedPickTasks?: Prisma.PickTaskCreateNestedManyWithoutAssignedToInput
+  packingSessions?: Prisma.PackingSessionCreateNestedManyWithoutPackedByInput
+  createdHandoverDocuments?: Prisma.HandoverDocumentCreateNestedManyWithoutCreatedByInput
+}
+
+export type UserUncheckedCreateWithoutCreatedStockMovementsInput = {
+  id?: number
+  fullName: string
+  email: string
+  passwordHash: string
+  pinHash?: string | null
+  status?: string
+  createdAt?: Date | string
+  twoFactorEnabled?: boolean
+  userRoles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutUserInput
+  requestedApprovals?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutRequestedByInput
+  approvedApprovals?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutApprovedByInput
+  receivedGoodsReceipts?: Prisma.GoodsReceiptUncheckedCreateNestedManyWithoutReceivedByInput
+  assignedPutawayTasks?: Prisma.PutawayTaskUncheckedCreateNestedManyWithoutAssignedToInput
+  importedBatches?: Prisma.ImportBatchUncheckedCreateNestedManyWithoutImportedByInput
+  assignedPickTasks?: Prisma.PickTaskUncheckedCreateNestedManyWithoutAssignedToInput
+  packingSessions?: Prisma.PackingSessionUncheckedCreateNestedManyWithoutPackedByInput
+  createdHandoverDocuments?: Prisma.HandoverDocumentUncheckedCreateNestedManyWithoutCreatedByInput
+}
+
+export type UserCreateOrConnectWithoutCreatedStockMovementsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutCreatedStockMovementsInput, Prisma.UserUncheckedCreateWithoutCreatedStockMovementsInput>
+}
+
+export type UserUpsertWithoutCreatedStockMovementsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutCreatedStockMovementsInput, Prisma.UserUncheckedUpdateWithoutCreatedStockMovementsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutCreatedStockMovementsInput, Prisma.UserUncheckedCreateWithoutCreatedStockMovementsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutCreatedStockMovementsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutCreatedStockMovementsInput, Prisma.UserUncheckedUpdateWithoutCreatedStockMovementsInput>
+}
+
+export type UserUpdateWithoutCreatedStockMovementsInput = {
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  pinHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  twoFactorEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  userRoles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutUserNestedInput
+  requestedApprovals?: Prisma.ApprovalRequestUpdateManyWithoutRequestedByNestedInput
+  approvedApprovals?: Prisma.ApprovalRequestUpdateManyWithoutApprovedByNestedInput
+  receivedGoodsReceipts?: Prisma.GoodsReceiptUpdateManyWithoutReceivedByNestedInput
+  assignedPutawayTasks?: Prisma.PutawayTaskUpdateManyWithoutAssignedToNestedInput
+  importedBatches?: Prisma.ImportBatchUpdateManyWithoutImportedByNestedInput
+  assignedPickTasks?: Prisma.PickTaskUpdateManyWithoutAssignedToNestedInput
+  packingSessions?: Prisma.PackingSessionUpdateManyWithoutPackedByNestedInput
+  createdHandoverDocuments?: Prisma.HandoverDocumentUpdateManyWithoutCreatedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutCreatedStockMovementsInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  pinHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  twoFactorEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  userRoles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutUserNestedInput
+  requestedApprovals?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutRequestedByNestedInput
+  approvedApprovals?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutApprovedByNestedInput
+  receivedGoodsReceipts?: Prisma.GoodsReceiptUncheckedUpdateManyWithoutReceivedByNestedInput
+  assignedPutawayTasks?: Prisma.PutawayTaskUncheckedUpdateManyWithoutAssignedToNestedInput
+  importedBatches?: Prisma.ImportBatchUncheckedUpdateManyWithoutImportedByNestedInput
+  assignedPickTasks?: Prisma.PickTaskUncheckedUpdateManyWithoutAssignedToNestedInput
+  packingSessions?: Prisma.PackingSessionUncheckedUpdateManyWithoutPackedByNestedInput
+  createdHandoverDocuments?: Prisma.HandoverDocumentUncheckedUpdateManyWithoutCreatedByNestedInput
+}
+
+export type UserCreateWithoutImportedBatchesInput = {
+  fullName: string
+  email: string
+  passwordHash: string
+  pinHash?: string | null
+  status?: string
+  createdAt?: Date | string
+  twoFactorEnabled?: boolean
+  userRoles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutUserInput
+  requestedApprovals?: Prisma.ApprovalRequestCreateNestedManyWithoutRequestedByInput
+  approvedApprovals?: Prisma.ApprovalRequestCreateNestedManyWithoutApprovedByInput
+  receivedGoodsReceipts?: Prisma.GoodsReceiptCreateNestedManyWithoutReceivedByInput
+  assignedPutawayTasks?: Prisma.PutawayTaskCreateNestedManyWithoutAssignedToInput
+  createdStockMovements?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
+  assignedPickTasks?: Prisma.PickTaskCreateNestedManyWithoutAssignedToInput
+  packingSessions?: Prisma.PackingSessionCreateNestedManyWithoutPackedByInput
+  createdHandoverDocuments?: Prisma.HandoverDocumentCreateNestedManyWithoutCreatedByInput
+}
+
+export type UserUncheckedCreateWithoutImportedBatchesInput = {
+  id?: number
+  fullName: string
+  email: string
+  passwordHash: string
+  pinHash?: string | null
+  status?: string
+  createdAt?: Date | string
+  twoFactorEnabled?: boolean
+  userRoles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutUserInput
+  requestedApprovals?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutRequestedByInput
+  approvedApprovals?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutApprovedByInput
+  receivedGoodsReceipts?: Prisma.GoodsReceiptUncheckedCreateNestedManyWithoutReceivedByInput
+  assignedPutawayTasks?: Prisma.PutawayTaskUncheckedCreateNestedManyWithoutAssignedToInput
+  createdStockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
+  assignedPickTasks?: Prisma.PickTaskUncheckedCreateNestedManyWithoutAssignedToInput
+  packingSessions?: Prisma.PackingSessionUncheckedCreateNestedManyWithoutPackedByInput
+  createdHandoverDocuments?: Prisma.HandoverDocumentUncheckedCreateNestedManyWithoutCreatedByInput
+}
+
+export type UserCreateOrConnectWithoutImportedBatchesInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutImportedBatchesInput, Prisma.UserUncheckedCreateWithoutImportedBatchesInput>
+}
+
+export type UserUpsertWithoutImportedBatchesInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutImportedBatchesInput, Prisma.UserUncheckedUpdateWithoutImportedBatchesInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutImportedBatchesInput, Prisma.UserUncheckedCreateWithoutImportedBatchesInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutImportedBatchesInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutImportedBatchesInput, Prisma.UserUncheckedUpdateWithoutImportedBatchesInput>
+}
+
+export type UserUpdateWithoutImportedBatchesInput = {
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  pinHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  twoFactorEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  userRoles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutUserNestedInput
+  requestedApprovals?: Prisma.ApprovalRequestUpdateManyWithoutRequestedByNestedInput
+  approvedApprovals?: Prisma.ApprovalRequestUpdateManyWithoutApprovedByNestedInput
+  receivedGoodsReceipts?: Prisma.GoodsReceiptUpdateManyWithoutReceivedByNestedInput
+  assignedPutawayTasks?: Prisma.PutawayTaskUpdateManyWithoutAssignedToNestedInput
+  createdStockMovements?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
+  assignedPickTasks?: Prisma.PickTaskUpdateManyWithoutAssignedToNestedInput
+  packingSessions?: Prisma.PackingSessionUpdateManyWithoutPackedByNestedInput
+  createdHandoverDocuments?: Prisma.HandoverDocumentUpdateManyWithoutCreatedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutImportedBatchesInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  pinHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  twoFactorEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  userRoles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutUserNestedInput
+  requestedApprovals?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutRequestedByNestedInput
+  approvedApprovals?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutApprovedByNestedInput
+  receivedGoodsReceipts?: Prisma.GoodsReceiptUncheckedUpdateManyWithoutReceivedByNestedInput
+  assignedPutawayTasks?: Prisma.PutawayTaskUncheckedUpdateManyWithoutAssignedToNestedInput
+  createdStockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
+  assignedPickTasks?: Prisma.PickTaskUncheckedUpdateManyWithoutAssignedToNestedInput
+  packingSessions?: Prisma.PackingSessionUncheckedUpdateManyWithoutPackedByNestedInput
+  createdHandoverDocuments?: Prisma.HandoverDocumentUncheckedUpdateManyWithoutCreatedByNestedInput
+}
+
+export type UserCreateWithoutAssignedPickTasksInput = {
+  fullName: string
+  email: string
+  passwordHash: string
+  pinHash?: string | null
+  status?: string
+  createdAt?: Date | string
+  twoFactorEnabled?: boolean
+  userRoles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutUserInput
+  requestedApprovals?: Prisma.ApprovalRequestCreateNestedManyWithoutRequestedByInput
+  approvedApprovals?: Prisma.ApprovalRequestCreateNestedManyWithoutApprovedByInput
+  receivedGoodsReceipts?: Prisma.GoodsReceiptCreateNestedManyWithoutReceivedByInput
+  assignedPutawayTasks?: Prisma.PutawayTaskCreateNestedManyWithoutAssignedToInput
+  createdStockMovements?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
+  importedBatches?: Prisma.ImportBatchCreateNestedManyWithoutImportedByInput
+  packingSessions?: Prisma.PackingSessionCreateNestedManyWithoutPackedByInput
+  createdHandoverDocuments?: Prisma.HandoverDocumentCreateNestedManyWithoutCreatedByInput
+}
+
+export type UserUncheckedCreateWithoutAssignedPickTasksInput = {
+  id?: number
+  fullName: string
+  email: string
+  passwordHash: string
+  pinHash?: string | null
+  status?: string
+  createdAt?: Date | string
+  twoFactorEnabled?: boolean
+  userRoles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutUserInput
+  requestedApprovals?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutRequestedByInput
+  approvedApprovals?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutApprovedByInput
+  receivedGoodsReceipts?: Prisma.GoodsReceiptUncheckedCreateNestedManyWithoutReceivedByInput
+  assignedPutawayTasks?: Prisma.PutawayTaskUncheckedCreateNestedManyWithoutAssignedToInput
+  createdStockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
+  importedBatches?: Prisma.ImportBatchUncheckedCreateNestedManyWithoutImportedByInput
+  packingSessions?: Prisma.PackingSessionUncheckedCreateNestedManyWithoutPackedByInput
+  createdHandoverDocuments?: Prisma.HandoverDocumentUncheckedCreateNestedManyWithoutCreatedByInput
+}
+
+export type UserCreateOrConnectWithoutAssignedPickTasksInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutAssignedPickTasksInput, Prisma.UserUncheckedCreateWithoutAssignedPickTasksInput>
+}
+
+export type UserUpsertWithoutAssignedPickTasksInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutAssignedPickTasksInput, Prisma.UserUncheckedUpdateWithoutAssignedPickTasksInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutAssignedPickTasksInput, Prisma.UserUncheckedCreateWithoutAssignedPickTasksInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutAssignedPickTasksInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutAssignedPickTasksInput, Prisma.UserUncheckedUpdateWithoutAssignedPickTasksInput>
+}
+
+export type UserUpdateWithoutAssignedPickTasksInput = {
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  pinHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  twoFactorEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  userRoles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutUserNestedInput
+  requestedApprovals?: Prisma.ApprovalRequestUpdateManyWithoutRequestedByNestedInput
+  approvedApprovals?: Prisma.ApprovalRequestUpdateManyWithoutApprovedByNestedInput
+  receivedGoodsReceipts?: Prisma.GoodsReceiptUpdateManyWithoutReceivedByNestedInput
+  assignedPutawayTasks?: Prisma.PutawayTaskUpdateManyWithoutAssignedToNestedInput
+  createdStockMovements?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
+  importedBatches?: Prisma.ImportBatchUpdateManyWithoutImportedByNestedInput
+  packingSessions?: Prisma.PackingSessionUpdateManyWithoutPackedByNestedInput
+  createdHandoverDocuments?: Prisma.HandoverDocumentUpdateManyWithoutCreatedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutAssignedPickTasksInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  pinHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  twoFactorEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  userRoles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutUserNestedInput
+  requestedApprovals?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutRequestedByNestedInput
+  approvedApprovals?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutApprovedByNestedInput
+  receivedGoodsReceipts?: Prisma.GoodsReceiptUncheckedUpdateManyWithoutReceivedByNestedInput
+  assignedPutawayTasks?: Prisma.PutawayTaskUncheckedUpdateManyWithoutAssignedToNestedInput
+  createdStockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
+  importedBatches?: Prisma.ImportBatchUncheckedUpdateManyWithoutImportedByNestedInput
+  packingSessions?: Prisma.PackingSessionUncheckedUpdateManyWithoutPackedByNestedInput
+  createdHandoverDocuments?: Prisma.HandoverDocumentUncheckedUpdateManyWithoutCreatedByNestedInput
+}
+
+export type UserCreateWithoutPackingSessionsInput = {
+  fullName: string
+  email: string
+  passwordHash: string
+  pinHash?: string | null
+  status?: string
+  createdAt?: Date | string
+  twoFactorEnabled?: boolean
+  userRoles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutUserInput
+  requestedApprovals?: Prisma.ApprovalRequestCreateNestedManyWithoutRequestedByInput
+  approvedApprovals?: Prisma.ApprovalRequestCreateNestedManyWithoutApprovedByInput
+  receivedGoodsReceipts?: Prisma.GoodsReceiptCreateNestedManyWithoutReceivedByInput
+  assignedPutawayTasks?: Prisma.PutawayTaskCreateNestedManyWithoutAssignedToInput
+  createdStockMovements?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
+  importedBatches?: Prisma.ImportBatchCreateNestedManyWithoutImportedByInput
+  assignedPickTasks?: Prisma.PickTaskCreateNestedManyWithoutAssignedToInput
+  createdHandoverDocuments?: Prisma.HandoverDocumentCreateNestedManyWithoutCreatedByInput
+}
+
+export type UserUncheckedCreateWithoutPackingSessionsInput = {
+  id?: number
+  fullName: string
+  email: string
+  passwordHash: string
+  pinHash?: string | null
+  status?: string
+  createdAt?: Date | string
+  twoFactorEnabled?: boolean
+  userRoles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutUserInput
+  requestedApprovals?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutRequestedByInput
+  approvedApprovals?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutApprovedByInput
+  receivedGoodsReceipts?: Prisma.GoodsReceiptUncheckedCreateNestedManyWithoutReceivedByInput
+  assignedPutawayTasks?: Prisma.PutawayTaskUncheckedCreateNestedManyWithoutAssignedToInput
+  createdStockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
+  importedBatches?: Prisma.ImportBatchUncheckedCreateNestedManyWithoutImportedByInput
+  assignedPickTasks?: Prisma.PickTaskUncheckedCreateNestedManyWithoutAssignedToInput
+  createdHandoverDocuments?: Prisma.HandoverDocumentUncheckedCreateNestedManyWithoutCreatedByInput
+}
+
+export type UserCreateOrConnectWithoutPackingSessionsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutPackingSessionsInput, Prisma.UserUncheckedCreateWithoutPackingSessionsInput>
+}
+
+export type UserUpsertWithoutPackingSessionsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutPackingSessionsInput, Prisma.UserUncheckedUpdateWithoutPackingSessionsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutPackingSessionsInput, Prisma.UserUncheckedCreateWithoutPackingSessionsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutPackingSessionsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutPackingSessionsInput, Prisma.UserUncheckedUpdateWithoutPackingSessionsInput>
+}
+
+export type UserUpdateWithoutPackingSessionsInput = {
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  pinHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  twoFactorEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  userRoles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutUserNestedInput
+  requestedApprovals?: Prisma.ApprovalRequestUpdateManyWithoutRequestedByNestedInput
+  approvedApprovals?: Prisma.ApprovalRequestUpdateManyWithoutApprovedByNestedInput
+  receivedGoodsReceipts?: Prisma.GoodsReceiptUpdateManyWithoutReceivedByNestedInput
+  assignedPutawayTasks?: Prisma.PutawayTaskUpdateManyWithoutAssignedToNestedInput
+  createdStockMovements?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
+  importedBatches?: Prisma.ImportBatchUpdateManyWithoutImportedByNestedInput
+  assignedPickTasks?: Prisma.PickTaskUpdateManyWithoutAssignedToNestedInput
+  createdHandoverDocuments?: Prisma.HandoverDocumentUpdateManyWithoutCreatedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutPackingSessionsInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  pinHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  twoFactorEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  userRoles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutUserNestedInput
+  requestedApprovals?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutRequestedByNestedInput
+  approvedApprovals?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutApprovedByNestedInput
+  receivedGoodsReceipts?: Prisma.GoodsReceiptUncheckedUpdateManyWithoutReceivedByNestedInput
+  assignedPutawayTasks?: Prisma.PutawayTaskUncheckedUpdateManyWithoutAssignedToNestedInput
+  createdStockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
+  importedBatches?: Prisma.ImportBatchUncheckedUpdateManyWithoutImportedByNestedInput
+  assignedPickTasks?: Prisma.PickTaskUncheckedUpdateManyWithoutAssignedToNestedInput
+  createdHandoverDocuments?: Prisma.HandoverDocumentUncheckedUpdateManyWithoutCreatedByNestedInput
+}
+
+export type UserCreateWithoutCreatedHandoverDocumentsInput = {
+  fullName: string
+  email: string
+  passwordHash: string
+  pinHash?: string | null
+  status?: string
+  createdAt?: Date | string
+  twoFactorEnabled?: boolean
+  userRoles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutUserInput
+  requestedApprovals?: Prisma.ApprovalRequestCreateNestedManyWithoutRequestedByInput
+  approvedApprovals?: Prisma.ApprovalRequestCreateNestedManyWithoutApprovedByInput
+  receivedGoodsReceipts?: Prisma.GoodsReceiptCreateNestedManyWithoutReceivedByInput
+  assignedPutawayTasks?: Prisma.PutawayTaskCreateNestedManyWithoutAssignedToInput
+  createdStockMovements?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
+  importedBatches?: Prisma.ImportBatchCreateNestedManyWithoutImportedByInput
+  assignedPickTasks?: Prisma.PickTaskCreateNestedManyWithoutAssignedToInput
+  packingSessions?: Prisma.PackingSessionCreateNestedManyWithoutPackedByInput
+}
+
+export type UserUncheckedCreateWithoutCreatedHandoverDocumentsInput = {
+  id?: number
+  fullName: string
+  email: string
+  passwordHash: string
+  pinHash?: string | null
+  status?: string
+  createdAt?: Date | string
+  twoFactorEnabled?: boolean
+  userRoles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutUserInput
+  requestedApprovals?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutRequestedByInput
+  approvedApprovals?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutApprovedByInput
+  receivedGoodsReceipts?: Prisma.GoodsReceiptUncheckedCreateNestedManyWithoutReceivedByInput
+  assignedPutawayTasks?: Prisma.PutawayTaskUncheckedCreateNestedManyWithoutAssignedToInput
+  createdStockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
+  importedBatches?: Prisma.ImportBatchUncheckedCreateNestedManyWithoutImportedByInput
+  assignedPickTasks?: Prisma.PickTaskUncheckedCreateNestedManyWithoutAssignedToInput
+  packingSessions?: Prisma.PackingSessionUncheckedCreateNestedManyWithoutPackedByInput
+}
+
+export type UserCreateOrConnectWithoutCreatedHandoverDocumentsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutCreatedHandoverDocumentsInput, Prisma.UserUncheckedCreateWithoutCreatedHandoverDocumentsInput>
+}
+
+export type UserUpsertWithoutCreatedHandoverDocumentsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutCreatedHandoverDocumentsInput, Prisma.UserUncheckedUpdateWithoutCreatedHandoverDocumentsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutCreatedHandoverDocumentsInput, Prisma.UserUncheckedCreateWithoutCreatedHandoverDocumentsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutCreatedHandoverDocumentsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutCreatedHandoverDocumentsInput, Prisma.UserUncheckedUpdateWithoutCreatedHandoverDocumentsInput>
+}
+
+export type UserUpdateWithoutCreatedHandoverDocumentsInput = {
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  pinHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  twoFactorEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  userRoles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutUserNestedInput
+  requestedApprovals?: Prisma.ApprovalRequestUpdateManyWithoutRequestedByNestedInput
+  approvedApprovals?: Prisma.ApprovalRequestUpdateManyWithoutApprovedByNestedInput
+  receivedGoodsReceipts?: Prisma.GoodsReceiptUpdateManyWithoutReceivedByNestedInput
+  assignedPutawayTasks?: Prisma.PutawayTaskUpdateManyWithoutAssignedToNestedInput
+  createdStockMovements?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
+  importedBatches?: Prisma.ImportBatchUpdateManyWithoutImportedByNestedInput
+  assignedPickTasks?: Prisma.PickTaskUpdateManyWithoutAssignedToNestedInput
+  packingSessions?: Prisma.PackingSessionUpdateManyWithoutPackedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutCreatedHandoverDocumentsInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  pinHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  twoFactorEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  userRoles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutUserNestedInput
+  requestedApprovals?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutRequestedByNestedInput
+  approvedApprovals?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutApprovedByNestedInput
+  receivedGoodsReceipts?: Prisma.GoodsReceiptUncheckedUpdateManyWithoutReceivedByNestedInput
+  assignedPutawayTasks?: Prisma.PutawayTaskUncheckedUpdateManyWithoutAssignedToNestedInput
+  createdStockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
+  importedBatches?: Prisma.ImportBatchUncheckedUpdateManyWithoutImportedByNestedInput
+  assignedPickTasks?: Prisma.PickTaskUncheckedUpdateManyWithoutAssignedToNestedInput
+  packingSessions?: Prisma.PackingSessionUncheckedUpdateManyWithoutPackedByNestedInput
 }
 
 
@@ -822,6 +1771,13 @@ export type UserCountOutputType = {
   auditLogs: number
   requestedApprovals: number
   approvedApprovals: number
+  receivedGoodsReceipts: number
+  assignedPutawayTasks: number
+  createdStockMovements: number
+  importedBatches: number
+  assignedPickTasks: number
+  packingSessions: number
+  createdHandoverDocuments: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -829,6 +1785,13 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   auditLogs?: boolean | UserCountOutputTypeCountAuditLogsArgs
   requestedApprovals?: boolean | UserCountOutputTypeCountRequestedApprovalsArgs
   approvedApprovals?: boolean | UserCountOutputTypeCountApprovedApprovalsArgs
+  receivedGoodsReceipts?: boolean | UserCountOutputTypeCountReceivedGoodsReceiptsArgs
+  assignedPutawayTasks?: boolean | UserCountOutputTypeCountAssignedPutawayTasksArgs
+  createdStockMovements?: boolean | UserCountOutputTypeCountCreatedStockMovementsArgs
+  importedBatches?: boolean | UserCountOutputTypeCountImportedBatchesArgs
+  assignedPickTasks?: boolean | UserCountOutputTypeCountAssignedPickTasksArgs
+  packingSessions?: boolean | UserCountOutputTypeCountPackingSessionsArgs
+  createdHandoverDocuments?: boolean | UserCountOutputTypeCountCreatedHandoverDocumentsArgs
 }
 
 /**
@@ -869,6 +1832,55 @@ export type UserCountOutputTypeCountApprovedApprovalsArgs<ExtArgs extends runtim
   where?: Prisma.ApprovalRequestWhereInput
 }
 
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountReceivedGoodsReceiptsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.GoodsReceiptWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountAssignedPutawayTasksArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PutawayTaskWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountCreatedStockMovementsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.StockMovementWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountImportedBatchesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ImportBatchWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountAssignedPickTasksArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PickTaskWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountPackingSessionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PackingSessionWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountCreatedHandoverDocumentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.HandoverDocumentWhereInput
+}
+
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -883,6 +1895,13 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   auditLogs?: boolean | Prisma.User$auditLogsArgs<ExtArgs>
   requestedApprovals?: boolean | Prisma.User$requestedApprovalsArgs<ExtArgs>
   approvedApprovals?: boolean | Prisma.User$approvedApprovalsArgs<ExtArgs>
+  receivedGoodsReceipts?: boolean | Prisma.User$receivedGoodsReceiptsArgs<ExtArgs>
+  assignedPutawayTasks?: boolean | Prisma.User$assignedPutawayTasksArgs<ExtArgs>
+  createdStockMovements?: boolean | Prisma.User$createdStockMovementsArgs<ExtArgs>
+  importedBatches?: boolean | Prisma.User$importedBatchesArgs<ExtArgs>
+  assignedPickTasks?: boolean | Prisma.User$assignedPickTasksArgs<ExtArgs>
+  packingSessions?: boolean | Prisma.User$packingSessionsArgs<ExtArgs>
+  createdHandoverDocuments?: boolean | Prisma.User$createdHandoverDocumentsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -925,6 +1944,13 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   auditLogs?: boolean | Prisma.User$auditLogsArgs<ExtArgs>
   requestedApprovals?: boolean | Prisma.User$requestedApprovalsArgs<ExtArgs>
   approvedApprovals?: boolean | Prisma.User$approvedApprovalsArgs<ExtArgs>
+  receivedGoodsReceipts?: boolean | Prisma.User$receivedGoodsReceiptsArgs<ExtArgs>
+  assignedPutawayTasks?: boolean | Prisma.User$assignedPutawayTasksArgs<ExtArgs>
+  createdStockMovements?: boolean | Prisma.User$createdStockMovementsArgs<ExtArgs>
+  importedBatches?: boolean | Prisma.User$importedBatchesArgs<ExtArgs>
+  assignedPickTasks?: boolean | Prisma.User$assignedPickTasksArgs<ExtArgs>
+  packingSessions?: boolean | Prisma.User$packingSessionsArgs<ExtArgs>
+  createdHandoverDocuments?: boolean | Prisma.User$createdHandoverDocumentsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -937,6 +1963,13 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     auditLogs: Prisma.$AuditLogPayload<ExtArgs>[]
     requestedApprovals: Prisma.$ApprovalRequestPayload<ExtArgs>[]
     approvedApprovals: Prisma.$ApprovalRequestPayload<ExtArgs>[]
+    receivedGoodsReceipts: Prisma.$GoodsReceiptPayload<ExtArgs>[]
+    assignedPutawayTasks: Prisma.$PutawayTaskPayload<ExtArgs>[]
+    createdStockMovements: Prisma.$StockMovementPayload<ExtArgs>[]
+    importedBatches: Prisma.$ImportBatchPayload<ExtArgs>[]
+    assignedPickTasks: Prisma.$PickTaskPayload<ExtArgs>[]
+    packingSessions: Prisma.$PackingSessionPayload<ExtArgs>[]
+    createdHandoverDocuments: Prisma.$HandoverDocumentPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
@@ -1345,6 +2378,13 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   auditLogs<T extends Prisma.User$auditLogsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$auditLogsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AuditLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   requestedApprovals<T extends Prisma.User$requestedApprovalsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$requestedApprovalsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ApprovalRequestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   approvedApprovals<T extends Prisma.User$approvedApprovalsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$approvedApprovalsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ApprovalRequestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  receivedGoodsReceipts<T extends Prisma.User$receivedGoodsReceiptsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$receivedGoodsReceiptsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$GoodsReceiptPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  assignedPutawayTasks<T extends Prisma.User$assignedPutawayTasksArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$assignedPutawayTasksArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PutawayTaskPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  createdStockMovements<T extends Prisma.User$createdStockMovementsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$createdStockMovementsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StockMovementPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  importedBatches<T extends Prisma.User$importedBatchesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$importedBatchesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ImportBatchPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  assignedPickTasks<T extends Prisma.User$assignedPickTasksArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$assignedPickTasksArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PickTaskPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  packingSessions<T extends Prisma.User$packingSessionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$packingSessionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PackingSessionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  createdHandoverDocuments<T extends Prisma.User$createdHandoverDocumentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$createdHandoverDocumentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$HandoverDocumentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1868,6 +2908,174 @@ export type User$approvedApprovalsArgs<ExtArgs extends runtime.Types.Extensions.
   take?: number
   skip?: number
   distinct?: Prisma.ApprovalRequestScalarFieldEnum | Prisma.ApprovalRequestScalarFieldEnum[]
+}
+
+/**
+ * User.receivedGoodsReceipts
+ */
+export type User$receivedGoodsReceiptsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the GoodsReceipt
+   */
+  select?: Prisma.GoodsReceiptSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the GoodsReceipt
+   */
+  omit?: Prisma.GoodsReceiptOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.GoodsReceiptInclude<ExtArgs> | null
+  where?: Prisma.GoodsReceiptWhereInput
+  orderBy?: Prisma.GoodsReceiptOrderByWithRelationInput | Prisma.GoodsReceiptOrderByWithRelationInput[]
+  cursor?: Prisma.GoodsReceiptWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.GoodsReceiptScalarFieldEnum | Prisma.GoodsReceiptScalarFieldEnum[]
+}
+
+/**
+ * User.assignedPutawayTasks
+ */
+export type User$assignedPutawayTasksArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PutawayTask
+   */
+  select?: Prisma.PutawayTaskSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PutawayTask
+   */
+  omit?: Prisma.PutawayTaskOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PutawayTaskInclude<ExtArgs> | null
+  where?: Prisma.PutawayTaskWhereInput
+  orderBy?: Prisma.PutawayTaskOrderByWithRelationInput | Prisma.PutawayTaskOrderByWithRelationInput[]
+  cursor?: Prisma.PutawayTaskWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PutawayTaskScalarFieldEnum | Prisma.PutawayTaskScalarFieldEnum[]
+}
+
+/**
+ * User.createdStockMovements
+ */
+export type User$createdStockMovementsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the StockMovement
+   */
+  select?: Prisma.StockMovementSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the StockMovement
+   */
+  omit?: Prisma.StockMovementOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.StockMovementInclude<ExtArgs> | null
+  where?: Prisma.StockMovementWhereInput
+  orderBy?: Prisma.StockMovementOrderByWithRelationInput | Prisma.StockMovementOrderByWithRelationInput[]
+  cursor?: Prisma.StockMovementWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.StockMovementScalarFieldEnum | Prisma.StockMovementScalarFieldEnum[]
+}
+
+/**
+ * User.importedBatches
+ */
+export type User$importedBatchesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ImportBatch
+   */
+  select?: Prisma.ImportBatchSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ImportBatch
+   */
+  omit?: Prisma.ImportBatchOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ImportBatchInclude<ExtArgs> | null
+  where?: Prisma.ImportBatchWhereInput
+  orderBy?: Prisma.ImportBatchOrderByWithRelationInput | Prisma.ImportBatchOrderByWithRelationInput[]
+  cursor?: Prisma.ImportBatchWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ImportBatchScalarFieldEnum | Prisma.ImportBatchScalarFieldEnum[]
+}
+
+/**
+ * User.assignedPickTasks
+ */
+export type User$assignedPickTasksArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PickTask
+   */
+  select?: Prisma.PickTaskSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PickTask
+   */
+  omit?: Prisma.PickTaskOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PickTaskInclude<ExtArgs> | null
+  where?: Prisma.PickTaskWhereInput
+  orderBy?: Prisma.PickTaskOrderByWithRelationInput | Prisma.PickTaskOrderByWithRelationInput[]
+  cursor?: Prisma.PickTaskWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PickTaskScalarFieldEnum | Prisma.PickTaskScalarFieldEnum[]
+}
+
+/**
+ * User.packingSessions
+ */
+export type User$packingSessionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PackingSession
+   */
+  select?: Prisma.PackingSessionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PackingSession
+   */
+  omit?: Prisma.PackingSessionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PackingSessionInclude<ExtArgs> | null
+  where?: Prisma.PackingSessionWhereInput
+  orderBy?: Prisma.PackingSessionOrderByWithRelationInput | Prisma.PackingSessionOrderByWithRelationInput[]
+  cursor?: Prisma.PackingSessionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PackingSessionScalarFieldEnum | Prisma.PackingSessionScalarFieldEnum[]
+}
+
+/**
+ * User.createdHandoverDocuments
+ */
+export type User$createdHandoverDocumentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the HandoverDocument
+   */
+  select?: Prisma.HandoverDocumentSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the HandoverDocument
+   */
+  omit?: Prisma.HandoverDocumentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.HandoverDocumentInclude<ExtArgs> | null
+  where?: Prisma.HandoverDocumentWhereInput
+  orderBy?: Prisma.HandoverDocumentOrderByWithRelationInput | Prisma.HandoverDocumentOrderByWithRelationInput[]
+  cursor?: Prisma.HandoverDocumentWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.HandoverDocumentScalarFieldEnum | Prisma.HandoverDocumentScalarFieldEnum[]
 }
 
 /**
