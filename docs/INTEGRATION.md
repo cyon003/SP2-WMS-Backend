@@ -1,3 +1,5 @@
+> Authentication update: real database authentication and authenticated sockets are implemented on the security feature branch. See [authentication](AUTHENTICATION.md) and [API contract](API_AUTH.md). Earlier statements below about missing authentication or anonymous sockets describe the previous integration phase. Warehouse HTTP integration remains pending.
+
 # Stage 1–2 integration report — 30 November 2026
 
 > Subsequent maintenance: [CLEANUP_REPORT.md](CLEANUP_REPORT.md). Historical results below describe their original delivery.
