@@ -36,7 +36,7 @@ async function fixture() {
     const user = await db.user.create({
       data: {
         fullName: roleName,
-        email: `${roleName}-${suffix}@example.invalid`,
+        email: `${roleName.toLowerCase()}-${suffix}@example.invalid`,
         passwordHash: "unusable-test-fixture",
         userRoles: { create: { roleId: role.id } },
       },

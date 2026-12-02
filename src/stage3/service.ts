@@ -1,3 +1,4 @@
+import { normalizeRole } from "../auth/roles.js";
 import { createHash } from "node:crypto";
 import { Prisma, PrismaClient } from "../generated/prisma/client.js";
 import { z } from "zod";
@@ -24,6 +25,7 @@ export interface Actor {
   userId: number;
 }
 interface Options {
+  authorizeOperation?: (tx: Tx, actor: Actor, operation: string) => Promise<void>;
   now?: () => Date;
   /** No seller access by default. Future adapter must derive ownership from trusted server data. */
   ownerIdsForUser?: (userId: number, tx: Tx) => Promise<number[]>;
@@ -71,7 +73,7 @@ export class Stage3Service {
       401,
     );
     const roles = user.userRoles.map((r) =>
-      r.role.roleName.toUpperCase().replaceAll(" ", "_"),
+      normalizeRole(r.role.roleName),
     );
     requireThat(
       roles.some((r) => allowed.includes(r)),
@@ -115,6 +117,7 @@ export class Stage3Service {
         async (tx) => {
           // Coarse transaction lock is intentional for this internal MVP: all Stage 3 writers serialize.
           await tx.$queryRaw`SELECT pg_advisory_xact_lock(31003, 1)::text`;
+          await this.options.authorizeOperation?.(tx, actor, operation);
           await this.authorize(tx, actor, allowed);
           const previous = await tx.inventoryRequest.findUnique({
             where: { key },
@@ -1103,7 +1106,8 @@ export class Stage3Service {
       },
     );
   }
-  private async scope(tx: Tx, actor: Actor) {
+  private async scope(tx: Tx, actor: Actor, permission: string) {
+    await this.options.authorizeOperation?.(tx, actor, permission);
     const roles = await this.authorize(tx, actor, readers);
     if (roles.some((r) => [...office, ...supervisors].includes(r)))
       return { owners: undefined, assigned: false };
@@ -1139,7 +1143,7 @@ export class Stage3Service {
     );
     return this.db.$transaction(
       async (tx) => {
-        const scope = await this.scope(tx, actor);
+        const scope = await this.scope(tx, actor, "receiving.read");
         if (scope.owners && filter.ownerId)
           requireThat(
             scope.owners.includes(filter.ownerId),
@@ -1174,7 +1178,7 @@ export class Stage3Service {
   }
   getReceipt(actor: Actor, receiptId: number) {
     return this.db.$transaction(async (tx) => {
-      const scope = await this.scope(tx, actor);
+      const scope = await this.scope(tx, actor, "receiving.read");
       const receipt = await this.receipt(tx, receiptId);
       requireThat(
         (!scope.owners || scope.owners.includes(receipt.ownerId)) &&
@@ -1191,7 +1195,7 @@ export class Stage3Service {
     parse(id.max(100), pageSize);
     return this.db.$transaction(
       async (tx) => {
-        const scope = await this.scope(tx, actor);
+        const scope = await this.scope(tx, actor, "putaway.read");
         const where: Prisma.PutawayTaskWhereInput = {
           assignedToId: scope.assigned ? actor.userId : undefined,
           item: scope.owners
@@ -1215,7 +1219,7 @@ export class Stage3Service {
   resolveBarcode(actor: Actor, receiptId: number, barcode: string) {
     parse(text, barcode);
     return this.db.$transaction(async (tx) => {
-      const scope = await this.scope(tx, actor);
+      const scope = await this.scope(tx, actor, "receiving.read");
       const receipt = await this.receipt(tx, receiptId);
       requireThat(
         (!scope.owners || scope.owners.includes(receipt.ownerId)) &&
@@ -1241,7 +1245,7 @@ export class Stage3Service {
     const filter = parse(filterInput, raw);
     return this.db.$transaction(
       async (tx) => {
-        const scope = await this.scope(tx, actor);
+        const scope = await this.scope(tx, actor, "inventory.read");
         requireThat(
           !scope.assigned,
           "Warehouse staff access is limited to assigned tasks",
@@ -1438,7 +1442,7 @@ export class Stage3Service {
     );
     return this.db.$transaction(
       async (tx) => {
-        const scope = await this.scope(tx, actor);
+        const scope = await this.scope(tx, actor, "inventory.movements.read");
         requireThat(
           !scope.assigned,
           "Warehouse staff access is limited to assigned tasks",

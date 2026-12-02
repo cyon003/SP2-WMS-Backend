@@ -1,3 +1,7 @@
+import { AuthService } from "./auth/service.js";
+import { authRouter, securityErrors } from "./auth/http.js";
+import { securityConfig } from "./auth/security.js";
+import { developmentResetDelivery } from "./auth/delivery.js";
 import express from "express";
 import cors from "cors";
 import helmet from "helmet";
@@ -13,8 +17,11 @@ export function createApp(
     checkDatabase: () => prisma.$queryRaw`SELECT 1`,
     checkAI: checkAIHealth,
   },
+  auth: AuthService = new AuthService(prisma, developmentResetDelivery()),
 ) {
   const app = express();
+  const config = securityConfig();
+  app.disable("x-powered-by");
 
   // Security middleware
   app.use(helmet());
@@ -22,13 +29,14 @@ export function createApp(
   // CORS configuration
   app.use(
     cors({
-      origin: process.env.FRONTEND_URL || "http://localhost:5173",
+      origin: (origin, callback) => callback(null, !origin || config.origins.includes(origin)),
       credentials: true,
     }),
   );
 
   // JSON body parser
-  app.use(express.json());
+  app.use(express.json({ limit: "16kb" }));
+  app.use("/api", authRouter(auth));
 
   // Backend health check
   app.get("/api/health", (_req, res) => {
@@ -76,6 +84,7 @@ export function createApp(
     }
   });
 
+  app.use(securityErrors);
   return app;
 }
 

@@ -1,3 +1,7 @@
+import { secureSockets } from "./auth/socket.js";
+import { AuthService } from "./auth/service.js";
+import { prisma } from "./lib/prisma.js";
+import { securityConfig } from "./auth/security.js";
 
 import "dotenv/config";
 import { createServer } from "node:http";
@@ -11,25 +15,12 @@ const httpServer = createServer(app);
 // Initialize Socket.IO
 const io = new Server(httpServer, {
   cors: {
-    origin: process.env.FRONTEND_URL || "http://localhost:5173",
+    origin: securityConfig().origins,
     credentials: true,
   },
 });
 
-// Handle real-time connections
-io.on("connection", (socket) => {
-  console.log("Client connected:", socket.id);
-
-  // Send welcome message to connected client
-  socket.emit("connection:ready", {
-    message: "Connected to SiamHub WMS",
-  });
-
-  // Handle disconnection
-  socket.on("disconnect", () => {
-    console.log("Client disconnected:", socket.id);
-  });
-});
+secureSockets(io, new AuthService(prisma));
 
 // Start Express and Socket.IO server
 httpServer.listen(PORT, () => {

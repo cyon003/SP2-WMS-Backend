@@ -72,11 +72,11 @@ test("CORS allows only the configured browser origin", async () => {
       });
       assert.equal(
         response.headers.get("access-control-allow-origin"),
-        "http://localhost:5173",
+        origin === "http://localhost:5173" ? origin : null,
       );
       assert.equal(
         response.headers.get("access-control-allow-credentials"),
-        "true",
+        origin === "http://localhost:5173" ? "true" : null,
       );
     }
     const preflight = await fetch(`${base}/api/health`, {
@@ -91,7 +91,7 @@ test("CORS allows only the configured browser origin", async () => {
 });
 test("unimplemented business endpoints do not report success", async () => {
   await withServer(healthy, async (base) => {
-    for (const path of ["users", "products", "warehouses", "auth/login", "receiving", "putaway", "inventory", "inventory/movements"])
+    for (const path of ["products", "warehouses", "receiving", "putaway", "inventory", "inventory/movements"])
       assert.equal(
         (
           await fetch(`${base}/api/${path}`, {
