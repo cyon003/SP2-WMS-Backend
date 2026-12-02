@@ -13,11 +13,19 @@ model User {
   id               Int      @id @default(autoincrement()) @map("user_id")
   fullName         String   @map("full_name") @db.VarChar(150)
   email            String   @unique @db.VarChar(255)
-  passwordHash     String   @map("password_hash") @db.VarChar
+  passwordHash     String?  @map("password_hash") @db.VarChar
   pinHash          String?  @map("pin_hash") @db.VarChar
   status           String   @default("ACTIVE") @db.VarChar(30)
   createdAt        DateTime @default(now()) @map("created_at")
   twoFactorEnabled Boolean  @default(false) @map("two_factor_enabled")
+
+  ownerId         Int?            @map("owner_id")
+  owner           ProductOwner?   @relation(fields: [ownerId], references: [id], onDelete: Restrict)
+  sessions        AuthSession[]
+  passwordResets  PasswordReset[]
+  legacyId        String?         @unique @map("legacy_id")
+  legacyRole      String?         @map("legacy_role")
+  legacyUpdatedAt DateTime?       @map("legacy_updated_at")
 
   goodsReceipts      GoodsReceipt[]     @relation("ReceiptAssignee")
   createdReceipts    GoodsReceipt[]     @relation("ReceiptCreator")
@@ -79,7 +87,7 @@ model RolePermission {
 
 model AuditLog {
   id         Int      @id @default(autoincrement()) @map("log_id")
-  userId     Int      @map("user_id")
+  userId     Int?     @map("user_id")
   actionType String   @map("action_type") @db.VarChar(50)
   tableName  String   @map("table_name") @db.VarChar(100)
   recordId   Int      @map("record_id")
@@ -87,7 +95,7 @@ model AuditLog {
   newValues  Json?    @map("new_values") @db.Json
   createdAt  DateTime @default(now()) @map("created_at")
 
-  user User @relation(fields: [userId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  user User? @relation(fields: [userId], references: [id], onDelete: Restrict, onUpdate: Cascade)
 
   @@index([userId])
   @@index([tableName, recordId])
@@ -123,6 +131,8 @@ model ProductOwner {
   address   String?  @db.Text
   createdAt DateTime @default(now()) @map("created_at")
 
+  active        Boolean        @default(true)
+  users         User[]
   goodsReceipts GoodsReceipt[]
   onlineStores  OnlineStore[]
   products      Product[]
@@ -368,4 +378,54 @@ model InventoryRequest {
 
   @@index([actorId])
   @@map("inventory_requests")
+}
+
+// Security extensions; no raw bearer, refresh or reset credentials are persisted.
+model AuthSession {
+  id              String              @id @default(uuid())
+  userId          Int
+  channel         String              @db.VarChar(10)
+  accessHash      String              @unique @db.VarChar(64)
+  accessExpiresAt DateTime
+  createdAt       DateTime            @default(now())
+  expiresAt       DateTime
+  idleExpiresAt   DateTime
+  idleSeconds     Int
+  revokedAt       DateTime?
+  user            User                @relation(fields: [userId], references: [id], onDelete: Restrict)
+  refreshes       RefreshCredential[]
+
+  @@index([userId, revokedAt])
+  @@map("auth_sessions")
+}
+
+model RefreshCredential {
+  hash      String      @id @db.VarChar(64)
+  sessionId String
+  usedAt    DateTime?
+  createdAt DateTime    @default(now())
+  session   AuthSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+
+  @@index([sessionId])
+  @@map("refresh_credentials")
+}
+
+model PasswordReset {
+  hash      String    @id @db.VarChar(64)
+  userId    Int
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+  user      User      @relation(fields: [userId], references: [id], onDelete: Restrict)
+
+  @@index([userId])
+  @@map("password_resets")
+}
+
+model AuthRateLimit {
+  key      String   @id @db.VarChar(64)
+  count    Int
+  resetsAt DateTime
+
+  @@map("auth_rate_limits")
 }

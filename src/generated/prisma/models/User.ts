@@ -28,10 +28,12 @@ export type AggregateUser = {
 
 export type UserAvgAggregateOutputType = {
   id: number | null
+  ownerId: number | null
 }
 
 export type UserSumAggregateOutputType = {
   id: number | null
+  ownerId: number | null
 }
 
 export type UserMinAggregateOutputType = {
@@ -43,6 +45,10 @@ export type UserMinAggregateOutputType = {
   status: string | null
   createdAt: Date | null
   twoFactorEnabled: boolean | null
+  ownerId: number | null
+  legacyId: string | null
+  legacyRole: string | null
+  legacyUpdatedAt: Date | null
 }
 
 export type UserMaxAggregateOutputType = {
@@ -54,6 +60,10 @@ export type UserMaxAggregateOutputType = {
   status: string | null
   createdAt: Date | null
   twoFactorEnabled: boolean | null
+  ownerId: number | null
+  legacyId: string | null
+  legacyRole: string | null
+  legacyUpdatedAt: Date | null
 }
 
 export type UserCountAggregateOutputType = {
@@ -65,16 +75,22 @@ export type UserCountAggregateOutputType = {
   status: number
   createdAt: number
   twoFactorEnabled: number
+  ownerId: number
+  legacyId: number
+  legacyRole: number
+  legacyUpdatedAt: number
   _all: number
 }
 
 
 export type UserAvgAggregateInputType = {
   id?: true
+  ownerId?: true
 }
 
 export type UserSumAggregateInputType = {
   id?: true
+  ownerId?: true
 }
 
 export type UserMinAggregateInputType = {
@@ -86,6 +102,10 @@ export type UserMinAggregateInputType = {
   status?: true
   createdAt?: true
   twoFactorEnabled?: true
+  ownerId?: true
+  legacyId?: true
+  legacyRole?: true
+  legacyUpdatedAt?: true
 }
 
 export type UserMaxAggregateInputType = {
@@ -97,6 +117,10 @@ export type UserMaxAggregateInputType = {
   status?: true
   createdAt?: true
   twoFactorEnabled?: true
+  ownerId?: true
+  legacyId?: true
+  legacyRole?: true
+  legacyUpdatedAt?: true
 }
 
 export type UserCountAggregateInputType = {
@@ -108,6 +132,10 @@ export type UserCountAggregateInputType = {
   status?: true
   createdAt?: true
   twoFactorEnabled?: true
+  ownerId?: true
+  legacyId?: true
+  legacyRole?: true
+  legacyUpdatedAt?: true
   _all?: true
 }
 
@@ -201,11 +229,15 @@ export type UserGroupByOutputType = {
   id: number
   fullName: string
   email: string
-  passwordHash: string
+  passwordHash: string | null
   pinHash: string | null
   status: string
   createdAt: Date
   twoFactorEnabled: boolean
+  ownerId: number | null
+  legacyId: string | null
+  legacyRole: string | null
+  legacyUpdatedAt: Date | null
   _count: UserCountAggregateOutputType | null
   _avg: UserAvgAggregateOutputType | null
   _sum: UserSumAggregateOutputType | null
@@ -235,11 +267,18 @@ export type UserWhereInput = {
   id?: Prisma.IntFilter<"User"> | number
   fullName?: Prisma.StringFilter<"User"> | string
   email?: Prisma.StringFilter<"User"> | string
-  passwordHash?: Prisma.StringFilter<"User"> | string
+  passwordHash?: Prisma.StringNullableFilter<"User"> | string | null
   pinHash?: Prisma.StringNullableFilter<"User"> | string | null
   status?: Prisma.StringFilter<"User"> | string
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   twoFactorEnabled?: Prisma.BoolFilter<"User"> | boolean
+  ownerId?: Prisma.IntNullableFilter<"User"> | number | null
+  legacyId?: Prisma.StringNullableFilter<"User"> | string | null
+  legacyRole?: Prisma.StringNullableFilter<"User"> | string | null
+  legacyUpdatedAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
+  owner?: Prisma.XOR<Prisma.ProductOwnerNullableScalarRelationFilter, Prisma.ProductOwnerWhereInput> | null
+  sessions?: Prisma.AuthSessionListRelationFilter
+  passwordResets?: Prisma.PasswordResetListRelationFilter
   goodsReceipts?: Prisma.GoodsReceiptListRelationFilter
   createdReceipts?: Prisma.GoodsReceiptListRelationFilter
   putawayTasks?: Prisma.PutawayTaskListRelationFilter
@@ -255,11 +294,18 @@ export type UserOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   fullName?: Prisma.SortOrder
   email?: Prisma.SortOrder
-  passwordHash?: Prisma.SortOrder
+  passwordHash?: Prisma.SortOrderInput | Prisma.SortOrder
   pinHash?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   twoFactorEnabled?: Prisma.SortOrder
+  ownerId?: Prisma.SortOrderInput | Prisma.SortOrder
+  legacyId?: Prisma.SortOrderInput | Prisma.SortOrder
+  legacyRole?: Prisma.SortOrderInput | Prisma.SortOrder
+  legacyUpdatedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  owner?: Prisma.ProductOwnerOrderByWithRelationInput
+  sessions?: Prisma.AuthSessionOrderByRelationAggregateInput
+  passwordResets?: Prisma.PasswordResetOrderByRelationAggregateInput
   goodsReceipts?: Prisma.GoodsReceiptOrderByRelationAggregateInput
   createdReceipts?: Prisma.GoodsReceiptOrderByRelationAggregateInput
   putawayTasks?: Prisma.PutawayTaskOrderByRelationAggregateInput
@@ -274,15 +320,22 @@ export type UserOrderByWithRelationInput = {
 export type UserWhereUniqueInput = Prisma.AtLeast<{
   id?: number
   email?: string
+  legacyId?: string
   AND?: Prisma.UserWhereInput | Prisma.UserWhereInput[]
   OR?: Prisma.UserWhereInput[]
   NOT?: Prisma.UserWhereInput | Prisma.UserWhereInput[]
   fullName?: Prisma.StringFilter<"User"> | string
-  passwordHash?: Prisma.StringFilter<"User"> | string
+  passwordHash?: Prisma.StringNullableFilter<"User"> | string | null
   pinHash?: Prisma.StringNullableFilter<"User"> | string | null
   status?: Prisma.StringFilter<"User"> | string
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   twoFactorEnabled?: Prisma.BoolFilter<"User"> | boolean
+  ownerId?: Prisma.IntNullableFilter<"User"> | number | null
+  legacyRole?: Prisma.StringNullableFilter<"User"> | string | null
+  legacyUpdatedAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
+  owner?: Prisma.XOR<Prisma.ProductOwnerNullableScalarRelationFilter, Prisma.ProductOwnerWhereInput> | null
+  sessions?: Prisma.AuthSessionListRelationFilter
+  passwordResets?: Prisma.PasswordResetListRelationFilter
   goodsReceipts?: Prisma.GoodsReceiptListRelationFilter
   createdReceipts?: Prisma.GoodsReceiptListRelationFilter
   putawayTasks?: Prisma.PutawayTaskListRelationFilter
@@ -292,17 +345,21 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   auditLogs?: Prisma.AuditLogListRelationFilter
   requestedApprovals?: Prisma.ApprovalRequestListRelationFilter
   approvedApprovals?: Prisma.ApprovalRequestListRelationFilter
-}, "id" | "email">
+}, "id" | "email" | "legacyId">
 
 export type UserOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   fullName?: Prisma.SortOrder
   email?: Prisma.SortOrder
-  passwordHash?: Prisma.SortOrder
+  passwordHash?: Prisma.SortOrderInput | Prisma.SortOrder
   pinHash?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   twoFactorEnabled?: Prisma.SortOrder
+  ownerId?: Prisma.SortOrderInput | Prisma.SortOrder
+  legacyId?: Prisma.SortOrderInput | Prisma.SortOrder
+  legacyRole?: Prisma.SortOrderInput | Prisma.SortOrder
+  legacyUpdatedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.UserCountOrderByAggregateInput
   _avg?: Prisma.UserAvgOrderByAggregateInput
   _max?: Prisma.UserMaxOrderByAggregateInput
@@ -317,21 +374,31 @@ export type UserScalarWhereWithAggregatesInput = {
   id?: Prisma.IntWithAggregatesFilter<"User"> | number
   fullName?: Prisma.StringWithAggregatesFilter<"User"> | string
   email?: Prisma.StringWithAggregatesFilter<"User"> | string
-  passwordHash?: Prisma.StringWithAggregatesFilter<"User"> | string
+  passwordHash?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
   pinHash?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
   status?: Prisma.StringWithAggregatesFilter<"User"> | string
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"User"> | Date | string
   twoFactorEnabled?: Prisma.BoolWithAggregatesFilter<"User"> | boolean
+  ownerId?: Prisma.IntNullableWithAggregatesFilter<"User"> | number | null
+  legacyId?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
+  legacyRole?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
+  legacyUpdatedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"User"> | Date | string | null
 }
 
 export type UserCreateInput = {
   fullName: string
   email: string
-  passwordHash: string
+  passwordHash?: string | null
   pinHash?: string | null
   status?: string
   createdAt?: Date | string
   twoFactorEnabled?: boolean
+  legacyId?: string | null
+  legacyRole?: string | null
+  legacyUpdatedAt?: Date | string | null
+  owner?: Prisma.ProductOwnerCreateNestedOneWithoutUsersInput
+  sessions?: Prisma.AuthSessionCreateNestedManyWithoutUserInput
+  passwordResets?: Prisma.PasswordResetCreateNestedManyWithoutUserInput
   goodsReceipts?: Prisma.GoodsReceiptCreateNestedManyWithoutReceivedByInput
   createdReceipts?: Prisma.GoodsReceiptCreateNestedManyWithoutCreatedByInput
   putawayTasks?: Prisma.PutawayTaskCreateNestedManyWithoutAssignedToInput
@@ -347,11 +414,17 @@ export type UserUncheckedCreateInput = {
   id?: number
   fullName: string
   email: string
-  passwordHash: string
+  passwordHash?: string | null
   pinHash?: string | null
   status?: string
   createdAt?: Date | string
   twoFactorEnabled?: boolean
+  ownerId?: number | null
+  legacyId?: string | null
+  legacyRole?: string | null
+  legacyUpdatedAt?: Date | string | null
+  sessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutUserInput
+  passwordResets?: Prisma.PasswordResetUncheckedCreateNestedManyWithoutUserInput
   goodsReceipts?: Prisma.GoodsReceiptUncheckedCreateNestedManyWithoutReceivedByInput
   createdReceipts?: Prisma.GoodsReceiptUncheckedCreateNestedManyWithoutCreatedByInput
   putawayTasks?: Prisma.PutawayTaskUncheckedCreateNestedManyWithoutAssignedToInput
@@ -366,11 +439,17 @@ export type UserUncheckedCreateInput = {
 export type UserUpdateInput = {
   fullName?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
-  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pinHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   twoFactorEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  legacyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  legacyRole?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  legacyUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  owner?: Prisma.ProductOwnerUpdateOneWithoutUsersNestedInput
+  sessions?: Prisma.AuthSessionUpdateManyWithoutUserNestedInput
+  passwordResets?: Prisma.PasswordResetUpdateManyWithoutUserNestedInput
   goodsReceipts?: Prisma.GoodsReceiptUpdateManyWithoutReceivedByNestedInput
   createdReceipts?: Prisma.GoodsReceiptUpdateManyWithoutCreatedByNestedInput
   putawayTasks?: Prisma.PutawayTaskUpdateManyWithoutAssignedToNestedInput
@@ -386,11 +465,17 @@ export type UserUncheckedUpdateInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   fullName?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
-  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pinHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   twoFactorEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  ownerId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  legacyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  legacyRole?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  legacyUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  sessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutUserNestedInput
+  passwordResets?: Prisma.PasswordResetUncheckedUpdateManyWithoutUserNestedInput
   goodsReceipts?: Prisma.GoodsReceiptUncheckedUpdateManyWithoutReceivedByNestedInput
   createdReceipts?: Prisma.GoodsReceiptUncheckedUpdateManyWithoutCreatedByNestedInput
   putawayTasks?: Prisma.PutawayTaskUncheckedUpdateManyWithoutAssignedToNestedInput
@@ -406,32 +491,43 @@ export type UserCreateManyInput = {
   id?: number
   fullName: string
   email: string
-  passwordHash: string
+  passwordHash?: string | null
   pinHash?: string | null
   status?: string
   createdAt?: Date | string
   twoFactorEnabled?: boolean
+  ownerId?: number | null
+  legacyId?: string | null
+  legacyRole?: string | null
+  legacyUpdatedAt?: Date | string | null
 }
 
 export type UserUpdateManyMutationInput = {
   fullName?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
-  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pinHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   twoFactorEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  legacyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  legacyRole?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  legacyUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type UserUncheckedUpdateManyInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   fullName?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
-  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pinHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   twoFactorEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  ownerId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  legacyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  legacyRole?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  legacyUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type UserCountOrderByAggregateInput = {
@@ -443,10 +539,15 @@ export type UserCountOrderByAggregateInput = {
   status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   twoFactorEnabled?: Prisma.SortOrder
+  ownerId?: Prisma.SortOrder
+  legacyId?: Prisma.SortOrder
+  legacyRole?: Prisma.SortOrder
+  legacyUpdatedAt?: Prisma.SortOrder
 }
 
 export type UserAvgOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  ownerId?: Prisma.SortOrder
 }
 
 export type UserMaxOrderByAggregateInput = {
@@ -458,6 +559,10 @@ export type UserMaxOrderByAggregateInput = {
   status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   twoFactorEnabled?: Prisma.SortOrder
+  ownerId?: Prisma.SortOrder
+  legacyId?: Prisma.SortOrder
+  legacyRole?: Prisma.SortOrder
+  legacyUpdatedAt?: Prisma.SortOrder
 }
 
 export type UserMinOrderByAggregateInput = {
@@ -469,10 +574,15 @@ export type UserMinOrderByAggregateInput = {
   status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   twoFactorEnabled?: Prisma.SortOrder
+  ownerId?: Prisma.SortOrder
+  legacyId?: Prisma.SortOrder
+  legacyRole?: Prisma.SortOrder
+  legacyUpdatedAt?: Prisma.SortOrder
 }
 
 export type UserSumOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  ownerId?: Prisma.SortOrder
 }
 
 export type UserScalarRelationFilter = {
@@ -483,6 +593,16 @@ export type UserScalarRelationFilter = {
 export type UserNullableScalarRelationFilter = {
   is?: Prisma.UserWhereInput | null
   isNot?: Prisma.UserWhereInput | null
+}
+
+export type UserListRelationFilter = {
+  every?: Prisma.UserWhereInput
+  some?: Prisma.UserWhereInput
+  none?: Prisma.UserWhereInput
+}
+
+export type UserOrderByRelationAggregateInput = {
+  _count?: Prisma.SortOrder
 }
 
 export type StringFieldUpdateOperationsInput = {
@@ -501,8 +621,20 @@ export type BoolFieldUpdateOperationsInput = {
   set?: boolean
 }
 
+export type NullableDateTimeFieldUpdateOperationsInput = {
+  set?: Date | string | null
+}
+
 export type IntFieldUpdateOperationsInput = {
   set?: number
+  increment?: number
+  decrement?: number
+  multiply?: number
+  divide?: number
+}
+
+export type NullableIntFieldUpdateOperationsInput = {
+  set?: number | null
   increment?: number
   decrement?: number
   multiply?: number
@@ -529,10 +661,12 @@ export type UserCreateNestedOneWithoutAuditLogsInput = {
   connect?: Prisma.UserWhereUniqueInput
 }
 
-export type UserUpdateOneRequiredWithoutAuditLogsNestedInput = {
+export type UserUpdateOneWithoutAuditLogsNestedInput = {
   create?: Prisma.XOR<Prisma.UserCreateWithoutAuditLogsInput, Prisma.UserUncheckedCreateWithoutAuditLogsInput>
   connectOrCreate?: Prisma.UserCreateOrConnectWithoutAuditLogsInput
   upsert?: Prisma.UserUpsertWithoutAuditLogsInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
   connect?: Prisma.UserWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutAuditLogsInput, Prisma.UserUpdateWithoutAuditLogsInput>, Prisma.UserUncheckedUpdateWithoutAuditLogsInput>
 }
@@ -565,6 +699,48 @@ export type UserUpdateOneWithoutApprovedApprovalsNestedInput = {
   delete?: Prisma.UserWhereInput | boolean
   connect?: Prisma.UserWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutApprovedApprovalsInput, Prisma.UserUpdateWithoutApprovedApprovalsInput>, Prisma.UserUncheckedUpdateWithoutApprovedApprovalsInput>
+}
+
+export type UserCreateNestedManyWithoutOwnerInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutOwnerInput, Prisma.UserUncheckedCreateWithoutOwnerInput> | Prisma.UserCreateWithoutOwnerInput[] | Prisma.UserUncheckedCreateWithoutOwnerInput[]
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutOwnerInput | Prisma.UserCreateOrConnectWithoutOwnerInput[]
+  createMany?: Prisma.UserCreateManyOwnerInputEnvelope
+  connect?: Prisma.UserWhereUniqueInput | Prisma.UserWhereUniqueInput[]
+}
+
+export type UserUncheckedCreateNestedManyWithoutOwnerInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutOwnerInput, Prisma.UserUncheckedCreateWithoutOwnerInput> | Prisma.UserCreateWithoutOwnerInput[] | Prisma.UserUncheckedCreateWithoutOwnerInput[]
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutOwnerInput | Prisma.UserCreateOrConnectWithoutOwnerInput[]
+  createMany?: Prisma.UserCreateManyOwnerInputEnvelope
+  connect?: Prisma.UserWhereUniqueInput | Prisma.UserWhereUniqueInput[]
+}
+
+export type UserUpdateManyWithoutOwnerNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutOwnerInput, Prisma.UserUncheckedCreateWithoutOwnerInput> | Prisma.UserCreateWithoutOwnerInput[] | Prisma.UserUncheckedCreateWithoutOwnerInput[]
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutOwnerInput | Prisma.UserCreateOrConnectWithoutOwnerInput[]
+  upsert?: Prisma.UserUpsertWithWhereUniqueWithoutOwnerInput | Prisma.UserUpsertWithWhereUniqueWithoutOwnerInput[]
+  createMany?: Prisma.UserCreateManyOwnerInputEnvelope
+  set?: Prisma.UserWhereUniqueInput | Prisma.UserWhereUniqueInput[]
+  disconnect?: Prisma.UserWhereUniqueInput | Prisma.UserWhereUniqueInput[]
+  delete?: Prisma.UserWhereUniqueInput | Prisma.UserWhereUniqueInput[]
+  connect?: Prisma.UserWhereUniqueInput | Prisma.UserWhereUniqueInput[]
+  update?: Prisma.UserUpdateWithWhereUniqueWithoutOwnerInput | Prisma.UserUpdateWithWhereUniqueWithoutOwnerInput[]
+  updateMany?: Prisma.UserUpdateManyWithWhereWithoutOwnerInput | Prisma.UserUpdateManyWithWhereWithoutOwnerInput[]
+  deleteMany?: Prisma.UserScalarWhereInput | Prisma.UserScalarWhereInput[]
+}
+
+export type UserUncheckedUpdateManyWithoutOwnerNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutOwnerInput, Prisma.UserUncheckedCreateWithoutOwnerInput> | Prisma.UserCreateWithoutOwnerInput[] | Prisma.UserUncheckedCreateWithoutOwnerInput[]
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutOwnerInput | Prisma.UserCreateOrConnectWithoutOwnerInput[]
+  upsert?: Prisma.UserUpsertWithWhereUniqueWithoutOwnerInput | Prisma.UserUpsertWithWhereUniqueWithoutOwnerInput[]
+  createMany?: Prisma.UserCreateManyOwnerInputEnvelope
+  set?: Prisma.UserWhereUniqueInput | Prisma.UserWhereUniqueInput[]
+  disconnect?: Prisma.UserWhereUniqueInput | Prisma.UserWhereUniqueInput[]
+  delete?: Prisma.UserWhereUniqueInput | Prisma.UserWhereUniqueInput[]
+  connect?: Prisma.UserWhereUniqueInput | Prisma.UserWhereUniqueInput[]
+  update?: Prisma.UserUpdateWithWhereUniqueWithoutOwnerInput | Prisma.UserUpdateWithWhereUniqueWithoutOwnerInput[]
+  updateMany?: Prisma.UserUpdateManyWithWhereWithoutOwnerInput | Prisma.UserUpdateManyWithWhereWithoutOwnerInput[]
+  deleteMany?: Prisma.UserScalarWhereInput | Prisma.UserScalarWhereInput[]
 }
 
 export type UserCreateNestedOneWithoutCreatedReceiptsInput = {
@@ -639,14 +815,48 @@ export type UserUpdateOneRequiredWithoutInventoryRequestsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutInventoryRequestsInput, Prisma.UserUpdateWithoutInventoryRequestsInput>, Prisma.UserUncheckedUpdateWithoutInventoryRequestsInput>
 }
 
+export type UserCreateNestedOneWithoutSessionsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutSessionsInput, Prisma.UserUncheckedCreateWithoutSessionsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutSessionsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutSessionsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutSessionsInput, Prisma.UserUncheckedCreateWithoutSessionsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutSessionsInput
+  upsert?: Prisma.UserUpsertWithoutSessionsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutSessionsInput, Prisma.UserUpdateWithoutSessionsInput>, Prisma.UserUncheckedUpdateWithoutSessionsInput>
+}
+
+export type UserCreateNestedOneWithoutPasswordResetsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutPasswordResetsInput, Prisma.UserUncheckedCreateWithoutPasswordResetsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutPasswordResetsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutPasswordResetsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutPasswordResetsInput, Prisma.UserUncheckedCreateWithoutPasswordResetsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutPasswordResetsInput
+  upsert?: Prisma.UserUpsertWithoutPasswordResetsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutPasswordResetsInput, Prisma.UserUpdateWithoutPasswordResetsInput>, Prisma.UserUncheckedUpdateWithoutPasswordResetsInput>
+}
+
 export type UserCreateWithoutUserRolesInput = {
   fullName: string
   email: string
-  passwordHash: string
+  passwordHash?: string | null
   pinHash?: string | null
   status?: string
   createdAt?: Date | string
   twoFactorEnabled?: boolean
+  legacyId?: string | null
+  legacyRole?: string | null
+  legacyUpdatedAt?: Date | string | null
+  owner?: Prisma.ProductOwnerCreateNestedOneWithoutUsersInput
+  sessions?: Prisma.AuthSessionCreateNestedManyWithoutUserInput
+  passwordResets?: Prisma.PasswordResetCreateNestedManyWithoutUserInput
   goodsReceipts?: Prisma.GoodsReceiptCreateNestedManyWithoutReceivedByInput
   createdReceipts?: Prisma.GoodsReceiptCreateNestedManyWithoutCreatedByInput
   putawayTasks?: Prisma.PutawayTaskCreateNestedManyWithoutAssignedToInput
@@ -661,11 +871,17 @@ export type UserUncheckedCreateWithoutUserRolesInput = {
   id?: number
   fullName: string
   email: string
-  passwordHash: string
+  passwordHash?: string | null
   pinHash?: string | null
   status?: string
   createdAt?: Date | string
   twoFactorEnabled?: boolean
+  ownerId?: number | null
+  legacyId?: string | null
+  legacyRole?: string | null
+  legacyUpdatedAt?: Date | string | null
+  sessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutUserInput
+  passwordResets?: Prisma.PasswordResetUncheckedCreateNestedManyWithoutUserInput
   goodsReceipts?: Prisma.GoodsReceiptUncheckedCreateNestedManyWithoutReceivedByInput
   createdReceipts?: Prisma.GoodsReceiptUncheckedCreateNestedManyWithoutCreatedByInput
   putawayTasks?: Prisma.PutawayTaskUncheckedCreateNestedManyWithoutAssignedToInput
@@ -695,11 +911,17 @@ export type UserUpdateToOneWithWhereWithoutUserRolesInput = {
 export type UserUpdateWithoutUserRolesInput = {
   fullName?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
-  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pinHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   twoFactorEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  legacyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  legacyRole?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  legacyUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  owner?: Prisma.ProductOwnerUpdateOneWithoutUsersNestedInput
+  sessions?: Prisma.AuthSessionUpdateManyWithoutUserNestedInput
+  passwordResets?: Prisma.PasswordResetUpdateManyWithoutUserNestedInput
   goodsReceipts?: Prisma.GoodsReceiptUpdateManyWithoutReceivedByNestedInput
   createdReceipts?: Prisma.GoodsReceiptUpdateManyWithoutCreatedByNestedInput
   putawayTasks?: Prisma.PutawayTaskUpdateManyWithoutAssignedToNestedInput
@@ -714,11 +936,17 @@ export type UserUncheckedUpdateWithoutUserRolesInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   fullName?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
-  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pinHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   twoFactorEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  ownerId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  legacyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  legacyRole?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  legacyUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  sessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutUserNestedInput
+  passwordResets?: Prisma.PasswordResetUncheckedUpdateManyWithoutUserNestedInput
   goodsReceipts?: Prisma.GoodsReceiptUncheckedUpdateManyWithoutReceivedByNestedInput
   createdReceipts?: Prisma.GoodsReceiptUncheckedUpdateManyWithoutCreatedByNestedInput
   putawayTasks?: Prisma.PutawayTaskUncheckedUpdateManyWithoutAssignedToNestedInput
@@ -732,11 +960,17 @@ export type UserUncheckedUpdateWithoutUserRolesInput = {
 export type UserCreateWithoutAuditLogsInput = {
   fullName: string
   email: string
-  passwordHash: string
+  passwordHash?: string | null
   pinHash?: string | null
   status?: string
   createdAt?: Date | string
   twoFactorEnabled?: boolean
+  legacyId?: string | null
+  legacyRole?: string | null
+  legacyUpdatedAt?: Date | string | null
+  owner?: Prisma.ProductOwnerCreateNestedOneWithoutUsersInput
+  sessions?: Prisma.AuthSessionCreateNestedManyWithoutUserInput
+  passwordResets?: Prisma.PasswordResetCreateNestedManyWithoutUserInput
   goodsReceipts?: Prisma.GoodsReceiptCreateNestedManyWithoutReceivedByInput
   createdReceipts?: Prisma.GoodsReceiptCreateNestedManyWithoutCreatedByInput
   putawayTasks?: Prisma.PutawayTaskCreateNestedManyWithoutAssignedToInput
@@ -751,11 +985,17 @@ export type UserUncheckedCreateWithoutAuditLogsInput = {
   id?: number
   fullName: string
   email: string
-  passwordHash: string
+  passwordHash?: string | null
   pinHash?: string | null
   status?: string
   createdAt?: Date | string
   twoFactorEnabled?: boolean
+  ownerId?: number | null
+  legacyId?: string | null
+  legacyRole?: string | null
+  legacyUpdatedAt?: Date | string | null
+  sessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutUserInput
+  passwordResets?: Prisma.PasswordResetUncheckedCreateNestedManyWithoutUserInput
   goodsReceipts?: Prisma.GoodsReceiptUncheckedCreateNestedManyWithoutReceivedByInput
   createdReceipts?: Prisma.GoodsReceiptUncheckedCreateNestedManyWithoutCreatedByInput
   putawayTasks?: Prisma.PutawayTaskUncheckedCreateNestedManyWithoutAssignedToInput
@@ -785,11 +1025,17 @@ export type UserUpdateToOneWithWhereWithoutAuditLogsInput = {
 export type UserUpdateWithoutAuditLogsInput = {
   fullName?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
-  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pinHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   twoFactorEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  legacyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  legacyRole?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  legacyUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  owner?: Prisma.ProductOwnerUpdateOneWithoutUsersNestedInput
+  sessions?: Prisma.AuthSessionUpdateManyWithoutUserNestedInput
+  passwordResets?: Prisma.PasswordResetUpdateManyWithoutUserNestedInput
   goodsReceipts?: Prisma.GoodsReceiptUpdateManyWithoutReceivedByNestedInput
   createdReceipts?: Prisma.GoodsReceiptUpdateManyWithoutCreatedByNestedInput
   putawayTasks?: Prisma.PutawayTaskUpdateManyWithoutAssignedToNestedInput
@@ -804,11 +1050,17 @@ export type UserUncheckedUpdateWithoutAuditLogsInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   fullName?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
-  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pinHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   twoFactorEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  ownerId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  legacyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  legacyRole?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  legacyUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  sessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutUserNestedInput
+  passwordResets?: Prisma.PasswordResetUncheckedUpdateManyWithoutUserNestedInput
   goodsReceipts?: Prisma.GoodsReceiptUncheckedUpdateManyWithoutReceivedByNestedInput
   createdReceipts?: Prisma.GoodsReceiptUncheckedUpdateManyWithoutCreatedByNestedInput
   putawayTasks?: Prisma.PutawayTaskUncheckedUpdateManyWithoutAssignedToNestedInput
@@ -822,11 +1074,17 @@ export type UserUncheckedUpdateWithoutAuditLogsInput = {
 export type UserCreateWithoutRequestedApprovalsInput = {
   fullName: string
   email: string
-  passwordHash: string
+  passwordHash?: string | null
   pinHash?: string | null
   status?: string
   createdAt?: Date | string
   twoFactorEnabled?: boolean
+  legacyId?: string | null
+  legacyRole?: string | null
+  legacyUpdatedAt?: Date | string | null
+  owner?: Prisma.ProductOwnerCreateNestedOneWithoutUsersInput
+  sessions?: Prisma.AuthSessionCreateNestedManyWithoutUserInput
+  passwordResets?: Prisma.PasswordResetCreateNestedManyWithoutUserInput
   goodsReceipts?: Prisma.GoodsReceiptCreateNestedManyWithoutReceivedByInput
   createdReceipts?: Prisma.GoodsReceiptCreateNestedManyWithoutCreatedByInput
   putawayTasks?: Prisma.PutawayTaskCreateNestedManyWithoutAssignedToInput
@@ -841,11 +1099,17 @@ export type UserUncheckedCreateWithoutRequestedApprovalsInput = {
   id?: number
   fullName: string
   email: string
-  passwordHash: string
+  passwordHash?: string | null
   pinHash?: string | null
   status?: string
   createdAt?: Date | string
   twoFactorEnabled?: boolean
+  ownerId?: number | null
+  legacyId?: string | null
+  legacyRole?: string | null
+  legacyUpdatedAt?: Date | string | null
+  sessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutUserInput
+  passwordResets?: Prisma.PasswordResetUncheckedCreateNestedManyWithoutUserInput
   goodsReceipts?: Prisma.GoodsReceiptUncheckedCreateNestedManyWithoutReceivedByInput
   createdReceipts?: Prisma.GoodsReceiptUncheckedCreateNestedManyWithoutCreatedByInput
   putawayTasks?: Prisma.PutawayTaskUncheckedCreateNestedManyWithoutAssignedToInput
@@ -864,11 +1128,17 @@ export type UserCreateOrConnectWithoutRequestedApprovalsInput = {
 export type UserCreateWithoutApprovedApprovalsInput = {
   fullName: string
   email: string
-  passwordHash: string
+  passwordHash?: string | null
   pinHash?: string | null
   status?: string
   createdAt?: Date | string
   twoFactorEnabled?: boolean
+  legacyId?: string | null
+  legacyRole?: string | null
+  legacyUpdatedAt?: Date | string | null
+  owner?: Prisma.ProductOwnerCreateNestedOneWithoutUsersInput
+  sessions?: Prisma.AuthSessionCreateNestedManyWithoutUserInput
+  passwordResets?: Prisma.PasswordResetCreateNestedManyWithoutUserInput
   goodsReceipts?: Prisma.GoodsReceiptCreateNestedManyWithoutReceivedByInput
   createdReceipts?: Prisma.GoodsReceiptCreateNestedManyWithoutCreatedByInput
   putawayTasks?: Prisma.PutawayTaskCreateNestedManyWithoutAssignedToInput
@@ -883,11 +1153,17 @@ export type UserUncheckedCreateWithoutApprovedApprovalsInput = {
   id?: number
   fullName: string
   email: string
-  passwordHash: string
+  passwordHash?: string | null
   pinHash?: string | null
   status?: string
   createdAt?: Date | string
   twoFactorEnabled?: boolean
+  ownerId?: number | null
+  legacyId?: string | null
+  legacyRole?: string | null
+  legacyUpdatedAt?: Date | string | null
+  sessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutUserInput
+  passwordResets?: Prisma.PasswordResetUncheckedCreateNestedManyWithoutUserInput
   goodsReceipts?: Prisma.GoodsReceiptUncheckedCreateNestedManyWithoutReceivedByInput
   createdReceipts?: Prisma.GoodsReceiptUncheckedCreateNestedManyWithoutCreatedByInput
   putawayTasks?: Prisma.PutawayTaskUncheckedCreateNestedManyWithoutAssignedToInput
@@ -917,11 +1193,17 @@ export type UserUpdateToOneWithWhereWithoutRequestedApprovalsInput = {
 export type UserUpdateWithoutRequestedApprovalsInput = {
   fullName?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
-  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pinHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   twoFactorEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  legacyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  legacyRole?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  legacyUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  owner?: Prisma.ProductOwnerUpdateOneWithoutUsersNestedInput
+  sessions?: Prisma.AuthSessionUpdateManyWithoutUserNestedInput
+  passwordResets?: Prisma.PasswordResetUpdateManyWithoutUserNestedInput
   goodsReceipts?: Prisma.GoodsReceiptUpdateManyWithoutReceivedByNestedInput
   createdReceipts?: Prisma.GoodsReceiptUpdateManyWithoutCreatedByNestedInput
   putawayTasks?: Prisma.PutawayTaskUpdateManyWithoutAssignedToNestedInput
@@ -936,11 +1218,17 @@ export type UserUncheckedUpdateWithoutRequestedApprovalsInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   fullName?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
-  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pinHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   twoFactorEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  ownerId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  legacyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  legacyRole?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  legacyUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  sessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutUserNestedInput
+  passwordResets?: Prisma.PasswordResetUncheckedUpdateManyWithoutUserNestedInput
   goodsReceipts?: Prisma.GoodsReceiptUncheckedUpdateManyWithoutReceivedByNestedInput
   createdReceipts?: Prisma.GoodsReceiptUncheckedUpdateManyWithoutCreatedByNestedInput
   putawayTasks?: Prisma.PutawayTaskUncheckedUpdateManyWithoutAssignedToNestedInput
@@ -965,11 +1253,17 @@ export type UserUpdateToOneWithWhereWithoutApprovedApprovalsInput = {
 export type UserUpdateWithoutApprovedApprovalsInput = {
   fullName?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
-  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pinHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   twoFactorEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  legacyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  legacyRole?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  legacyUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  owner?: Prisma.ProductOwnerUpdateOneWithoutUsersNestedInput
+  sessions?: Prisma.AuthSessionUpdateManyWithoutUserNestedInput
+  passwordResets?: Prisma.PasswordResetUpdateManyWithoutUserNestedInput
   goodsReceipts?: Prisma.GoodsReceiptUpdateManyWithoutReceivedByNestedInput
   createdReceipts?: Prisma.GoodsReceiptUpdateManyWithoutCreatedByNestedInput
   putawayTasks?: Prisma.PutawayTaskUpdateManyWithoutAssignedToNestedInput
@@ -984,11 +1278,17 @@ export type UserUncheckedUpdateWithoutApprovedApprovalsInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   fullName?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
-  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pinHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   twoFactorEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  ownerId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  legacyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  legacyRole?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  legacyUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  sessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutUserNestedInput
+  passwordResets?: Prisma.PasswordResetUncheckedUpdateManyWithoutUserNestedInput
   goodsReceipts?: Prisma.GoodsReceiptUncheckedUpdateManyWithoutReceivedByNestedInput
   createdReceipts?: Prisma.GoodsReceiptUncheckedUpdateManyWithoutCreatedByNestedInput
   putawayTasks?: Prisma.PutawayTaskUncheckedUpdateManyWithoutAssignedToNestedInput
@@ -999,14 +1299,113 @@ export type UserUncheckedUpdateWithoutApprovedApprovalsInput = {
   requestedApprovals?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutRequestedByNestedInput
 }
 
-export type UserCreateWithoutCreatedReceiptsInput = {
+export type UserCreateWithoutOwnerInput = {
   fullName: string
   email: string
-  passwordHash: string
+  passwordHash?: string | null
   pinHash?: string | null
   status?: string
   createdAt?: Date | string
   twoFactorEnabled?: boolean
+  legacyId?: string | null
+  legacyRole?: string | null
+  legacyUpdatedAt?: Date | string | null
+  sessions?: Prisma.AuthSessionCreateNestedManyWithoutUserInput
+  passwordResets?: Prisma.PasswordResetCreateNestedManyWithoutUserInput
+  goodsReceipts?: Prisma.GoodsReceiptCreateNestedManyWithoutReceivedByInput
+  createdReceipts?: Prisma.GoodsReceiptCreateNestedManyWithoutCreatedByInput
+  putawayTasks?: Prisma.PutawayTaskCreateNestedManyWithoutAssignedToInput
+  stockMovements?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
+  inventoryRequests?: Prisma.InventoryRequestCreateNestedManyWithoutActorInput
+  userRoles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutUserInput
+  requestedApprovals?: Prisma.ApprovalRequestCreateNestedManyWithoutRequestedByInput
+  approvedApprovals?: Prisma.ApprovalRequestCreateNestedManyWithoutApprovedByInput
+}
+
+export type UserUncheckedCreateWithoutOwnerInput = {
+  id?: number
+  fullName: string
+  email: string
+  passwordHash?: string | null
+  pinHash?: string | null
+  status?: string
+  createdAt?: Date | string
+  twoFactorEnabled?: boolean
+  legacyId?: string | null
+  legacyRole?: string | null
+  legacyUpdatedAt?: Date | string | null
+  sessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutUserInput
+  passwordResets?: Prisma.PasswordResetUncheckedCreateNestedManyWithoutUserInput
+  goodsReceipts?: Prisma.GoodsReceiptUncheckedCreateNestedManyWithoutReceivedByInput
+  createdReceipts?: Prisma.GoodsReceiptUncheckedCreateNestedManyWithoutCreatedByInput
+  putawayTasks?: Prisma.PutawayTaskUncheckedCreateNestedManyWithoutAssignedToInput
+  stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
+  inventoryRequests?: Prisma.InventoryRequestUncheckedCreateNestedManyWithoutActorInput
+  userRoles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutUserInput
+  requestedApprovals?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutRequestedByInput
+  approvedApprovals?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutApprovedByInput
+}
+
+export type UserCreateOrConnectWithoutOwnerInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutOwnerInput, Prisma.UserUncheckedCreateWithoutOwnerInput>
+}
+
+export type UserCreateManyOwnerInputEnvelope = {
+  data: Prisma.UserCreateManyOwnerInput | Prisma.UserCreateManyOwnerInput[]
+  skipDuplicates?: boolean
+}
+
+export type UserUpsertWithWhereUniqueWithoutOwnerInput = {
+  where: Prisma.UserWhereUniqueInput
+  update: Prisma.XOR<Prisma.UserUpdateWithoutOwnerInput, Prisma.UserUncheckedUpdateWithoutOwnerInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutOwnerInput, Prisma.UserUncheckedCreateWithoutOwnerInput>
+}
+
+export type UserUpdateWithWhereUniqueWithoutOwnerInput = {
+  where: Prisma.UserWhereUniqueInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutOwnerInput, Prisma.UserUncheckedUpdateWithoutOwnerInput>
+}
+
+export type UserUpdateManyWithWhereWithoutOwnerInput = {
+  where: Prisma.UserScalarWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateManyMutationInput, Prisma.UserUncheckedUpdateManyWithoutOwnerInput>
+}
+
+export type UserScalarWhereInput = {
+  AND?: Prisma.UserScalarWhereInput | Prisma.UserScalarWhereInput[]
+  OR?: Prisma.UserScalarWhereInput[]
+  NOT?: Prisma.UserScalarWhereInput | Prisma.UserScalarWhereInput[]
+  id?: Prisma.IntFilter<"User"> | number
+  fullName?: Prisma.StringFilter<"User"> | string
+  email?: Prisma.StringFilter<"User"> | string
+  passwordHash?: Prisma.StringNullableFilter<"User"> | string | null
+  pinHash?: Prisma.StringNullableFilter<"User"> | string | null
+  status?: Prisma.StringFilter<"User"> | string
+  createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
+  twoFactorEnabled?: Prisma.BoolFilter<"User"> | boolean
+  ownerId?: Prisma.IntNullableFilter<"User"> | number | null
+  legacyId?: Prisma.StringNullableFilter<"User"> | string | null
+  legacyRole?: Prisma.StringNullableFilter<"User"> | string | null
+  legacyUpdatedAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
+}
+
+export type UserCreateWithoutCreatedReceiptsInput = {
+  fullName: string
+  email: string
+  passwordHash?: string | null
+  pinHash?: string | null
+  status?: string
+  createdAt?: Date | string
+  twoFactorEnabled?: boolean
+  legacyId?: string | null
+  legacyRole?: string | null
+  legacyUpdatedAt?: Date | string | null
+  owner?: Prisma.ProductOwnerCreateNestedOneWithoutUsersInput
+  sessions?: Prisma.AuthSessionCreateNestedManyWithoutUserInput
+  passwordResets?: Prisma.PasswordResetCreateNestedManyWithoutUserInput
   goodsReceipts?: Prisma.GoodsReceiptCreateNestedManyWithoutReceivedByInput
   putawayTasks?: Prisma.PutawayTaskCreateNestedManyWithoutAssignedToInput
   stockMovements?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
@@ -1021,11 +1420,17 @@ export type UserUncheckedCreateWithoutCreatedReceiptsInput = {
   id?: number
   fullName: string
   email: string
-  passwordHash: string
+  passwordHash?: string | null
   pinHash?: string | null
   status?: string
   createdAt?: Date | string
   twoFactorEnabled?: boolean
+  ownerId?: number | null
+  legacyId?: string | null
+  legacyRole?: string | null
+  legacyUpdatedAt?: Date | string | null
+  sessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutUserInput
+  passwordResets?: Prisma.PasswordResetUncheckedCreateNestedManyWithoutUserInput
   goodsReceipts?: Prisma.GoodsReceiptUncheckedCreateNestedManyWithoutReceivedByInput
   putawayTasks?: Prisma.PutawayTaskUncheckedCreateNestedManyWithoutAssignedToInput
   stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
@@ -1044,11 +1449,17 @@ export type UserCreateOrConnectWithoutCreatedReceiptsInput = {
 export type UserCreateWithoutGoodsReceiptsInput = {
   fullName: string
   email: string
-  passwordHash: string
+  passwordHash?: string | null
   pinHash?: string | null
   status?: string
   createdAt?: Date | string
   twoFactorEnabled?: boolean
+  legacyId?: string | null
+  legacyRole?: string | null
+  legacyUpdatedAt?: Date | string | null
+  owner?: Prisma.ProductOwnerCreateNestedOneWithoutUsersInput
+  sessions?: Prisma.AuthSessionCreateNestedManyWithoutUserInput
+  passwordResets?: Prisma.PasswordResetCreateNestedManyWithoutUserInput
   createdReceipts?: Prisma.GoodsReceiptCreateNestedManyWithoutCreatedByInput
   putawayTasks?: Prisma.PutawayTaskCreateNestedManyWithoutAssignedToInput
   stockMovements?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
@@ -1063,11 +1474,17 @@ export type UserUncheckedCreateWithoutGoodsReceiptsInput = {
   id?: number
   fullName: string
   email: string
-  passwordHash: string
+  passwordHash?: string | null
   pinHash?: string | null
   status?: string
   createdAt?: Date | string
   twoFactorEnabled?: boolean
+  ownerId?: number | null
+  legacyId?: string | null
+  legacyRole?: string | null
+  legacyUpdatedAt?: Date | string | null
+  sessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutUserInput
+  passwordResets?: Prisma.PasswordResetUncheckedCreateNestedManyWithoutUserInput
   createdReceipts?: Prisma.GoodsReceiptUncheckedCreateNestedManyWithoutCreatedByInput
   putawayTasks?: Prisma.PutawayTaskUncheckedCreateNestedManyWithoutAssignedToInput
   stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
@@ -1097,11 +1514,17 @@ export type UserUpdateToOneWithWhereWithoutCreatedReceiptsInput = {
 export type UserUpdateWithoutCreatedReceiptsInput = {
   fullName?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
-  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pinHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   twoFactorEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  legacyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  legacyRole?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  legacyUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  owner?: Prisma.ProductOwnerUpdateOneWithoutUsersNestedInput
+  sessions?: Prisma.AuthSessionUpdateManyWithoutUserNestedInput
+  passwordResets?: Prisma.PasswordResetUpdateManyWithoutUserNestedInput
   goodsReceipts?: Prisma.GoodsReceiptUpdateManyWithoutReceivedByNestedInput
   putawayTasks?: Prisma.PutawayTaskUpdateManyWithoutAssignedToNestedInput
   stockMovements?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
@@ -1116,11 +1539,17 @@ export type UserUncheckedUpdateWithoutCreatedReceiptsInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   fullName?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
-  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pinHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   twoFactorEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  ownerId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  legacyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  legacyRole?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  legacyUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  sessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutUserNestedInput
+  passwordResets?: Prisma.PasswordResetUncheckedUpdateManyWithoutUserNestedInput
   goodsReceipts?: Prisma.GoodsReceiptUncheckedUpdateManyWithoutReceivedByNestedInput
   putawayTasks?: Prisma.PutawayTaskUncheckedUpdateManyWithoutAssignedToNestedInput
   stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -1145,11 +1574,17 @@ export type UserUpdateToOneWithWhereWithoutGoodsReceiptsInput = {
 export type UserUpdateWithoutGoodsReceiptsInput = {
   fullName?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
-  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pinHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   twoFactorEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  legacyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  legacyRole?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  legacyUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  owner?: Prisma.ProductOwnerUpdateOneWithoutUsersNestedInput
+  sessions?: Prisma.AuthSessionUpdateManyWithoutUserNestedInput
+  passwordResets?: Prisma.PasswordResetUpdateManyWithoutUserNestedInput
   createdReceipts?: Prisma.GoodsReceiptUpdateManyWithoutCreatedByNestedInput
   putawayTasks?: Prisma.PutawayTaskUpdateManyWithoutAssignedToNestedInput
   stockMovements?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
@@ -1164,11 +1599,17 @@ export type UserUncheckedUpdateWithoutGoodsReceiptsInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   fullName?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
-  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pinHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   twoFactorEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  ownerId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  legacyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  legacyRole?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  legacyUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  sessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutUserNestedInput
+  passwordResets?: Prisma.PasswordResetUncheckedUpdateManyWithoutUserNestedInput
   createdReceipts?: Prisma.GoodsReceiptUncheckedUpdateManyWithoutCreatedByNestedInput
   putawayTasks?: Prisma.PutawayTaskUncheckedUpdateManyWithoutAssignedToNestedInput
   stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -1182,11 +1623,17 @@ export type UserUncheckedUpdateWithoutGoodsReceiptsInput = {
 export type UserCreateWithoutStockMovementsInput = {
   fullName: string
   email: string
-  passwordHash: string
+  passwordHash?: string | null
   pinHash?: string | null
   status?: string
   createdAt?: Date | string
   twoFactorEnabled?: boolean
+  legacyId?: string | null
+  legacyRole?: string | null
+  legacyUpdatedAt?: Date | string | null
+  owner?: Prisma.ProductOwnerCreateNestedOneWithoutUsersInput
+  sessions?: Prisma.AuthSessionCreateNestedManyWithoutUserInput
+  passwordResets?: Prisma.PasswordResetCreateNestedManyWithoutUserInput
   goodsReceipts?: Prisma.GoodsReceiptCreateNestedManyWithoutReceivedByInput
   createdReceipts?: Prisma.GoodsReceiptCreateNestedManyWithoutCreatedByInput
   putawayTasks?: Prisma.PutawayTaskCreateNestedManyWithoutAssignedToInput
@@ -1201,11 +1648,17 @@ export type UserUncheckedCreateWithoutStockMovementsInput = {
   id?: number
   fullName: string
   email: string
-  passwordHash: string
+  passwordHash?: string | null
   pinHash?: string | null
   status?: string
   createdAt?: Date | string
   twoFactorEnabled?: boolean
+  ownerId?: number | null
+  legacyId?: string | null
+  legacyRole?: string | null
+  legacyUpdatedAt?: Date | string | null
+  sessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutUserInput
+  passwordResets?: Prisma.PasswordResetUncheckedCreateNestedManyWithoutUserInput
   goodsReceipts?: Prisma.GoodsReceiptUncheckedCreateNestedManyWithoutReceivedByInput
   createdReceipts?: Prisma.GoodsReceiptUncheckedCreateNestedManyWithoutCreatedByInput
   putawayTasks?: Prisma.PutawayTaskUncheckedCreateNestedManyWithoutAssignedToInput
@@ -1235,11 +1688,17 @@ export type UserUpdateToOneWithWhereWithoutStockMovementsInput = {
 export type UserUpdateWithoutStockMovementsInput = {
   fullName?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
-  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pinHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   twoFactorEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  legacyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  legacyRole?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  legacyUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  owner?: Prisma.ProductOwnerUpdateOneWithoutUsersNestedInput
+  sessions?: Prisma.AuthSessionUpdateManyWithoutUserNestedInput
+  passwordResets?: Prisma.PasswordResetUpdateManyWithoutUserNestedInput
   goodsReceipts?: Prisma.GoodsReceiptUpdateManyWithoutReceivedByNestedInput
   createdReceipts?: Prisma.GoodsReceiptUpdateManyWithoutCreatedByNestedInput
   putawayTasks?: Prisma.PutawayTaskUpdateManyWithoutAssignedToNestedInput
@@ -1254,11 +1713,17 @@ export type UserUncheckedUpdateWithoutStockMovementsInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   fullName?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
-  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pinHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   twoFactorEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  ownerId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  legacyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  legacyRole?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  legacyUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  sessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutUserNestedInput
+  passwordResets?: Prisma.PasswordResetUncheckedUpdateManyWithoutUserNestedInput
   goodsReceipts?: Prisma.GoodsReceiptUncheckedUpdateManyWithoutReceivedByNestedInput
   createdReceipts?: Prisma.GoodsReceiptUncheckedUpdateManyWithoutCreatedByNestedInput
   putawayTasks?: Prisma.PutawayTaskUncheckedUpdateManyWithoutAssignedToNestedInput
@@ -1272,11 +1737,17 @@ export type UserUncheckedUpdateWithoutStockMovementsInput = {
 export type UserCreateWithoutPutawayTasksInput = {
   fullName: string
   email: string
-  passwordHash: string
+  passwordHash?: string | null
   pinHash?: string | null
   status?: string
   createdAt?: Date | string
   twoFactorEnabled?: boolean
+  legacyId?: string | null
+  legacyRole?: string | null
+  legacyUpdatedAt?: Date | string | null
+  owner?: Prisma.ProductOwnerCreateNestedOneWithoutUsersInput
+  sessions?: Prisma.AuthSessionCreateNestedManyWithoutUserInput
+  passwordResets?: Prisma.PasswordResetCreateNestedManyWithoutUserInput
   goodsReceipts?: Prisma.GoodsReceiptCreateNestedManyWithoutReceivedByInput
   createdReceipts?: Prisma.GoodsReceiptCreateNestedManyWithoutCreatedByInput
   stockMovements?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
@@ -1291,11 +1762,17 @@ export type UserUncheckedCreateWithoutPutawayTasksInput = {
   id?: number
   fullName: string
   email: string
-  passwordHash: string
+  passwordHash?: string | null
   pinHash?: string | null
   status?: string
   createdAt?: Date | string
   twoFactorEnabled?: boolean
+  ownerId?: number | null
+  legacyId?: string | null
+  legacyRole?: string | null
+  legacyUpdatedAt?: Date | string | null
+  sessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutUserInput
+  passwordResets?: Prisma.PasswordResetUncheckedCreateNestedManyWithoutUserInput
   goodsReceipts?: Prisma.GoodsReceiptUncheckedCreateNestedManyWithoutReceivedByInput
   createdReceipts?: Prisma.GoodsReceiptUncheckedCreateNestedManyWithoutCreatedByInput
   stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
@@ -1325,11 +1802,17 @@ export type UserUpdateToOneWithWhereWithoutPutawayTasksInput = {
 export type UserUpdateWithoutPutawayTasksInput = {
   fullName?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
-  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pinHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   twoFactorEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  legacyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  legacyRole?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  legacyUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  owner?: Prisma.ProductOwnerUpdateOneWithoutUsersNestedInput
+  sessions?: Prisma.AuthSessionUpdateManyWithoutUserNestedInput
+  passwordResets?: Prisma.PasswordResetUpdateManyWithoutUserNestedInput
   goodsReceipts?: Prisma.GoodsReceiptUpdateManyWithoutReceivedByNestedInput
   createdReceipts?: Prisma.GoodsReceiptUpdateManyWithoutCreatedByNestedInput
   stockMovements?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
@@ -1344,11 +1827,17 @@ export type UserUncheckedUpdateWithoutPutawayTasksInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   fullName?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
-  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pinHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   twoFactorEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  ownerId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  legacyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  legacyRole?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  legacyUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  sessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutUserNestedInput
+  passwordResets?: Prisma.PasswordResetUncheckedUpdateManyWithoutUserNestedInput
   goodsReceipts?: Prisma.GoodsReceiptUncheckedUpdateManyWithoutReceivedByNestedInput
   createdReceipts?: Prisma.GoodsReceiptUncheckedUpdateManyWithoutCreatedByNestedInput
   stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -1362,11 +1851,17 @@ export type UserUncheckedUpdateWithoutPutawayTasksInput = {
 export type UserCreateWithoutInventoryRequestsInput = {
   fullName: string
   email: string
-  passwordHash: string
+  passwordHash?: string | null
   pinHash?: string | null
   status?: string
   createdAt?: Date | string
   twoFactorEnabled?: boolean
+  legacyId?: string | null
+  legacyRole?: string | null
+  legacyUpdatedAt?: Date | string | null
+  owner?: Prisma.ProductOwnerCreateNestedOneWithoutUsersInput
+  sessions?: Prisma.AuthSessionCreateNestedManyWithoutUserInput
+  passwordResets?: Prisma.PasswordResetCreateNestedManyWithoutUserInput
   goodsReceipts?: Prisma.GoodsReceiptCreateNestedManyWithoutReceivedByInput
   createdReceipts?: Prisma.GoodsReceiptCreateNestedManyWithoutCreatedByInput
   putawayTasks?: Prisma.PutawayTaskCreateNestedManyWithoutAssignedToInput
@@ -1381,11 +1876,17 @@ export type UserUncheckedCreateWithoutInventoryRequestsInput = {
   id?: number
   fullName: string
   email: string
-  passwordHash: string
+  passwordHash?: string | null
   pinHash?: string | null
   status?: string
   createdAt?: Date | string
   twoFactorEnabled?: boolean
+  ownerId?: number | null
+  legacyId?: string | null
+  legacyRole?: string | null
+  legacyUpdatedAt?: Date | string | null
+  sessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutUserInput
+  passwordResets?: Prisma.PasswordResetUncheckedCreateNestedManyWithoutUserInput
   goodsReceipts?: Prisma.GoodsReceiptUncheckedCreateNestedManyWithoutReceivedByInput
   createdReceipts?: Prisma.GoodsReceiptUncheckedCreateNestedManyWithoutCreatedByInput
   putawayTasks?: Prisma.PutawayTaskUncheckedCreateNestedManyWithoutAssignedToInput
@@ -1415,11 +1916,17 @@ export type UserUpdateToOneWithWhereWithoutInventoryRequestsInput = {
 export type UserUpdateWithoutInventoryRequestsInput = {
   fullName?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
-  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pinHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   twoFactorEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  legacyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  legacyRole?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  legacyUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  owner?: Prisma.ProductOwnerUpdateOneWithoutUsersNestedInput
+  sessions?: Prisma.AuthSessionUpdateManyWithoutUserNestedInput
+  passwordResets?: Prisma.PasswordResetUpdateManyWithoutUserNestedInput
   goodsReceipts?: Prisma.GoodsReceiptUpdateManyWithoutReceivedByNestedInput
   createdReceipts?: Prisma.GoodsReceiptUpdateManyWithoutCreatedByNestedInput
   putawayTasks?: Prisma.PutawayTaskUpdateManyWithoutAssignedToNestedInput
@@ -1434,11 +1941,17 @@ export type UserUncheckedUpdateWithoutInventoryRequestsInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   fullName?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
-  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pinHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   twoFactorEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  ownerId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  legacyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  legacyRole?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  legacyUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  sessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutUserNestedInput
+  passwordResets?: Prisma.PasswordResetUncheckedUpdateManyWithoutUserNestedInput
   goodsReceipts?: Prisma.GoodsReceiptUncheckedUpdateManyWithoutReceivedByNestedInput
   createdReceipts?: Prisma.GoodsReceiptUncheckedUpdateManyWithoutCreatedByNestedInput
   putawayTasks?: Prisma.PutawayTaskUncheckedUpdateManyWithoutAssignedToNestedInput
@@ -1449,12 +1962,319 @@ export type UserUncheckedUpdateWithoutInventoryRequestsInput = {
   approvedApprovals?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutApprovedByNestedInput
 }
 
+export type UserCreateWithoutSessionsInput = {
+  fullName: string
+  email: string
+  passwordHash?: string | null
+  pinHash?: string | null
+  status?: string
+  createdAt?: Date | string
+  twoFactorEnabled?: boolean
+  legacyId?: string | null
+  legacyRole?: string | null
+  legacyUpdatedAt?: Date | string | null
+  owner?: Prisma.ProductOwnerCreateNestedOneWithoutUsersInput
+  passwordResets?: Prisma.PasswordResetCreateNestedManyWithoutUserInput
+  goodsReceipts?: Prisma.GoodsReceiptCreateNestedManyWithoutReceivedByInput
+  createdReceipts?: Prisma.GoodsReceiptCreateNestedManyWithoutCreatedByInput
+  putawayTasks?: Prisma.PutawayTaskCreateNestedManyWithoutAssignedToInput
+  stockMovements?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
+  inventoryRequests?: Prisma.InventoryRequestCreateNestedManyWithoutActorInput
+  userRoles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutUserInput
+  requestedApprovals?: Prisma.ApprovalRequestCreateNestedManyWithoutRequestedByInput
+  approvedApprovals?: Prisma.ApprovalRequestCreateNestedManyWithoutApprovedByInput
+}
+
+export type UserUncheckedCreateWithoutSessionsInput = {
+  id?: number
+  fullName: string
+  email: string
+  passwordHash?: string | null
+  pinHash?: string | null
+  status?: string
+  createdAt?: Date | string
+  twoFactorEnabled?: boolean
+  ownerId?: number | null
+  legacyId?: string | null
+  legacyRole?: string | null
+  legacyUpdatedAt?: Date | string | null
+  passwordResets?: Prisma.PasswordResetUncheckedCreateNestedManyWithoutUserInput
+  goodsReceipts?: Prisma.GoodsReceiptUncheckedCreateNestedManyWithoutReceivedByInput
+  createdReceipts?: Prisma.GoodsReceiptUncheckedCreateNestedManyWithoutCreatedByInput
+  putawayTasks?: Prisma.PutawayTaskUncheckedCreateNestedManyWithoutAssignedToInput
+  stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
+  inventoryRequests?: Prisma.InventoryRequestUncheckedCreateNestedManyWithoutActorInput
+  userRoles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutUserInput
+  requestedApprovals?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutRequestedByInput
+  approvedApprovals?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutApprovedByInput
+}
+
+export type UserCreateOrConnectWithoutSessionsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutSessionsInput, Prisma.UserUncheckedCreateWithoutSessionsInput>
+}
+
+export type UserUpsertWithoutSessionsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutSessionsInput, Prisma.UserUncheckedUpdateWithoutSessionsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutSessionsInput, Prisma.UserUncheckedCreateWithoutSessionsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutSessionsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutSessionsInput, Prisma.UserUncheckedUpdateWithoutSessionsInput>
+}
+
+export type UserUpdateWithoutSessionsInput = {
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pinHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  twoFactorEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  legacyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  legacyRole?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  legacyUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  owner?: Prisma.ProductOwnerUpdateOneWithoutUsersNestedInput
+  passwordResets?: Prisma.PasswordResetUpdateManyWithoutUserNestedInput
+  goodsReceipts?: Prisma.GoodsReceiptUpdateManyWithoutReceivedByNestedInput
+  createdReceipts?: Prisma.GoodsReceiptUpdateManyWithoutCreatedByNestedInput
+  putawayTasks?: Prisma.PutawayTaskUpdateManyWithoutAssignedToNestedInput
+  stockMovements?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
+  inventoryRequests?: Prisma.InventoryRequestUpdateManyWithoutActorNestedInput
+  userRoles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutUserNestedInput
+  requestedApprovals?: Prisma.ApprovalRequestUpdateManyWithoutRequestedByNestedInput
+  approvedApprovals?: Prisma.ApprovalRequestUpdateManyWithoutApprovedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutSessionsInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pinHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  twoFactorEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  ownerId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  legacyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  legacyRole?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  legacyUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordResets?: Prisma.PasswordResetUncheckedUpdateManyWithoutUserNestedInput
+  goodsReceipts?: Prisma.GoodsReceiptUncheckedUpdateManyWithoutReceivedByNestedInput
+  createdReceipts?: Prisma.GoodsReceiptUncheckedUpdateManyWithoutCreatedByNestedInput
+  putawayTasks?: Prisma.PutawayTaskUncheckedUpdateManyWithoutAssignedToNestedInput
+  stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
+  inventoryRequests?: Prisma.InventoryRequestUncheckedUpdateManyWithoutActorNestedInput
+  userRoles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutUserNestedInput
+  requestedApprovals?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutRequestedByNestedInput
+  approvedApprovals?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutApprovedByNestedInput
+}
+
+export type UserCreateWithoutPasswordResetsInput = {
+  fullName: string
+  email: string
+  passwordHash?: string | null
+  pinHash?: string | null
+  status?: string
+  createdAt?: Date | string
+  twoFactorEnabled?: boolean
+  legacyId?: string | null
+  legacyRole?: string | null
+  legacyUpdatedAt?: Date | string | null
+  owner?: Prisma.ProductOwnerCreateNestedOneWithoutUsersInput
+  sessions?: Prisma.AuthSessionCreateNestedManyWithoutUserInput
+  goodsReceipts?: Prisma.GoodsReceiptCreateNestedManyWithoutReceivedByInput
+  createdReceipts?: Prisma.GoodsReceiptCreateNestedManyWithoutCreatedByInput
+  putawayTasks?: Prisma.PutawayTaskCreateNestedManyWithoutAssignedToInput
+  stockMovements?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
+  inventoryRequests?: Prisma.InventoryRequestCreateNestedManyWithoutActorInput
+  userRoles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutUserInput
+  requestedApprovals?: Prisma.ApprovalRequestCreateNestedManyWithoutRequestedByInput
+  approvedApprovals?: Prisma.ApprovalRequestCreateNestedManyWithoutApprovedByInput
+}
+
+export type UserUncheckedCreateWithoutPasswordResetsInput = {
+  id?: number
+  fullName: string
+  email: string
+  passwordHash?: string | null
+  pinHash?: string | null
+  status?: string
+  createdAt?: Date | string
+  twoFactorEnabled?: boolean
+  ownerId?: number | null
+  legacyId?: string | null
+  legacyRole?: string | null
+  legacyUpdatedAt?: Date | string | null
+  sessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutUserInput
+  goodsReceipts?: Prisma.GoodsReceiptUncheckedCreateNestedManyWithoutReceivedByInput
+  createdReceipts?: Prisma.GoodsReceiptUncheckedCreateNestedManyWithoutCreatedByInput
+  putawayTasks?: Prisma.PutawayTaskUncheckedCreateNestedManyWithoutAssignedToInput
+  stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
+  inventoryRequests?: Prisma.InventoryRequestUncheckedCreateNestedManyWithoutActorInput
+  userRoles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutUserInput
+  requestedApprovals?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutRequestedByInput
+  approvedApprovals?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutApprovedByInput
+}
+
+export type UserCreateOrConnectWithoutPasswordResetsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutPasswordResetsInput, Prisma.UserUncheckedCreateWithoutPasswordResetsInput>
+}
+
+export type UserUpsertWithoutPasswordResetsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutPasswordResetsInput, Prisma.UserUncheckedUpdateWithoutPasswordResetsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutPasswordResetsInput, Prisma.UserUncheckedCreateWithoutPasswordResetsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutPasswordResetsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutPasswordResetsInput, Prisma.UserUncheckedUpdateWithoutPasswordResetsInput>
+}
+
+export type UserUpdateWithoutPasswordResetsInput = {
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pinHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  twoFactorEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  legacyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  legacyRole?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  legacyUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  owner?: Prisma.ProductOwnerUpdateOneWithoutUsersNestedInput
+  sessions?: Prisma.AuthSessionUpdateManyWithoutUserNestedInput
+  goodsReceipts?: Prisma.GoodsReceiptUpdateManyWithoutReceivedByNestedInput
+  createdReceipts?: Prisma.GoodsReceiptUpdateManyWithoutCreatedByNestedInput
+  putawayTasks?: Prisma.PutawayTaskUpdateManyWithoutAssignedToNestedInput
+  stockMovements?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
+  inventoryRequests?: Prisma.InventoryRequestUpdateManyWithoutActorNestedInput
+  userRoles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutUserNestedInput
+  requestedApprovals?: Prisma.ApprovalRequestUpdateManyWithoutRequestedByNestedInput
+  approvedApprovals?: Prisma.ApprovalRequestUpdateManyWithoutApprovedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutPasswordResetsInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pinHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  twoFactorEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  ownerId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  legacyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  legacyRole?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  legacyUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  sessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutUserNestedInput
+  goodsReceipts?: Prisma.GoodsReceiptUncheckedUpdateManyWithoutReceivedByNestedInput
+  createdReceipts?: Prisma.GoodsReceiptUncheckedUpdateManyWithoutCreatedByNestedInput
+  putawayTasks?: Prisma.PutawayTaskUncheckedUpdateManyWithoutAssignedToNestedInput
+  stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
+  inventoryRequests?: Prisma.InventoryRequestUncheckedUpdateManyWithoutActorNestedInput
+  userRoles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutUserNestedInput
+  requestedApprovals?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutRequestedByNestedInput
+  approvedApprovals?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutApprovedByNestedInput
+}
+
+export type UserCreateManyOwnerInput = {
+  id?: number
+  fullName: string
+  email: string
+  passwordHash?: string | null
+  pinHash?: string | null
+  status?: string
+  createdAt?: Date | string
+  twoFactorEnabled?: boolean
+  legacyId?: string | null
+  legacyRole?: string | null
+  legacyUpdatedAt?: Date | string | null
+}
+
+export type UserUpdateWithoutOwnerInput = {
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pinHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  twoFactorEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  legacyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  legacyRole?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  legacyUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  sessions?: Prisma.AuthSessionUpdateManyWithoutUserNestedInput
+  passwordResets?: Prisma.PasswordResetUpdateManyWithoutUserNestedInput
+  goodsReceipts?: Prisma.GoodsReceiptUpdateManyWithoutReceivedByNestedInput
+  createdReceipts?: Prisma.GoodsReceiptUpdateManyWithoutCreatedByNestedInput
+  putawayTasks?: Prisma.PutawayTaskUpdateManyWithoutAssignedToNestedInput
+  stockMovements?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
+  inventoryRequests?: Prisma.InventoryRequestUpdateManyWithoutActorNestedInput
+  userRoles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutUserNestedInput
+  requestedApprovals?: Prisma.ApprovalRequestUpdateManyWithoutRequestedByNestedInput
+  approvedApprovals?: Prisma.ApprovalRequestUpdateManyWithoutApprovedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutOwnerInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pinHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  twoFactorEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  legacyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  legacyRole?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  legacyUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  sessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutUserNestedInput
+  passwordResets?: Prisma.PasswordResetUncheckedUpdateManyWithoutUserNestedInput
+  goodsReceipts?: Prisma.GoodsReceiptUncheckedUpdateManyWithoutReceivedByNestedInput
+  createdReceipts?: Prisma.GoodsReceiptUncheckedUpdateManyWithoutCreatedByNestedInput
+  putawayTasks?: Prisma.PutawayTaskUncheckedUpdateManyWithoutAssignedToNestedInput
+  stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
+  inventoryRequests?: Prisma.InventoryRequestUncheckedUpdateManyWithoutActorNestedInput
+  userRoles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutUserNestedInput
+  requestedApprovals?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutRequestedByNestedInput
+  approvedApprovals?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutApprovedByNestedInput
+}
+
+export type UserUncheckedUpdateManyWithoutOwnerInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pinHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  twoFactorEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  legacyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  legacyRole?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  legacyUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+}
+
 
 /**
  * Count Type UserCountOutputType
  */
 
 export type UserCountOutputType = {
+  sessions: number
+  passwordResets: number
   goodsReceipts: number
   createdReceipts: number
   putawayTasks: number
@@ -1467,6 +2287,8 @@ export type UserCountOutputType = {
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  sessions?: boolean | UserCountOutputTypeCountSessionsArgs
+  passwordResets?: boolean | UserCountOutputTypeCountPasswordResetsArgs
   goodsReceipts?: boolean | UserCountOutputTypeCountGoodsReceiptsArgs
   createdReceipts?: boolean | UserCountOutputTypeCountCreatedReceiptsArgs
   putawayTasks?: boolean | UserCountOutputTypeCountPutawayTasksArgs
@@ -1486,6 +2308,20 @@ export type UserCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensi
    * Select specific fields to fetch from the UserCountOutputType
    */
   select?: Prisma.UserCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountSessionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.AuthSessionWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountPasswordResetsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PasswordResetWhereInput
 }
 
 /**
@@ -1561,6 +2397,13 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   status?: boolean
   createdAt?: boolean
   twoFactorEnabled?: boolean
+  ownerId?: boolean
+  legacyId?: boolean
+  legacyRole?: boolean
+  legacyUpdatedAt?: boolean
+  owner?: boolean | Prisma.User$ownerArgs<ExtArgs>
+  sessions?: boolean | Prisma.User$sessionsArgs<ExtArgs>
+  passwordResets?: boolean | Prisma.User$passwordResetsArgs<ExtArgs>
   goodsReceipts?: boolean | Prisma.User$goodsReceiptsArgs<ExtArgs>
   createdReceipts?: boolean | Prisma.User$createdReceiptsArgs<ExtArgs>
   putawayTasks?: boolean | Prisma.User$putawayTasksArgs<ExtArgs>
@@ -1582,6 +2425,11 @@ export type UserSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   status?: boolean
   createdAt?: boolean
   twoFactorEnabled?: boolean
+  ownerId?: boolean
+  legacyId?: boolean
+  legacyRole?: boolean
+  legacyUpdatedAt?: boolean
+  owner?: boolean | Prisma.User$ownerArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
 export type UserSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -1593,6 +2441,11 @@ export type UserSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   status?: boolean
   createdAt?: boolean
   twoFactorEnabled?: boolean
+  ownerId?: boolean
+  legacyId?: boolean
+  legacyRole?: boolean
+  legacyUpdatedAt?: boolean
+  owner?: boolean | Prisma.User$ownerArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
 export type UserSelectScalar = {
@@ -1604,10 +2457,17 @@ export type UserSelectScalar = {
   status?: boolean
   createdAt?: boolean
   twoFactorEnabled?: boolean
+  ownerId?: boolean
+  legacyId?: boolean
+  legacyRole?: boolean
+  legacyUpdatedAt?: boolean
 }
 
-export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "fullName" | "email" | "passwordHash" | "pinHash" | "status" | "createdAt" | "twoFactorEnabled", ExtArgs["result"]["user"]>
+export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "fullName" | "email" | "passwordHash" | "pinHash" | "status" | "createdAt" | "twoFactorEnabled" | "ownerId" | "legacyId" | "legacyRole" | "legacyUpdatedAt", ExtArgs["result"]["user"]>
 export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  owner?: boolean | Prisma.User$ownerArgs<ExtArgs>
+  sessions?: boolean | Prisma.User$sessionsArgs<ExtArgs>
+  passwordResets?: boolean | Prisma.User$passwordResetsArgs<ExtArgs>
   goodsReceipts?: boolean | Prisma.User$goodsReceiptsArgs<ExtArgs>
   createdReceipts?: boolean | Prisma.User$createdReceiptsArgs<ExtArgs>
   putawayTasks?: boolean | Prisma.User$putawayTasksArgs<ExtArgs>
@@ -1619,12 +2479,19 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   approvedApprovals?: boolean | Prisma.User$approvedApprovalsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
-export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
-export type UserIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
+export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  owner?: boolean | Prisma.User$ownerArgs<ExtArgs>
+}
+export type UserIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  owner?: boolean | Prisma.User$ownerArgs<ExtArgs>
+}
 
 export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "User"
   objects: {
+    owner: Prisma.$ProductOwnerPayload<ExtArgs> | null
+    sessions: Prisma.$AuthSessionPayload<ExtArgs>[]
+    passwordResets: Prisma.$PasswordResetPayload<ExtArgs>[]
     goodsReceipts: Prisma.$GoodsReceiptPayload<ExtArgs>[]
     createdReceipts: Prisma.$GoodsReceiptPayload<ExtArgs>[]
     putawayTasks: Prisma.$PutawayTaskPayload<ExtArgs>[]
@@ -1639,11 +2506,15 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     id: number
     fullName: string
     email: string
-    passwordHash: string
+    passwordHash: string | null
     pinHash: string | null
     status: string
     createdAt: Date
     twoFactorEnabled: boolean
+    ownerId: number | null
+    legacyId: string | null
+    legacyRole: string | null
+    legacyUpdatedAt: Date | null
   }, ExtArgs["result"]["user"]>
   composites: {}
 }
@@ -2038,6 +2909,9 @@ readonly fields: UserFieldRefs;
  */
 export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  owner<T extends Prisma.User$ownerArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$ownerArgs<ExtArgs>>): Prisma.Prisma__ProductOwnerClient<runtime.Types.Result.GetResult<Prisma.$ProductOwnerPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  sessions<T extends Prisma.User$sessionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$sessionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AuthSessionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  passwordResets<T extends Prisma.User$passwordResetsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$passwordResetsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PasswordResetPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   goodsReceipts<T extends Prisma.User$goodsReceiptsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$goodsReceiptsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$GoodsReceiptPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   createdReceipts<T extends Prisma.User$createdReceiptsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$createdReceiptsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$GoodsReceiptPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   putawayTasks<T extends Prisma.User$putawayTasksArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$putawayTasksArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PutawayTaskPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -2084,6 +2958,10 @@ export interface UserFieldRefs {
   readonly status: Prisma.FieldRef<"User", 'String'>
   readonly createdAt: Prisma.FieldRef<"User", 'DateTime'>
   readonly twoFactorEnabled: Prisma.FieldRef<"User", 'Boolean'>
+  readonly ownerId: Prisma.FieldRef<"User", 'Int'>
+  readonly legacyId: Prisma.FieldRef<"User", 'String'>
+  readonly legacyRole: Prisma.FieldRef<"User", 'String'>
+  readonly legacyUpdatedAt: Prisma.FieldRef<"User", 'DateTime'>
 }
     
 
@@ -2338,6 +3216,10 @@ export type UserCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions
    */
   data: Prisma.UserCreateManyInput | Prisma.UserCreateManyInput[]
   skipDuplicates?: boolean
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserIncludeCreateManyAndReturn<ExtArgs> | null
 }
 
 /**
@@ -2408,6 +3290,10 @@ export type UserUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions
    * Limit how many Users to update.
    */
   limit?: number
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**
@@ -2474,6 +3360,73 @@ export type UserDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Internal
    * Limit how many Users to delete.
    */
   limit?: number
+}
+
+/**
+ * User.owner
+ */
+export type User$ownerArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ProductOwner
+   */
+  select?: Prisma.ProductOwnerSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ProductOwner
+   */
+  omit?: Prisma.ProductOwnerOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ProductOwnerInclude<ExtArgs> | null
+  where?: Prisma.ProductOwnerWhereInput
+}
+
+/**
+ * User.sessions
+ */
+export type User$sessionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the AuthSession
+   */
+  select?: Prisma.AuthSessionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the AuthSession
+   */
+  omit?: Prisma.AuthSessionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AuthSessionInclude<ExtArgs> | null
+  where?: Prisma.AuthSessionWhereInput
+  orderBy?: Prisma.AuthSessionOrderByWithRelationInput | Prisma.AuthSessionOrderByWithRelationInput[]
+  cursor?: Prisma.AuthSessionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.AuthSessionScalarFieldEnum | Prisma.AuthSessionScalarFieldEnum[]
+}
+
+/**
+ * User.passwordResets
+ */
+export type User$passwordResetsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PasswordReset
+   */
+  select?: Prisma.PasswordResetSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PasswordReset
+   */
+  omit?: Prisma.PasswordResetOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PasswordResetInclude<ExtArgs> | null
+  where?: Prisma.PasswordResetWhereInput
+  orderBy?: Prisma.PasswordResetOrderByWithRelationInput | Prisma.PasswordResetOrderByWithRelationInput[]
+  cursor?: Prisma.PasswordResetWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PasswordResetScalarFieldEnum | Prisma.PasswordResetScalarFieldEnum[]
 }
 
 /**
