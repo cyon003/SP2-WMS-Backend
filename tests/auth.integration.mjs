@@ -882,3 +882,204 @@ test("delegated account managers cannot take over or modify more privileged acco
     f.users.ADMIN.email,
   );
 });
+
+test("user list searches database IDs, formatted IDs, names and emails without exposing credentials", async () => {
+  const f = await fixture(),
+    session = await f.login();
+  for (const search of [
+    String(f.users.ADMIN.id),
+    `USR-${String(f.users.ADMIN.id).padStart(3, "0")}`,
+    `  usr-${f.users.ADMIN.id}  `,
+    f.users.ADMIN.email,
+  ]) {
+    const result = await f.admin.listUsers(session.accessToken, { search });
+    assert.equal(result.total, 1);
+    assert.equal(result.rows[0].id, f.users.ADMIN.id);
+    assert.equal(result.rows[0].hasPassword, true);
+    assert.equal(result.rows[0].passwordHash, undefined);
+  }
+  await db.user.update({
+    where: { id: f.users.ADMIN.id },
+    data: { fullName: `Unique manager ${f.users.ADMIN.id}` },
+  });
+  assert.equal(
+    (
+      await f.admin.listUsers(session.accessToken, {
+        search: `Unique manager ${f.users.ADMIN.id}`,
+      })
+    ).total,
+    1,
+  );
+  assert.equal(
+    (
+      await f.admin.listUsers(session.accessToken, {
+        search: "USR-99999999999999999",
+      })
+    ).total,
+    0,
+  );
+});
+test("combined user edit is atomic, preserves multi-role ownership rules and revokes sessions", async () => {
+  const f = await fixture(),
+    admin = await f.login(),
+    seller = await f.login("SELLER_A");
+  const before = await db.user.findUniqueOrThrow({
+    where: { id: f.users.SELLER_A.id },
+  });
+  const adminRole = await db.role.findUniqueOrThrow({
+    where: { roleName: "ADMIN" },
+  });
+  const sellerRole = await db.role.findUniqueOrThrow({
+    where: { roleName: "SELLER" },
+  });
+  await rejected(
+    () =>
+      f.admin.updateUser(admin.accessToken, before.id, {
+        fullName: "Must roll back",
+        email: before.email,
+        roleIds: [adminRole.id, sellerRole.id],
+        ownerId: f.owners[1].id,
+      }),
+    "VALIDATION",
+  );
+  assert.equal(
+    (await db.user.findUniqueOrThrow({ where: { id: before.id } })).fullName,
+    before.fullName,
+  );
+  await f.admin.updateUser(admin.accessToken, before.id, {
+    fullName: "Updated seller",
+    email: `updated-${before.id}@example.invalid`,
+    roleIds: [sellerRole.id],
+    ownerId: f.owners[1].id,
+    status: "ACTIVE",
+  });
+  const after = await db.user.findUniqueOrThrow({ where: { id: before.id } });
+  assert.equal(after.fullName, "Updated seller");
+  assert.equal(after.ownerId, f.owners[1].id);
+  assert.equal(after.passwordHash, before.passwordHash);
+  await rejected(
+    () => f.auth.authenticate(seller.accessToken),
+    "UNAUTHENTICATED",
+  );
+  const office = await f.login("OFFICE_STAFF");
+  await rejected(
+    () =>
+      f.admin.updateUser(office.accessToken, before.id, {
+        fullName: "Denied",
+        email: after.email,
+      }),
+    "FORBIDDEN",
+  );
+});
+test("soft deletion preserves account relationships, denies login, revokes refresh, and supports restoration", async () => {
+  const f = await fixture(),
+    admin = await f.login(),
+    seller = await f.login("SELLER_A");
+  const target = f.users.SELLER_A;
+  const warehouse = await db.warehouse.create({
+    data: { warehouseName: `Preserved warehouse ${target.id}` },
+  });
+  const receipt = await db.goodsReceipt.create({
+    data: {
+      ownerId: target.ownerId,
+      warehouseId: warehouse.id,
+      createdById: f.users.ADMIN.id,
+      referenceNo: `PRESERVE-${target.id}`,
+    },
+  });
+  const audit = await db.auditLog.create({
+    data: {
+      userId: target.id,
+      actionType: "HISTORY_PROBE",
+      tableName: "security",
+      recordId: target.id,
+    },
+  });
+  const rolesBefore = await db.userRole.count({ where: { userId: target.id } });
+  await f.admin.status(admin.accessToken, target.id, { status: "INACTIVE" });
+  const preserved = await db.user.findUniqueOrThrow({
+    where: { id: target.id },
+  });
+  assert.equal(preserved.ownerId, target.ownerId);
+  assert.deepEqual(
+    await db.goodsReceipt.findUniqueOrThrow({ where: { id: receipt.id } }),
+    receipt,
+  );
+  assert.deepEqual(
+    await db.auditLog.findUniqueOrThrow({ where: { id: audit.id } }),
+    audit,
+  );
+  assert.equal(
+    await db.userRole.count({ where: { userId: target.id } }),
+    rolesBefore,
+  );
+  await rejected(() => f.login("SELLER_A"), "INVALID_CREDENTIALS");
+  await rejected(
+    () => f.auth.authenticate(seller.accessToken),
+    "UNAUTHENTICATED",
+  );
+  await rejected(
+    () => f.auth.refresh(seller.refreshToken, "WEB"),
+    "UNAUTHENTICATED",
+  );
+  await f.admin.status(admin.accessToken, target.id, { status: "ACTIVE" });
+  assert.ok(await f.login("SELLER_A"));
+  await rejected(
+    () =>
+      f.admin.status(admin.accessToken, f.users.ADMIN.id, {
+        status: "INACTIVE",
+      }),
+    "SELF_DEACTIVATION",
+  );
+  await rejected(
+    () =>
+      f.admin.updateUser(admin.accessToken, f.users.ADMIN.id, {
+        fullName: "Self",
+        email: f.users.ADMIN.email,
+        status: "INACTIVE",
+      }),
+    "SELF_DEACTIVATION",
+  );
+  const role = await db.role.findUniqueOrThrow({
+    where: { roleName: "OFFICE_STAFF" },
+  });
+  const pending = await f.admin.createUser(admin.accessToken, {
+    fullName: "Pending user",
+    email: `pending-${Date.now()}@example.invalid`,
+    roleIds: [role.id],
+  });
+  assert.equal(pending.hasPassword, false);
+  await f.admin.status(admin.accessToken, pending.id, { status: "INACTIVE" });
+  await f.admin.status(admin.accessToken, pending.id, {
+    status: "ENROLLMENT_REQUIRED",
+  });
+  assert.equal(
+    (await f.admin.getUser(admin.accessToken, pending.id)).status,
+    "ENROLLMENT_REQUIRED",
+  );
+});
+test("reset delivery reports unconfigured or failed transport and invalidates failed links", async () => {
+  const f = await fixture();
+  const noDelivery = new AuthService(db);
+  assert.equal(
+    await noDelivery.requestReset(f.users.ADMIN.email),
+    "not_configured",
+  );
+  assert.equal(
+    await db.passwordReset.count({ where: { userId: f.users.ADMIN.id } }),
+    0,
+  );
+  let issued;
+  const failed = new AuthService(db, async (_email, token) => {
+    issued = token;
+    throw Error("Unavailable");
+  });
+  assert.equal(await failed.requestReset(f.users.ADMIN.email), "failed");
+  assert.ok(issued);
+  await rejected(
+    () => failed.resetPassword({ token: issued, password }),
+    "INVALID_RESET",
+  );
+  assert.equal(await f.auth.requestReset(f.users.ADMIN.email), "accepted");
+  assert.equal(f.delivery.length, 1);
+});

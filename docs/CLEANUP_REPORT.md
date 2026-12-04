@@ -61,3 +61,9 @@ Browser visual inspection was unavailable because computer-use tools returned an
 Branch `chore/backend-cleanup`. Commit `9f97de5` contains the dependency cleanup; a subsequent documentation commit records this report. No push/main merge, branch deletion or history rewriting.
 
 Existing blockers remain: legacy populated-user migration, missing authentication/ownership/master-data APIs, proposed Stage 3 schema/business-policy agreement and full authenticated integration. Internal Stage 3 code is intentionally unmounted. Frontend branding uses a documented temporary yellow pending original assets. No backend work was deleted merely because it awaits integration.
+
+## Follow-up cleanup — 2 December 2026
+
+Removed generated Python bytecode and its empty cache folder; ignore rules already prevent recurrence in Git. Enabled TypeScript unused-local and unused-parameter checks after confirming the existing source passes them. Kept generated Prisma source (required by the current client import/build setup), migration history, seed and transfer scripts, installed dependencies, local tool configuration and all tests. Development database accounts and service configuration are unchanged.
+
+Found 32 orphaned compiled Prisma files (old duplicate filenames ending in ` 2`) in ignored `dist/`. Backend builds now clear only `dist/` before TypeScript compilation, preventing stale output from surviving source removal. Frontend lint/build and 132 tests passed (four opt-in live tests skipped); backend build and seven core tests passed.

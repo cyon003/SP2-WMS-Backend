@@ -15,7 +15,7 @@ const paging = z
   .object({
     page: z.coerce.number().int().min(1).max(100000).default(1),
     pageSize: z.coerce.number().int().min(1).max(100).default(25),
-    search: z.string().max(200).default(""),
+    search: z.string().trim().max(200).default(""),
     status: z.enum(["ACTIVE", "INACTIVE", "ENROLLMENT_REQUIRED"]).optional(),
   })
   .strict();
@@ -101,6 +101,10 @@ export class AdminService {
       const where = {
         status: f.status,
         OR: [
+          ...(/^(?:USR-)?0*[1-9]\d*$/i.test(f.search) &&
+          Number(f.search.replace(/^USR-/i, "")) <= 2147483647
+            ? [{ id: Number(f.search.replace(/^USR-/i, "")) }]
+            : []),
           { fullName: { contains: f.search, mode: "insensitive" as const } },
           { email: { contains: f.search, mode: "insensitive" as const } },
         ],
@@ -180,13 +184,71 @@ export class AdminService {
         .object({
           fullName: z.string().trim().min(1).max(150),
           email: emailInput,
+          roleIds: z.array(id).min(1).max(10).optional(),
+          ownerId: id.nullable().optional(),
+          status: z
+            .enum(["ACTIVE", "INACTIVE", "ENROLLMENT_REQUIRED"])
+            .optional(),
         })
         .strict(),
       raw,
     );
     return this.run(token, "users.update", async (tx, actor) => {
-      await this.manageableUser(tx, token, userId);
-      await tx.user.update({ where: { id: parse(id, userId) }, data: input });
+      const user = await this.manageableUser(tx, token, userId);
+      const me = await this.auth.authenticate(token, tx);
+      if (input.roleIds !== undefined || input.ownerId !== undefined)
+        allowed(me, "users.assign_roles");
+      if (input.status !== undefined) allowed(me, "users.deactivate");
+      const roles =
+        input.roleIds !== undefined ||
+        input.ownerId !== undefined ||
+        (input.status !== undefined && input.status !== "INACTIVE")
+          ? await this.validateRoles(
+              tx,
+              input.roleIds ?? user.userRoles.map((r) => r.roleId),
+              input.ownerId !== undefined ? input.ownerId : user.ownerId,
+            )
+          : [];
+
+      if (input.roleIds !== undefined) {
+        const grants = await tx.rolePermission.findMany({
+          where: { roleId: { in: input.roleIds } },
+          include: { permission: true },
+        });
+        requireThat(
+          grants.every((p) =>
+            me.permissions.includes(p.permission.permissionName),
+          ),
+          "Cannot grant permissions you do not hold",
+          "FORBIDDEN",
+          403,
+        );
+        await tx.userRole.deleteMany({ where: { userId } });
+        await tx.userRole.createMany({
+          data: roles.map((r) => ({ userId, roleId: r.id })),
+        });
+        await securityAudit(tx, actor, "USER_ROLES_CHANGED", userId, {
+          roleIds: input.roleIds,
+        });
+      }
+      if (input.status !== undefined)
+        this.validateStatus(input.status, !!user.passwordHash);
+      await tx.user.update({
+        where: { id: userId },
+        data: {
+          fullName: input.fullName,
+          email: input.email,
+          ownerId: input.ownerId,
+          status: input.status,
+        },
+      });
+      await this.keepAdmin(tx);
+      requireThat(
+        !(actor === userId && input.status === "INACTIVE"),
+        "You cannot deactivate your own account",
+        "SELF_DEACTIVATION",
+        409,
+      );
       await tx.authSession.updateMany({
         where: { userId },
         data: { revokedAt: this.auth.now() },
@@ -196,27 +258,44 @@ export class AdminService {
         data: { usedAt: this.auth.now() },
       });
       await securityAudit(tx, actor, "USER_UPDATED", userId);
+      if (input.status !== undefined)
+        await securityAudit(tx, actor, "USER_STATUS_CHANGED", userId, {
+          status: input.status,
+        });
+      if (input.ownerId !== undefined)
+        await securityAudit(tx, actor, "USER_OWNER_CHANGED", userId, {
+          ownerIds: input.ownerId ? [input.ownerId] : [],
+        });
       return { ok: true };
     });
   }
+  private validateStatus(status: string, hasPassword: boolean) {
+    requireThat(
+      status !== "ACTIVE" || hasPassword,
+      "Credential enrollment is required first",
+      "VALIDATION",
+      422,
+    );
+    requireThat(
+      status !== "ENROLLMENT_REQUIRED" || !hasPassword,
+      "Accounts with a password must be restored as Active",
+      "VALIDATION",
+      422,
+    );
+  }
   status(token: string, userId: number, raw: unknown) {
     const { status } = parse(
-      z.object({ status: z.enum(["ACTIVE", "INACTIVE"]) }).strict(),
+      z
+        .object({
+          status: z.enum(["ACTIVE", "INACTIVE", "ENROLLMENT_REQUIRED"]),
+        })
+        .strict(),
       raw,
     );
     return this.run(token, "users.deactivate", async (tx, actor) => {
-      await this.manageableUser(tx, token, userId);
-      const user = await tx.user.findUniqueOrThrow({
-        where: { id: parse(id, userId) },
-        include: profileInclude,
-      });
-      requireThat(
-        status !== "ACTIVE" || !!user.passwordHash,
-        "Credential enrollment is required first",
-        "VALIDATION",
-        422,
-      );
-      if (status === "ACTIVE")
+      const user = await this.manageableUser(tx, token, userId);
+      this.validateStatus(status, !!user.passwordHash);
+      if (status !== "INACTIVE")
         await this.validateRoles(
           tx,
           user.userRoles.map((r) => r.roleId),
@@ -224,9 +303,19 @@ export class AdminService {
         );
       await tx.user.update({ where: { id: userId }, data: { status } });
       await this.keepAdmin(tx);
+      requireThat(
+        !(actor === userId && status === "INACTIVE"),
+        "You cannot deactivate your own account",
+        "SELF_DEACTIVATION",
+        409,
+      );
       await tx.authSession.updateMany({
         where: { userId },
         data: { revokedAt: this.auth.now() },
+      });
+      await tx.passwordReset.updateMany({
+        where: { userId, usedAt: null },
+        data: { usedAt: this.auth.now() },
       });
       await securityAudit(tx, actor, "USER_STATUS_CHANGED", userId, { status });
       return { ok: true };

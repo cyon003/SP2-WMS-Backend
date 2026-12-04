@@ -256,10 +256,18 @@ export function authRouter(auth: AuthService) {
       const user = await admin.run(bearer(req), "users.update", async (tx) =>
         admin.manageableUser(tx, bearer(req), userId(req)),
       );
-      await auth.requestReset(user.email);
-      res.json({
-        message: "Enrollment/reset requested if delivery is configured.",
-      });
+      const delivery = await auth.requestReset(user.email);
+      const messages = {
+        not_configured:
+          "Email delivery is not configured. No secure link was sent.",
+        failed:
+          "The delivery service failed. No usable secure link was sent. Please try again later.",
+        ineligible:
+          "This account cannot receive a password link while inactive. Restore it first.",
+        accepted:
+          "The secure link was accepted by the configured delivery service. This does not confirm email delivery.",
+      };
+      res.json({ delivery, message: messages[delivery] });
     },
   );
   router.get("/roles", async (req, res) =>

@@ -43,6 +43,7 @@ export function safeUser(user: ProfileRecord) {
     fullName: user.fullName,
     email: user.email,
     status: user.status,
+    hasPassword: !!user.passwordHash,
     roles,
     permissions,
     ownerIds: user.ownerId && user.owner?.active ? [user.ownerId] : [],
@@ -372,7 +373,7 @@ export class AuthService {
   async requestReset(email: unknown) {
     const normalized = parse(emailInput, email);
     await this.rateLimit(`reset-email:${normalized}`, 5, 3600);
-    if (!this.deliverReset) return;
+    if (!this.deliverReset) return "not_configured" as const;
     const token = credential();
     const recipient = await this.db.$transaction(async (tx) => {
       await securityLock(tx);
@@ -392,14 +393,16 @@ export class AuthService {
       await securityAudit(tx, null, "RESET_REQUESTED", user.id);
       return user.email;
     });
-    if (!recipient) return;
+    if (!recipient) return "ineligible" as const;
     try {
       await this.deliverReset(recipient, token);
+      return "accepted" as const;
     } catch {
       await this.db.passwordReset.update({
         where: { hash: digest(token) },
         data: { usedAt: this.now() },
       });
+      return "failed" as const;
     }
   }
   async resetPassword(raw: unknown) {

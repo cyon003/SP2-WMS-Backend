@@ -5,7 +5,7 @@
   "scripts": {
     "test": "npm run build && node --test tests/*.test.mjs",
     "dev": "tsx watch src/server.ts",
-    "build": "tsc",
+    "build": "node -e \"require('node:fs').rmSync('dist', { recursive: true, force: true })\" && tsc",
     "start": "node dist/server.js",
     "test:stage3": "npm run build && node --test tests/stage3.integration.mjs",
     "test:auth": "npm run build && node --test tests/auth.integration.mjs",

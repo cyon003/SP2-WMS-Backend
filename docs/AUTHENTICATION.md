@@ -49,3 +49,7 @@ Automated suites cover password bounds/hashes, generic failures, web/mobile poli
 MFA is not implemented; accounts marked twoFactorEnabled fail closed. PIN login is not implemented. Configure TLS, a least-privilege runtime database role, backup/retention and monitoring before deployment. Audit triggers do not protect against database superusers or TRUNCATE: deny those privileges to the application role. Expired session/history/rate-limit retention needs an operations policy; never prune live refresh history. Express does not trust arbitrary proxy headers; configure a reviewed proxy topology before using forwarded client IPs. Global security transaction locking favors correctness over high-volume throughput. There is no production email provider or live warehouse controller integration yet.
 
 Dependency overrides pin compatible patched effect 3.x under Prisma configuration and ws 8.x across the socket dependency tree; keep them under review when upstream packages update. Do not use an automatic major downgrade to silence an audit.
+
+## Compose credentials
+
+Set `POSTGRES_PASSWORD` in the ignored local `.env` to match the existing development database password and `DATABASE_URL`. Compose no longer contains a hardcoded password. Changing this variable does not rotate credentials in an already initialized volume. The former local default remains in pre-existing Git history; this configuration change does not rewrite history or alter database records.
