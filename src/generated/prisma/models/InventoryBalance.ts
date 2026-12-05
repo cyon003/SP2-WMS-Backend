@@ -709,7 +709,6 @@ export type InventoryBalanceCreateWithoutLotInput = {
 
 export type InventoryBalanceUncheckedCreateWithoutLotInput = {
   id?: number
-  productId: number
   locationId: number
   quantityOnHand?: number
   quantityAllocated?: number
@@ -873,7 +872,6 @@ export type InventoryBalanceUncheckedUpdateManyWithoutLocationInput = {
 
 export type InventoryBalanceCreateManyLotInput = {
   id?: number
-  productId: number
   locationId: number
   quantityOnHand?: number
   quantityAllocated?: number
@@ -891,7 +889,6 @@ export type InventoryBalanceUpdateWithoutLotInput = {
 
 export type InventoryBalanceUncheckedUpdateWithoutLotInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
-  productId?: Prisma.IntFieldUpdateOperationsInput | number
   locationId?: Prisma.IntFieldUpdateOperationsInput | number
   quantityOnHand?: Prisma.IntFieldUpdateOperationsInput | number
   quantityAllocated?: Prisma.IntFieldUpdateOperationsInput | number
@@ -901,7 +898,6 @@ export type InventoryBalanceUncheckedUpdateWithoutLotInput = {
 
 export type InventoryBalanceUncheckedUpdateManyWithoutLotInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
-  productId?: Prisma.IntFieldUpdateOperationsInput | number
   locationId?: Prisma.IntFieldUpdateOperationsInput | number
   quantityOnHand?: Prisma.IntFieldUpdateOperationsInput | number
   quantityAllocated?: Prisma.IntFieldUpdateOperationsInput | number

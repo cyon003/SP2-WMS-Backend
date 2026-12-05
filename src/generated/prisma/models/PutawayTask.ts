@@ -211,7 +211,7 @@ export type PutawayTaskGroupByOutputType = {
   id: number
   grnItemId: number
   locationId: number
-  assignedToId: number | null
+  assignedToId: number
   quantity: number
   status: string
   completedAt: Date | null
@@ -244,20 +244,20 @@ export type PutawayTaskWhereInput = {
   id?: Prisma.IntFilter<"PutawayTask"> | number
   grnItemId?: Prisma.IntFilter<"PutawayTask"> | number
   locationId?: Prisma.IntFilter<"PutawayTask"> | number
-  assignedToId?: Prisma.IntNullableFilter<"PutawayTask"> | number | null
+  assignedToId?: Prisma.IntFilter<"PutawayTask"> | number
   quantity?: Prisma.IntFilter<"PutawayTask"> | number
   status?: Prisma.StringFilter<"PutawayTask"> | string
   completedAt?: Prisma.DateTimeNullableFilter<"PutawayTask"> | Date | string | null
   goodsReceiptItem?: Prisma.XOR<Prisma.GoodsReceiptItemScalarRelationFilter, Prisma.GoodsReceiptItemWhereInput>
   location?: Prisma.XOR<Prisma.StorageLocationScalarRelationFilter, Prisma.StorageLocationWhereInput>
-  assignedTo?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
+  assignedTo?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
 }
 
 export type PutawayTaskOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   grnItemId?: Prisma.SortOrder
   locationId?: Prisma.SortOrder
-  assignedToId?: Prisma.SortOrderInput | Prisma.SortOrder
+  assignedToId?: Prisma.SortOrder
   quantity?: Prisma.SortOrder
   status?: Prisma.SortOrder
   completedAt?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -273,20 +273,20 @@ export type PutawayTaskWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.PutawayTaskWhereInput | Prisma.PutawayTaskWhereInput[]
   grnItemId?: Prisma.IntFilter<"PutawayTask"> | number
   locationId?: Prisma.IntFilter<"PutawayTask"> | number
-  assignedToId?: Prisma.IntNullableFilter<"PutawayTask"> | number | null
+  assignedToId?: Prisma.IntFilter<"PutawayTask"> | number
   quantity?: Prisma.IntFilter<"PutawayTask"> | number
   status?: Prisma.StringFilter<"PutawayTask"> | string
   completedAt?: Prisma.DateTimeNullableFilter<"PutawayTask"> | Date | string | null
   goodsReceiptItem?: Prisma.XOR<Prisma.GoodsReceiptItemScalarRelationFilter, Prisma.GoodsReceiptItemWhereInput>
   location?: Prisma.XOR<Prisma.StorageLocationScalarRelationFilter, Prisma.StorageLocationWhereInput>
-  assignedTo?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
+  assignedTo?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
 }, "id">
 
 export type PutawayTaskOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   grnItemId?: Prisma.SortOrder
   locationId?: Prisma.SortOrder
-  assignedToId?: Prisma.SortOrderInput | Prisma.SortOrder
+  assignedToId?: Prisma.SortOrder
   quantity?: Prisma.SortOrder
   status?: Prisma.SortOrder
   completedAt?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -304,7 +304,7 @@ export type PutawayTaskScalarWhereWithAggregatesInput = {
   id?: Prisma.IntWithAggregatesFilter<"PutawayTask"> | number
   grnItemId?: Prisma.IntWithAggregatesFilter<"PutawayTask"> | number
   locationId?: Prisma.IntWithAggregatesFilter<"PutawayTask"> | number
-  assignedToId?: Prisma.IntNullableWithAggregatesFilter<"PutawayTask"> | number | null
+  assignedToId?: Prisma.IntWithAggregatesFilter<"PutawayTask"> | number
   quantity?: Prisma.IntWithAggregatesFilter<"PutawayTask"> | number
   status?: Prisma.StringWithAggregatesFilter<"PutawayTask"> | string
   completedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"PutawayTask"> | Date | string | null
@@ -316,14 +316,14 @@ export type PutawayTaskCreateInput = {
   completedAt?: Date | string | null
   goodsReceiptItem: Prisma.GoodsReceiptItemCreateNestedOneWithoutPutawayTasksInput
   location: Prisma.StorageLocationCreateNestedOneWithoutPutawayTasksInput
-  assignedTo?: Prisma.UserCreateNestedOneWithoutAssignedPutawayTasksInput
+  assignedTo: Prisma.UserCreateNestedOneWithoutAssignedPutawayTasksInput
 }
 
 export type PutawayTaskUncheckedCreateInput = {
   id?: number
   grnItemId: number
   locationId: number
-  assignedToId?: number | null
+  assignedToId: number
   quantity: number
   status?: string
   completedAt?: Date | string | null
@@ -335,14 +335,14 @@ export type PutawayTaskUpdateInput = {
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   goodsReceiptItem?: Prisma.GoodsReceiptItemUpdateOneRequiredWithoutPutawayTasksNestedInput
   location?: Prisma.StorageLocationUpdateOneRequiredWithoutPutawayTasksNestedInput
-  assignedTo?: Prisma.UserUpdateOneWithoutAssignedPutawayTasksNestedInput
+  assignedTo?: Prisma.UserUpdateOneRequiredWithoutAssignedPutawayTasksNestedInput
 }
 
 export type PutawayTaskUncheckedUpdateInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   grnItemId?: Prisma.IntFieldUpdateOperationsInput | number
   locationId?: Prisma.IntFieldUpdateOperationsInput | number
-  assignedToId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  assignedToId?: Prisma.IntFieldUpdateOperationsInput | number
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.StringFieldUpdateOperationsInput | string
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -352,7 +352,7 @@ export type PutawayTaskCreateManyInput = {
   id?: number
   grnItemId: number
   locationId: number
-  assignedToId?: number | null
+  assignedToId: number
   quantity: number
   status?: string
   completedAt?: Date | string | null
@@ -368,7 +368,7 @@ export type PutawayTaskUncheckedUpdateManyInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   grnItemId?: Prisma.IntFieldUpdateOperationsInput | number
   locationId?: Prisma.IntFieldUpdateOperationsInput | number
-  assignedToId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  assignedToId?: Prisma.IntFieldUpdateOperationsInput | number
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.StringFieldUpdateOperationsInput | string
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -606,7 +606,7 @@ export type PutawayTaskScalarWhereInput = {
   id?: Prisma.IntFilter<"PutawayTask"> | number
   grnItemId?: Prisma.IntFilter<"PutawayTask"> | number
   locationId?: Prisma.IntFilter<"PutawayTask"> | number
-  assignedToId?: Prisma.IntNullableFilter<"PutawayTask"> | number | null
+  assignedToId?: Prisma.IntFilter<"PutawayTask"> | number
   quantity?: Prisma.IntFilter<"PutawayTask"> | number
   status?: Prisma.StringFilter<"PutawayTask"> | string
   completedAt?: Prisma.DateTimeNullableFilter<"PutawayTask"> | Date | string | null
@@ -617,13 +617,13 @@ export type PutawayTaskCreateWithoutLocationInput = {
   status?: string
   completedAt?: Date | string | null
   goodsReceiptItem: Prisma.GoodsReceiptItemCreateNestedOneWithoutPutawayTasksInput
-  assignedTo?: Prisma.UserCreateNestedOneWithoutAssignedPutawayTasksInput
+  assignedTo: Prisma.UserCreateNestedOneWithoutAssignedPutawayTasksInput
 }
 
 export type PutawayTaskUncheckedCreateWithoutLocationInput = {
   id?: number
   grnItemId: number
-  assignedToId?: number | null
+  assignedToId: number
   quantity: number
   status?: string
   completedAt?: Date | string | null
@@ -660,13 +660,13 @@ export type PutawayTaskCreateWithoutGoodsReceiptItemInput = {
   status?: string
   completedAt?: Date | string | null
   location: Prisma.StorageLocationCreateNestedOneWithoutPutawayTasksInput
-  assignedTo?: Prisma.UserCreateNestedOneWithoutAssignedPutawayTasksInput
+  assignedTo: Prisma.UserCreateNestedOneWithoutAssignedPutawayTasksInput
 }
 
 export type PutawayTaskUncheckedCreateWithoutGoodsReceiptItemInput = {
   id?: number
   locationId: number
-  assignedToId?: number | null
+  assignedToId: number
   quantity: number
   status?: string
   completedAt?: Date | string | null
@@ -736,7 +736,7 @@ export type PutawayTaskUncheckedUpdateManyWithoutAssignedToInput = {
 export type PutawayTaskCreateManyLocationInput = {
   id?: number
   grnItemId: number
-  assignedToId?: number | null
+  assignedToId: number
   quantity: number
   status?: string
   completedAt?: Date | string | null
@@ -747,13 +747,13 @@ export type PutawayTaskUpdateWithoutLocationInput = {
   status?: Prisma.StringFieldUpdateOperationsInput | string
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   goodsReceiptItem?: Prisma.GoodsReceiptItemUpdateOneRequiredWithoutPutawayTasksNestedInput
-  assignedTo?: Prisma.UserUpdateOneWithoutAssignedPutawayTasksNestedInput
+  assignedTo?: Prisma.UserUpdateOneRequiredWithoutAssignedPutawayTasksNestedInput
 }
 
 export type PutawayTaskUncheckedUpdateWithoutLocationInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   grnItemId?: Prisma.IntFieldUpdateOperationsInput | number
-  assignedToId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  assignedToId?: Prisma.IntFieldUpdateOperationsInput | number
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.StringFieldUpdateOperationsInput | string
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -762,7 +762,7 @@ export type PutawayTaskUncheckedUpdateWithoutLocationInput = {
 export type PutawayTaskUncheckedUpdateManyWithoutLocationInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   grnItemId?: Prisma.IntFieldUpdateOperationsInput | number
-  assignedToId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  assignedToId?: Prisma.IntFieldUpdateOperationsInput | number
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.StringFieldUpdateOperationsInput | string
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -771,7 +771,7 @@ export type PutawayTaskUncheckedUpdateManyWithoutLocationInput = {
 export type PutawayTaskCreateManyGoodsReceiptItemInput = {
   id?: number
   locationId: number
-  assignedToId?: number | null
+  assignedToId: number
   quantity: number
   status?: string
   completedAt?: Date | string | null
@@ -782,13 +782,13 @@ export type PutawayTaskUpdateWithoutGoodsReceiptItemInput = {
   status?: Prisma.StringFieldUpdateOperationsInput | string
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   location?: Prisma.StorageLocationUpdateOneRequiredWithoutPutawayTasksNestedInput
-  assignedTo?: Prisma.UserUpdateOneWithoutAssignedPutawayTasksNestedInput
+  assignedTo?: Prisma.UserUpdateOneRequiredWithoutAssignedPutawayTasksNestedInput
 }
 
 export type PutawayTaskUncheckedUpdateWithoutGoodsReceiptItemInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   locationId?: Prisma.IntFieldUpdateOperationsInput | number
-  assignedToId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  assignedToId?: Prisma.IntFieldUpdateOperationsInput | number
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.StringFieldUpdateOperationsInput | string
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -797,7 +797,7 @@ export type PutawayTaskUncheckedUpdateWithoutGoodsReceiptItemInput = {
 export type PutawayTaskUncheckedUpdateManyWithoutGoodsReceiptItemInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   locationId?: Prisma.IntFieldUpdateOperationsInput | number
-  assignedToId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  assignedToId?: Prisma.IntFieldUpdateOperationsInput | number
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.StringFieldUpdateOperationsInput | string
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -815,7 +815,7 @@ export type PutawayTaskSelect<ExtArgs extends runtime.Types.Extensions.InternalA
   completedAt?: boolean
   goodsReceiptItem?: boolean | Prisma.GoodsReceiptItemDefaultArgs<ExtArgs>
   location?: boolean | Prisma.StorageLocationDefaultArgs<ExtArgs>
-  assignedTo?: boolean | Prisma.PutawayTask$assignedToArgs<ExtArgs>
+  assignedTo?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["putawayTask"]>
 
 export type PutawayTaskSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -828,7 +828,7 @@ export type PutawayTaskSelectCreateManyAndReturn<ExtArgs extends runtime.Types.E
   completedAt?: boolean
   goodsReceiptItem?: boolean | Prisma.GoodsReceiptItemDefaultArgs<ExtArgs>
   location?: boolean | Prisma.StorageLocationDefaultArgs<ExtArgs>
-  assignedTo?: boolean | Prisma.PutawayTask$assignedToArgs<ExtArgs>
+  assignedTo?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["putawayTask"]>
 
 export type PutawayTaskSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -841,7 +841,7 @@ export type PutawayTaskSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.E
   completedAt?: boolean
   goodsReceiptItem?: boolean | Prisma.GoodsReceiptItemDefaultArgs<ExtArgs>
   location?: boolean | Prisma.StorageLocationDefaultArgs<ExtArgs>
-  assignedTo?: boolean | Prisma.PutawayTask$assignedToArgs<ExtArgs>
+  assignedTo?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["putawayTask"]>
 
 export type PutawayTaskSelectScalar = {
@@ -858,17 +858,17 @@ export type PutawayTaskOmit<ExtArgs extends runtime.Types.Extensions.InternalArg
 export type PutawayTaskInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   goodsReceiptItem?: boolean | Prisma.GoodsReceiptItemDefaultArgs<ExtArgs>
   location?: boolean | Prisma.StorageLocationDefaultArgs<ExtArgs>
-  assignedTo?: boolean | Prisma.PutawayTask$assignedToArgs<ExtArgs>
+  assignedTo?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }
 export type PutawayTaskIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   goodsReceiptItem?: boolean | Prisma.GoodsReceiptItemDefaultArgs<ExtArgs>
   location?: boolean | Prisma.StorageLocationDefaultArgs<ExtArgs>
-  assignedTo?: boolean | Prisma.PutawayTask$assignedToArgs<ExtArgs>
+  assignedTo?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }
 export type PutawayTaskIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   goodsReceiptItem?: boolean | Prisma.GoodsReceiptItemDefaultArgs<ExtArgs>
   location?: boolean | Prisma.StorageLocationDefaultArgs<ExtArgs>
-  assignedTo?: boolean | Prisma.PutawayTask$assignedToArgs<ExtArgs>
+  assignedTo?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }
 
 export type $PutawayTaskPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -876,13 +876,13 @@ export type $PutawayTaskPayload<ExtArgs extends runtime.Types.Extensions.Interna
   objects: {
     goodsReceiptItem: Prisma.$GoodsReceiptItemPayload<ExtArgs>
     location: Prisma.$StorageLocationPayload<ExtArgs>
-    assignedTo: Prisma.$UserPayload<ExtArgs> | null
+    assignedTo: Prisma.$UserPayload<ExtArgs>
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
     grnItemId: number
     locationId: number
-    assignedToId: number | null
+    assignedToId: number
     quantity: number
     status: string
     completedAt: Date | null
@@ -1282,7 +1282,7 @@ export interface Prisma__PutawayTaskClient<T, Null = never, ExtArgs extends runt
   readonly [Symbol.toStringTag]: "PrismaPromise"
   goodsReceiptItem<T extends Prisma.GoodsReceiptItemDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.GoodsReceiptItemDefaultArgs<ExtArgs>>): Prisma.Prisma__GoodsReceiptItemClient<runtime.Types.Result.GetResult<Prisma.$GoodsReceiptItemPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   location<T extends Prisma.StorageLocationDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.StorageLocationDefaultArgs<ExtArgs>>): Prisma.Prisma__StorageLocationClient<runtime.Types.Result.GetResult<Prisma.$StorageLocationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-  assignedTo<T extends Prisma.PutawayTask$assignedToArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PutawayTask$assignedToArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  assignedTo<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1717,25 +1717,6 @@ export type PutawayTaskDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.I
    * Limit how many PutawayTasks to delete.
    */
   limit?: number
-}
-
-/**
- * PutawayTask.assignedTo
- */
-export type PutawayTask$assignedToArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the User
-   */
-  select?: Prisma.UserSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the User
-   */
-  omit?: Prisma.UserOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.UserInclude<ExtArgs> | null
-  where?: Prisma.UserWhereInput
 }
 
 /**

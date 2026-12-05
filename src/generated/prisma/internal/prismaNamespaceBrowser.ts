@@ -65,12 +65,17 @@ export const ModelName = {
   Warehouse: 'Warehouse',
   WarehouseZone: 'WarehouseZone',
   StorageLocation: 'StorageLocation',
-  InventoryLot: 'InventoryLot',
   GoodsReceipt: 'GoodsReceipt',
   GoodsReceiptItem: 'GoodsReceiptItem',
-  PutawayTask: 'PutawayTask',
+  InventoryLot: 'InventoryLot',
   InventoryBalance: 'InventoryBalance',
   StockMovement: 'StockMovement',
+  PutawayTask: 'PutawayTask',
+  InventoryRequest: 'InventoryRequest',
+  AuthSession: 'AuthSession',
+  RefreshCredential: 'RefreshCredential',
+  PasswordReset: 'PasswordReset',
+  AuthRateLimit: 'AuthRateLimit',
   ImportBatch: 'ImportBatch',
   Order: 'Order',
   OrderItem: 'OrderItem',
@@ -108,7 +113,11 @@ export const UserScalarFieldEnum = {
   pinHash: 'pinHash',
   status: 'status',
   createdAt: 'createdAt',
-  twoFactorEnabled: 'twoFactorEnabled'
+  twoFactorEnabled: 'twoFactorEnabled',
+  ownerId: 'ownerId',
+  legacyId: 'legacyId',
+  legacyRole: 'legacyRole',
+  legacyUpdatedAt: 'legacyUpdatedAt'
 } as const
 
 export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
@@ -181,7 +190,8 @@ export const ProductOwnerScalarFieldEnum = {
   id: 'id',
   ownerName: 'ownerName',
   address: 'address',
-  createdAt: 'createdAt'
+  createdAt: 'createdAt',
+  active: 'active'
 } as const
 
 export type ProductOwnerScalarFieldEnum = (typeof ProductOwnerScalarFieldEnum)[keyof typeof ProductOwnerScalarFieldEnum]
@@ -255,23 +265,17 @@ export const StorageLocationScalarFieldEnum = {
 export type StorageLocationScalarFieldEnum = (typeof StorageLocationScalarFieldEnum)[keyof typeof StorageLocationScalarFieldEnum]
 
 
-export const InventoryLotScalarFieldEnum = {
-  id: 'id',
-  productId: 'productId',
-  lotNumber: 'lotNumber',
-  expiryDate: 'expiryDate'
-} as const
-
-export type InventoryLotScalarFieldEnum = (typeof InventoryLotScalarFieldEnum)[keyof typeof InventoryLotScalarFieldEnum]
-
-
 export const GoodsReceiptScalarFieldEnum = {
   id: 'id',
   ownerId: 'ownerId',
-  receivedById: 'receivedById',
+  warehouseId: 'warehouseId',
   referenceNo: 'referenceNo',
   status: 'status',
+  createdById: 'createdById',
+  receivedById: 'receivedById',
+  notes: 'notes',
   receivedAt: 'receivedAt',
+  completedAt: 'completedAt',
   createdAt: 'createdAt'
 } as const
 
@@ -283,23 +287,29 @@ export const GoodsReceiptItemScalarFieldEnum = {
   grnId: 'grnId',
   productId: 'productId',
   lotId: 'lotId',
-  receivedQuantity: 'receivedQuantity'
+  expectedQuantity: 'expectedQuantity',
+  receivedQuantity: 'receivedQuantity',
+  acceptedQuantity: 'acceptedQuantity',
+  rejectedQuantity: 'rejectedQuantity',
+  damagedQuantity: 'damagedQuantity',
+  inspectionComplete: 'inspectionComplete',
+  inspectionNotes: 'inspectionNotes',
+  damageReason: 'damageReason',
+  condition: 'condition',
+  approvalId: 'approvalId'
 } as const
 
 export type GoodsReceiptItemScalarFieldEnum = (typeof GoodsReceiptItemScalarFieldEnum)[keyof typeof GoodsReceiptItemScalarFieldEnum]
 
 
-export const PutawayTaskScalarFieldEnum = {
+export const InventoryLotScalarFieldEnum = {
   id: 'id',
-  grnItemId: 'grnItemId',
-  locationId: 'locationId',
-  assignedToId: 'assignedToId',
-  quantity: 'quantity',
-  status: 'status',
-  completedAt: 'completedAt'
+  productId: 'productId',
+  lotNumber: 'lotNumber',
+  expiryDate: 'expiryDate'
 } as const
 
-export type PutawayTaskScalarFieldEnum = (typeof PutawayTaskScalarFieldEnum)[keyof typeof PutawayTaskScalarFieldEnum]
+export type InventoryLotScalarFieldEnum = (typeof InventoryLotScalarFieldEnum)[keyof typeof InventoryLotScalarFieldEnum]
 
 
 export const InventoryBalanceScalarFieldEnum = {
@@ -318,6 +328,7 @@ export type InventoryBalanceScalarFieldEnum = (typeof InventoryBalanceScalarFiel
 export const StockMovementScalarFieldEnum = {
   id: 'id',
   productId: 'productId',
+  lotId: 'lotId',
   fromLocationId: 'fromLocationId',
   toLocationId: 'toLocationId',
   quantity: 'quantity',
@@ -325,10 +336,83 @@ export const StockMovementScalarFieldEnum = {
   referenceType: 'referenceType',
   referenceId: 'referenceId',
   createdById: 'createdById',
+  reason: 'reason',
   createdAt: 'createdAt'
 } as const
 
 export type StockMovementScalarFieldEnum = (typeof StockMovementScalarFieldEnum)[keyof typeof StockMovementScalarFieldEnum]
+
+
+export const PutawayTaskScalarFieldEnum = {
+  id: 'id',
+  grnItemId: 'grnItemId',
+  locationId: 'locationId',
+  assignedToId: 'assignedToId',
+  quantity: 'quantity',
+  status: 'status',
+  completedAt: 'completedAt'
+} as const
+
+export type PutawayTaskScalarFieldEnum = (typeof PutawayTaskScalarFieldEnum)[keyof typeof PutawayTaskScalarFieldEnum]
+
+
+export const InventoryRequestScalarFieldEnum = {
+  id: 'id',
+  key: 'key',
+  actorId: 'actorId',
+  operation: 'operation',
+  payloadHash: 'payloadHash',
+  result: 'result',
+  createdAt: 'createdAt'
+} as const
+
+export type InventoryRequestScalarFieldEnum = (typeof InventoryRequestScalarFieldEnum)[keyof typeof InventoryRequestScalarFieldEnum]
+
+
+export const AuthSessionScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  channel: 'channel',
+  accessHash: 'accessHash',
+  accessExpiresAt: 'accessExpiresAt',
+  createdAt: 'createdAt',
+  expiresAt: 'expiresAt',
+  idleExpiresAt: 'idleExpiresAt',
+  idleSeconds: 'idleSeconds',
+  revokedAt: 'revokedAt'
+} as const
+
+export type AuthSessionScalarFieldEnum = (typeof AuthSessionScalarFieldEnum)[keyof typeof AuthSessionScalarFieldEnum]
+
+
+export const RefreshCredentialScalarFieldEnum = {
+  hash: 'hash',
+  sessionId: 'sessionId',
+  usedAt: 'usedAt',
+  createdAt: 'createdAt'
+} as const
+
+export type RefreshCredentialScalarFieldEnum = (typeof RefreshCredentialScalarFieldEnum)[keyof typeof RefreshCredentialScalarFieldEnum]
+
+
+export const PasswordResetScalarFieldEnum = {
+  hash: 'hash',
+  userId: 'userId',
+  expiresAt: 'expiresAt',
+  usedAt: 'usedAt',
+  createdAt: 'createdAt'
+} as const
+
+export type PasswordResetScalarFieldEnum = (typeof PasswordResetScalarFieldEnum)[keyof typeof PasswordResetScalarFieldEnum]
+
+
+export const AuthRateLimitScalarFieldEnum = {
+  key: 'key',
+  count: 'count',
+  resetsAt: 'resetsAt'
+} as const
+
+export type AuthRateLimitScalarFieldEnum = (typeof AuthRateLimitScalarFieldEnum)[keyof typeof AuthRateLimitScalarFieldEnum]
 
 
 export const ImportBatchScalarFieldEnum = {
@@ -476,6 +560,13 @@ export const NullableJsonNullValueInput = {
 } as const
 
 export type NullableJsonNullValueInput = (typeof NullableJsonNullValueInput)[keyof typeof NullableJsonNullValueInput]
+
+
+export const JsonNullValueInput = {
+  JsonNull: JsonNull
+} as const
+
+export type JsonNullValueInput = (typeof JsonNullValueInput)[keyof typeof JsonNullValueInput]
 
 
 export const QueryMode = {

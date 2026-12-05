@@ -22,3 +22,5 @@ skills-lock.json
 
 # Operating system
 .DS_Store
+# Also ignore a local dependency symlink.
+node_modules

@@ -112,11 +112,6 @@ export type WarehouseZone = Prisma.WarehouseZoneModel
  */
 export type StorageLocation = Prisma.StorageLocationModel
 /**
- * Model InventoryLot
- * 
- */
-export type InventoryLot = Prisma.InventoryLotModel
-/**
  * Model GoodsReceipt
  * 
  */
@@ -127,10 +122,10 @@ export type GoodsReceipt = Prisma.GoodsReceiptModel
  */
 export type GoodsReceiptItem = Prisma.GoodsReceiptItemModel
 /**
- * Model PutawayTask
+ * Model InventoryLot
  * 
  */
-export type PutawayTask = Prisma.PutawayTaskModel
+export type InventoryLot = Prisma.InventoryLotModel
 /**
  * Model InventoryBalance
  * 
@@ -141,6 +136,36 @@ export type InventoryBalance = Prisma.InventoryBalanceModel
  * 
  */
 export type StockMovement = Prisma.StockMovementModel
+/**
+ * Model PutawayTask
+ * 
+ */
+export type PutawayTask = Prisma.PutawayTaskModel
+/**
+ * Model InventoryRequest
+ * 
+ */
+export type InventoryRequest = Prisma.InventoryRequestModel
+/**
+ * Model AuthSession
+ * 
+ */
+export type AuthSession = Prisma.AuthSessionModel
+/**
+ * Model RefreshCredential
+ * 
+ */
+export type RefreshCredential = Prisma.RefreshCredentialModel
+/**
+ * Model PasswordReset
+ * 
+ */
+export type PasswordReset = Prisma.PasswordResetModel
+/**
+ * Model AuthRateLimit
+ * 
+ */
+export type AuthRateLimit = Prisma.AuthRateLimitModel
 /**
  * Model ImportBatch
  * 
