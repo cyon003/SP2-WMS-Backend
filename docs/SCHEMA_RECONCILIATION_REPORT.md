@@ -1,3 +1,5 @@
+> Historical reconciliation report. On 6 December 2026 the temporary integration worktree was consolidated into `SP2-WHM-Backend` on main. Use that directory for all current commands. The old worktree name below describes historical work only.
+
 # Main-foundation integration — 5 December 2026
 
 This candidate is on `integration/main-foundation`, based on remote main `f4260a64e71acde4de2bd3df8a38576c0f0605d3`, in the separate `SP2-WHM-Backend-main-integration` worktree. The original `integration/schema-reconciliation` worktree, its uncommitted 36-model candidate, recovery branch, and published feature history are preserved. Nothing has been pushed or merged.

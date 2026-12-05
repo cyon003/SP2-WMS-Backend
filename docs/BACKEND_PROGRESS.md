@@ -1,3 +1,11 @@
+# Directory consolidation — 6 December 2026
+
+The sole backend worktree is now `SP2-WHM-Backend` on main `b880ce1`. All recovery branches, private configuration and development data were preserved. The temporary integration directory was removed through Git after verification. Backend build/49 checks and four live frontend checks passed; database remains at seven migrations/36 tables with zero drift. See [LOCAL_RUNTIME_VERIFICATION.md](LOCAL_RUNTIME_VERIFICATION.md) for current startup commands and test caveats.
+
+# Local runtime update — 5 December 2026
+
+Backend main `b880ce1` now runs against the explicitly reset existing development database: 7 migrations, 36 application tables, six seeded accounts and two seller owners. All 49 backend checks passed in isolation; real development account/API checks passed. See [LOCAL_RUNTIME_VERIFICATION.md](LOCAL_RUNTIME_VERIFICATION.md) for results, limitations and startup commands. Historical database counts below predate this reset.
+
 # Current integration update — 5 December 2026
 
 The separate `integration/main-foundation` candidate now contains 36 models on main’s preserved six-migration history plus one guarded extension. See [the reconciliation report](SCHEMA_RECONCILIATION_REPORT.md) and [transition runbook](DATABASE_TRANSITION.md) for current validation and blockers. The historical audit below describes the original development database, not this candidate.
