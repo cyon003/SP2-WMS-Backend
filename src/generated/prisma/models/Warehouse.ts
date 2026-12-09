@@ -35,6 +35,7 @@ export type WarehouseSumAggregateOutputType = {
 }
 
 export type WarehouseMinAggregateOutputType = {
+  active: boolean | null
   id: number | null
   warehouseName: string | null
   address: string | null
@@ -42,6 +43,7 @@ export type WarehouseMinAggregateOutputType = {
 }
 
 export type WarehouseMaxAggregateOutputType = {
+  active: boolean | null
   id: number | null
   warehouseName: string | null
   address: string | null
@@ -49,6 +51,7 @@ export type WarehouseMaxAggregateOutputType = {
 }
 
 export type WarehouseCountAggregateOutputType = {
+  active: number
   id: number
   warehouseName: number
   address: number
@@ -66,6 +69,7 @@ export type WarehouseSumAggregateInputType = {
 }
 
 export type WarehouseMinAggregateInputType = {
+  active?: true
   id?: true
   warehouseName?: true
   address?: true
@@ -73,6 +77,7 @@ export type WarehouseMinAggregateInputType = {
 }
 
 export type WarehouseMaxAggregateInputType = {
+  active?: true
   id?: true
   warehouseName?: true
   address?: true
@@ -80,6 +85,7 @@ export type WarehouseMaxAggregateInputType = {
 }
 
 export type WarehouseCountAggregateInputType = {
+  active?: true
   id?: true
   warehouseName?: true
   address?: true
@@ -174,6 +180,7 @@ export type WarehouseGroupByArgs<ExtArgs extends runtime.Types.Extensions.Intern
 }
 
 export type WarehouseGroupByOutputType = {
+  active: boolean
   id: number
   warehouseName: string
   address: string | null
@@ -204,6 +211,7 @@ export type WarehouseWhereInput = {
   AND?: Prisma.WarehouseWhereInput | Prisma.WarehouseWhereInput[]
   OR?: Prisma.WarehouseWhereInput[]
   NOT?: Prisma.WarehouseWhereInput | Prisma.WarehouseWhereInput[]
+  active?: Prisma.BoolFilter<"Warehouse"> | boolean
   id?: Prisma.IntFilter<"Warehouse"> | number
   warehouseName?: Prisma.StringFilter<"Warehouse"> | string
   address?: Prisma.StringNullableFilter<"Warehouse"> | string | null
@@ -213,6 +221,7 @@ export type WarehouseWhereInput = {
 }
 
 export type WarehouseOrderByWithRelationInput = {
+  active?: Prisma.SortOrder
   id?: Prisma.SortOrder
   warehouseName?: Prisma.SortOrder
   address?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -226,6 +235,7 @@ export type WarehouseWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.WarehouseWhereInput | Prisma.WarehouseWhereInput[]
   OR?: Prisma.WarehouseWhereInput[]
   NOT?: Prisma.WarehouseWhereInput | Prisma.WarehouseWhereInput[]
+  active?: Prisma.BoolFilter<"Warehouse"> | boolean
   warehouseName?: Prisma.StringFilter<"Warehouse"> | string
   address?: Prisma.StringNullableFilter<"Warehouse"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Warehouse"> | Date | string
@@ -234,6 +244,7 @@ export type WarehouseWhereUniqueInput = Prisma.AtLeast<{
 }, "id">
 
 export type WarehouseOrderByWithAggregationInput = {
+  active?: Prisma.SortOrder
   id?: Prisma.SortOrder
   warehouseName?: Prisma.SortOrder
   address?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -249,6 +260,7 @@ export type WarehouseScalarWhereWithAggregatesInput = {
   AND?: Prisma.WarehouseScalarWhereWithAggregatesInput | Prisma.WarehouseScalarWhereWithAggregatesInput[]
   OR?: Prisma.WarehouseScalarWhereWithAggregatesInput[]
   NOT?: Prisma.WarehouseScalarWhereWithAggregatesInput | Prisma.WarehouseScalarWhereWithAggregatesInput[]
+  active?: Prisma.BoolWithAggregatesFilter<"Warehouse"> | boolean
   id?: Prisma.IntWithAggregatesFilter<"Warehouse"> | number
   warehouseName?: Prisma.StringWithAggregatesFilter<"Warehouse"> | string
   address?: Prisma.StringNullableWithAggregatesFilter<"Warehouse"> | string | null
@@ -256,6 +268,7 @@ export type WarehouseScalarWhereWithAggregatesInput = {
 }
 
 export type WarehouseCreateInput = {
+  active?: boolean
   warehouseName: string
   address?: string | null
   createdAt?: Date | string
@@ -264,6 +277,7 @@ export type WarehouseCreateInput = {
 }
 
 export type WarehouseUncheckedCreateInput = {
+  active?: boolean
   id?: number
   warehouseName: string
   address?: string | null
@@ -273,6 +287,7 @@ export type WarehouseUncheckedCreateInput = {
 }
 
 export type WarehouseUpdateInput = {
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   warehouseName?: Prisma.StringFieldUpdateOperationsInput | string
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -281,6 +296,7 @@ export type WarehouseUpdateInput = {
 }
 
 export type WarehouseUncheckedUpdateInput = {
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   id?: Prisma.IntFieldUpdateOperationsInput | number
   warehouseName?: Prisma.StringFieldUpdateOperationsInput | string
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -290,6 +306,7 @@ export type WarehouseUncheckedUpdateInput = {
 }
 
 export type WarehouseCreateManyInput = {
+  active?: boolean
   id?: number
   warehouseName: string
   address?: string | null
@@ -297,12 +314,14 @@ export type WarehouseCreateManyInput = {
 }
 
 export type WarehouseUpdateManyMutationInput = {
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   warehouseName?: Prisma.StringFieldUpdateOperationsInput | string
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type WarehouseUncheckedUpdateManyInput = {
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   id?: Prisma.IntFieldUpdateOperationsInput | number
   warehouseName?: Prisma.StringFieldUpdateOperationsInput | string
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -310,6 +329,7 @@ export type WarehouseUncheckedUpdateManyInput = {
 }
 
 export type WarehouseCountOrderByAggregateInput = {
+  active?: Prisma.SortOrder
   id?: Prisma.SortOrder
   warehouseName?: Prisma.SortOrder
   address?: Prisma.SortOrder
@@ -321,6 +341,7 @@ export type WarehouseAvgOrderByAggregateInput = {
 }
 
 export type WarehouseMaxOrderByAggregateInput = {
+  active?: Prisma.SortOrder
   id?: Prisma.SortOrder
   warehouseName?: Prisma.SortOrder
   address?: Prisma.SortOrder
@@ -328,6 +349,7 @@ export type WarehouseMaxOrderByAggregateInput = {
 }
 
 export type WarehouseMinOrderByAggregateInput = {
+  active?: Prisma.SortOrder
   id?: Prisma.SortOrder
   warehouseName?: Prisma.SortOrder
   address?: Prisma.SortOrder
@@ -372,6 +394,7 @@ export type WarehouseUpdateOneRequiredWithoutGoodsReceiptsNestedInput = {
 }
 
 export type WarehouseCreateWithoutZonesInput = {
+  active?: boolean
   warehouseName: string
   address?: string | null
   createdAt?: Date | string
@@ -379,6 +402,7 @@ export type WarehouseCreateWithoutZonesInput = {
 }
 
 export type WarehouseUncheckedCreateWithoutZonesInput = {
+  active?: boolean
   id?: number
   warehouseName: string
   address?: string | null
@@ -403,6 +427,7 @@ export type WarehouseUpdateToOneWithWhereWithoutZonesInput = {
 }
 
 export type WarehouseUpdateWithoutZonesInput = {
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   warehouseName?: Prisma.StringFieldUpdateOperationsInput | string
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -410,6 +435,7 @@ export type WarehouseUpdateWithoutZonesInput = {
 }
 
 export type WarehouseUncheckedUpdateWithoutZonesInput = {
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   id?: Prisma.IntFieldUpdateOperationsInput | number
   warehouseName?: Prisma.StringFieldUpdateOperationsInput | string
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -418,6 +444,7 @@ export type WarehouseUncheckedUpdateWithoutZonesInput = {
 }
 
 export type WarehouseCreateWithoutGoodsReceiptsInput = {
+  active?: boolean
   warehouseName: string
   address?: string | null
   createdAt?: Date | string
@@ -425,6 +452,7 @@ export type WarehouseCreateWithoutGoodsReceiptsInput = {
 }
 
 export type WarehouseUncheckedCreateWithoutGoodsReceiptsInput = {
+  active?: boolean
   id?: number
   warehouseName: string
   address?: string | null
@@ -449,6 +477,7 @@ export type WarehouseUpdateToOneWithWhereWithoutGoodsReceiptsInput = {
 }
 
 export type WarehouseUpdateWithoutGoodsReceiptsInput = {
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   warehouseName?: Prisma.StringFieldUpdateOperationsInput | string
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -456,6 +485,7 @@ export type WarehouseUpdateWithoutGoodsReceiptsInput = {
 }
 
 export type WarehouseUncheckedUpdateWithoutGoodsReceiptsInput = {
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   id?: Prisma.IntFieldUpdateOperationsInput | number
   warehouseName?: Prisma.StringFieldUpdateOperationsInput | string
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -504,6 +534,7 @@ export type WarehouseCountOutputTypeCountZonesArgs<ExtArgs extends runtime.Types
 
 
 export type WarehouseSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  active?: boolean
   id?: boolean
   warehouseName?: boolean
   address?: boolean
@@ -514,6 +545,7 @@ export type WarehouseSelect<ExtArgs extends runtime.Types.Extensions.InternalArg
 }, ExtArgs["result"]["warehouse"]>
 
 export type WarehouseSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  active?: boolean
   id?: boolean
   warehouseName?: boolean
   address?: boolean
@@ -521,6 +553,7 @@ export type WarehouseSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ext
 }, ExtArgs["result"]["warehouse"]>
 
 export type WarehouseSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  active?: boolean
   id?: boolean
   warehouseName?: boolean
   address?: boolean
@@ -528,13 +561,14 @@ export type WarehouseSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ext
 }, ExtArgs["result"]["warehouse"]>
 
 export type WarehouseSelectScalar = {
+  active?: boolean
   id?: boolean
   warehouseName?: boolean
   address?: boolean
   createdAt?: boolean
 }
 
-export type WarehouseOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "warehouseName" | "address" | "createdAt", ExtArgs["result"]["warehouse"]>
+export type WarehouseOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"active" | "id" | "warehouseName" | "address" | "createdAt", ExtArgs["result"]["warehouse"]>
 export type WarehouseInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   goodsReceipts?: boolean | Prisma.Warehouse$goodsReceiptsArgs<ExtArgs>
   zones?: boolean | Prisma.Warehouse$zonesArgs<ExtArgs>
@@ -550,6 +584,7 @@ export type $WarehousePayload<ExtArgs extends runtime.Types.Extensions.InternalA
     zones: Prisma.$WarehouseZonePayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
+    active: boolean
     id: number
     warehouseName: string
     address: string | null
@@ -637,8 +672,8 @@ export interface WarehouseDelegate<ExtArgs extends runtime.Types.Extensions.Inte
    * // Get first 10 Warehouses
    * const warehouses = await prisma.warehouse.findMany({ take: 10 })
    *
-   * // Only select the `id`
-   * const warehouseWithIdOnly = await prisma.warehouse.findMany({ select: { id: true } })
+   * // Only select the `active`
+   * const warehouseWithActiveOnly = await prisma.warehouse.findMany({ select: { active: true } })
    *
    */
   findMany<T extends WarehouseFindManyArgs>(args?: Prisma.SelectSubset<T, WarehouseFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$WarehousePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
@@ -682,9 +717,9 @@ export interface WarehouseDelegate<ExtArgs extends runtime.Types.Extensions.Inte
    *   ]
    * })
    *
-   * // Create many Warehouses and only return the `id`
-   * const warehouseWithIdOnly = await prisma.warehouse.createManyAndReturn({
-   *   select: { id: true },
+   * // Create many Warehouses and only return the `active`
+   * const warehouseWithActiveOnly = await prisma.warehouse.createManyAndReturn({
+   *   select: { active: true },
    *   data: [
    *     // ... provide data here
    *   ]
@@ -773,9 +808,9 @@ export interface WarehouseDelegate<ExtArgs extends runtime.Types.Extensions.Inte
    *   ]
    * })
    *
-   * // Update zero or more Warehouses and only return the `id`
-   * const warehouseWithIdOnly = await prisma.warehouse.updateManyAndReturn({
-   *   select: { id: true },
+   * // Update zero or more Warehouses and only return the `active`
+   * const warehouseWithActiveOnly = await prisma.warehouse.updateManyAndReturn({
+   *   select: { active: true },
    *   where: {
    *     // ... provide filter here
    *   },
@@ -979,6 +1014,7 @@ export interface Prisma__WarehouseClient<T, Null = never, ExtArgs extends runtim
  * Fields of the Warehouse model
  */
 export interface WarehouseFieldRefs {
+  readonly active: Prisma.FieldRef<"Warehouse", 'Boolean'>
   readonly id: Prisma.FieldRef<"Warehouse", 'Int'>
   readonly warehouseName: Prisma.FieldRef<"Warehouse", 'String'>
   readonly address: Prisma.FieldRef<"Warehouse", 'String'>

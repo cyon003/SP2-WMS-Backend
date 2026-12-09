@@ -94,7 +94,9 @@ async function snapshot(c, table) {
     await c.query(`SELECT row_to_json(t) AS row FROM ${quote(table)} t`)
   ).rows.map((r) => r.row);
 }
+const lifecycleTables = new Set(["Products", "WAREHOUSES", "WAREHOUSE_ZONES", "STORAGE_LOCATIONS"]);
 function mapped(table, row) {
+  if (lifecycleTables.has(table)) return { ...row, active: true };
   if (table !== "Goods_Receipts") return row;
   const { grn_id, ...rest } = row;
   return { ...rest, goods_receipt_id: grn_id };
@@ -179,6 +181,7 @@ export async function transferFeatureDatabase(
             : r.column_name,
         )
         .sort();
+      if (lifecycleTables.has(table)) { sourceColumns.push("active"); sourceColumns.sort(); }
       const targetColumns = (
         await target.query(
           "SELECT column_name FROM information_schema.columns WHERE table_schema='public' AND table_name=$1",

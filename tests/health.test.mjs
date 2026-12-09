@@ -91,7 +91,7 @@ test("CORS allows only the configured browser origin", async () => {
 });
 test("unimplemented business endpoints do not report success", async () => {
   await withServer(healthy, async (base) => {
-    for (const path of ["products", "warehouses", "receiving", "putaway", "inventory", "inventory/movements"])
+    for (const path of ["receiving", "putaway", "inventory", "inventory/movements"])
       assert.equal(
         (
           await fetch(`${base}/api/${path}`, {

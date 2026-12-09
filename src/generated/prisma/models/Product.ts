@@ -41,6 +41,7 @@ export type ProductSumAggregateOutputType = {
 }
 
 export type ProductMinAggregateOutputType = {
+  active: boolean | null
   id: number | null
   ownerId: number | null
   sku: string | null
@@ -53,6 +54,7 @@ export type ProductMinAggregateOutputType = {
 }
 
 export type ProductMaxAggregateOutputType = {
+  active: boolean | null
   id: number | null
   ownerId: number | null
   sku: string | null
@@ -65,6 +67,7 @@ export type ProductMaxAggregateOutputType = {
 }
 
 export type ProductCountAggregateOutputType = {
+  active: number
   id: number
   ownerId: number
   sku: number
@@ -93,6 +96,7 @@ export type ProductSumAggregateInputType = {
 }
 
 export type ProductMinAggregateInputType = {
+  active?: true
   id?: true
   ownerId?: true
   sku?: true
@@ -105,6 +109,7 @@ export type ProductMinAggregateInputType = {
 }
 
 export type ProductMaxAggregateInputType = {
+  active?: true
   id?: true
   ownerId?: true
   sku?: true
@@ -117,6 +122,7 @@ export type ProductMaxAggregateInputType = {
 }
 
 export type ProductCountAggregateInputType = {
+  active?: true
   id?: true
   ownerId?: true
   sku?: true
@@ -216,6 +222,7 @@ export type ProductGroupByArgs<ExtArgs extends runtime.Types.Extensions.Internal
 }
 
 export type ProductGroupByOutputType = {
+  active: boolean
   id: number
   ownerId: number
   sku: string
@@ -251,6 +258,7 @@ export type ProductWhereInput = {
   AND?: Prisma.ProductWhereInput | Prisma.ProductWhereInput[]
   OR?: Prisma.ProductWhereInput[]
   NOT?: Prisma.ProductWhereInput | Prisma.ProductWhereInput[]
+  active?: Prisma.BoolFilter<"Product"> | boolean
   id?: Prisma.IntFilter<"Product"> | number
   ownerId?: Prisma.IntFilter<"Product"> | number
   sku?: Prisma.StringFilter<"Product"> | string
@@ -270,6 +278,7 @@ export type ProductWhereInput = {
 }
 
 export type ProductOrderByWithRelationInput = {
+  active?: Prisma.SortOrder
   id?: Prisma.SortOrder
   ownerId?: Prisma.SortOrder
   sku?: Prisma.SortOrder
@@ -294,6 +303,7 @@ export type ProductWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.ProductWhereInput | Prisma.ProductWhereInput[]
   OR?: Prisma.ProductWhereInput[]
   NOT?: Prisma.ProductWhereInput | Prisma.ProductWhereInput[]
+  active?: Prisma.BoolFilter<"Product"> | boolean
   ownerId?: Prisma.IntFilter<"Product"> | number
   sku?: Prisma.StringFilter<"Product"> | string
   productName?: Prisma.StringFilter<"Product"> | string
@@ -312,6 +322,7 @@ export type ProductWhereUniqueInput = Prisma.AtLeast<{
 }, "id" | "ownerId_sku">
 
 export type ProductOrderByWithAggregationInput = {
+  active?: Prisma.SortOrder
   id?: Prisma.SortOrder
   ownerId?: Prisma.SortOrder
   sku?: Prisma.SortOrder
@@ -332,6 +343,7 @@ export type ProductScalarWhereWithAggregatesInput = {
   AND?: Prisma.ProductScalarWhereWithAggregatesInput | Prisma.ProductScalarWhereWithAggregatesInput[]
   OR?: Prisma.ProductScalarWhereWithAggregatesInput[]
   NOT?: Prisma.ProductScalarWhereWithAggregatesInput | Prisma.ProductScalarWhereWithAggregatesInput[]
+  active?: Prisma.BoolWithAggregatesFilter<"Product"> | boolean
   id?: Prisma.IntWithAggregatesFilter<"Product"> | number
   ownerId?: Prisma.IntWithAggregatesFilter<"Product"> | number
   sku?: Prisma.StringWithAggregatesFilter<"Product"> | string
@@ -344,6 +356,7 @@ export type ProductScalarWhereWithAggregatesInput = {
 }
 
 export type ProductCreateInput = {
+  active?: boolean
   sku: string
   productName: string
   unit: string
@@ -361,6 +374,7 @@ export type ProductCreateInput = {
 }
 
 export type ProductUncheckedCreateInput = {
+  active?: boolean
   id?: number
   ownerId: number
   sku: string
@@ -379,6 +393,7 @@ export type ProductUncheckedCreateInput = {
 }
 
 export type ProductUpdateInput = {
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   sku?: Prisma.StringFieldUpdateOperationsInput | string
   productName?: Prisma.StringFieldUpdateOperationsInput | string
   unit?: Prisma.StringFieldUpdateOperationsInput | string
@@ -396,6 +411,7 @@ export type ProductUpdateInput = {
 }
 
 export type ProductUncheckedUpdateInput = {
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   id?: Prisma.IntFieldUpdateOperationsInput | number
   ownerId?: Prisma.IntFieldUpdateOperationsInput | number
   sku?: Prisma.StringFieldUpdateOperationsInput | string
@@ -414,6 +430,7 @@ export type ProductUncheckedUpdateInput = {
 }
 
 export type ProductCreateManyInput = {
+  active?: boolean
   id?: number
   ownerId: number
   sku: string
@@ -426,6 +443,7 @@ export type ProductCreateManyInput = {
 }
 
 export type ProductUpdateManyMutationInput = {
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   sku?: Prisma.StringFieldUpdateOperationsInput | string
   productName?: Prisma.StringFieldUpdateOperationsInput | string
   unit?: Prisma.StringFieldUpdateOperationsInput | string
@@ -436,6 +454,7 @@ export type ProductUpdateManyMutationInput = {
 }
 
 export type ProductUncheckedUpdateManyInput = {
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   id?: Prisma.IntFieldUpdateOperationsInput | number
   ownerId?: Prisma.IntFieldUpdateOperationsInput | number
   sku?: Prisma.StringFieldUpdateOperationsInput | string
@@ -463,6 +482,7 @@ export type ProductOwnerIdSkuCompoundUniqueInput = {
 }
 
 export type ProductCountOrderByAggregateInput = {
+  active?: Prisma.SortOrder
   id?: Prisma.SortOrder
   ownerId?: Prisma.SortOrder
   sku?: Prisma.SortOrder
@@ -482,6 +502,7 @@ export type ProductAvgOrderByAggregateInput = {
 }
 
 export type ProductMaxOrderByAggregateInput = {
+  active?: Prisma.SortOrder
   id?: Prisma.SortOrder
   ownerId?: Prisma.SortOrder
   sku?: Prisma.SortOrder
@@ -494,6 +515,7 @@ export type ProductMaxOrderByAggregateInput = {
 }
 
 export type ProductMinOrderByAggregateInput = {
+  active?: Prisma.SortOrder
   id?: Prisma.SortOrder
   ownerId?: Prisma.SortOrder
   sku?: Prisma.SortOrder
@@ -652,6 +674,7 @@ export type ProductUpdateOneRequiredWithoutOrderItemsNestedInput = {
 }
 
 export type ProductCreateWithoutOwnerInput = {
+  active?: boolean
   sku: string
   productName: string
   unit: string
@@ -668,6 +691,7 @@ export type ProductCreateWithoutOwnerInput = {
 }
 
 export type ProductUncheckedCreateWithoutOwnerInput = {
+  active?: boolean
   id?: number
   sku: string
   productName: string
@@ -714,6 +738,7 @@ export type ProductScalarWhereInput = {
   AND?: Prisma.ProductScalarWhereInput | Prisma.ProductScalarWhereInput[]
   OR?: Prisma.ProductScalarWhereInput[]
   NOT?: Prisma.ProductScalarWhereInput | Prisma.ProductScalarWhereInput[]
+  active?: Prisma.BoolFilter<"Product"> | boolean
   id?: Prisma.IntFilter<"Product"> | number
   ownerId?: Prisma.IntFilter<"Product"> | number
   sku?: Prisma.StringFilter<"Product"> | string
@@ -726,6 +751,7 @@ export type ProductScalarWhereInput = {
 }
 
 export type ProductCreateWithoutBarcodesInput = {
+  active?: boolean
   sku: string
   productName: string
   unit: string
@@ -742,6 +768,7 @@ export type ProductCreateWithoutBarcodesInput = {
 }
 
 export type ProductUncheckedCreateWithoutBarcodesInput = {
+  active?: boolean
   id?: number
   ownerId: number
   sku: string
@@ -775,6 +802,7 @@ export type ProductUpdateToOneWithWhereWithoutBarcodesInput = {
 }
 
 export type ProductUpdateWithoutBarcodesInput = {
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   sku?: Prisma.StringFieldUpdateOperationsInput | string
   productName?: Prisma.StringFieldUpdateOperationsInput | string
   unit?: Prisma.StringFieldUpdateOperationsInput | string
@@ -791,6 +819,7 @@ export type ProductUpdateWithoutBarcodesInput = {
 }
 
 export type ProductUncheckedUpdateWithoutBarcodesInput = {
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   id?: Prisma.IntFieldUpdateOperationsInput | number
   ownerId?: Prisma.IntFieldUpdateOperationsInput | number
   sku?: Prisma.StringFieldUpdateOperationsInput | string
@@ -808,6 +837,7 @@ export type ProductUncheckedUpdateWithoutBarcodesInput = {
 }
 
 export type ProductCreateWithoutGoodsReceiptItemsInput = {
+  active?: boolean
   sku: string
   productName: string
   unit: string
@@ -824,6 +854,7 @@ export type ProductCreateWithoutGoodsReceiptItemsInput = {
 }
 
 export type ProductUncheckedCreateWithoutGoodsReceiptItemsInput = {
+  active?: boolean
   id?: number
   ownerId: number
   sku: string
@@ -857,6 +888,7 @@ export type ProductUpdateToOneWithWhereWithoutGoodsReceiptItemsInput = {
 }
 
 export type ProductUpdateWithoutGoodsReceiptItemsInput = {
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   sku?: Prisma.StringFieldUpdateOperationsInput | string
   productName?: Prisma.StringFieldUpdateOperationsInput | string
   unit?: Prisma.StringFieldUpdateOperationsInput | string
@@ -873,6 +905,7 @@ export type ProductUpdateWithoutGoodsReceiptItemsInput = {
 }
 
 export type ProductUncheckedUpdateWithoutGoodsReceiptItemsInput = {
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   id?: Prisma.IntFieldUpdateOperationsInput | number
   ownerId?: Prisma.IntFieldUpdateOperationsInput | number
   sku?: Prisma.StringFieldUpdateOperationsInput | string
@@ -890,6 +923,7 @@ export type ProductUncheckedUpdateWithoutGoodsReceiptItemsInput = {
 }
 
 export type ProductCreateWithoutInventoryLotsInput = {
+  active?: boolean
   sku: string
   productName: string
   unit: string
@@ -906,6 +940,7 @@ export type ProductCreateWithoutInventoryLotsInput = {
 }
 
 export type ProductUncheckedCreateWithoutInventoryLotsInput = {
+  active?: boolean
   id?: number
   ownerId: number
   sku: string
@@ -939,6 +974,7 @@ export type ProductUpdateToOneWithWhereWithoutInventoryLotsInput = {
 }
 
 export type ProductUpdateWithoutInventoryLotsInput = {
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   sku?: Prisma.StringFieldUpdateOperationsInput | string
   productName?: Prisma.StringFieldUpdateOperationsInput | string
   unit?: Prisma.StringFieldUpdateOperationsInput | string
@@ -955,6 +991,7 @@ export type ProductUpdateWithoutInventoryLotsInput = {
 }
 
 export type ProductUncheckedUpdateWithoutInventoryLotsInput = {
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   id?: Prisma.IntFieldUpdateOperationsInput | number
   ownerId?: Prisma.IntFieldUpdateOperationsInput | number
   sku?: Prisma.StringFieldUpdateOperationsInput | string
@@ -972,6 +1009,7 @@ export type ProductUncheckedUpdateWithoutInventoryLotsInput = {
 }
 
 export type ProductCreateWithoutInventoryBalancesInput = {
+  active?: boolean
   sku: string
   productName: string
   unit: string
@@ -988,6 +1026,7 @@ export type ProductCreateWithoutInventoryBalancesInput = {
 }
 
 export type ProductUncheckedCreateWithoutInventoryBalancesInput = {
+  active?: boolean
   id?: number
   ownerId: number
   sku: string
@@ -1021,6 +1060,7 @@ export type ProductUpdateToOneWithWhereWithoutInventoryBalancesInput = {
 }
 
 export type ProductUpdateWithoutInventoryBalancesInput = {
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   sku?: Prisma.StringFieldUpdateOperationsInput | string
   productName?: Prisma.StringFieldUpdateOperationsInput | string
   unit?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1037,6 +1077,7 @@ export type ProductUpdateWithoutInventoryBalancesInput = {
 }
 
 export type ProductUncheckedUpdateWithoutInventoryBalancesInput = {
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   id?: Prisma.IntFieldUpdateOperationsInput | number
   ownerId?: Prisma.IntFieldUpdateOperationsInput | number
   sku?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1054,6 +1095,7 @@ export type ProductUncheckedUpdateWithoutInventoryBalancesInput = {
 }
 
 export type ProductCreateWithoutStockMovementsInput = {
+  active?: boolean
   sku: string
   productName: string
   unit: string
@@ -1070,6 +1112,7 @@ export type ProductCreateWithoutStockMovementsInput = {
 }
 
 export type ProductUncheckedCreateWithoutStockMovementsInput = {
+  active?: boolean
   id?: number
   ownerId: number
   sku: string
@@ -1103,6 +1146,7 @@ export type ProductUpdateToOneWithWhereWithoutStockMovementsInput = {
 }
 
 export type ProductUpdateWithoutStockMovementsInput = {
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   sku?: Prisma.StringFieldUpdateOperationsInput | string
   productName?: Prisma.StringFieldUpdateOperationsInput | string
   unit?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1119,6 +1163,7 @@ export type ProductUpdateWithoutStockMovementsInput = {
 }
 
 export type ProductUncheckedUpdateWithoutStockMovementsInput = {
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   id?: Prisma.IntFieldUpdateOperationsInput | number
   ownerId?: Prisma.IntFieldUpdateOperationsInput | number
   sku?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1136,6 +1181,7 @@ export type ProductUncheckedUpdateWithoutStockMovementsInput = {
 }
 
 export type ProductCreateWithoutOrderItemsInput = {
+  active?: boolean
   sku: string
   productName: string
   unit: string
@@ -1152,6 +1198,7 @@ export type ProductCreateWithoutOrderItemsInput = {
 }
 
 export type ProductUncheckedCreateWithoutOrderItemsInput = {
+  active?: boolean
   id?: number
   ownerId: number
   sku: string
@@ -1185,6 +1232,7 @@ export type ProductUpdateToOneWithWhereWithoutOrderItemsInput = {
 }
 
 export type ProductUpdateWithoutOrderItemsInput = {
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   sku?: Prisma.StringFieldUpdateOperationsInput | string
   productName?: Prisma.StringFieldUpdateOperationsInput | string
   unit?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1201,6 +1249,7 @@ export type ProductUpdateWithoutOrderItemsInput = {
 }
 
 export type ProductUncheckedUpdateWithoutOrderItemsInput = {
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   id?: Prisma.IntFieldUpdateOperationsInput | number
   ownerId?: Prisma.IntFieldUpdateOperationsInput | number
   sku?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1218,6 +1267,7 @@ export type ProductUncheckedUpdateWithoutOrderItemsInput = {
 }
 
 export type ProductCreateManyOwnerInput = {
+  active?: boolean
   id?: number
   sku: string
   productName: string
@@ -1229,6 +1279,7 @@ export type ProductCreateManyOwnerInput = {
 }
 
 export type ProductUpdateWithoutOwnerInput = {
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   sku?: Prisma.StringFieldUpdateOperationsInput | string
   productName?: Prisma.StringFieldUpdateOperationsInput | string
   unit?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1245,6 +1296,7 @@ export type ProductUpdateWithoutOwnerInput = {
 }
 
 export type ProductUncheckedUpdateWithoutOwnerInput = {
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   id?: Prisma.IntFieldUpdateOperationsInput | number
   sku?: Prisma.StringFieldUpdateOperationsInput | string
   productName?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1262,6 +1314,7 @@ export type ProductUncheckedUpdateWithoutOwnerInput = {
 }
 
 export type ProductUncheckedUpdateManyWithoutOwnerInput = {
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   id?: Prisma.IntFieldUpdateOperationsInput | number
   sku?: Prisma.StringFieldUpdateOperationsInput | string
   productName?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1349,6 +1402,7 @@ export type ProductCountOutputTypeCountOrderItemsArgs<ExtArgs extends runtime.Ty
 
 
 export type ProductSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  active?: boolean
   id?: boolean
   ownerId?: boolean
   sku?: boolean
@@ -1369,6 +1423,7 @@ export type ProductSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
 }, ExtArgs["result"]["product"]>
 
 export type ProductSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  active?: boolean
   id?: boolean
   ownerId?: boolean
   sku?: boolean
@@ -1382,6 +1437,7 @@ export type ProductSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
 }, ExtArgs["result"]["product"]>
 
 export type ProductSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  active?: boolean
   id?: boolean
   ownerId?: boolean
   sku?: boolean
@@ -1395,6 +1451,7 @@ export type ProductSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
 }, ExtArgs["result"]["product"]>
 
 export type ProductSelectScalar = {
+  active?: boolean
   id?: boolean
   ownerId?: boolean
   sku?: boolean
@@ -1406,7 +1463,7 @@ export type ProductSelectScalar = {
   minStockLevel?: boolean
 }
 
-export type ProductOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "ownerId" | "sku" | "productName" | "unit" | "weight" | "tracksLot" | "tracksExpiry" | "minStockLevel", ExtArgs["result"]["product"]>
+export type ProductOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"active" | "id" | "ownerId" | "sku" | "productName" | "unit" | "weight" | "tracksLot" | "tracksExpiry" | "minStockLevel", ExtArgs["result"]["product"]>
 export type ProductInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   goodsReceiptItems?: boolean | Prisma.Product$goodsReceiptItemsArgs<ExtArgs>
   inventoryLots?: boolean | Prisma.Product$inventoryLotsArgs<ExtArgs>
@@ -1436,6 +1493,7 @@ export type $ProductPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     orderItems: Prisma.$OrderItemPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
+    active: boolean
     id: number
     ownerId: number
     sku: string
@@ -1528,8 +1586,8 @@ export interface ProductDelegate<ExtArgs extends runtime.Types.Extensions.Intern
    * // Get first 10 Products
    * const products = await prisma.product.findMany({ take: 10 })
    *
-   * // Only select the `id`
-   * const productWithIdOnly = await prisma.product.findMany({ select: { id: true } })
+   * // Only select the `active`
+   * const productWithActiveOnly = await prisma.product.findMany({ select: { active: true } })
    *
    */
   findMany<T extends ProductFindManyArgs>(args?: Prisma.SelectSubset<T, ProductFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProductPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
@@ -1573,9 +1631,9 @@ export interface ProductDelegate<ExtArgs extends runtime.Types.Extensions.Intern
    *   ]
    * })
    *
-   * // Create many Products and only return the `id`
-   * const productWithIdOnly = await prisma.product.createManyAndReturn({
-   *   select: { id: true },
+   * // Create many Products and only return the `active`
+   * const productWithActiveOnly = await prisma.product.createManyAndReturn({
+   *   select: { active: true },
    *   data: [
    *     // ... provide data here
    *   ]
@@ -1664,9 +1722,9 @@ export interface ProductDelegate<ExtArgs extends runtime.Types.Extensions.Intern
    *   ]
    * })
    *
-   * // Update zero or more Products and only return the `id`
-   * const productWithIdOnly = await prisma.product.updateManyAndReturn({
-   *   select: { id: true },
+   * // Update zero or more Products and only return the `active`
+   * const productWithActiveOnly = await prisma.product.updateManyAndReturn({
+   *   select: { active: true },
    *   where: {
    *     // ... provide filter here
    *   },
@@ -1875,6 +1933,7 @@ export interface Prisma__ProductClient<T, Null = never, ExtArgs extends runtime.
  * Fields of the Product model
  */
 export interface ProductFieldRefs {
+  readonly active: Prisma.FieldRef<"Product", 'Boolean'>
   readonly id: Prisma.FieldRef<"Product", 'Int'>
   readonly ownerId: Prisma.FieldRef<"Product", 'Int'>
   readonly sku: Prisma.FieldRef<"Product", 'String'>

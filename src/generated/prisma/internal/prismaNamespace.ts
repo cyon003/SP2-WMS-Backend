@@ -3258,6 +3258,7 @@ export type OnlineStoreScalarFieldEnum = (typeof OnlineStoreScalarFieldEnum)[key
 
 
 export const ProductScalarFieldEnum = {
+  active: 'active',
   id: 'id',
   ownerId: 'ownerId',
   sku: 'sku',
@@ -3282,6 +3283,7 @@ export type ProductBarcodeScalarFieldEnum = (typeof ProductBarcodeScalarFieldEnu
 
 
 export const WarehouseScalarFieldEnum = {
+  active: 'active',
   id: 'id',
   warehouseName: 'warehouseName',
   address: 'address',
@@ -3292,6 +3294,7 @@ export type WarehouseScalarFieldEnum = (typeof WarehouseScalarFieldEnum)[keyof t
 
 
 export const WarehouseZoneScalarFieldEnum = {
+  active: 'active',
   id: 'id',
   warehouseId: 'warehouseId',
   zoneName: 'zoneName',
@@ -3302,6 +3305,7 @@ export type WarehouseZoneScalarFieldEnum = (typeof WarehouseZoneScalarFieldEnum)
 
 
 export const StorageLocationScalarFieldEnum = {
+  active: 'active',
   id: 'id',
   zoneId: 'zoneId',
   locationCode: 'locationCode',

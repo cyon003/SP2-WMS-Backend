@@ -160,6 +160,7 @@ model OnlineStore {
 }
 
 model Product {
+  active        Boolean  @default(true)
   id            Int      @id @default(autoincrement()) @map("product_id")
   ownerId       Int      @map("owner_id")
   sku           String   @db.VarChar(100)
@@ -196,6 +197,7 @@ model ProductBarcode {
 }
 
 model Warehouse {
+  active        Boolean  @default(true)
   id            Int      @id @default(autoincrement()) @map("warehouse_id")
   warehouseName String   @map("warehouse_name") @db.VarChar
   address       String?  @db.Text
@@ -208,6 +210,7 @@ model Warehouse {
 }
 
 model WarehouseZone {
+  active      Boolean @default(true)
   id          Int     @id @default(autoincrement()) @map("zone_id")
   warehouseId Int     @map("warehouse_id")
   zoneName    String  @map("zone_name") @db.VarChar
@@ -222,6 +225,7 @@ model WarehouseZone {
 }
 
 model StorageLocation {
+  active       Boolean @default(true)
   id           Int     @id @default(autoincrement()) @map("location_id")
   zoneId       Int     @map("zone_id")
   locationCode String  @unique @map("location_code") @db.VarChar
