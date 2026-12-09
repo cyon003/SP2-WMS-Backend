@@ -186,13 +186,13 @@ export class Stage3Service {
     input: z.output<typeof receiptInput>,
   ) {
     requireThat(
-      await tx.productOwner.findUnique({ where: { id: input.ownerId } }),
+      await tx.productOwner.findFirst({ where: { id: input.ownerId, active: true } }),
       "Product owner not found",
       "VALIDATION",
       422,
     );
     requireThat(
-      await tx.warehouse.findUnique({ where: { id: input.warehouseId } }),
+      await tx.warehouse.findFirst({ where: { id: input.warehouseId, active: true } }),
       "Warehouse not found",
       "VALIDATION",
       422,
@@ -209,7 +209,7 @@ export class Stage3Service {
         where: { ownerId_sku: { ownerId: input.ownerId, sku: item.sku } },
       });
       requireThat(
-        product,
+        product?.active,
         `SKU ${item.sku} does not belong to this owner`,
         "VALIDATION",
         422,
@@ -308,7 +308,7 @@ export class Stage3Service {
           const product = await tx.product.findUnique({
             where: { ownerId_sku: { ownerId: receipt.ownerId, sku: line.sku } },
           });
-          requireThat(product, "Invalid owner SKU", "VALIDATION", 422);
+          requireThat(product?.active, "Invalid or inactive owner SKU", "VALIDATION", 422);
           items.push({
             productId: product.id,
             expectedQuantity: line.expectedQuantity,
@@ -727,9 +727,9 @@ export class Stage3Service {
   private async location(tx: Tx, locationId: number) {
     const location = await tx.storageLocation.findUnique({
       where: { id: parse(id, locationId) },
-      include: { zone: true },
+      include: { zone: { include: { warehouse: true } } },
     });
-    requireThat(location, "Storage location not found", "VALIDATION", 422);
+    requireThat(location?.active && location.zone.active && location.zone.warehouse.active, "Active storage location, zone and warehouse required", "VALIDATION", 422);
     return location;
   }
   private async capacity(
@@ -1048,7 +1048,7 @@ export class Stage3Service {
         const product = await tx.product.findUnique({
           where: { id: input.productId },
         });
-        requireThat(product, "Product not found", "VALIDATION", 422);
+        requireThat(product?.active, "Active product required", "VALIDATION", 422);
         await this.location(tx, input.locationId);
         const lot = input.lotId
           ? await tx.inventoryLot.findUnique({ where: { id: input.lotId } })

@@ -11,7 +11,8 @@
     "test:auth": "npm run build && node --test tests/auth.integration.mjs",
     "seed:auth": "npm run build && node scripts/seed-auth.mjs",
     "bootstrap:admin": "npm run build && node scripts/seed-auth.mjs --bootstrap",
-    "test:foundation": "npm run build && node --test tests/main-foundation.integration.mjs"
+    "test:foundation": "npm run build && node --test tests/main-foundation.integration.mjs",
+    "test:master-data": "npm run build && node --test tests/master-data.integration.mjs"
   },
   "repository": {
     "type": "git",

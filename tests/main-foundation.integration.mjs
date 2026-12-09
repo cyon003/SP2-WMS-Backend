@@ -32,12 +32,14 @@ const names = (
   .map((x) => x.name)
   .sort();
 const dir = await mkdtemp(join(tmpdir(), "siamhub-foundation-"));
-for (const kind of ["main", "feature", "full"]) {
+for (const kind of ["main", "feature", "foundation", "full"]) {
   for (const name of kind === "feature"
     ? names.slice(0, 3)
     : kind === "main"
-      ? names.filter((n) => n !== extension)
-      : names) {
+      ? names.filter((n) => n < extension)
+      : kind === "foundation"
+        ? names.filter((n) => n <= extension)
+        : names) {
     await mkdir(join(dir, kind, name), { recursive: true });
     await copyFile(
       join(root, "prisma/migrations", name, "migration.sql"),
@@ -212,6 +214,35 @@ try {
     } finally {
       await s.end();
       await t.end();
+    }
+  });
+  await test("lifecycle migration preserves populated seven-migration master records", async () => {
+    const url = await database();
+    assert.equal((await deploy("foundation", url)).status, 0);
+    const c = await client(url);
+    try {
+      await c.query(
+        `INSERT INTO "Product_Owners" (owner_name) VALUES ('Preserved owner'); INSERT INTO "Products" (owner_id,sku,product_name,unit) VALUES (1,'PRESERVED','Preserved product','piece'); INSERT INTO "WAREHOUSES" (warehouse_name) VALUES ('Preserved warehouse'); INSERT INTO "WAREHOUSE_ZONES" (warehouse_id,zone_name) VALUES (1,'A'); INSERT INTO "STORAGE_LOCATIONS" (zone_id,location_code,location_type) VALUES (1,'PRESERVED','BIN')`,
+      );
+      const before = await snapshot(c);
+      const result = await deploy("full", url);
+      assert.equal(result.status, 0, result.log);
+      const after = await snapshot(c);
+      for (const [table, rows] of Object.entries(before)) {
+        assert.equal(after[table].length, rows.length);
+        for (let i = 0; i < rows.length; i++)
+          for (const [key, value] of Object.entries(rows[i]))
+            assert.deepEqual(after[table][i][key], value);
+      }
+      for (const table of [
+        "Products",
+        "WAREHOUSES",
+        "WAREHOUSE_ZONES",
+        "STORAGE_LOCATIONS",
+      ])
+        assert.equal(after[table][0].active, true);
+    } finally {
+      await c.end();
     }
   });
 } finally {

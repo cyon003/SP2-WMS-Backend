@@ -1,3 +1,11 @@
+# Issue #27 final review — 9 December 2026
+
+Duplicate generated files were archived outside the repository and removed. The final sequential verification passes all 68 backend checks; eight migrations are applied with zero development schema drift. Original migrations and existing business/audit records are preserved. See [the final review](ISSUE27_IMPLEMENTATION_REPORT.md#final-cleanup-and-review--9-december-2026) for evidence, test-isolation caveats and remaining policy limitations. Changes remain uncommitted and unpushed.
+
+# Master Data APIs — 8 December 2026
+
+Issue #27 now implements authenticated master-data REST APIs on `27-master-data-rest-apis-Cyon`. Five CRUD/lifecycle resources, barcodes and scoped unit lookup are covered by 68 passing backend checks. The additive eighth migration preserves existing records and 36 application models. See [MASTER_DATA_API.md](MASTER_DATA_API.md) and [ISSUE27_IMPLEMENTATION_REPORT.md](ISSUE27_IMPLEMENTATION_REPORT.md). Frontend wiring, category/image catalogs and Stage 3 REST endpoints remain separate work. Changes await user review; nothing committed or pushed.
+
 # Directory consolidation — 6 December 2026
 
 The sole backend worktree is now `SP2-WHM-Backend` on main `b880ce1`. All recovery branches, private configuration and development data were preserved. The temporary integration directory was removed through Git after verification. Backend build/49 checks and four live frontend checks passed; database remains at seven migrations/36 tables with zero drift. See [LOCAL_RUNTIME_VERIFICATION.md](LOCAL_RUNTIME_VERIFICATION.md) for current startup commands and test caveats.

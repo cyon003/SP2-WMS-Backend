@@ -39,6 +39,7 @@ export type StorageLocationSumAggregateOutputType = {
 }
 
 export type StorageLocationMinAggregateOutputType = {
+  active: boolean | null
   id: number | null
   zoneId: number | null
   locationCode: string | null
@@ -50,6 +51,7 @@ export type StorageLocationMinAggregateOutputType = {
 }
 
 export type StorageLocationMaxAggregateOutputType = {
+  active: boolean | null
   id: number | null
   zoneId: number | null
   locationCode: string | null
@@ -61,6 +63,7 @@ export type StorageLocationMaxAggregateOutputType = {
 }
 
 export type StorageLocationCountAggregateOutputType = {
+  active: number
   id: number
   zoneId: number
   locationCode: number
@@ -86,6 +89,7 @@ export type StorageLocationSumAggregateInputType = {
 }
 
 export type StorageLocationMinAggregateInputType = {
+  active?: true
   id?: true
   zoneId?: true
   locationCode?: true
@@ -97,6 +101,7 @@ export type StorageLocationMinAggregateInputType = {
 }
 
 export type StorageLocationMaxAggregateInputType = {
+  active?: true
   id?: true
   zoneId?: true
   locationCode?: true
@@ -108,6 +113,7 @@ export type StorageLocationMaxAggregateInputType = {
 }
 
 export type StorageLocationCountAggregateInputType = {
+  active?: true
   id?: true
   zoneId?: true
   locationCode?: true
@@ -206,6 +212,7 @@ export type StorageLocationGroupByArgs<ExtArgs extends runtime.Types.Extensions.
 }
 
 export type StorageLocationGroupByOutputType = {
+  active: boolean
   id: number
   zoneId: number
   locationCode: string
@@ -240,6 +247,7 @@ export type StorageLocationWhereInput = {
   AND?: Prisma.StorageLocationWhereInput | Prisma.StorageLocationWhereInput[]
   OR?: Prisma.StorageLocationWhereInput[]
   NOT?: Prisma.StorageLocationWhereInput | Prisma.StorageLocationWhereInput[]
+  active?: Prisma.BoolFilter<"StorageLocation"> | boolean
   id?: Prisma.IntFilter<"StorageLocation"> | number
   zoneId?: Prisma.IntFilter<"StorageLocation"> | number
   locationCode?: Prisma.StringFilter<"StorageLocation"> | string
@@ -257,6 +265,7 @@ export type StorageLocationWhereInput = {
 }
 
 export type StorageLocationOrderByWithRelationInput = {
+  active?: Prisma.SortOrder
   id?: Prisma.SortOrder
   zoneId?: Prisma.SortOrder
   locationCode?: Prisma.SortOrder
@@ -279,6 +288,7 @@ export type StorageLocationWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.StorageLocationWhereInput | Prisma.StorageLocationWhereInput[]
   OR?: Prisma.StorageLocationWhereInput[]
   NOT?: Prisma.StorageLocationWhereInput | Prisma.StorageLocationWhereInput[]
+  active?: Prisma.BoolFilter<"StorageLocation"> | boolean
   zoneId?: Prisma.IntFilter<"StorageLocation"> | number
   rowNo?: Prisma.StringNullableFilter<"StorageLocation"> | string | null
   levelNo?: Prisma.StringNullableFilter<"StorageLocation"> | string | null
@@ -294,6 +304,7 @@ export type StorageLocationWhereUniqueInput = Prisma.AtLeast<{
 }, "id" | "locationCode">
 
 export type StorageLocationOrderByWithAggregationInput = {
+  active?: Prisma.SortOrder
   id?: Prisma.SortOrder
   zoneId?: Prisma.SortOrder
   locationCode?: Prisma.SortOrder
@@ -313,6 +324,7 @@ export type StorageLocationScalarWhereWithAggregatesInput = {
   AND?: Prisma.StorageLocationScalarWhereWithAggregatesInput | Prisma.StorageLocationScalarWhereWithAggregatesInput[]
   OR?: Prisma.StorageLocationScalarWhereWithAggregatesInput[]
   NOT?: Prisma.StorageLocationScalarWhereWithAggregatesInput | Prisma.StorageLocationScalarWhereWithAggregatesInput[]
+  active?: Prisma.BoolWithAggregatesFilter<"StorageLocation"> | boolean
   id?: Prisma.IntWithAggregatesFilter<"StorageLocation"> | number
   zoneId?: Prisma.IntWithAggregatesFilter<"StorageLocation"> | number
   locationCode?: Prisma.StringWithAggregatesFilter<"StorageLocation"> | string
@@ -324,6 +336,7 @@ export type StorageLocationScalarWhereWithAggregatesInput = {
 }
 
 export type StorageLocationCreateInput = {
+  active?: boolean
   locationCode: string
   rowNo?: string | null
   levelNo?: string | null
@@ -339,6 +352,7 @@ export type StorageLocationCreateInput = {
 }
 
 export type StorageLocationUncheckedCreateInput = {
+  active?: boolean
   id?: number
   zoneId: number
   locationCode: string
@@ -355,6 +369,7 @@ export type StorageLocationUncheckedCreateInput = {
 }
 
 export type StorageLocationUpdateInput = {
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   locationCode?: Prisma.StringFieldUpdateOperationsInput | string
   rowNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   levelNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -370,6 +385,7 @@ export type StorageLocationUpdateInput = {
 }
 
 export type StorageLocationUncheckedUpdateInput = {
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   id?: Prisma.IntFieldUpdateOperationsInput | number
   zoneId?: Prisma.IntFieldUpdateOperationsInput | number
   locationCode?: Prisma.StringFieldUpdateOperationsInput | string
@@ -386,6 +402,7 @@ export type StorageLocationUncheckedUpdateInput = {
 }
 
 export type StorageLocationCreateManyInput = {
+  active?: boolean
   id?: number
   zoneId: number
   locationCode: string
@@ -397,6 +414,7 @@ export type StorageLocationCreateManyInput = {
 }
 
 export type StorageLocationUpdateManyMutationInput = {
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   locationCode?: Prisma.StringFieldUpdateOperationsInput | string
   rowNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   levelNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -406,6 +424,7 @@ export type StorageLocationUpdateManyMutationInput = {
 }
 
 export type StorageLocationUncheckedUpdateManyInput = {
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   id?: Prisma.IntFieldUpdateOperationsInput | number
   zoneId?: Prisma.IntFieldUpdateOperationsInput | number
   locationCode?: Prisma.StringFieldUpdateOperationsInput | string
@@ -427,6 +446,7 @@ export type StorageLocationOrderByRelationAggregateInput = {
 }
 
 export type StorageLocationCountOrderByAggregateInput = {
+  active?: Prisma.SortOrder
   id?: Prisma.SortOrder
   zoneId?: Prisma.SortOrder
   locationCode?: Prisma.SortOrder
@@ -444,6 +464,7 @@ export type StorageLocationAvgOrderByAggregateInput = {
 }
 
 export type StorageLocationMaxOrderByAggregateInput = {
+  active?: Prisma.SortOrder
   id?: Prisma.SortOrder
   zoneId?: Prisma.SortOrder
   locationCode?: Prisma.SortOrder
@@ -455,6 +476,7 @@ export type StorageLocationMaxOrderByAggregateInput = {
 }
 
 export type StorageLocationMinOrderByAggregateInput = {
+  active?: Prisma.SortOrder
   id?: Prisma.SortOrder
   zoneId?: Prisma.SortOrder
   locationCode?: Prisma.SortOrder
@@ -598,6 +620,7 @@ export type StorageLocationUpdateOneRequiredWithoutPickTaskItemsNestedInput = {
 }
 
 export type StorageLocationCreateWithoutZoneInput = {
+  active?: boolean
   locationCode: string
   rowNo?: string | null
   levelNo?: string | null
@@ -612,6 +635,7 @@ export type StorageLocationCreateWithoutZoneInput = {
 }
 
 export type StorageLocationUncheckedCreateWithoutZoneInput = {
+  active?: boolean
   id?: number
   locationCode: string
   rowNo?: string | null
@@ -656,6 +680,7 @@ export type StorageLocationScalarWhereInput = {
   AND?: Prisma.StorageLocationScalarWhereInput | Prisma.StorageLocationScalarWhereInput[]
   OR?: Prisma.StorageLocationScalarWhereInput[]
   NOT?: Prisma.StorageLocationScalarWhereInput | Prisma.StorageLocationScalarWhereInput[]
+  active?: Prisma.BoolFilter<"StorageLocation"> | boolean
   id?: Prisma.IntFilter<"StorageLocation"> | number
   zoneId?: Prisma.IntFilter<"StorageLocation"> | number
   locationCode?: Prisma.StringFilter<"StorageLocation"> | string
@@ -667,6 +692,7 @@ export type StorageLocationScalarWhereInput = {
 }
 
 export type StorageLocationCreateWithoutInventoryBalancesInput = {
+  active?: boolean
   locationCode: string
   rowNo?: string | null
   levelNo?: string | null
@@ -681,6 +707,7 @@ export type StorageLocationCreateWithoutInventoryBalancesInput = {
 }
 
 export type StorageLocationUncheckedCreateWithoutInventoryBalancesInput = {
+  active?: boolean
   id?: number
   zoneId: number
   locationCode: string
@@ -712,6 +739,7 @@ export type StorageLocationUpdateToOneWithWhereWithoutInventoryBalancesInput = {
 }
 
 export type StorageLocationUpdateWithoutInventoryBalancesInput = {
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   locationCode?: Prisma.StringFieldUpdateOperationsInput | string
   rowNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   levelNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -726,6 +754,7 @@ export type StorageLocationUpdateWithoutInventoryBalancesInput = {
 }
 
 export type StorageLocationUncheckedUpdateWithoutInventoryBalancesInput = {
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   id?: Prisma.IntFieldUpdateOperationsInput | number
   zoneId?: Prisma.IntFieldUpdateOperationsInput | number
   locationCode?: Prisma.StringFieldUpdateOperationsInput | string
@@ -741,6 +770,7 @@ export type StorageLocationUncheckedUpdateWithoutInventoryBalancesInput = {
 }
 
 export type StorageLocationCreateWithoutOutgoingStockMovementsInput = {
+  active?: boolean
   locationCode: string
   rowNo?: string | null
   levelNo?: string | null
@@ -755,6 +785,7 @@ export type StorageLocationCreateWithoutOutgoingStockMovementsInput = {
 }
 
 export type StorageLocationUncheckedCreateWithoutOutgoingStockMovementsInput = {
+  active?: boolean
   id?: number
   zoneId: number
   locationCode: string
@@ -775,6 +806,7 @@ export type StorageLocationCreateOrConnectWithoutOutgoingStockMovementsInput = {
 }
 
 export type StorageLocationCreateWithoutIncomingStockMovementsInput = {
+  active?: boolean
   locationCode: string
   rowNo?: string | null
   levelNo?: string | null
@@ -789,6 +821,7 @@ export type StorageLocationCreateWithoutIncomingStockMovementsInput = {
 }
 
 export type StorageLocationUncheckedCreateWithoutIncomingStockMovementsInput = {
+  active?: boolean
   id?: number
   zoneId: number
   locationCode: string
@@ -820,6 +853,7 @@ export type StorageLocationUpdateToOneWithWhereWithoutOutgoingStockMovementsInpu
 }
 
 export type StorageLocationUpdateWithoutOutgoingStockMovementsInput = {
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   locationCode?: Prisma.StringFieldUpdateOperationsInput | string
   rowNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   levelNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -834,6 +868,7 @@ export type StorageLocationUpdateWithoutOutgoingStockMovementsInput = {
 }
 
 export type StorageLocationUncheckedUpdateWithoutOutgoingStockMovementsInput = {
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   id?: Prisma.IntFieldUpdateOperationsInput | number
   zoneId?: Prisma.IntFieldUpdateOperationsInput | number
   locationCode?: Prisma.StringFieldUpdateOperationsInput | string
@@ -860,6 +895,7 @@ export type StorageLocationUpdateToOneWithWhereWithoutIncomingStockMovementsInpu
 }
 
 export type StorageLocationUpdateWithoutIncomingStockMovementsInput = {
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   locationCode?: Prisma.StringFieldUpdateOperationsInput | string
   rowNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   levelNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -874,6 +910,7 @@ export type StorageLocationUpdateWithoutIncomingStockMovementsInput = {
 }
 
 export type StorageLocationUncheckedUpdateWithoutIncomingStockMovementsInput = {
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   id?: Prisma.IntFieldUpdateOperationsInput | number
   zoneId?: Prisma.IntFieldUpdateOperationsInput | number
   locationCode?: Prisma.StringFieldUpdateOperationsInput | string
@@ -889,6 +926,7 @@ export type StorageLocationUncheckedUpdateWithoutIncomingStockMovementsInput = {
 }
 
 export type StorageLocationCreateWithoutPutawayTasksInput = {
+  active?: boolean
   locationCode: string
   rowNo?: string | null
   levelNo?: string | null
@@ -903,6 +941,7 @@ export type StorageLocationCreateWithoutPutawayTasksInput = {
 }
 
 export type StorageLocationUncheckedCreateWithoutPutawayTasksInput = {
+  active?: boolean
   id?: number
   zoneId: number
   locationCode: string
@@ -934,6 +973,7 @@ export type StorageLocationUpdateToOneWithWhereWithoutPutawayTasksInput = {
 }
 
 export type StorageLocationUpdateWithoutPutawayTasksInput = {
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   locationCode?: Prisma.StringFieldUpdateOperationsInput | string
   rowNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   levelNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -948,6 +988,7 @@ export type StorageLocationUpdateWithoutPutawayTasksInput = {
 }
 
 export type StorageLocationUncheckedUpdateWithoutPutawayTasksInput = {
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   id?: Prisma.IntFieldUpdateOperationsInput | number
   zoneId?: Prisma.IntFieldUpdateOperationsInput | number
   locationCode?: Prisma.StringFieldUpdateOperationsInput | string
@@ -963,6 +1004,7 @@ export type StorageLocationUncheckedUpdateWithoutPutawayTasksInput = {
 }
 
 export type StorageLocationCreateWithoutPickTaskItemsInput = {
+  active?: boolean
   locationCode: string
   rowNo?: string | null
   levelNo?: string | null
@@ -977,6 +1019,7 @@ export type StorageLocationCreateWithoutPickTaskItemsInput = {
 }
 
 export type StorageLocationUncheckedCreateWithoutPickTaskItemsInput = {
+  active?: boolean
   id?: number
   zoneId: number
   locationCode: string
@@ -1008,6 +1051,7 @@ export type StorageLocationUpdateToOneWithWhereWithoutPickTaskItemsInput = {
 }
 
 export type StorageLocationUpdateWithoutPickTaskItemsInput = {
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   locationCode?: Prisma.StringFieldUpdateOperationsInput | string
   rowNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   levelNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1022,6 +1066,7 @@ export type StorageLocationUpdateWithoutPickTaskItemsInput = {
 }
 
 export type StorageLocationUncheckedUpdateWithoutPickTaskItemsInput = {
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   id?: Prisma.IntFieldUpdateOperationsInput | number
   zoneId?: Prisma.IntFieldUpdateOperationsInput | number
   locationCode?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1037,6 +1082,7 @@ export type StorageLocationUncheckedUpdateWithoutPickTaskItemsInput = {
 }
 
 export type StorageLocationCreateManyZoneInput = {
+  active?: boolean
   id?: number
   locationCode: string
   rowNo?: string | null
@@ -1047,6 +1093,7 @@ export type StorageLocationCreateManyZoneInput = {
 }
 
 export type StorageLocationUpdateWithoutZoneInput = {
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   locationCode?: Prisma.StringFieldUpdateOperationsInput | string
   rowNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   levelNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1061,6 +1108,7 @@ export type StorageLocationUpdateWithoutZoneInput = {
 }
 
 export type StorageLocationUncheckedUpdateWithoutZoneInput = {
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   id?: Prisma.IntFieldUpdateOperationsInput | number
   locationCode?: Prisma.StringFieldUpdateOperationsInput | string
   rowNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1076,6 +1124,7 @@ export type StorageLocationUncheckedUpdateWithoutZoneInput = {
 }
 
 export type StorageLocationUncheckedUpdateManyWithoutZoneInput = {
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   id?: Prisma.IntFieldUpdateOperationsInput | number
   locationCode?: Prisma.StringFieldUpdateOperationsInput | string
   rowNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1153,6 +1202,7 @@ export type StorageLocationCountOutputTypeCountPickTaskItemsArgs<ExtArgs extends
 
 
 export type StorageLocationSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  active?: boolean
   id?: boolean
   zoneId?: boolean
   locationCode?: boolean
@@ -1171,6 +1221,7 @@ export type StorageLocationSelect<ExtArgs extends runtime.Types.Extensions.Inter
 }, ExtArgs["result"]["storageLocation"]>
 
 export type StorageLocationSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  active?: boolean
   id?: boolean
   zoneId?: boolean
   locationCode?: boolean
@@ -1183,6 +1234,7 @@ export type StorageLocationSelectCreateManyAndReturn<ExtArgs extends runtime.Typ
 }, ExtArgs["result"]["storageLocation"]>
 
 export type StorageLocationSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  active?: boolean
   id?: boolean
   zoneId?: boolean
   locationCode?: boolean
@@ -1195,6 +1247,7 @@ export type StorageLocationSelectUpdateManyAndReturn<ExtArgs extends runtime.Typ
 }, ExtArgs["result"]["storageLocation"]>
 
 export type StorageLocationSelectScalar = {
+  active?: boolean
   id?: boolean
   zoneId?: boolean
   locationCode?: boolean
@@ -1205,7 +1258,7 @@ export type StorageLocationSelectScalar = {
   locationType?: boolean
 }
 
-export type StorageLocationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "zoneId" | "locationCode" | "rowNo" | "levelNo" | "bayNo" | "capacity" | "locationType", ExtArgs["result"]["storageLocation"]>
+export type StorageLocationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"active" | "id" | "zoneId" | "locationCode" | "rowNo" | "levelNo" | "bayNo" | "capacity" | "locationType", ExtArgs["result"]["storageLocation"]>
 export type StorageLocationInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   inventoryBalances?: boolean | Prisma.StorageLocation$inventoryBalancesArgs<ExtArgs>
   putawayTasks?: boolean | Prisma.StorageLocation$putawayTasksArgs<ExtArgs>
@@ -1233,6 +1286,7 @@ export type $StorageLocationPayload<ExtArgs extends runtime.Types.Extensions.Int
     pickTaskItems: Prisma.$PickTaskItemPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
+    active: boolean
     id: number
     zoneId: number
     locationCode: string
@@ -1324,8 +1378,8 @@ export interface StorageLocationDelegate<ExtArgs extends runtime.Types.Extension
    * // Get first 10 StorageLocations
    * const storageLocations = await prisma.storageLocation.findMany({ take: 10 })
    *
-   * // Only select the `id`
-   * const storageLocationWithIdOnly = await prisma.storageLocation.findMany({ select: { id: true } })
+   * // Only select the `active`
+   * const storageLocationWithActiveOnly = await prisma.storageLocation.findMany({ select: { active: true } })
    *
    */
   findMany<T extends StorageLocationFindManyArgs>(args?: Prisma.SelectSubset<T, StorageLocationFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StorageLocationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
@@ -1369,9 +1423,9 @@ export interface StorageLocationDelegate<ExtArgs extends runtime.Types.Extension
    *   ]
    * })
    *
-   * // Create many StorageLocations and only return the `id`
-   * const storageLocationWithIdOnly = await prisma.storageLocation.createManyAndReturn({
-   *   select: { id: true },
+   * // Create many StorageLocations and only return the `active`
+   * const storageLocationWithActiveOnly = await prisma.storageLocation.createManyAndReturn({
+   *   select: { active: true },
    *   data: [
    *     // ... provide data here
    *   ]
@@ -1460,9 +1514,9 @@ export interface StorageLocationDelegate<ExtArgs extends runtime.Types.Extension
    *   ]
    * })
    *
-   * // Update zero or more StorageLocations and only return the `id`
-   * const storageLocationWithIdOnly = await prisma.storageLocation.updateManyAndReturn({
-   *   select: { id: true },
+   * // Update zero or more StorageLocations and only return the `active`
+   * const storageLocationWithActiveOnly = await prisma.storageLocation.updateManyAndReturn({
+   *   select: { active: true },
    *   where: {
    *     // ... provide filter here
    *   },
@@ -1670,6 +1724,7 @@ export interface Prisma__StorageLocationClient<T, Null = never, ExtArgs extends 
  * Fields of the StorageLocation model
  */
 export interface StorageLocationFieldRefs {
+  readonly active: Prisma.FieldRef<"StorageLocation", 'Boolean'>
   readonly id: Prisma.FieldRef<"StorageLocation", 'Int'>
   readonly zoneId: Prisma.FieldRef<"StorageLocation", 'Int'>
   readonly locationCode: Prisma.FieldRef<"StorageLocation", 'String'>

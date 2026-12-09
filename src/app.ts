@@ -1,3 +1,4 @@
+import { masterDataRouter } from "./master-data/http.js";
 import { AuthService } from "./auth/service.js";
 import { authRouter, securityErrors } from "./auth/http.js";
 import { securityConfig } from "./auth/security.js";
@@ -37,6 +38,7 @@ export function createApp(
   // JSON body parser
   app.use(express.json({ limit: "16kb" }));
   app.use("/api", authRouter(auth));
+  app.use("/api", masterDataRouter(auth));
 
   // Backend health check
   app.get("/api/health", (_req, res) => {
