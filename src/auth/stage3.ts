@@ -16,7 +16,7 @@ const operationPermissions: Record<string, string> = {
   TRANSFER: "inventory.transfer",
   ADJUSTMENT: "inventory.adjust",
 };
-/** Trusted adapter for future controllers/Android. No HTTP routes are mounted here.
+/** Trusted adapter used by Receiving REST controllers and internal integrations.
  * Rechecks session + current DB permissions inside each domain transaction.
  */
 export async function authorizedStage3(auth: AuthService, accessToken: string) {
