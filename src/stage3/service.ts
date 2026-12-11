@@ -9,6 +9,8 @@ import {
   id,
   keySchema,
   receiptInput,
+  receiptListInput,
+  putawayListInput,
   inspectionInput,
   putawayInput,
   completePutawayInput,
@@ -20,7 +22,7 @@ import {
   text,
 } from "./validation.js";
 type Tx = Prisma.TransactionClient;
-/** INTERNAL ONLY. Must be constructed by a future verified session adapter, never a request body/header. */
+/** INTERNAL ONLY. Constructed by the verified session adapter, never a request body/header. */
 export interface Actor {
   userId: number;
 }
@@ -46,7 +48,7 @@ function canonical(value: unknown): string {
 const json = (value: unknown): Prisma.InputJsonValue =>
   JSON.parse(JSON.stringify(value));
 
-/** Transactional domain implementation. Deliberately not mounted in Express until authentication exists. */
+/** Transactional domain implementation. Shared by internal callers and authenticated Receiving REST endpoints. */
 export class Stage3Service {
   private now: () => Date;
   constructor(
@@ -180,6 +182,26 @@ export class Stage3Service {
     requireThat(receipt, "Receiving record not found", "NOT_FOUND", 404);
     return receipt;
   }
+  private async activeReceiptMasters(tx: Tx, ownerId: number, warehouseId: number) {
+    requireThat(
+      await tx.productOwner.findFirst({ where: { id: ownerId, active: true } }),
+      "Active seller required", "VALIDATION", 422,
+    );
+    requireThat(
+      await tx.warehouse.findFirst({ where: { id: warehouseId, active: true } }),
+      "Active receiving warehouse required", "VALIDATION", 422,
+    );
+  }
+  private async confirmProduct(tx: Tx, productId: number, scan: { barcode?: string; sku?: string }) {
+    requireThat(Boolean(scan.barcode) !== Boolean(scan.sku), "Provide exactly one barcode or SKU", "VALIDATION", 422);
+    const product = await tx.product.findUnique({ where: { id: productId } });
+    requireThat(product?.active, "Active product required", "VALIDATION", 422);
+    const barcode = scan.barcode
+      ? await tx.productBarcode.findUnique({ where: { barcodeValue: scan.barcode } })
+      : null;
+    requireThat(scan.barcode ? barcode?.productId === productId : product.sku === scan.sku,
+      scan.barcode ? "Barcode does not match receiving product" : "SKU does not match receiving product", "VALIDATION", 422);
+  }
   private async createInside(
     tx: Tx,
     actor: Actor,
@@ -291,6 +313,7 @@ export class Stage3Service {
       async (tx) => {
         const receipt = await this.receipt(tx, receiptId);
         requireThat(receipt.status === "DRAFT", "Only drafts may be edited");
+        await this.activeReceiptMasters(tx, receipt.ownerId, receipt.warehouseId);
         requireThat(
           input.ownerId === receipt.ownerId &&
             input.warehouseId === receipt.warehouseId &&
@@ -445,15 +468,8 @@ export class Stage3Service {
         const item = receipt.items.find((i) => i.id === input.itemId);
         requireThat(item, "Item does not belong to receipt", "VALIDATION", 422);
         requireThat(!item.inspectionComplete, "Inspection is already final");
-        const barcode = await tx.productBarcode.findUnique({
-          where: { barcodeValue: input.barcode },
-        });
-        requireThat(
-          barcode?.productId === item.productId,
-          "Barcode does not match receiving product",
-          "VALIDATION",
-          422,
-        );
+        await this.activeReceiptMasters(tx, receipt.ownerId, receipt.warehouseId);
+        await this.confirmProduct(tx, item.productId, input);
         requireThat(
           item.product.ownerId === receipt.ownerId,
           "Product owner mismatch",
@@ -651,7 +667,9 @@ export class Stage3Service {
           ),
           "All inspections and discrepancy reviews must be completed",
         );
+        await this.activeReceiptMasters(tx, receipt.ownerId, receipt.warehouseId);
         for (const item of receipt.items) {
+          requireThat(item.product.active, "Active product required", "VALIDATION", 422);
           requireThat(
             !item.acceptedQuantity ||
               expiryState(item.lot?.expiryDate ?? null, this.now()) !==
@@ -778,9 +796,11 @@ export class Stage3Service {
       async (tx) => {
         const item = await tx.goodsReceiptItem.findUnique({
           where: { id: input.receiptItemId },
-          include: { goodsReceipt: true, putawayTasks: true, lot: true },
+          include: { goodsReceipt: true, putawayTasks: true, lot: true, product: true },
         });
         requireThat(item, "Receiving item not found", "NOT_FOUND", 404);
+        await this.activeReceiptMasters(tx, item.goodsReceipt.ownerId, item.goodsReceipt.warehouseId);
+        requireThat(item.product.active, "Active product required", "VALIDATION", 422);
         requireThat(
           ["READY_FOR_PUTAWAY", "PUTAWAY_IN_PROGRESS"].includes(
             item.goodsReceipt.status,
@@ -896,7 +916,7 @@ export class Stage3Service {
         const task = await tx.putawayTask.findUnique({
           where: { id: input.taskId },
           include: {
-            goodsReceiptItem: { include: { lot: true, goodsReceipt: true } },
+            goodsReceiptItem: { include: { lot: true, goodsReceipt: true, product: true } },
             location: { include: { zone: true } },
           },
         });
@@ -908,6 +928,11 @@ export class Stage3Service {
           403,
         );
         requireThat(task.status === "ASSIGNED", "Task is already complete");
+        await this.activeReceiptMasters(tx, task.goodsReceiptItem.goodsReceipt.ownerId, task.goodsReceiptItem.goodsReceipt.warehouseId);
+        requireThat(task.goodsReceiptItem.product.active, "Active product required", "VALIDATION", 422);
+        requireThat(["READY_FOR_PUTAWAY", "PUTAWAY_IN_PROGRESS"].includes(task.goodsReceiptItem.goodsReceipt.status), "Receipt is not open for putaway");
+        // Internal callers retain the existing product-ID contract; HTTP requires a scan.
+        if (input.barcode || input.sku) await this.confirmProduct(tx, task.goodsReceiptItem.productId, input);
         requireThat(
           input.productId === task.goodsReceiptItem.productId &&
             input.lotId === task.goodsReceiptItem.lotId &&
@@ -1131,17 +1156,7 @@ export class Stage3Service {
     return { owners, assigned: false };
   }
   listReceipts(actor: Actor, raw: unknown = {}) {
-    const filter = parse(
-      z
-        .object({
-          ownerId: id.optional(),
-          status: z.string().max(30).optional(),
-          page: id.default(1),
-          pageSize: id.max(100).default(25),
-        })
-        .strict(),
-      raw,
-    );
+    const filter = parse(receiptListInput, raw);
     return this.db.$transaction(
       async (tx) => {
         const scope = await this.scope(tx, actor, "receiving.read");
@@ -1155,12 +1170,21 @@ export class Stage3Service {
         const where: Prisma.GoodsReceiptWhereInput = {
           ownerId:
             filter.ownerId ?? (scope.owners ? { in: scope.owners } : undefined),
-          receivedById: scope.assigned ? actor.userId : undefined,
+          receivedById: scope.assigned ? actor.userId : filter.assignedToId,
+          warehouseId: filter.warehouseId,
           status: filter.status,
+          ...(filter.search ? { OR: [
+            { referenceNo: { contains: filter.search, mode: "insensitive" } },
+            { items: { some: { product: { OR: [
+              { sku: { contains: filter.search, mode: "insensitive" } },
+              { productName: { contains: filter.search, mode: "insensitive" } },
+            ] } } } },
+          ] } : {}),
         };
         return {
           total: await tx.goodsReceipt.count({ where }),
           page: filter.page,
+          pageSize: filter.pageSize,
           rows: await tx.goodsReceipt.findMany({
             where,
             include: {
@@ -1168,7 +1192,7 @@ export class Stage3Service {
                 include: { lot: true, approval: true, putawayTasks: true },
               },
             },
-            orderBy: { id: "desc" },
+            orderBy: [{ [filter.sort]: filter.direction }, { id: filter.direction }],
             skip: (filter.page - 1) * filter.pageSize,
             take: filter.pageSize,
           }),
@@ -1191,31 +1215,39 @@ export class Stage3Service {
       return receipt;
     });
   }
-  listPutaway(actor: Actor, page = 1, pageSize = 25) {
-    parse(id, page);
-    parse(id.max(100), pageSize);
-    return this.db.$transaction(
-      async (tx) => {
-        const scope = await this.scope(tx, actor, "putaway.read");
-        const where: Prisma.PutawayTaskWhereInput = {
-          assignedToId: scope.assigned ? actor.userId : undefined,
-          goodsReceiptItem: scope.owners
-            ? { goodsReceipt: { ownerId: { in: scope.owners } } }
-            : undefined,
-        };
-        return {
-          total: await tx.putawayTask.count({ where }),
-          rows: await tx.putawayTask.findMany({
-            where,
-            include: { goodsReceiptItem: { include: { lot: true } }, location: true },
-            orderBy: { id: "desc" },
-            skip: (page - 1) * pageSize,
-            take: pageSize,
-          }),
-        };
-      },
-      { isolationLevel: "RepeatableRead" },
-    );
+  listPutaway(actor: Actor, raw: unknown = {}, pageSize = 25) {
+    const filter = parse(putawayListInput, typeof raw === "number" ? { page: raw, pageSize } : raw);
+    return this.db.$transaction(async (tx) => {
+      const scope = await this.scope(tx, actor, "putaway.read");
+      const where: Prisma.PutawayTaskWhereInput = {
+        assignedToId: scope.assigned ? actor.userId : filter.assignedToId,
+        status: filter.status, locationId: filter.locationId,
+        goodsReceiptItem: { grnId: filter.receiptId, goodsReceipt: {
+          warehouseId: filter.warehouseId,
+          ownerId: scope.owners ? { in: scope.owners } : undefined,
+        } },
+      };
+      return {
+        total: await tx.putawayTask.count({ where }), page: filter.page, pageSize: filter.pageSize,
+        rows: await tx.putawayTask.findMany({ where,
+          include: { goodsReceiptItem: { include: { lot: true, product: true } }, location: { include: { zone: true } } },
+          orderBy: { id: filter.direction }, skip: (filter.page - 1) * filter.pageSize, take: filter.pageSize,
+        }),
+      };
+    }, { isolationLevel: "RepeatableRead" });
+  }
+  getPutaway(actor: Actor, taskId: number) {
+    parse(id, taskId);
+    return this.db.$transaction(async (tx) => {
+      const scope = await this.scope(tx, actor, "putaway.read");
+      const task = await tx.putawayTask.findFirst({ where: {
+        id: taskId, assignedToId: scope.assigned ? actor.userId : undefined,
+        goodsReceiptItem: scope.owners ? { goodsReceipt: { ownerId: { in: scope.owners } } } : undefined,
+      }, include: { goodsReceiptItem: { include: { lot: true, product: true, goodsReceipt: true } },
+        location: { include: { zone: true } } } });
+      requireThat(task, "Putaway task not found", "NOT_FOUND", 404);
+      return task;
+    });
   }
   resolveBarcode(actor: Actor, receiptId: number, barcode: string) {
     parse(text, barcode);
@@ -1241,6 +1273,13 @@ export class Stage3Service {
       );
       return result.product;
     });
+  }
+  async resolveSku(actor: Actor, receiptId: number, sku: string) {
+    parse(z.string().trim().min(1).max(100), sku);
+    const receipt = await this.getReceipt(actor, receiptId);
+    const item = receipt.items.find((i) => i.product.sku === sku);
+    requireThat(item, "SKU is not part of this receipt", "NOT_FOUND", 404);
+    return item.product;
   }
   inventory(actor: Actor, raw: unknown = {}) {
     const filter = parse(filterInput, raw);

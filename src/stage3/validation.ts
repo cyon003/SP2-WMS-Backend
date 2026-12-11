@@ -58,7 +58,8 @@ export const receiptInput = z
 export const inspectionInput = z
   .object({
     itemId: id,
-    barcode: z.string().trim().min(1).max(150),
+    barcode: z.string().trim().min(1).max(150).optional(),
+    sku: z.string().trim().min(1).max(100).optional(),
     receivedQuantity: quantity,
     acceptedQuantity: quantity,
     rejectedQuantity: quantity,
@@ -76,6 +77,20 @@ export const inspectionInput = z
     final: z.boolean().default(false),
   })
   .strict();
+export const receiptListInput = z.object({
+  ownerId: id.optional(), warehouseId: id.optional(), assignedToId: id.optional(),
+  status: z.enum(["DRAFT", "PENDING", "ASSIGNED", "RECEIVING", "AWAITING_APPROVAL", "READY_FOR_PUTAWAY", "PUTAWAY_IN_PROGRESS", "COMPLETED", "CANCELLED"]).optional(),
+  search: z.string().trim().max(200).optional(),
+  page: id.max(100000).default(1), pageSize: id.max(100).default(25),
+  sort: z.enum(["id", "createdAt", "referenceNo", "status"]).default("id"),
+  direction: z.enum(["asc", "desc"]).default("desc"),
+}).strict();
+export const putawayListInput = z.object({
+  receiptId: id.optional(), warehouseId: id.optional(), locationId: id.optional(),
+  assignedToId: id.optional(), status: z.enum(["ASSIGNED", "COMPLETED"]).optional(),
+  page: id.max(100000).default(1), pageSize: id.max(100).default(25),
+  direction: z.enum(["asc", "desc"]).default("desc"),
+}).strict();
 export const putawayInput = z
   .object({
     receiptItemId: id,
@@ -87,6 +102,8 @@ export const putawayInput = z
 export const completePutawayInput = z
   .object({
     taskId: id,
+    barcode: z.string().trim().min(1).max(150).optional(),
+    sku: z.string().trim().min(1).max(100).optional(),
     productId: id,
     lotId: id.nullable(),
     locationCode: z.string().trim().min(1),

@@ -1,3 +1,7 @@
+# Receiving & Putaway REST APIs — 10 December 2026
+
+Issue #29 exposes the existing Stage 3 workflow through 16 authenticated method/path combinations on `29-receiving-putaway-rest-apis-Cyon`. Receipt lists/details, draft edits, assignment, cumulative receiving, final inspections, discrepancy reviews, putaway tasks and completion are integrated with existing audit/idempotency/inventory services. All 85 checks pass, including 17 new HTTP/PostgreSQL checks. Eight migrations remain unchanged with zero schema drift; 304 development records were unchanged during final verification. No schema/client regeneration or frontend work was needed. See [API documentation](RECEIVING_PUTAWAY_API.md) and [implementation report](RECEIVING_PUTAWAY_IMPLEMENTATION_REPORT.md). Work is local and uncommitted; policy limitations and client implementation remain documented.
+
 # Issue #27 final review — 9 December 2026
 
 Duplicate generated files were archived outside the repository and removed. The final sequential verification passes all 68 backend checks; eight migrations are applied with zero development schema drift. Original migrations and existing business/audit records are preserved. See [the final review](ISSUE27_IMPLEMENTATION_REPORT.md#final-cleanup-and-review--9-december-2026) for evidence, test-isolation caveats and remaining policy limitations. Changes remain uncommitted and unpushed.
