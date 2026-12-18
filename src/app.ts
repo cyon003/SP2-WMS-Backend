@@ -1,3 +1,4 @@
+import { inventoryRouter } from "./stage3/inventory-http.js";
 import { receivingRouter } from "./stage3/http.js";
 import { masterDataRouter } from "./master-data/http.js";
 import { AuthService } from "./auth/service.js";
@@ -41,6 +42,7 @@ export function createApp(
   app.use("/api", authRouter(auth));
   app.use("/api", masterDataRouter(auth));
   app.use("/api", receivingRouter(auth));
+  app.use("/api/inventory", inventoryRouter(auth));
 
   // Backend health check
   app.get("/api/health", (_req, res) => {

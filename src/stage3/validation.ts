@@ -128,10 +128,24 @@ export const adjustmentInput = z
     reason: text,
   })
   .strict();
-export const filterInput = z
+const day = z.iso.date();
+export const movementInput = z.object({
+  ownerId: id.optional(), productId: id.optional(), lotId: id.optional(),
+  locationId: id.optional(), warehouseId: id.optional(),
+  movementType: z.enum(["RECEIVING","PUTAWAY","TRANSFER","ADJUSTMENT_IN","ADJUSTMENT_OUT"]).optional(),
+  from: day.optional(), to: day.optional(),
+  direction: z.enum(["asc","desc"]).default("desc"),
+  page: id.max(100000).default(1), pageSize: id.max(100).default(25),
+}).strict().refine(q => !q.from || !q.to || q.from <= q.to, "Invalid date range");
+const inventoryFields = z
   .object({
     ownerId: id.optional(),
     warehouseId: id.optional(),
+    productId: id.optional(),
+    lotId: id.optional(),
+    sku: z.string().trim().min(1).max(100).optional(),
+    barcode: z.string().trim().min(1).max(150).optional(),
+    expiryFrom: day.optional(), expiryTo: day.optional(),
     zoneId: id.optional(),
     locationId: id.optional(),
     search: z.string().trim().max(200).optional(),
@@ -141,12 +155,16 @@ export const filterInput = z
     warningDays: z
       .union([z.literal(7), z.literal(30), z.literal(90)])
       .default(30),
-    page: id.default(1),
+    page: id.max(100000).default(1),
     pageSize: id.max(100).default(25),
     sort: z.enum(["sku", "name", "available"]).default("sku"),
     direction: z.enum(["asc", "desc"]).default("asc"),
   })
   .strict();
+const ordered = (q: { expiryFrom?: string; expiryTo?: string }) =>
+  !q.expiryFrom || !q.expiryTo || q.expiryFrom <= q.expiryTo;
+export const filterInput = inventoryFields.refine(ordered, "Invalid expiry range");
+export const lotInput = inventoryFields.omit({ stockStatus: true, sort: true, search: true }).refine(ordered, "Invalid expiry range");
 export function warehouseDate(now: Date): string {
   return new Intl.DateTimeFormat("en-CA", {
     timeZone: "Asia/Bangkok",

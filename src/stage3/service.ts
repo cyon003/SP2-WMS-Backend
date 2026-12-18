@@ -17,7 +17,10 @@ import {
   transferInput,
   adjustmentInput,
   filterInput,
+  movementInput,
+  lotInput,
   expiryState,
+  warehouseDate,
   validDate,
   text,
 } from "./validation.js";
@@ -1012,6 +1015,7 @@ export class Stage3Service {
       async (tx) => {
         const source = await tx.inventoryBalance.findUnique({
           where: { id: input.balanceId },
+          include: { product: { include: { owner: true } } },
         });
         requireThat(source, "Source balance not found", "NOT_FOUND", 404);
         requireThat(
@@ -1020,6 +1024,12 @@ export class Stage3Service {
           "VALIDATION",
           422,
         );
+        const origin = await this.location(tx, source.locationId);
+        const destination = await this.location(tx, input.destinationId);
+        requireThat(source.product.active && source.product.owner.active,
+          "Active product and seller required", "VALIDATION", 422);
+        requireThat(origin.zone.warehouseId === destination.zone.warehouseId,
+          "Internal transfers require the same warehouse", "VALIDATION", 422);
         await this.capacity(tx, input.destinationId, input.quantity);
         await this.balance(
           tx,
@@ -1281,7 +1291,7 @@ export class Stage3Service {
     requireThat(item, "SKU is not part of this receipt", "NOT_FOUND", 404);
     return item.product;
   }
-  inventory(actor: Actor, raw: unknown = {}) {
+  inventory(actor: Actor, raw: unknown = {}, balanceId?: number, groupBy?: "product" | "seller" | "warehouse" | "location") {
     const filter = parse(filterInput, raw);
     return this.db.$transaction(
       async (tx) => {
@@ -1300,6 +1310,9 @@ export class Stage3Service {
             403,
           );
         const where: Prisma.ProductWhereInput = {
+          id: filter.productId, sku: filter.sku,
+          barcodes: filter.barcode ? { some: { barcodeValue: filter.barcode } } : undefined,
+          inventoryBalances: balanceId ? { some: { id: balanceId } } : undefined,
           ownerId:
             filter.ownerId ?? (scope.owners ? { in: scope.owners } : undefined),
         };
@@ -1311,13 +1324,27 @@ export class Stage3Service {
               barcodes: { some: { barcodeValue: { contains: filter.search } } },
             },
           ];
+        const lot = {
+          id: filter.lotId, lotNumber: filter.batch ? { contains: filter.batch } : undefined,
+          expiryDate: filter.expiryFrom || filter.expiryTo ? {
+            gte: filter.expiryFrom ? validDate(filter.expiryFrom) : undefined,
+            lte: filter.expiryTo ? validDate(filter.expiryTo) : undefined,
+          } : undefined,
+        };
+        const lotFilter = filter.lotId || filter.batch || filter.expiryFrom || filter.expiryTo ? lot : undefined;
         const products = await tx.product.findMany({
           where,
           include: {
+            owner: { select: { ownerName: true } },
+            barcodes: { select: { barcodeValue: true } },
             inventoryBalances: {
-              include: { lot: true, location: { include: { zone: true } } },
+              where: { id: balanceId, lot: lotFilter, locationId: filter.locationId,
+                location: { zoneId: filter.zoneId, zone: { warehouseId: filter.warehouseId } } },
+              orderBy: { id: "asc" },
+              include: { lot: true, location: { include: { zone: { include: { warehouse: true } } } } },
             },
             goodsReceiptItems: {
+              where: { lot: lotFilter, goodsReceipt: { receivedAt: { not: null }, warehouseId: filter.warehouseId } },
               include: { goodsReceipt: true, lot: true, putawayTasks: true },
             },
           },
@@ -1339,7 +1366,9 @@ export class Stage3Service {
                   ) === filter.expiryStatus),
             );
             const lots = balances.map((b) => ({
-              balanceId: b.id,
+              balanceId: b.id, updatedAt: b.updatedAt,
+              warehouseName: b.location.zone.warehouse.warehouseName,
+              zoneName: b.location.zone.zoneName,
               locationId: b.locationId,
               locationCode: b.location.locationCode,
               warehouseId: b.location.zone.warehouseId,
@@ -1397,6 +1426,9 @@ export class Stage3Service {
             return {
               productId: product.id,
               ownerId: product.ownerId,
+              ownerName: product.owner.ownerName,
+              barcodes: product.barcodes.map(b => b.barcodeValue),
+              receivingRejected: filter.zoneId || filter.locationId ? null : stageItems.reduce((n,i) => n+i.rejectedQuantity,0),
               sku: product.sku,
               productName: product.productName,
               minStockLevel: product.minStockLevel,
@@ -1420,11 +1452,11 @@ export class Stage3Service {
                 filter.locationId ||
                 filter.zoneId ||
                 filter.warehouseId ||
-                filter.batch ||
+                lotFilter ||
                 filter.expiryStatus
               ) ||
                 r.lots.length > 0 ||
-                (r.awaitingPutaway ?? 0) > 0) &&
+                (r.awaitingPutaway ?? 0) > 0 || !!r.receivingDamaged || !!r.receivingRejected) &&
               (!filter.stockStatus || r.stockStatus === filter.stockStatus),
           );
         rows.sort((a, b) => {
@@ -1440,6 +1472,9 @@ export class Stage3Service {
         });
         const summary = {
           products: rows.length,
+          awaitingPutaway: filter.locationId || filter.zoneId ? null : rows.reduce((n,r)=>n+(r.awaitingPutaway ?? 0),0),
+          receivingDamaged: filter.locationId || filter.zoneId ? null : rows.reduce((n,r)=>n+(r.receivingDamaged ?? 0),0),
+          receivingRejected: filter.locationId || filter.zoneId ? null : rows.reduce((n,r)=>n+(r.receivingRejected ?? 0),0),
           onHand: rows.reduce((n, r) => n + r.onHand, 0),
           allocated: rows.reduce((n, r) => n + r.allocated, 0),
           available: rows.reduce((n, r) => n + r.available, 0),
@@ -1452,6 +1487,20 @@ export class Stage3Service {
             r.lots.some((l) => l.onHand > 0 && l.expiryStatus === "NEAR"),
           ).length,
         };
+        const groups = new Map<number, { id: number; onHand: number; allocated: number; available: number }>();
+        if (groupBy) {
+          for (const row of rows) {
+            for (const balance of row.lots) {
+              const id = groupBy === "product" ? row.productId : groupBy === "seller" ? row.ownerId
+                : groupBy === "warehouse" ? balance.warehouseId : balance.locationId;
+              const group = groups.get(id) ?? { id, onHand: 0, allocated: 0, available: 0 };
+              group.onHand += balance.onHand;
+              group.allocated += balance.allocated;
+              group.available += balance.available;
+              groups.set(id, group);
+            }
+          }
+        }
         return {
           rows: rows.slice(
             (filter.page - 1) * filter.pageSize,
@@ -1460,26 +1509,55 @@ export class Stage3Service {
           total: rows.length,
           page: filter.page,
           pageSize: filter.pageSize,
-          summary,
+          summary: groupBy ? { ...summary, groupBy, totalGroups: groups.size,
+            groups: [...groups.values()].sort((a,b) => a.id-b.id)
+              .slice((filter.page-1)*filter.pageSize, filter.page*filter.pageSize) } : summary,
         };
       },
       { isolationLevel: "RepeatableRead" },
     );
   }
-  movements(actor: Actor, raw: unknown = {}) {
-    const filter = parse(
-      z
-        .object({
-          ownerId: id.optional(),
-          productId: id.optional(),
-          lotId: id.optional(),
-          locationId: id.optional(),
-          page: id.default(1),
-          pageSize: id.max(100).default(25),
-        })
-        .strict(),
-      raw,
-    );
+  inventoryLots(actor: Actor, raw: unknown, lotId?: number) {
+    const q = parse(lotInput, raw);
+    return this.db.$transaction(async tx => {
+      const scope = await this.scope(tx, actor, "inventory.read");
+      requireThat(!scope.assigned, "Permission denied", "FORBIDDEN", 403);
+      if (scope.owners && q.ownerId) requireThat(scope.owners.includes(q.ownerId), "Forbidden", "FORBIDDEN", 403);
+      const location = { id: q.locationId, zoneId: q.zoneId, zone: { warehouseId: q.warehouseId } };
+      const where: Prisma.InventoryLotWhereInput = {
+        id: lotId ?? q.lotId, productId: q.productId,
+        product: { ownerId: q.ownerId ?? (scope.owners ? { in: scope.owners } : undefined),
+          sku: q.sku, barcodes: q.barcode ? { some: { barcodeValue: q.barcode } } : undefined },
+        lotNumber: { contains: q.batch },
+        expiryDate: q.expiryFrom || q.expiryTo ? { gte: q.expiryFrom && validDate(q.expiryFrom) || undefined,
+          lte: q.expiryTo && validDate(q.expiryTo) || undefined } : undefined,
+        inventoryBalances: q.locationId || q.zoneId || q.warehouseId ? { some: { location } } : undefined,
+      };
+      const now = this.now();
+      const today = validDate(warehouseDate(now));
+      const cutoff = new Date(today.getTime() + q.warningDays * 86400000);
+      if (q.expiryStatus) {
+        const window = q.expiryStatus === "EXPIRED" ? { lte: today }
+          : q.expiryStatus === "NEAR" ? { gt: today, lte: cutoff }
+          : q.expiryStatus === "NORMAL" ? { gt: cutoff } : null;
+        where.AND = [{ expiryDate: window }];
+      }
+      const total = await tx.inventoryLot.count({ where });
+      const records = await tx.inventoryLot.findMany({ where, skip: (q.page-1)*q.pageSize, take: q.pageSize, orderBy: { id: q.direction },
+        include: { product: { select: { ownerId: true, sku: true, productName: true } },
+          inventoryBalances: { where: { location }, include: { location: { include: { zone: true } } } } } });
+      const rows = records.map(({inventoryBalances, ...lot}) => {
+        const expiryStatus = expiryState(lot.expiryDate, now, q.warningDays);
+        const onHand = inventoryBalances.reduce((n,b)=>n+b.quantityOnHand,0);
+        const allocated = inventoryBalances.reduce((n,b)=>n+b.quantityAllocated,0);
+        return { ...lot, expiryStatus, onHand, allocated, available: expiryStatus === "EXPIRED" ? 0 : onHand-allocated,
+          locations: inventoryBalances };
+      });
+      return { total, page: q.page, pageSize: q.pageSize, rows };
+    }, { isolationLevel: "RepeatableRead" });
+  }
+  movements(actor: Actor, raw: unknown = {}, movementId?: number) {
+    const filter = parse(movementInput, raw);
     return this.db.$transaction(
       async (tx) => {
         const scope = await this.scope(tx, actor, "inventory.movements.read");
@@ -1504,20 +1582,34 @@ export class Stage3Service {
           },
           productId: filter.productId,
           lotId: filter.lotId,
-          ...(filter.locationId
-            ? {
-                OR: [
-                  { fromLocationId: filter.locationId },
-                  { toLocationId: filter.locationId },
-                ],
-              }
-            : {}),
+          id: movementId, movementType: filter.movementType,
+          createdAt: {
+            gte: filter.from ? new Date(filter.from + "T00:00:00+07:00") : undefined,
+            lt: filter.to ? new Date(Date.parse(filter.to + "T00:00:00+07:00") + 86400000) : undefined,
+          },
         };
+        if (filter.locationId || filter.warehouseId) {
+          const location = { id: filter.locationId, zone: { warehouseId: filter.warehouseId } };
+          where.OR = [{ fromLocation: location }, { toLocation: location }];
+          if (!filter.locationId && (!filter.movementType || filter.movementType === "RECEIVING")) {
+            const items = await tx.goodsReceiptItem.findMany({
+              where: { goodsReceipt: { warehouseId: filter.warehouseId },
+                product: { ownerId: filter.ownerId ?? (scope.owners ? { in: scope.owners } : undefined) },
+                productId: filter.productId, lotId: filter.lotId },
+              select: { id: true },
+            });
+            where.OR.push({ movementType: "RECEIVING", referenceType: "Goods_Receipt_Items",
+              referenceId: { in: items.map(i => i.id) } });
+          }
+        }
         return {
+          page: filter.page, pageSize: filter.pageSize,
           total: await tx.stockMovement.count({ where }),
           rows: await tx.stockMovement.findMany({
             where,
-            orderBy: [{ createdAt: "desc" }, { id: "desc" }],
+            include: { product: { select: { sku: true, productName: true, ownerId: true } }, lot: true,
+              createdBy: scope.owners ? false : { select: { fullName: true } } },
+            orderBy: [{ createdAt: filter.direction }, { id: filter.direction }],
             skip: (filter.page - 1) * filter.pageSize,
             take: filter.pageSize,
           }),
