@@ -1,6 +1,13 @@
 import type { PrismaClient, Prisma } from "../generated/prisma/client.js";
 import { normalizeRole } from "./security.js";
+export const orderGrants: Record<string, string[]> = {
+  ADMIN: ["orders.read","orders.create","orders.update","orders.allocate","orders.prepare","orders.cancel"],
+  SUPERVISOR: ["orders.read","orders.allocate","orders.prepare","orders.cancel"],
+  OFFICE_STAFF: ["orders.read","orders.create","orders.update"],
+  SELLER: ["orders.read"],
+};
 export const permissionCatalog = [
+  ...orderGrants.ADMIN,
   "users.read",
   "users.create",
   "users.update",
@@ -61,6 +68,7 @@ const reads = [
 export const roleCatalog: Record<string, readonly string[]> = {
   ADMIN: permissionCatalog,
   SUPERVISOR: [
+    ...orderGrants.SUPERVISOR,
     ...reads,
     "receiving.assign",
     "receiving.complete",
@@ -70,6 +78,7 @@ export const roleCatalog: Record<string, readonly string[]> = {
     "inventory.adjust",
   ],
   OFFICE_STAFF: [
+    ...orderGrants.OFFICE_STAFF,
     ...reads,
     "products.create",
     "products.update",
@@ -86,6 +95,7 @@ export const roleCatalog: Record<string, readonly string[]> = {
     "putaway.complete",
   ],
   SELLER: [
+    ...orderGrants.SELLER,
     "products.read",
     "owners.read",
     "stores.read",
