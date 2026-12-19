@@ -1,3 +1,7 @@
+# Orders and outbound preparation — 18 December 2026
+
+Issue #43 adds ten order operations through picking readiness. All 103 checks passed on the final run. Development row fingerprints matched and eight migrations remain unchanged. Existing roles need explicit order grants before use. See the [API guide](ORDERS_OUTBOUND_API.md) and [review report](ORDERS_OUTBOUND_IMPLEMENTATION_REPORT.md). Changes remain local on 43-orders-outbound-processes.
+
 # Inventory Management REST APIs — 14 December 2026
 
 Ten operations cover inventory reads, grouped summaries, lots, movement history and internal transfers. All 95 checks passed sequentially. Eight applied migrations remain unchanged with zero drift. The implementation awaits review on inventory-management-rest-apis-Cyon. See the [API guide](INVENTORY_MANAGEMENT_API.md) and [verification report](INVENTORY_MANAGEMENT_IMPLEMENTATION_REPORT.md).

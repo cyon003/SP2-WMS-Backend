@@ -53,9 +53,9 @@ const json = (value: unknown): Prisma.InputJsonValue =>
 
 /** Transactional domain implementation. Shared by internal callers and authenticated Receiving REST endpoints. */
 export class Stage3Service {
-  private now: () => Date;
+  protected now: () => Date;
   constructor(
-    private db: PrismaClient,
+    protected db: PrismaClient,
     private options: Options = {},
   ) {
     this.now = options.now ?? (() => new Date());
@@ -88,7 +88,7 @@ export class Stage3Service {
     );
     return roles;
   }
-  private async audit(
+  protected async audit(
     tx: Tx,
     actor: Actor,
     action: string,
@@ -107,7 +107,7 @@ export class Stage3Service {
       },
     });
   }
-  private async command<T>(
+  protected async command<T>(
     actor: Actor,
     allowed: string[],
     operation: string,
@@ -1142,7 +1142,7 @@ export class Stage3Service {
       },
     );
   }
-  private async scope(tx: Tx, actor: Actor, permission: string) {
+  protected async scope(tx: Tx, actor: Actor, permission: string) {
     await this.options.authorizeOperation?.(tx, actor, permission);
     const roles = await this.authorize(tx, actor, readers);
     if (roles.some((r) => [...office, ...supervisors].includes(r)))
