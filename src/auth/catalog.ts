@@ -6,7 +6,13 @@ export const orderGrants: Record<string, string[]> = {
   OFFICE_STAFF: ["orders.read","orders.create","orders.update"],
   SELLER: ["orders.read"],
 };
+const managers = ["picking.read","picking.assign","picking.review","packing.read","packing.assign"];
+export const fulfillmentGrants: Record<string,string[]> = {
+  ADMIN: [...managers,"picking.work","packing.work"], SUPERVISOR: managers,
+  WAREHOUSE_STAFF: ["picking.read","picking.work","packing.read","packing.work"],
+};
 export const permissionCatalog = [
+  ...managers, "picking.work", "packing.work",
   ...orderGrants.ADMIN,
   "users.read",
   "users.create",
@@ -68,6 +74,7 @@ const reads = [
 export const roleCatalog: Record<string, readonly string[]> = {
   ADMIN: permissionCatalog,
   SUPERVISOR: [
+    ...managers,
     ...orderGrants.SUPERVISOR,
     ...reads,
     "receiving.assign",
@@ -88,6 +95,7 @@ export const roleCatalog: Record<string, readonly string[]> = {
     "receiving.cancel",
   ],
   WAREHOUSE_STAFF: [
+    ...fulfillmentGrants.WAREHOUSE_STAFF,
     "receiving.read",
     "receiving.inspect",
     "receiving.complete",

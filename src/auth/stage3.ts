@@ -1,4 +1,4 @@
-import { OrderService } from "../orders/service.js";
+import { FulfillmentService } from "../fulfillment/service.js";
 import { AuthService, allowed, securityLock } from "./service.js";
 import { requireThat } from "../stage3/validation.js";
 const operationPermissions: Record<string, string> = {
@@ -21,7 +21,7 @@ const operationPermissions: Record<string, string> = {
  */
 export async function authorizedStage3(auth: AuthService, accessToken: string) {
   const identity = await auth.authenticate(accessToken);
-  const service = new OrderService(auth.db, {
+  const service = new FulfillmentService(auth.db, {
     now: auth.now,
     async authorizeOperation(tx, actor, operation) {
       await securityLock(tx);
