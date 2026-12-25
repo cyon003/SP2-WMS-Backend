@@ -1,3 +1,7 @@
+# Picking and packing — 26 December 2026
+
+Issue 44 adds 15 operations from picking assignment to closed parcels. The 103 baseline checks and five new cases passed. Development fingerprints matched for 357 records and migration metadata. Existing roles need order and fulfillment permission synchronization. See the [API contract](PICKING_PACKING_API.md) and [implementation review](PICKING_PACKING_IMPLEMENTATION_REPORT.md). Dispatch remains a separate task.
+
 # Orders and outbound preparation — 18 December 2026
 
 Issue #43 adds ten order operations through picking readiness. All 103 checks passed on the final run. Development row fingerprints matched and eight migrations remain unchanged. Existing roles need explicit order grants before use. See the [API guide](ORDERS_OUTBOUND_API.md) and [review report](ORDERS_OUTBOUND_IMPLEMENTATION_REPORT.md). Changes remain local on 43-orders-outbound-processes.

@@ -165,7 +165,7 @@ export class Stage3Service {
       throw error;
     }
   }
-  private async staff(tx: Tx, userId: number) {
+  protected async staff(tx: Tx, userId: number) {
     await this.authorize(tx, { userId }, warehouse);
   }
   private async receipt(tx: Tx, receiptId: number) {
@@ -195,7 +195,7 @@ export class Stage3Service {
       "Active receiving warehouse required", "VALIDATION", 422,
     );
   }
-  private async confirmProduct(tx: Tx, productId: number, scan: { barcode?: string; sku?: string }) {
+  protected async confirmProduct(tx: Tx, productId: number, scan: { barcode?: string; sku?: string }) {
     requireThat(Boolean(scan.barcode) !== Boolean(scan.sku), "Provide exactly one barcode or SKU", "VALIDATION", 422);
     const product = await tx.product.findUnique({ where: { id: productId } });
     requireThat(product?.active, "Active product required", "VALIDATION", 422);

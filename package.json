@@ -12,6 +12,7 @@
     "seed:auth": "npm run build && node scripts/seed-auth.mjs",
     "bootstrap:admin": "npm run build && node scripts/seed-auth.mjs --bootstrap",
     "test:foundation": "npm run build && node --test tests/main-foundation.integration.mjs",
+    "test:fulfillment": "npm run build && node --test tests/fulfillment.integration.mjs",
     "test:orders": "npm run build && node --test tests/orders.integration.mjs",
     "test:inventory": "npm run build && node --test tests/inventory.integration.mjs",
     "test:receiving": "npm run build && node --test tests/receiving.integration.mjs",
