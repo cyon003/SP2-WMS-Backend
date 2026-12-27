@@ -4,6 +4,10 @@ import cors from "cors";
 import helmet from "helmet";
 import { prisma } from "./lib/prisma.js";
 import { checkAIHealth } from "./services/ai.service.js";
+import { authRouter } from "./routes/auth.routes.js";
+import { errorHandler } from "./middleware/error-handler.js";
+import { receivingRouter } from "./routes/receiving.routes.js";
+import { notificationRouter } from "./routes/notification.routes.js";
 const app = express();
 
 // Security middleware
@@ -18,7 +22,10 @@ app.use(
 );
 
 // JSON body parser
-app.use(express.json());
+app.use(express.json({ limit: "16kb" }));
+app.use("/api/auth", authRouter);
+app.use("/api/receiving", receivingRouter);
+app.use("/api/notifications", notificationRouter);
 
 // Backend health check
 app.get("/api/health", (_req, res) => {
@@ -65,5 +72,7 @@ app.get("/api/ai-health", async (_req, res) => {
     });
   }
 });
+
+app.use(errorHandler);
 
 export default app;
