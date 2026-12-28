@@ -20,6 +20,8 @@ import {
   movementInput,
   lotInput,
   expiryState,
+  expiryEligible,
+  shelfDays,
   warehouseDate,
   validDate,
   text,
@@ -1291,7 +1293,7 @@ export class Stage3Service {
     requireThat(item, "SKU is not part of this receipt", "NOT_FOUND", 404);
     return item.product;
   }
-  inventory(actor: Actor, raw: unknown = {}, balanceId?: number, groupBy?: "product" | "seller" | "warehouse" | "location") {
+  inventory(actor: Actor, raw: unknown = {}, balanceId?: number, groupBy?: "product" | "seller" | "warehouse" | "location", monitorExpiry = false) {
     const filter = parse(filterInput, raw);
     return this.db.$transaction(
       async (tx) => {
@@ -1309,6 +1311,8 @@ export class Stage3Service {
             "FORBIDDEN",
             403,
           );
+        if (monitorExpiry) await this.options.authorizeOperation?.(tx, actor, "inventory.expiry.read");
+        const now = this.now();
         const where: Prisma.ProductWhereInput = {
           id: filter.productId, sku: filter.sku,
           barcodes: filter.barcode ? { some: { barcodeValue: filter.barcode } } : undefined,
@@ -1351,6 +1355,8 @@ export class Stage3Service {
         });
         const rows = products
           .map((product) => {
+            const classify = (lot: { expiryDate: Date | null } | null) =>
+              expiryState(lot?.expiryDate ?? null, now, filter.warningDays, product.tracksExpiry);
             const balances = product.inventoryBalances.filter(
               (b) =>
                 (!filter.warehouseId ||
@@ -1359,11 +1365,7 @@ export class Stage3Service {
                 (!filter.locationId || b.locationId === filter.locationId) &&
                 (!filter.batch || b.lot?.lotNumber.includes(filter.batch)) &&
                 (!filter.expiryStatus ||
-                  expiryState(
-                    b.lot?.expiryDate ?? null,
-                    this.now(),
-                    filter.warningDays,
-                  ) === filter.expiryStatus),
+                  classify(b.lot) === filter.expiryStatus),
             );
             const lots = balances.map((b) => ({
               balanceId: b.id, updatedAt: b.updatedAt,
@@ -1376,15 +1378,12 @@ export class Stage3Service {
               lotId: b.lotId,
               lotNumber: b.lot?.lotNumber ?? null,
               expiryDate: b.lot?.expiryDate?.toISOString().slice(0, 10) ?? null,
-              expiryStatus: expiryState(
-                b.lot?.expiryDate ?? null,
-                this.now(),
-                filter.warningDays,
-              ),
+              expiryStatus: classify(b.lot),
+              remainingDays: shelfDays(b.lot?.expiryDate ?? null, now),
               onHand: b.quantityOnHand,
               allocated: b.quantityAllocated,
               available:
-                expiryState(b.lot?.expiryDate ?? null, this.now()) === "EXPIRED"
+                !expiryEligible(classify(b.lot))
                   ? 0
                   : b.quantityOnHand - b.quantityAllocated,
             }));
@@ -1400,11 +1399,7 @@ export class Stage3Service {
                   i.goodsReceipt.warehouseId === filter.warehouseId) &&
                 (!filter.batch || i.lot?.lotNumber.includes(filter.batch)) &&
                 (!filter.expiryStatus ||
-                  expiryState(
-                    i.lot?.expiryDate ?? null,
-                    this.now(),
-                    filter.warningDays,
-                  ) === filter.expiryStatus),
+                  classify(i.lot) === filter.expiryStatus),
             );
             // Staging has no storage location until putaway. Never attribute it to a chosen zone/bin.
             const awaitingPutaway =
@@ -1470,7 +1465,10 @@ export class Stage3Service {
             (filter.direction === "asc" ? n : -n) || a.productId - b.productId
           );
         });
+        const buckets = () => ({ EXPIRED: 0, NEAR: 0, NORMAL: 0, UNTRACKED: 0, MISSING: 0 });
+        const byExpiry = buckets();
         const summary = {
+          ...(monitorExpiry && { asOf: warehouseDate(now), warningDays: filter.warningDays, byExpiry }),
           products: rows.length,
           awaitingPutaway: filter.locationId || filter.zoneId ? null : rows.reduce((n,r)=>n+(r.awaitingPutaway ?? 0),0),
           receivingDamaged: filter.locationId || filter.zoneId ? null : rows.reduce((n,r)=>n+(r.receivingDamaged ?? 0),0),
@@ -1487,13 +1485,16 @@ export class Stage3Service {
             r.lots.some((l) => l.onHand > 0 && l.expiryStatus === "NEAR"),
           ).length,
         };
-        const groups = new Map<number, { id: number; onHand: number; allocated: number; available: number }>();
-        if (groupBy) {
+        const groups = new Map<number, { id: number; onHand: number; allocated: number; available: number; byExpiry?: ReturnType<typeof buckets> }>();
+        if (groupBy || monitorExpiry) {
           for (const row of rows) {
             for (const balance of row.lots) {
+              byExpiry[balance.expiryStatus] += balance.onHand;
+              if (!groupBy) continue;
               const id = groupBy === "product" ? row.productId : groupBy === "seller" ? row.ownerId
                 : groupBy === "warehouse" ? balance.warehouseId : balance.locationId;
               const group = groups.get(id) ?? { id, onHand: 0, allocated: 0, available: 0 };
+              if (monitorExpiry) (group.byExpiry ??= buckets())[balance.expiryStatus] += balance.onHand;
               group.onHand += balance.onHand;
               group.allocated += balance.allocated;
               group.available += balance.available;
@@ -1540,17 +1541,17 @@ export class Stage3Service {
         const window = q.expiryStatus === "EXPIRED" ? { lte: today }
           : q.expiryStatus === "NEAR" ? { gt: today, lte: cutoff }
           : q.expiryStatus === "NORMAL" ? { gt: cutoff } : null;
-        where.AND = [{ expiryDate: window }];
+        where.AND = [{ expiryDate: window, ...(!window && { product: { tracksExpiry: q.expiryStatus === "MISSING" } }) }];
       }
       const total = await tx.inventoryLot.count({ where });
       const records = await tx.inventoryLot.findMany({ where, skip: (q.page-1)*q.pageSize, take: q.pageSize, orderBy: { id: q.direction },
-        include: { product: { select: { ownerId: true, sku: true, productName: true } },
+        include: { product: { select: { ownerId: true, sku: true, productName: true, tracksExpiry: true, barcodes: { select: { barcodeValue: true } } } },
           inventoryBalances: { where: { location }, include: { location: { include: { zone: true } } } } } });
       const rows = records.map(({inventoryBalances, ...lot}) => {
-        const expiryStatus = expiryState(lot.expiryDate, now, q.warningDays);
+        const expiryStatus = expiryState(lot.expiryDate, now, q.warningDays, lot.product.tracksExpiry);
         const onHand = inventoryBalances.reduce((n,b)=>n+b.quantityOnHand,0);
         const allocated = inventoryBalances.reduce((n,b)=>n+b.quantityAllocated,0);
-        return { ...lot, expiryStatus, onHand, allocated, available: expiryStatus === "EXPIRED" ? 0 : onHand-allocated,
+        return { ...lot, expiryStatus, remainingDays: shelfDays(lot.expiryDate, now), onHand, allocated, available: expiryEligible(expiryStatus) ? onHand-allocated : 0,
           locations: inventoryBalances };
       });
       return { total, page: q.page, pageSize: q.pageSize, rows };
