@@ -1,7 +1,7 @@
 import { z } from "zod";
 import type { Prisma } from "../generated/prisma/client.js";
 import { Stage3Service, type Actor } from "../stage3/service.js";
-import { id, positiveQuantity, parse, requireThat, expiryState, text } from "../stage3/validation.js";
+import { id, positiveQuantity, parse, requireThat, verifyReservedDate, outboundDateEligible, text } from "../stage3/validation.js";
 
 type Tx = Prisma.TransactionClient;
 const lines = z.array(z.strictObject({productId:id, quantity:positiveQuantity})).min(1).max(100)
@@ -11,7 +11,7 @@ const create = draft.extend({ownerId:id, orderNumber:z.string().trim().min(1).ma
 const destination = z.strictObject({warehouseId:id});
 const management = ["ADMIN","SUPERVISOR"];
 const office = ["ADMIN","OFFICE_STAFF"];
-const product = {select:{id:true,ownerId:true,sku:true,productName:true,active:true}};
+const product = {select:{id:true,ownerId:true,sku:true,productName:true,tracksExpiry:true,active:true}};
 const balance = {include:{lot:true,location:{include:{zone:{include:{warehouse:true}}}}}};
 const include = {
   owner:{select:{ownerName:true,active:true}},
@@ -129,14 +129,14 @@ export class OrderService extends Stage3Service {
     const balances=await tx.inventoryBalance.findMany({where:{
       productId:{in:o.orderItems.map(i=>i.productId)},quantityOnHand:{gt:0},
       location:{active:true,zone:{active:true,warehouseId}}},
-      include:{lot:true},orderBy:{id:"asc"}});
+      include:{lot:true},orderBy:[{lot:{expiryDate:{sort:"asc",nulls:"last"}}},{id:"asc"}]});
     const now=this.now();
     return o.orderItems.map(i=>{
       let remaining=i.quantity;
       const allocations=[];
       for(const b of balances){
         if(!remaining) break;
-        if(b.productId!==i.productId || expiryState(b.lot?.expiryDate??null,now)==="EXPIRED")continue;
+        if(b.productId!==i.productId || !outboundDateEligible(b.lot?.expiryDate ?? null, i.product.tracksExpiry, now))continue;
         const allocatedQuantity=Math.min(remaining,b.quantityOnHand-b.quantityAllocated);
         if(allocatedQuantity<=0)continue;
         allocations.push({orderItemId:i.id,balanceId:b.id,allocatedQuantity});
@@ -193,8 +193,10 @@ export class OrderService extends Stage3Service {
                 data:{quantityAllocated:{decrement:a.allocatedQuantity}}});
               requireThat(result.count===1,"Reservation changed");
               await tx.stockAllocation.update({where:{id:a.id},data:{status:"RELEASED"}});
-            } else requireThat(b.location.active && b.location.zone.active && b.location.zone.warehouse.active &&
-              expiryState(b.lot?.expiryDate??null,this.now())!=="EXPIRED","Reservation no longer eligible");
+            } else {
+              requireThat(b.location.active && b.location.zone.active && b.location.zone.warehouse.active,"Reservation no longer eligible");
+              verifyReservedDate(b.lot?.expiryDate ?? null, i.product.tracksExpiry, this.now());
+            }
           }
         }
         requireThat(cancel || warehouses.size===1,"Multiple warehouses");

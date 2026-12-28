@@ -151,7 +151,7 @@ const inventoryFields = z
     search: z.string().trim().max(200).optional(),
     batch: z.string().trim().max(100).optional(),
     stockStatus: z.enum(["LOW", "OUT", "IN_STOCK"]).optional(),
-    expiryStatus: z.enum(["EXPIRED", "NEAR", "NORMAL", "UNTRACKED"]).optional(),
+    expiryStatus: z.enum(["EXPIRED", "NEAR", "NORMAL", "UNTRACKED", "MISSING"]).optional(),
     warningDays: z
       .union([z.literal(7), z.literal(30), z.literal(90)])
       .default(30),
@@ -165,20 +165,22 @@ const ordered = (q: { expiryFrom?: string; expiryTo?: string }) =>
   !q.expiryFrom || !q.expiryTo || q.expiryFrom <= q.expiryTo;
 export const filterInput = inventoryFields.refine(ordered, "Invalid expiry range");
 export const lotInput = inventoryFields.omit({ stockStatus: true, sort: true, search: true }).refine(ordered, "Invalid expiry range");
-export function warehouseDate(now: Date): string {
-  return new Intl.DateTimeFormat("en-CA", {
+const bangkokCalendar = new Intl.DateTimeFormat("en-CA", {
     timeZone: "Asia/Bangkok",
     year: "numeric",
     month: "2-digit",
     day: "2-digit",
-  }).format(now);
+  });
+export function warehouseDate(now: Date): string {
+  return bangkokCalendar.format(now);
 }
-export function expiryState(date: Date | null, now: Date, warningDays = 30) {
-  if (!date) return "UNTRACKED" as const;
-  const days =
-    (Date.parse(date.toISOString().slice(0, 10)) -
-      Date.parse(warehouseDate(now))) /
-    86400000;
+export function shelfDays(date: Date | null, now: Date) {
+  return date ? (Date.parse(date.toISOString().slice(0, 10)) - Date.parse(warehouseDate(now))) / 86400000 : null;
+}
+
+export function expiryState(date: Date | null, now: Date, warningDays = 30, required = false) {
+  const days = shelfDays(date, now);
+  if (days === null) return required ? "MISSING" as const : "UNTRACKED" as const;
   // Conservative policy: the printed expiry date itself is no longer sellable.
   return days <= 0
     ? ("EXPIRED" as const)
@@ -196,4 +198,17 @@ export function validDate(raw: string) {
     422,
   );
   return value;
+}
+
+export function expiryEligible(status: ReturnType<typeof expiryState>) {
+  return status !== "EXPIRED" && status !== "MISSING";
+}
+
+export function outboundDateEligible(date: Date | null, required: boolean, now: Date) {
+  return expiryEligible(expiryState(date, now, undefined, required));
+}
+
+export function verifyReservedDate(date: Date | null, required: boolean, now: Date) {
+  requireThat(outboundDateEligible(date, required, now),
+    "Reserved batch expired or missing required expiry date", "EXPIRY_BLOCKED");
 }

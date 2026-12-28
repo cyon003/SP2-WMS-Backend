@@ -2,7 +2,7 @@ import { z } from "zod";
 import type { Prisma } from "../generated/prisma/client.js";
 import { OrderService } from "../orders/service.js";
 import type { Actor } from "../stage3/service.js";
-import { id, positiveQuantity, text, parse, requireThat, expiryState } from "../stage3/validation.js";
+import { id, positiveQuantity, text, parse, requireThat, verifyReservedDate } from "../stage3/validation.js";
 
 type Tx = Prisma.TransactionClient;
 const managers = ["ADMIN","SUPERVISOR"];
@@ -40,8 +40,8 @@ async function reservations(tx:Tx, orderId:number, status:string, now:Date) {
       warehouses.add(zone.warehouseId);
       requireThat(a.status==="ALLOCATED" && a.allocatedQuantity>0 && b.productId===i.productId &&
         b.quantityAllocated>=a.allocatedQuantity && b.quantityOnHand>=b.quantityAllocated &&
-        b.location.active && zone.active && zone.warehouse.active &&
-        expiryState(b.lot?.expiryDate??null,now)!=="EXPIRED","Reservation no longer eligible");
+        b.location.active && zone.active && zone.warehouse.active,"Reservation no longer eligible");
+      verifyReservedDate(b.lot?.expiryDate ?? null, i.product.tracksExpiry, now);
     }
   }
   requireThat(warehouses.size===1,"Warehouse mismatch");

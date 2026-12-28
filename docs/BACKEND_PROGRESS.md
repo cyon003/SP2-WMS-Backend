@@ -1,3 +1,7 @@
+# Expiry and batch tracking — 26 December 2026
+
+Issue 45 adds expiry monitoring and FEFO allocation with reservation checks through packing. All 117 checks passed. Development row fingerprints matched and eight migrations remain unchanged. See the [API guide](EXPIRY_BATCH_TRACKING_API.md) and [verification report](EXPIRY_BATCH_TRACKING_IMPLEMENTATION_REPORT.md). Pending review.
+
 # Picking and packing — 26 December 2026
 
 Issue 44 adds 15 operations from picking assignment to closed parcels. The 103 baseline checks and five new cases passed. Development fingerprints matched for 357 records and migration metadata. Existing roles need order and fulfillment permission synchronization. See the [API contract](PICKING_PACKING_API.md) and [implementation review](PICKING_PACKING_IMPLEMENTATION_REPORT.md). Dispatch remains a separate task.

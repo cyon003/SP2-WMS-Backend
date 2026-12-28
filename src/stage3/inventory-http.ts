@@ -1,5 +1,5 @@
 import { Router } from "express";
-import type { Request } from "express";
+import type { Request, Response } from "express";
 import { z } from "zod";
 import { authenticate, bearer, requirePermission } from "../auth/http.js";
 import type { AuthService } from "../auth/service.js";
@@ -26,19 +26,21 @@ export function inventoryRouter(auth: AuthService) {
   const history = requirePermission("inventory.movements.read");
   const context = (req: Request) => authorizedStage3(auth, bearer(req));
 
-  router.get(["/", "/summary", "/products/:productId"], read, async (req, res) => {
+  const inventory = (monitorExpiry: boolean) => async (req: Request, res: Response) => {
     const { actor, service } = await context(req);
     const q = query(req);
     if (req.params.productId) {
       requireThat(!Object.hasOwn(q,"productId"), "Duplicate product filter", "VALIDATION", 422);
       q.productId = number(req.params.productId);
     }
-    const summary = /^\/summary\/?$/i.test(req.path);
+    const summary = /\/summary\/?$/i.test(req.path);
     const groupBy = summary ? parse(z.enum(["product","seller","warehouse","location"]).optional(),q.groupBy) : undefined;
     if (summary) delete q.groupBy;
-    const result = await service.inventory(actor,q,undefined,groupBy);
+    const result = await service.inventory(actor,q,undefined,groupBy,monitorExpiry);
     res.json(summary ? result.summary : result);
-  });
+  };
+  router.get(["/", "/summary", "/products/:productId"], read, inventory(false));
+  router.get(["/expiry", "/expiry/summary"], read, requirePermission("inventory.expiry.read"), inventory(true));
   router.get(["/lots", "/lots/:id"], read, async (req,res) => {
     const { actor, service } = await context(req);
     const detail = req.params.id ? number(req.params.id) : undefined;
