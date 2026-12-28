@@ -1,23 +1,18 @@
+import { empty, numericQuery, pathId, requestKey } from "./http-input.js";
 import { Router } from "express";
 import type { Request, RequestHandler } from "express";
 import { z } from "zod";
 import { authenticate, bearer, requirePermission } from "../auth/http.js";
 import { AuthService } from "../auth/service.js";
 import { authorizedStage3 } from "../auth/stage3.js";
-import { id, keySchema, parse, requireThat, text, inspectionInput, completePutawayInput } from "./validation.js";
+import { id, parse, requireThat, text, inspectionInput, completePutawayInput } from "./validation.js";
 
-const empty = z.object({}).strict();
 const assignment = z.object({ assignedToId: id }).strict();
 const review = z.object({ approve: z.boolean(), reason: text }).strict();
-const pathId = (value: unknown) => parse(z.string().regex(/^[1-9]\d*$/).transform(Number).pipe(id), value);
-const requestKey = (req: Request) => parse(keySchema, req.get("Idempotency-Key"));
 const noBody = (req: Request) => parse(empty, req.body ?? {});
-function query(req: Request) {
-  const result: Record<string, unknown> = { ...req.query };
-  for (const key of ["ownerId", "warehouseId", "assignedToId", "receiptId", "locationId", "page", "pageSize"])
-    if (key in result) result[key] = pathId(result[key]);
-  return result;
-}
+const query = (req: Request) => numericQuery(req, [
+  "ownerId", "warehouseId", "assignedToId", "receiptId", "locationId", "page", "pageSize",
+]);
 function progress<T extends { items: { acceptedQuantity: number; expectedQuantity: number; receivedQuantity: number; damagedQuantity: number; rejectedQuantity: number; putawayTasks: { quantity: number; status: string }[] }[] }>(receipt: T) {
   const totals = receipt.items.reduce((p, item) => {
     p.expected += item.expectedQuantity;

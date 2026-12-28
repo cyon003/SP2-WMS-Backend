@@ -1,3 +1,4 @@
+import { adjustmentRouter } from "./adjustments/http.js";
 import { fulfillmentRouter } from "./fulfillment/http.js";
 import { orderRouter } from "./orders/http.js";
 import { inventoryRouter } from "./stage3/inventory-http.js";
@@ -46,6 +47,7 @@ export function createApp(
   app.use("/api", receivingRouter(auth));
   app.use("/api", fulfillmentRouter(auth));
   app.use("/api/orders", orderRouter(auth));
+  app.use("/api/inventory/adjustments", adjustmentRouter(auth));
   app.use("/api/inventory", inventoryRouter(auth));
 
   // Backend health check
