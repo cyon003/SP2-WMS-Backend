@@ -1,78 +1,106 @@
-
+import { fulfillmentRouter } from "./fulfillment/http.js";
+import { orderRouter } from "./orders/http.js";
+import { inventoryRouter } from "./stage3/inventory-http.js";
+import { receivingRouter as stage3ReceivingRouter } from "./stage3/http.js";
+import { receivingRouter as inboundReceivingRouter } from "./routes/receiving.routes.js";
+import { notificationRouter } from "./routes/notification.routes.js";
+import { masterDataRouter } from "./master-data/http.js";
+import { AuthService } from "./auth/service.js";
+import { authRouter, securityErrors } from "./auth/http.js";
+import { securityConfig } from "./auth/security.js";
+import { errorHandler } from "./middleware/error-handler.js";
+import { developmentResetDelivery } from "./auth/delivery.js";
 import express from "express";
 import cors from "cors";
 import helmet from "helmet";
 import { prisma } from "./lib/prisma.js";
 import { checkAIHealth } from "./services/ai.service.js";
-import { authRouter } from "./routes/auth.routes.js";
-import { errorHandler } from "./middleware/error-handler.js";
-import { receivingRouter } from "./routes/receiving.routes.js";
-import { notificationRouter } from "./routes/notification.routes.js";
-const app = express();
+export interface HealthDependencies {
+  checkDatabase: () => Promise<unknown>;
+  checkAI: () => Promise<unknown>;
+}
 
-// Security middleware
-app.use(helmet());
+export function createApp(
+  dependencies: HealthDependencies = {
+    checkDatabase: () => prisma.$queryRaw`SELECT 1`,
+    checkAI: checkAIHealth,
+  },
+  auth: AuthService = new AuthService(prisma, developmentResetDelivery()),
+) {
+  const app = express();
+  const config = securityConfig();
+  app.disable("x-powered-by");
 
-// CORS configuration
-app.use(
-  cors({
-    origin: process.env.FRONTEND_URL || "http://localhost:5173",
-    credentials: true,
-  })
-);
+  // Security middleware
+  app.use(helmet());
 
-// JSON body parser
-app.use(express.json({ limit: "16kb" }));
-app.use("/api/auth", authRouter);
-app.use("/api/receiving", receivingRouter);
-app.use("/api/notifications", notificationRouter);
+  // CORS configuration
+  app.use(
+    cors({
+      origin: (origin, callback) => callback(null, !origin || config.origins.includes(origin)),
+      credentials: true,
+    }),
+  );
 
-// Backend health check
-app.get("/api/health", (_req, res) => {
-  res.json({
-    status: "success",
-    message: "SiamHub WMS Backend is running",
+  // JSON body parser
+  app.use(express.json({ limit: "16kb" }));
+  app.use("/api", authRouter(auth));
+  app.use("/api", masterDataRouter(auth));
+  app.use("/api", stage3ReceivingRouter(auth));
+  app.use("/api/receiving", inboundReceivingRouter(auth), errorHandler);
+  app.use("/api/notifications", notificationRouter(auth), errorHandler);
+  app.use("/api", fulfillmentRouter(auth));
+  app.use("/api/orders", orderRouter(auth));
+  app.use("/api/inventory", inventoryRouter(auth));
+
+  // Backend health check
+  app.get("/api/health", (_req, res) => {
+    res.json({
+      status: "success",
+      message: "SiamHub WMS Backend is running",
+    });
   });
-});
 
-// PostgreSQL health check
-app.get("/api/db-health", async (_req, res) => {
-  try {
-    await prisma.$queryRaw`SELECT 1`;
+  // PostgreSQL health check
+  app.get("/api/db-health", async (_req, res) => {
+    try {
+      await dependencies.checkDatabase();
 
-    res.json({
-      status: "success",
-      message: "PostgreSQL connected through Prisma",
-    });
-  } catch (error) {
-    console.error("Database error:", error);
+      res.json({
+        status: "success",
+        message: "PostgreSQL connected through Prisma",
+      });
+    } catch (error) {
+      console.error("Database error:", error);
 
-    res.status(503).json({
-      status: "error",
-      message: "Database connection failed",
-    });
-  }
-});
+      res.status(503).json({
+        status: "error",
+        message: "Database connection failed",
+      });
+    }
+  });
 
-app.get("/api/ai-health", async (_req, res) => {
-  try {
-    const result = await checkAIHealth();
+  app.get("/api/ai-health", async (_req, res) => {
+    try {
+      const result = await dependencies.checkAI();
 
-    res.json({
-      status: "success",
-      service: "AI",
-      data: result,
-    });
-  } catch (error) {
-    console.error("AI service error:", error);
+      res.json({
+        status: "success",
+        service: "AI",
+        data: result,
+      });
+    } catch (error) {
+      console.error("AI service error:", error);
 
-    res.status(503).json({
-      status: "error",
-      message: "AI service unavailable",
-    });
-  }
-});
+      res.status(503).json({
+        status: "error",
+        message: "AI service unavailable",
+      });
+    }
+  });
 
-app.use(errorHandler);
+  app.use(securityErrors);
+  return app;
+}
 
-export default app;
+export default createApp();

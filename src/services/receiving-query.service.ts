@@ -82,15 +82,15 @@ export async function listReceivingDiscrepancyApprovals(ownerIds: number[], filt
   const where = {
     goodsReceiptItemId: filters.goodsReceiptItemId ?? { not: null },
     ...(filters.status ? { status: filters.status } : {}),
-    goodsReceiptItem: { is: { goodsReceipt: { is: { ownerId: filters.ownerId ?? { in: ownerIds } } } } }
+    discrepancyItem: { is: { goodsReceipt: { is: { ownerId: filters.ownerId ?? { in: ownerIds } } } } }
   };
   const [items, total] = await Promise.all([
     prisma.approvalRequest.findMany({ where, orderBy: [{ requestedAt: "desc" }, { id: "desc" }], skip: (filters.page - 1) * filters.pageSize, take: filters.pageSize,
       select: { id: true, requestedById: true, approvedById: true, requestType: true, referenceId: true, reason: true, status: true, requestedAt: true, approvedAt: true,
-        requestedBy: { select: { id: true, fullName: true } }, approvedBy: { select: { id: true, fullName: true } }, goodsReceiptItem: { select: { id: true, grnId: true, productId: true, expectedQuantity: true, receivedQuantity: true, inspectionComplete: true, goodsReceipt: { select: { id: true, ownerId: true, referenceNo: true } } } } } }),
+        requestedBy: { select: { id: true, fullName: true } }, approvedBy: { select: { id: true, fullName: true } }, discrepancyItem: { select: { id: true, grnId: true, productId: true, expectedQuantity: true, receivedQuantity: true, inspectionComplete: true, goodsReceipt: { select: { id: true, ownerId: true, referenceNo: true } } } } } }),
     prisma.approvalRequest.count({ where })
   ]);
-  return pageResult(items, total, filters);
+  return pageResult(items.map(({ discrepancyItem, ...rest }) => ({ ...rest, goodsReceiptItem: discrepancyItem })), total, filters);
 }
 
 function notificationView(item: { recipients: { isRead: boolean; readAt: Date | null }[] } & Record<string, unknown>) {

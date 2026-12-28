@@ -76,17 +76,23 @@ test("receiving services preserve request, inspection, approval, and notificatio
     requestIds.push(anotherRequest.id);
     await assert.rejects(createGoodsReceipt({
       ownerId,
+      warehouseId,
+      referenceNo: `GR-CONFLICT-PROD-${tag}`,
       inboundRequestId: request.id,
       items: [{ productId: otherProduct.id, inboundRequestItemId: request.items[0].id, receivedQuantity: 1 }]
     }, actor.id), ReceivingConflictError);
     await assert.rejects(createGoodsReceipt({
       ownerId,
+      warehouseId,
+      referenceNo: `GR-CONFLICT-ITEM-${tag}`,
       inboundRequestId: request.id,
       items: [{ productId: product.id, inboundRequestItemId: anotherRequest.items[0].id, receivedQuantity: 1 }]
     }, actor.id), ReceivingConflictError);
 
     const receipt = await createGoodsReceipt({
       ownerId,
+      warehouseId,
+      referenceNo: `GR-${tag}`,
       inboundRequestId: request.id,
       items: [{ productId: product.id, inboundRequestItemId: request.items[0].id, receivedQuantity: 5 }]
     }, actor.id);

@@ -23,7 +23,7 @@ export async function recordReceivingInspection(goodsReceiptItemId: number, inpu
       inspectionComplete: data.inspectionComplete,
       inspectionNotes: data.inspectionNotes,
       damageReason: data.damageReason,
-      condition: data.condition,
+      condition: data.condition ?? "GOOD",
       overReceivedDisposition: data.overReceivedDisposition
     }
   });

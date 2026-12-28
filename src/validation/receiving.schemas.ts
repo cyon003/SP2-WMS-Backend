@@ -64,8 +64,9 @@ export const inboundTransitionSchema = z.object({
 
 export const createGoodsReceiptSchema = z.object({
   ownerId: positiveId,
+  warehouseId: positiveId,
   inboundRequestId: positiveId.optional(),
-  referenceNo: z.string().optional(),
+  referenceNo: z.string().trim().min(1),
   receivedAt: z.coerce.date().optional(),
   items: z.array(z.object({
     productId: positiveId,

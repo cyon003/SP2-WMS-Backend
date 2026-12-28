@@ -1,10 +1,14 @@
 import { Router } from "express";
+import type { AuthService } from "../auth/service.js";
 import { getNotificationController, listNotificationsController, markAllNotificationsReadController, markNotificationReadController } from "../controllers/notification.controller.js";
 import { authenticate } from "../middleware/authenticate.js";
 
-export const notificationRouter = Router();
-notificationRouter.use(authenticate);
-notificationRouter.get("/", listNotificationsController);
-notificationRouter.patch("/read-all", markAllNotificationsReadController);
-notificationRouter.get("/:notificationId", getNotificationController);
-notificationRouter.patch("/:notificationId/read", markNotificationReadController);
+export function notificationRouter(auth: AuthService) {
+  const router = Router();
+  router.use(authenticate(auth));
+  router.get("/", listNotificationsController);
+  router.patch("/read-all", markAllNotificationsReadController);
+  router.get("/:notificationId", getNotificationController);
+  router.patch("/:notificationId/read", markNotificationReadController);
+  return router;
+}

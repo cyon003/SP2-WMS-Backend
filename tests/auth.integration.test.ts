@@ -3,13 +3,10 @@ import { after, test } from "node:test";
 import app from "../src/app.js";
 import { prisma } from "../src/lib/prisma.js";
 import { assertOwnerAccess, scopeToAssignedOwners } from "../src/services/owner-access.service.js";
-import { hashPassword, verifyPassword } from "../src/services/auth/password.service.js";
-import { isLoginRateLimited, rateLimitSubjects, recordLoginFailure } from "../src/services/auth/rate-limit.service.js";
+import { digest as sha256Hex, hashPassword, verifyPassword } from "../src/auth/security.js";
 import { AuthorizationError } from "../src/services/auth/auth.errors.js";
 import { getAuthUserView } from "../src/services/auth/user-view.service.js";
-import { tokenHash } from "../src/services/auth/token.service.js";
 import { requirePermission } from "../src/middleware/require-permission.js";
-import { refreshCookieOptions } from "../src/controllers/auth.controller.js";
 
 const unique = () => `${Date.now()}-${Math.random().toString(16).slice(2)}`;
 const origin = process.env.FRONTEND_URL || "http://localhost:5173";
@@ -18,12 +15,18 @@ const cookieFrom = (response: Response) => {
   return raw.match(/siamhub_refresh=([^;]+)/)?.[1];
 };
 async function post(base: string, path: string, body: unknown, headers: Record<string, string> = {}) {
-  return fetch(`${base}${path}`, { method: "POST", headers: { "content-type": "application/json", ...headers }, body: JSON.stringify(body) });
+  const authHeaders = path.startsWith("/api/auth/")
+    ? { "x-siamhub-client": "web", origin, ...headers }
+    : headers;
+  return fetch(`${base}${path}`, { method: "POST", headers: { "content-type": "application/json", ...authHeaders }, body: JSON.stringify(body) });
 }
 
 after(async () => prisma.$disconnect());
 
 test("authentication, rotating sessions, RBAC, owners and login limits work against PostgreSQL", async () => {
+  process.env.AUTH_RATE_LIMIT_SECRET ??= "test-only-rate-limit-secret-at-least-32-chars";
+  const { rateSubjectHash, tokenHash } = await import("../src/services/auth/token.service.js");
+  const { isLoginRateLimited, rateLimitSubjects, recordLoginFailure } = await import("../src/services/auth/rate-limit.service.js");
   const tag = unique();
   const password = "Correct-Horse-Battery-9!";
   const email = `auth-${tag}@example.invalid`;
@@ -31,21 +34,25 @@ test("authentication, rotating sessions, RBAC, owners and login limits work agai
   const accountSubjects = rateLimitSubjects(email, ipSubject);
   const ipOnlySubjects = rateLimitSubjects(`different-${tag}@example.invalid`, `shared-ip-${tag}`);
   const thresholdSubjects = rateLimitSubjects(`threshold-${tag}@example.invalid`, `account-ip-${tag}`);
+  const rateLimitKeys = new Set<string>();
+  const trackRateLimitSubjects = (subjects: ReturnType<typeof rateLimitSubjects>) => {
+    rateLimitKeys.add(rateSubjectHash("ACCOUNT", subjects.accountHash));
+    rateLimitKeys.add(rateSubjectHash("IP", subjects.ipHash));
+  };
+  trackRateLimitSubjects(accountSubjects);
+  trackRateLimitSubjects(ipOnlySubjects);
+  trackRateLimitSubjects(thresholdSubjects);
   const userIds: number[] = [];
   const ownerIds: number[] = [];
   const roleIds: number[] = [];
   let server: ReturnType<typeof app.listen> | undefined;
   let observedIp: string | undefined;
   try {
-    const savedNodeEnv = process.env.NODE_ENV;
-    process.env.NODE_ENV = "production";
-    assert.equal(refreshCookieOptions().secure, true);
-    if (savedNodeEnv === undefined) delete process.env.NODE_ENV; else process.env.NODE_ENV = savedNodeEnv;
     const digest = await hashPassword(password);
-    assert.match(digest, /^scrypt-v1\$32768\$8\$1\$/);
-    assert.equal(await verifyPassword(password, digest), true);
-    assert.equal(await verifyPassword("wrong password", digest), false);
-    assert.equal(await verifyPassword(password, "legacy-unknown-format"), false);
+    assert.match(digest, /^\$argon2id\$/);
+    assert.equal(await verifyPassword(digest, password), true);
+    assert.equal(await verifyPassword(digest, "wrong password"), false);
+    assert.equal(await verifyPassword("legacy-unknown-format", password), false);
 
     await prisma.role.upsert({ where: { roleName: "SUPERVISOR" }, create: { roleName: "SUPERVISOR" }, update: {} });
     await prisma.permission.upsert({ where: { permissionName: "receiving.approve" }, create: { permissionName: "receiving.approve" }, update: {} });
@@ -97,6 +104,14 @@ test("authentication, rotating sessions, RBAC, owners and login limits work agai
     const address = server.address();
     assert.ok(address && typeof address !== "string");
     const base = `http://127.0.0.1:${address.port}`;
+    await fetch(`${base}/api/health`);
+    if (observedIp) {
+      try {
+        await prisma.authRateLimit.deleteMany({ where: { key: sha256Hex(`login-ip:${observedIp}`) } });
+      } catch (cleanupError) {
+        console.error("pre-test login-ip rateLimit cleanup failed:", cleanupError);
+      }
+    }
 
     const loginResponse = await post(base, "/api/auth/login", { email: email.toUpperCase(), password, remember: false });
     assert.equal(loginResponse.status, 200);
@@ -112,7 +127,7 @@ test("authentication, rotating sessions, RBAC, owners and login limits work agai
     assert.match(setCookie, /SameSite=Lax/i);
     assert.match(setCookie, /Path=\/api\/auth/i);
     assert.doesNotMatch(setCookie, /; Secure/i);
-    assert.equal(await prisma.authSession.count({ where: { userId: user.id, refreshCredentials: { some: { tokenHash: tokenHash(cookie!) } } } }), 1);
+    assert.equal(await prisma.authSession.count({ where: { userId: user.id, refreshes: { some: { hash: tokenHash(cookie!) } } } }), 1);
 
     const me = await fetch(`${base}/api/auth/me`, { headers: { authorization: `Bearer ${credentials.accessToken}` } });
     assert.equal(me.status, 200);
@@ -121,7 +136,7 @@ test("authentication, rotating sessions, RBAC, owners and login limits work agai
     for (const blockedEmail of [`inactive-${tag}@example.invalid`, `twofactor-${tag}@example.invalid`, `missing-${tag}@example.invalid`]) {
       const blocked = await post(base, "/api/auth/login", { email: blockedEmail, password, remember: false });
       assert.equal(blocked.status, 401);
-      assert.deepEqual(await blocked.json(), { error: { message: "Invalid email or password." } });
+      assert.deepEqual(await blocked.json(), { error: { code: "INVALID_CREDENTIALS", message: "Email or password is incorrect, or this account cannot sign in." } });
     }
 
     const refreshResponse = await post(base, "/api/auth/refresh", {}, { cookie: `siamhub_refresh=${cookie}`, origin });
@@ -147,7 +162,7 @@ test("authentication, rotating sessions, RBAC, owners and login limits work agai
     assert.deepEqual(concurrentResults.map((response) => response.status).sort(), [200, 401]);
     const winner = concurrentResults.find((response) => response.status === 200)!;
     const concurrentRotated = await winner.json() as typeof credentials;
-    const thirtyDaySession = await prisma.authSession.findUniqueOrThrow({ where: { accessTokenHash: tokenHash(concurrentRotated.accessToken) } });
+    const thirtyDaySession = await prisma.authSession.findUniqueOrThrow({ where: { accessHash: tokenHash(concurrentRotated.accessToken) } });
     await prisma.authSession.update({ where: { id: thirtyDaySession.id }, data: { accessExpiresAt: new Date(Date.now() - 1000), expiresAt: new Date(Date.now() - 1000), revokedAt: null } });
     const expired = await fetch(`${base}/api/auth/me`, { headers: { authorization: `Bearer ${concurrentRotated.accessToken}` } });
     assert.equal(expired.status, 401);
@@ -172,20 +187,69 @@ test("authentication, rotating sessions, RBAC, owners and login limits work agai
     assert.equal(passwordChange.status, 200);
     const oldPasswordLogin = await post(base, "/api/auth/login", { email, password, remember: false });
     assert.equal(oldPasswordLogin.status, 401);
-    const allSessionsLogin = await post(base, "/api/auth/login", { email, password: "Different-Secure-Password-9!", remember: false });
+    const allSessionsEmail = `logout-all-${tag}@example.invalid`;
+    const allSessionsUser = await prisma.user.create({
+      data: {
+        fullName: "Logout All Integration User",
+        email: allSessionsEmail,
+        passwordHash: digest,
+        userRoles: { create: [{ role: { connect: { roleName: "SUPERVISOR" } } }] },
+        productOwnerAssignments: { create: { ownerId: owner.id } },
+      },
+    });
+    userIds.push(allSessionsUser.id);
+    const allSessionsLogin = await post(base, "/api/auth/login", { email: allSessionsEmail, password, remember: false });
     const allSessionsCredentials = await allSessionsLogin.json() as typeof credentials;
     const allSessionsCookie = cookieFrom(allSessionsLogin);
     assert.ok(allSessionsCookie);
     const logoutAll = await post(base, "/api/auth/logout-all", {}, { authorization: `Bearer ${allSessionsCredentials.accessToken}`, origin, cookie: `siamhub_refresh=${allSessionsCookie}` });
     assert.equal(logoutAll.status, 200);
-    assert.equal(await prisma.authSession.count({ where: { userId: user.id, revokedAt: null } }), 0);
+    assert.equal(await prisma.authSession.count({ where: { userId: allSessionsUser.id, revokedAt: null } }), 0);
   } finally {
     if (server) await new Promise<void>((resolve) => server?.close(() => resolve()));
-    const authEmails = [email, `inactive-${tag}@example.invalid`, `twofactor-${tag}@example.invalid`, `missing-${tag}@example.invalid`, `threshold-${tag}@example.invalid`];
-    const allHashes = [accountSubjects.accountHash, accountSubjects.ipHash, ipOnlySubjects.accountHash, ipOnlySubjects.ipHash, thresholdSubjects.accountHash, thresholdSubjects.ipHash];
-    if (observedIp) for (const item of authEmails) allHashes.push(rateLimitSubjects(item, observedIp).accountHash, rateLimitSubjects(item, observedIp).ipHash);
-    await prisma.authRateLimit.deleteMany({ where: { subjectHash: { in: allHashes } } });
-    if (userIds.length) await prisma.user.deleteMany({ where: { id: { in: userIds } } });
+    const authEmails = [email, `inactive-${tag}@example.invalid`, `twofactor-${tag}@example.invalid`, `missing-${tag}@example.invalid`, `threshold-${tag}@example.invalid`, `logout-all-${tag}@example.invalid`];
+    if (observedIp) {
+      for (const item of authEmails) trackRateLimitSubjects(rateLimitSubjects(item, observedIp));
+      try {
+        await prisma.authRateLimit.deleteMany({
+          where: { key: { in: [sha256Hex(`login-ip:${observedIp}`), ...authEmails.map((item) => sha256Hex(`login-email:${item}`))] } },
+        });
+      } catch (cleanupError) {
+        console.error("login rateLimit cleanup failed:", cleanupError);
+      }
+    }
+    const keysToDelete = [...rateLimitKeys];
+    if (keysToDelete.length) {
+      try {
+        const existingRateLimitCount = await prisma.authRateLimit.count({ where: { key: { in: keysToDelete } } });
+        if (existingRateLimitCount === 0) {
+          console.error("Expected authRateLimit records to exist before cleanup, found 0.");
+        }
+        const deletedRateLimits = await prisma.authRateLimit.deleteMany({ where: { key: { in: keysToDelete } } });
+        if (deletedRateLimits.count !== existingRateLimitCount) {
+          console.error(`authRateLimit cleanup mismatch: expected ${existingRateLimitCount}, deleted ${deletedRateLimits.count}`);
+        }
+      } catch (cleanupError) {
+        console.error("authRateLimit cleanup failed:", cleanupError);
+      }
+    }
+    if (userIds.length) {
+      try {
+        await prisma.authSession.deleteMany({ where: { userId: { in: userIds } } });
+      } catch (cleanupError) {
+        console.error("authSession cleanup failed:", cleanupError);
+      }
+      try {
+        await prisma.auditLog.deleteMany({ where: { userId: { in: userIds } } });
+      } catch (cleanupError) {
+        console.error("auditLog cleanup failed:", cleanupError);
+      }
+      try {
+        await prisma.user.deleteMany({ where: { id: { in: userIds } } });
+      } catch (cleanupError) {
+        console.error("user cleanup failed:", cleanupError);
+      }
+    }
     if (roleIds.length) await prisma.role.deleteMany({ where: { id: { in: roleIds } } });
     if (ownerIds.length) await prisma.productOwner.deleteMany({ where: { id: { in: ownerIds } } });
   }

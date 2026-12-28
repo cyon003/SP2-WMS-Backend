@@ -56,7 +56,8 @@ export async function createGoodsReceipt(input: unknown, actorId: number) {
     return tx.goodsReceipt.create({
       data: {
         ownerId: data.ownerId,
-        receivedById: actorId,
+        warehouseId: data.warehouseId,
+        createdById: actorId,
         inboundRequestId: data.inboundRequestId,
         referenceNo: data.referenceNo,
         receivedAt: data.receivedAt,

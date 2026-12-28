@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { after, test } from "node:test";
 import app from "../src/app.js";
 import { prisma } from "../src/lib/prisma.js";
-import { hashPassword } from "../src/services/auth/password.service.js";
+import { digest, hashPassword } from "../src/auth/security.js";
 import { createNotificationWithRecipients } from "../src/services/notification.service.js";
 import { requestReceivingDiscrepancyApproval } from "../src/services/receiving-discrepancy-approval.service.js";
 
@@ -30,6 +30,7 @@ test("mounted receiving and notification APIs enforce auth, RBAC, ownership and 
   const notificationIds: number[] = [];
   const approvalIds: number[] = [];
   let server: ReturnType<typeof app.listen> | undefined;
+  let observedIp: string | undefined;
   try {
     const [ownerA, ownerB] = await Promise.all([
       prisma.productOwner.create({ data: { ownerName: `receiving-api-owner-a-${tag}` } }),
@@ -70,12 +71,26 @@ test("mounted receiving and notification APIs enforce auth, RBAC, ownership and 
     userIds.push(userA.id, userB.id, userC.id);
 
     server = app.listen(0);
+    server.on("connection", (socket) => { observedIp = socket.remoteAddress; });
     await new Promise<void>((resolve) => server?.once("listening", resolve));
     const address = server.address();
     assert.ok(address && typeof address !== "string");
     const base = `http://127.0.0.1:${address.port}`;
+    await fetch(`${base}/api/health`);
+    if (observedIp) {
+      try {
+        await prisma.authRateLimit.deleteMany({ where: { key: digest(`login-ip:${observedIp}`) } });
+      } catch (cleanupError) {
+        console.error("pre-test login-ip rateLimit cleanup failed:", cleanupError);
+      }
+    }
+    const origin = process.env.AUTH_ALLOWED_ORIGINS?.split(",")[0]?.trim() || process.env.FRONTEND_URL || "http://localhost:5173";
     const login = async (email: string) => {
-      const response = await request(base, "/api/auth/login", undefined, "POST", { email, password, remember: false });
+      const response = await fetch(`${base}/api/auth/login`, {
+        method: "POST",
+        headers: { "content-type": "application/json", "x-siamhub-client": "web", origin },
+        body: JSON.stringify({ email, password, remember: false }),
+      });
       assert.equal(response.status, 200);
       return (await response.json() as { accessToken: string }).accessToken;
     };
@@ -127,15 +142,15 @@ test("mounted receiving and notification APIs enforce auth, RBAC, ownership and 
     assert.equal((await request(base, "/api/receiving/inbound-requests?page=0", tokenA)).status, 400);
 
     const ownerMismatch = await request(base, "/api/receiving/goods-receipts", tokenA, "POST", {
-      ownerId: ownerB.id, inboundRequestId: created.id, items: [{ productId: productB.id, expectedQuantity: 1, receivedQuantity: 1 }]
+      ownerId: ownerB.id, warehouseId: warehouseB.id, inboundRequestId: created.id, referenceNo: `GR-OWNER-MISMATCH-${tag}`, items: [{ productId: productB.id, expectedQuantity: 1, receivedQuantity: 1 }]
     });
     assert.equal(ownerMismatch.status, 409);
     const productMismatch = await request(base, "/api/receiving/goods-receipts", tokenA, "POST", {
-      ownerId: ownerA.id, items: [{ productId: productB.id, expectedQuantity: 1, receivedQuantity: 1 }]
+      ownerId: ownerA.id, warehouseId: warehouseA.id, referenceNo: `GR-PROD-MISMATCH-${tag}`, items: [{ productId: productB.id, expectedQuantity: 1, receivedQuantity: 1 }]
     });
     assert.equal(productMismatch.status, 409);
     const receiptResponse = await request(base, "/api/receiving/goods-receipts", tokenA, "POST", {
-      ownerId: ownerA.id, inboundRequestId: created.id, referenceNo: `GR-API-${tag}`,
+      ownerId: ownerA.id, warehouseId: warehouseA.id, inboundRequestId: created.id, referenceNo: `GR-API-${tag}`,
       items: [{ productId: productA.id, inboundRequestItemId: updatedRequest.items[0] && (await prisma.inboundRequestItem.findFirstOrThrow({ where: { inboundRequestId: created.id }, orderBy: { id: "asc" } })).id, expectedQuantity: 5, receivedQuantity: 4 }]
     });
     assert.equal(receiptResponse.status, 201);
@@ -186,6 +201,15 @@ test("mounted receiving and notification APIs enforce auth, RBAC, ownership and 
     assert.equal((await prisma.notificationRecipient.findFirstOrThrow({ where: { notificationId: notificationB.id, userId: userB.id } })).isRead, true);
   } finally {
     if (server) await new Promise<void>((resolve) => server?.close(() => resolve()));
+    if (observedIp) {
+      try {
+        await prisma.authRateLimit.deleteMany({
+          where: { key: { in: [digest(`login-ip:${observedIp}`), ...[emailA, emailB, emailC].map((item) => digest(`login-email:${item}`))] } },
+        });
+      } catch (cleanupError) {
+        console.error("login rateLimit cleanup failed:", cleanupError);
+      }
+    }
     if (notificationIds.length) {
       await prisma.notificationRecipient.deleteMany({ where: { notificationId: { in: notificationIds } } });
       await prisma.notification.deleteMany({ where: { id: { in: notificationIds } } });
@@ -200,7 +224,23 @@ test("mounted receiving and notification APIs enforce auth, RBAC, ownership and 
       await prisma.inboundRequestItem.deleteMany({ where: { inboundRequestId: { in: inboundIds } } });
       await prisma.inboundRequest.deleteMany({ where: { id: { in: inboundIds } } });
     }
-    if (userIds.length) await prisma.user.deleteMany({ where: { id: { in: userIds } } });
+    if (userIds.length) {
+      try {
+        await prisma.authSession.deleteMany({ where: { userId: { in: userIds } } });
+      } catch (cleanupError) {
+        console.error("authSession cleanup failed:", cleanupError);
+      }
+      try {
+        await prisma.auditLog.deleteMany({ where: { userId: { in: userIds } } });
+      } catch (cleanupError) {
+        console.error("auditLog cleanup failed:", cleanupError);
+      }
+      try {
+        await prisma.user.deleteMany({ where: { id: { in: userIds } } });
+      } catch (cleanupError) {
+        console.error("user cleanup failed:", cleanupError);
+      }
+    }
     if (roleIds.length) await prisma.role.deleteMany({ where: { id: { in: roleIds } } });
     if (productIds.length) await prisma.product.deleteMany({ where: { id: { in: productIds } } });
     if (ownerIds.length) await prisma.productOwner.deleteMany({ where: { id: { in: ownerIds } } });

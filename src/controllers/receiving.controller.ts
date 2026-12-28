@@ -4,7 +4,7 @@ import { assertOwnerAccess } from "../services/owner-access.service.js";
 import { approveInboundRequest, createInboundRequestDraft, rejectInboundRequest, submitInboundRequest, updateInboundRequestDraft } from "../services/inbound-request.service.js";
 import { createGoodsReceipt } from "../services/goods-receipt.service.js";
 import { recordReceivingInspection } from "../services/receiving-inspection.service.js";
-import { createGoodsReceiptSchema, createInboundRequestSchema, discrepancyApprovalListSchema, goodsReceiptListSchema, idParamSchema, inboundRequestListSchema, inspectionInputSchema, receiptIdParamSchema, receiptItemParamSchema, requestIdParamSchema } from "../validation/receiving.schemas.js";
+import { createGoodsReceiptSchema, createInboundRequestSchema, discrepancyApprovalListSchema, goodsReceiptListSchema, inboundRequestListSchema, inspectionInputSchema, receiptIdParamSchema, receiptItemParamSchema, requestIdParamSchema } from "../validation/receiving.schemas.js";
 import { getGoodsReceipt, getInboundRequest, getReceivingInspection, listGoodsReceipts, listInboundRequestHistory, listInboundRequests, listReceivingDiscrepancyApprovals } from "../services/receiving-query.service.js";
 
 const actionSchema = z.object({ note: z.string().optional() }).strict();
