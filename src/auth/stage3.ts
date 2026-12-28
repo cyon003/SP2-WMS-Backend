@@ -1,3 +1,5 @@
+import { AdjustmentService } from "../adjustments/service.js";
+import type { Options } from "../stage3/service.js";
 import { FulfillmentService } from "../fulfillment/service.js";
 import { AuthService, allowed, securityLock } from "./service.js";
 import { requireThat } from "../stage3/validation.js";
@@ -14,14 +16,13 @@ const operationPermissions: Record<string, string> = {
   ASSIGN_PUTAWAY: "putaway.assign",
   COMPLETE_PUTAWAY: "putaway.complete",
   TRANSFER: "inventory.transfer",
-  ADJUSTMENT: "inventory.adjust",
 };
 /** Trusted adapter used by Receiving REST controllers and internal integrations.
  * Rechecks session + current DB permissions inside each domain transaction.
  */
 export async function authorizedStage3(auth: AuthService, accessToken: string) {
   const identity = await auth.authenticate(accessToken);
-  const service = new FulfillmentService(auth.db, {
+  const options: Options = {
     now: auth.now,
     async authorizeOperation(tx, actor, operation) {
       await securityLock(tx);
@@ -32,6 +33,8 @@ export async function authorizedStage3(auth: AuthService, accessToken: string) {
         "FORBIDDEN",
         403,
       );
+      if (operation.startsWith("adjustments.")) allowed(current, "adjustments.read");
+      if (operation === "adjustments.approve") allowed(current, "inventory.adjust");
       allowed(current, operationPermissions[operation] ?? operation);
     },
     async ownerIdsForUser(userId, tx) {
@@ -41,6 +44,7 @@ export async function authorizedStage3(auth: AuthService, accessToken: string) {
       });
       return user?.ownerId && user.owner?.active ? [user.ownerId] : [];
     },
-  });
-  return { actor: { userId: identity.id }, service };
+  };
+  return { actor: { userId: identity.id }, service: new FulfillmentService(auth.db, options),
+    adjustments: new AdjustmentService(auth.db, options) };
 }

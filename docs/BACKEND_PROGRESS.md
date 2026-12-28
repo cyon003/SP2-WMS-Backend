@@ -1,3 +1,7 @@
+# Stock adjustment and approval — 28 December 2026
+
+Issue 46 adds seven adjustment routes, independent review and atomic stock corrections. All 129 checks passed. Development fingerprints matched for 357 records and eight migration entries. Existing accounts require separately approved permission synchronization. See the [API guide](STOCK_ADJUSTMENT_APPROVAL_API.md) and [verification report](STOCK_ADJUSTMENT_APPROVAL_IMPLEMENTATION_REPORT.md).
+
 # Expiry and batch tracking — 26 December 2026
 
 Issue 45 adds expiry monitoring and FEFO allocation with reservation checks through packing. All 117 checks passed. Development row fingerprints matched and eight migrations remain unchanged. See the [API guide](EXPIRY_BATCH_TRACKING_API.md) and [verification report](EXPIRY_BATCH_TRACKING_IMPLEMENTATION_REPORT.md). Pending review.

@@ -31,7 +31,7 @@ type Tx = Prisma.TransactionClient;
 export interface Actor {
   userId: number;
 }
-interface Options {
+export interface Options {
   authorizeOperation?: (tx: Tx, actor: Actor, operation: string) => Promise<void>;
   now?: () => Date;
   /** No seller access by default. Future adapter must derive ownership from trusted server data. */
@@ -62,7 +62,7 @@ export class Stage3Service {
   ) {
     this.now = options.now ?? (() => new Date());
   }
-  private async authorize(tx: Tx, actor: Actor, allowed: string[]) {
+  protected async authorize(tx: Tx, actor: Actor, allowed: string[]) {
     requireThat(
       actor && Number.isSafeInteger(actor.userId) && actor.userId > 0,
       "Authenticated identity required",
@@ -1073,76 +1073,80 @@ export class Stage3Service {
       },
     );
   }
-  adjust(actor: Actor, key: string, raw: unknown) {
+  async adjust(actor: Actor, key: string, raw: unknown) {
     const input = parse(adjustmentInput, raw);
-    return this.command(
-      actor,
-      supervisors,
-      "ADJUSTMENT",
-      key,
-      input,
-      async (tx) => {
-        const product = await tx.product.findUnique({
-          where: { id: input.productId },
-        });
-        requireThat(product?.active, "Active product required", "VALIDATION", 422);
-        await this.location(tx, input.locationId);
-        const lot = input.lotId
-          ? await tx.inventoryLot.findUnique({ where: { id: input.lotId } })
-          : null;
-        requireThat(
-          !input.lotId || lot?.productId === product.id,
-          "Lot does not belong to product",
-          "VALIDATION",
-          422,
-        );
-        requireThat(
-          !(product.tracksLot || product.tracksExpiry) || !!lot,
-          "Tracked product requires an existing lot",
-          "VALIDATION",
-          422,
-        );
-        requireThat(!product.tracksExpiry || !!lot?.expiryDate, "Expiry-tracked product requires a dated lot", "VALIDATION", 422);
-        if (input.direction === "IN") {
-          requireThat(
-            expiryState(lot?.expiryDate ?? null, this.now()) !== "EXPIRED",
-            "Expired stock cannot be adjusted into sellable inventory",
-          );
-          await this.capacity(tx, input.locationId, input.quantity);
-        }
-        const balance = await this.balance(
-          tx,
-          input.productId,
-          input.locationId,
-          input.lotId,
-          input.direction === "IN" ? input.quantity : -input.quantity,
-        );
-        const movement = await tx.stockMovement.create({
-          data: {
-            productId: input.productId,
-            lotId: input.lotId,
-            quantity: input.quantity,
-            movementType:
-              input.direction === "IN" ? "ADJUSTMENT_IN" : "ADJUSTMENT_OUT",
-            fromLocationId: input.direction === "OUT" ? input.locationId : null,
-            toLocationId: input.direction === "IN" ? input.locationId : null,
-            referenceType: "Inventory_Balances",
-            referenceId: balance.id,
-            createdById: actor.userId,
-            reason: input.reason,
-          },
-        });
-        await this.audit(
-          tx,
-          actor,
-          "STOCK_ADJUSTED",
-          "Stock_Movements",
-          movement.id,
-          input,
-        );
-        return balance;
-      },
+    // Legacy trusted service callers only. Session-backed operations must use approval.
+    requireThat(!this.options.authorizeOperation, "Approval required", "FORBIDDEN", 403);
+    return this.command(actor, supervisors, "ADJUSTMENT", key, input, async tx => {
+      await this.validateCorrection(tx, input);
+      return (await this.applyCorrection(tx, actor, input)).balance;
+    });
+  }
+
+  protected async validateCorrection(tx: Tx, input: z.infer<typeof adjustmentInput>) {
+    const product = await tx.product.findUnique({
+      where: { id: input.productId }, include: { owner: true },
+    });
+    requireThat(product?.active && product.owner.active, "Active product required", "VALIDATION", 422);
+    await this.location(tx, input.locationId);
+    const lot = input.lotId
+      ? await tx.inventoryLot.findUnique({ where: { id: input.lotId } })
+      : null;
+    requireThat(
+      !input.lotId || lot?.productId === product.id,
+      "Lot does not belong to product",
+      "VALIDATION",
+      422,
     );
+    requireThat(
+      !(product.tracksLot || product.tracksExpiry) || !!lot,
+      "Tracked product requires an existing lot",
+      "VALIDATION",
+      422,
+    );
+    requireThat(!product.tracksExpiry || !!lot?.expiryDate, "Expiry-tracked product requires a dated lot", "VALIDATION", 422);
+    if (input.direction === "IN") {
+      requireThat(
+        expiryState(lot?.expiryDate ?? null, this.now()) !== "EXPIRED",
+        "Expired stock cannot be adjusted into sellable inventory",
+      );
+      await this.capacity(tx, input.locationId, input.quantity);
+    }
+  }
+
+  protected async applyCorrection(tx: Tx, actor: Actor, input: z.infer<typeof adjustmentInput>, approvalId?: number) {
+    const balance = await this.balance(
+      tx,
+      input.productId,
+      input.locationId,
+      input.lotId,
+      input.direction === "IN" ? input.quantity : -input.quantity,
+    );
+    const movement = await tx.stockMovement.create({
+      data: {
+        productId: input.productId,
+        lotId: input.lotId,
+        quantity: input.quantity,
+        movementType:
+          input.direction === "IN" ? "ADJUSTMENT_IN" : "ADJUSTMENT_OUT",
+        fromLocationId: input.direction === "OUT" ? input.locationId : null,
+        toLocationId: input.direction === "IN" ? input.locationId : null,
+        referenceType: approvalId ? "approval_requests" : "Inventory_Balances",
+        referenceId: approvalId ?? balance.id,
+        createdById: actor.userId,
+        // Sellers can read movements. Keep internal notes on the approval and audit only.
+        reason: approvalId ? "Approved stock adjustment" : input.reason,
+      },
+    });
+    await this.audit(
+      tx,
+      actor,
+      "STOCK_ADJUSTED",
+      "Stock_Movements",
+      movement.id,
+      input,
+    );
+    return { balance, movement };
   }
   protected async scope(tx: Tx, actor: Actor, permission: string) {
     await this.options.authorizeOperation?.(tx, actor, permission);
@@ -1349,7 +1353,11 @@ export class Stage3Service {
             },
             goodsReceiptItems: {
               where: { lot: lotFilter, goodsReceipt: { receivedAt: { not: null }, warehouseId: filter.warehouseId } },
-              include: { goodsReceipt: true, lot: true, putawayTasks: true },
+              select: {
+                acceptedQuantity: true, damagedQuantity: true, rejectedQuantity: true,
+                lot: { select: { lotNumber: true, expiryDate: true } },
+                putawayTasks: { where: { status: "COMPLETED" }, select: { quantity: true } },
+              },
             },
           },
         });
@@ -1357,36 +1365,32 @@ export class Stage3Service {
           .map((product) => {
             const classify = (lot: { expiryDate: Date | null } | null) =>
               expiryState(lot?.expiryDate ?? null, now, filter.warningDays, product.tracksExpiry);
-            const balances = product.inventoryBalances.filter(
-              (b) =>
-                (!filter.warehouseId ||
-                  b.location.zone.warehouseId === filter.warehouseId) &&
-                (!filter.zoneId || b.location.zoneId === filter.zoneId) &&
-                (!filter.locationId || b.locationId === filter.locationId) &&
-                (!filter.batch || b.lot?.lotNumber.includes(filter.batch)) &&
-                (!filter.expiryStatus ||
-                  classify(b.lot) === filter.expiryStatus),
-            );
-            const lots = balances.map((b) => ({
-              balanceId: b.id, updatedAt: b.updatedAt,
-              warehouseName: b.location.zone.warehouse.warehouseName,
-              zoneName: b.location.zone.zoneName,
-              locationId: b.locationId,
-              locationCode: b.location.locationCode,
-              warehouseId: b.location.zone.warehouseId,
-              zoneId: b.location.zoneId,
-              lotId: b.lotId,
-              lotNumber: b.lot?.lotNumber ?? null,
-              expiryDate: b.lot?.expiryDate?.toISOString().slice(0, 10) ?? null,
-              expiryStatus: classify(b.lot),
-              remainingDays: shelfDays(b.lot?.expiryDate ?? null, now),
-              onHand: b.quantityOnHand,
-              allocated: b.quantityAllocated,
-              available:
-                !expiryEligible(classify(b.lot))
-                  ? 0
-                  : b.quantityOnHand - b.quantityAllocated,
-            }));
+            const lots = product.inventoryBalances.flatMap((b) => {
+              // Warehouse, zone and bin are already constrained in the balance query.
+              if (filter.batch && !b.lot?.lotNumber.includes(filter.batch)) return [];
+              const expiryStatus = classify(b.lot);
+              if (filter.expiryStatus && expiryStatus !== filter.expiryStatus) return [];
+              return {
+                balanceId: b.id, updatedAt: b.updatedAt,
+                warehouseName: b.location.zone.warehouse.warehouseName,
+                zoneName: b.location.zone.zoneName,
+                locationId: b.locationId,
+                locationCode: b.location.locationCode,
+                warehouseId: b.location.zone.warehouseId,
+                zoneId: b.location.zoneId,
+                lotId: b.lotId,
+                lotNumber: b.lot?.lotNumber ?? null,
+                expiryDate: b.lot?.expiryDate?.toISOString().slice(0, 10) ?? null,
+                expiryStatus,
+                remainingDays: shelfDays(b.lot?.expiryDate ?? null, now),
+                onHand: b.quantityOnHand,
+                allocated: b.quantityAllocated,
+                available:
+                  !expiryEligible(expiryStatus)
+                    ? 0
+                    : b.quantityOnHand - b.quantityAllocated,
+              };
+            });
             const sum = (field: "onHand" | "allocated" | "available") =>
               lots.reduce((n, l) => n + l[field], 0);
             const onHand = sum("onHand"),
@@ -1394,9 +1398,6 @@ export class Stage3Service {
               available = sum("available");
             const stageItems = product.goodsReceiptItems.filter(
               (i) =>
-                !!i.goodsReceipt.receivedAt &&
-                (!filter.warehouseId ||
-                  i.goodsReceipt.warehouseId === filter.warehouseId) &&
                 (!filter.batch || i.lot?.lotNumber.includes(filter.batch)) &&
                 (!filter.expiryStatus ||
                   classify(i.lot) === filter.expiryStatus),
@@ -1409,9 +1410,7 @@ export class Stage3Service {
                     (n, i) =>
                       n +
                       i.acceptedQuantity -
-                      i.putawayTasks
-                        .filter((t) => t.status === "COMPLETED")
-                        .reduce((a, t) => a + t.quantity, 0),
+                      i.putawayTasks.reduce((a, t) => a + t.quantity, 0),
                     0,
                   );
             const receivingDamaged =
