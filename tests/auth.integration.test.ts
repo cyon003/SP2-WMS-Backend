@@ -1,6 +1,8 @@
+import "./isolated-database.mjs";
 import assert from "node:assert/strict";
 import { after, test } from "node:test";
 import app from "../src/app.js";
+import { seedCatalog } from "../src/auth/catalog.js";
 import { prisma } from "../src/lib/prisma.js";
 import { assertOwnerAccess, scopeToAssignedOwners } from "../src/services/owner-access.service.js";
 import { digest as sha256Hex, hashPassword, verifyPassword } from "../src/auth/security.js";
@@ -27,6 +29,7 @@ test("authentication, rotating sessions, RBAC, owners and login limits work agai
   process.env.AUTH_RATE_LIMIT_SECRET ??= "test-only-rate-limit-secret-at-least-32-chars";
   const { rateSubjectHash, tokenHash } = await import("../src/services/auth/token.service.js");
   const { isLoginRateLimited, rateLimitSubjects, recordLoginFailure } = await import("../src/services/auth/rate-limit.service.js");
+  await seedCatalog(prisma);
   const tag = unique();
   const password = "Correct-Horse-Battery-9!";
   const email = `auth-${tag}@example.invalid`;
@@ -42,9 +45,6 @@ test("authentication, rotating sessions, RBAC, owners and login limits work agai
   trackRateLimitSubjects(accountSubjects);
   trackRateLimitSubjects(ipOnlySubjects);
   trackRateLimitSubjects(thresholdSubjects);
-  const userIds: number[] = [];
-  const ownerIds: number[] = [];
-  const roleIds: number[] = [];
   let server: ReturnType<typeof app.listen> | undefined;
   let observedIp: string | undefined;
   try {
@@ -62,9 +62,7 @@ test("authentication, rotating sessions, RBAC, owners and login limits work agai
       ON CONFLICT DO NOTHING`;
     const owner = await prisma.productOwner.create({ data: { ownerName: `auth-owner-${tag}` } });
     const secondOwner = await prisma.productOwner.create({ data: { ownerName: `auth-owner-2-${tag}` } });
-    ownerIds.push(owner.id, secondOwner.id);
     const testRole = await prisma.role.create({ data: { roleName: `AUTH_TEST_${tag}` } });
-    roleIds.push(testRole.id);
     const elevatedPermission = await prisma.permission.findUniqueOrThrow({ where: { permissionName: "users.update" } });
     await prisma.rolePermission.create({ data: { roleId: testRole.id, permissionId: elevatedPermission.id } });
     const user = await prisma.user.create({
@@ -74,7 +72,6 @@ test("authentication, rotating sessions, RBAC, owners and login limits work agai
         productOwnerAssignments: { createMany: { data: [{ ownerId: owner.id }, { ownerId: secondOwner.id }] } },
       },
     });
-    userIds.push(user.id);
     const view = await getAuthUserView(user.id);
     assert.deepEqual(view?.ownerIds, [owner.id, secondOwner.id].sort((a, b) => a - b));
     assert.ok(view?.permissions.includes("receiving.approve"));
@@ -96,7 +93,6 @@ test("authentication, rotating sessions, RBAC, owners and login limits work agai
 
     const inactive = await prisma.user.create({ data: { fullName: "Inactive auth test", email: `inactive-${tag}@example.invalid`, passwordHash: digest, status: "INACTIVE" } });
     const twoFactor = await prisma.user.create({ data: { fullName: "Two factor auth test", email: `twofactor-${tag}@example.invalid`, passwordHash: digest, twoFactorEnabled: true } });
-    userIds.push(inactive.id, twoFactor.id);
 
     server = app.listen(0);
     server.on("connection", (socket) => { observedIp = socket.remoteAddress; });
@@ -124,7 +120,7 @@ test("authentication, rotating sessions, RBAC, owners and login limits work agai
     assert.ok(cookie);
     const setCookie = loginResponse.headers.get("set-cookie") ?? "";
     assert.match(setCookie, /HttpOnly/i);
-    assert.match(setCookie, /SameSite=Lax/i);
+    assert.match(setCookie, /SameSite=Strict/i);
     assert.match(setCookie, /Path=\/api\/auth/i);
     assert.doesNotMatch(setCookie, /; Secure/i);
     assert.equal(await prisma.authSession.count({ where: { userId: user.id, refreshes: { some: { hash: tokenHash(cookie!) } } } }), 1);
@@ -197,7 +193,6 @@ test("authentication, rotating sessions, RBAC, owners and login limits work agai
         productOwnerAssignments: { create: { ownerId: owner.id } },
       },
     });
-    userIds.push(allSessionsUser.id);
     const allSessionsLogin = await post(base, "/api/auth/login", { email: allSessionsEmail, password, remember: false });
     const allSessionsCredentials = await allSessionsLogin.json() as typeof credentials;
     const allSessionsCookie = cookieFrom(allSessionsLogin);
@@ -233,24 +228,6 @@ test("authentication, rotating sessions, RBAC, owners and login limits work agai
         console.error("authRateLimit cleanup failed:", cleanupError);
       }
     }
-    if (userIds.length) {
-      try {
-        await prisma.authSession.deleteMany({ where: { userId: { in: userIds } } });
-      } catch (cleanupError) {
-        console.error("authSession cleanup failed:", cleanupError);
-      }
-      try {
-        await prisma.auditLog.deleteMany({ where: { userId: { in: userIds } } });
-      } catch (cleanupError) {
-        console.error("auditLog cleanup failed:", cleanupError);
-      }
-      try {
-        await prisma.user.deleteMany({ where: { id: { in: userIds } } });
-      } catch (cleanupError) {
-        console.error("user cleanup failed:", cleanupError);
-      }
-    }
-    if (roleIds.length) await prisma.role.deleteMany({ where: { id: { in: roleIds } } });
-    if (ownerIds.length) await prisma.productOwner.deleteMany({ where: { id: { in: ownerIds } } });
+    // Login creates immutable audit events. Preserve their isolated fixture graph.
   }
 });

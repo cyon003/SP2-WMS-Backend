@@ -1,11 +1,6 @@
+import "./isolated-database.mjs";
 import assert from "node:assert/strict";
 import { after } from "node:test";
-assert.equal(
-  process.env.STAGE3_DATABASE_URL,
-  "postgresql://stage3@127.0.0.1:55438/siamhub_stage3",
-  "Only isolated database allowed",
-);
-process.env.DATABASE_URL = process.env.STAGE3_DATABASE_URL;
 process.env.FRONTEND_URL = "http://localhost:5173";
 const { PrismaClient } = await import("../dist/generated/prisma/client.js");
 const { PrismaPg } = await import("@prisma/adapter-pg");
@@ -105,7 +100,7 @@ async function fixture({ tracked = false, draft = false } = {}) {
   const zone = await db.warehouseZone.create({ data: { warehouseId: wh.id, zoneName: suffix } });
   const locations = [];
   for (let i = 0; i < 2; i++) locations.push(await db.storageLocation.create({ data: {
-    zoneId: zone.id, locationCode: `${suffix}-${i}`, locationType: "BIN", capacity: 1000,
+    zoneId: zone.id, locationCode: `${suffix}-${i}`, locationType: "STORAGE", capacity: 1000,
   } }));
   const product = await db.product.create({ data: { ownerId: ownerA.id, sku: suffix,
     productName: suffix, unit: "piece", tracksLot: tracked, tracksExpiry: tracked,

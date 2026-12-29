@@ -1,11 +1,6 @@
+import "./isolated-database.mjs";
 import assert from "node:assert/strict";
 import { test, after } from "node:test";
-assert.equal(
-  process.env.STAGE3_DATABASE_URL,
-  "postgresql://stage3@127.0.0.1:55438/siamhub_stage3",
-  "Only isolated database allowed",
-);
-process.env.DATABASE_URL = process.env.STAGE3_DATABASE_URL;
 process.env.FRONTEND_URL = "http://localhost:5173";
 const { PrismaClient } = await import("../dist/generated/prisma/client.js");
 const { PrismaPg } = await import("@prisma/adapter-pg");
@@ -330,7 +325,7 @@ test("warehouse, zone, location CRUD with nested retrieval and duplicate protect
   location = await create("/locations", {
     zoneId: zone.id,
     locationCode: "LOC-" + stamp,
-    locationType: "BIN",
+    locationType: "STORAGE",
     capacity: 10,
   });
   assert.equal(
@@ -349,7 +344,7 @@ test("warehouse, zone, location CRUD with nested retrieval and duplicate protect
         body: {
           zoneId: zone.id,
           locationCode: location.locationCode,
-          locationType: "BIN",
+          locationType: "STORAGE",
         },
       })
     ).status,
@@ -389,7 +384,7 @@ test("foreign keys, location codes, hierarchy and dependent deactivation protect
         body: {
           zoneId: zone.id,
           locationCode: "bad code",
-          locationType: "BIN",
+          locationType: "STORAGE",
         },
       })
     ).status,
@@ -430,7 +425,7 @@ test("unused records deactivate and reactivate; inactive parents reject children
     ["zones", { warehouseId: warehouse.id, zoneName: "Unused" }],
     [
       "locations",
-      { zoneId: zone.id, locationCode: "UNUSED-" + stamp, locationType: "BIN" },
+      { zoneId: zone.id, locationCode: "UNUSED-" + stamp, locationType: "STORAGE" },
     ],
   ]) {
     const row = await create("/" + kind, data);
@@ -583,7 +578,7 @@ test("duplicate barcode/location races produce one success and one conflict", as
       {
         zoneId: zone.id,
         locationCode: "RACELOC-" + stamp,
-        locationType: "BIN",
+        locationType: "STORAGE",
       },
     ],
   ]) {

@@ -1,3 +1,4 @@
+import "./isolated-database.mjs";
 import assert from "node:assert/strict";
 import { after, test } from "node:test";
 import { prisma } from "../src/lib/prisma.js";
@@ -121,10 +122,14 @@ test("receiving services preserve request, inspection, approval, and notificatio
       WHERE "grn_item_id" = ${receiptItem.id}
     `);
     const inspected = await recordReceivingInspection(receiptItem.id, {
-      receivedQuantity: 5, acceptedQuantity: 3, rejectedQuantity: 1, damagedQuantity: 1,
+      receivedQuantity: 5, acceptedQuantity: 3, rejectedQuantity: 1, damagedQuantity: 1, damageReason: "Crushed carton",
       overReceivedQuantity: 0, inspectionComplete: true, inspectionNotes: "Recorded only"
     });
     assert.equal(inspected.inspectionComplete, true);
+    await assert.rejects(recordReceivingInspection(receiptItem.id, {
+      receivedQuantity: 0, acceptedQuantity: 0, rejectedQuantity: 0,
+      damagedQuantity: 0, overReceivedQuantity: 0, inspectionComplete: false
+    }), /finalized/);
     assert.equal(await prisma.inventoryBalance.count({ where: { productId: product.id } }), 0);
     assert.equal(await prisma.stockMovement.count({ where: { productId: product.id } }), 0);
 

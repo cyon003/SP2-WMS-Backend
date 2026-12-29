@@ -1,6 +1,8 @@
+import "./isolated-database.mjs";
 import assert from "node:assert/strict";
 import { after, test } from "node:test";
 import app from "../src/app.js";
+import { seedCatalog } from "../src/auth/catalog.js";
 import { prisma } from "../src/lib/prisma.js";
 import { digest, hashPassword } from "../src/auth/security.js";
 import { createNotificationWithRecipients } from "../src/services/notification.service.js";
@@ -15,16 +17,12 @@ async function request(base: string, path: string, token?: string, method = "GET
 after(async () => prisma.$disconnect());
 
 test("mounted receiving and notification APIs enforce auth, RBAC, ownership and payload constraints", async () => {
+  await seedCatalog(prisma);
   const tag = unique();
   const password = "Receiving-API-Test-Password-9!";
   const emailA = `receiving-api-a-${tag}@example.invalid`;
   const emailB = `receiving-api-b-${tag}@example.invalid`;
   const emailC = `receiving-api-c-${tag}@example.invalid`;
-  const ownerIds: number[] = [];
-  const warehouseIds: number[] = [];
-  const productIds: number[] = [];
-  const userIds: number[] = [];
-  const roleIds: number[] = [];
   const inboundIds: number[] = [];
   const receiptIds: number[] = [];
   const notificationIds: number[] = [];
@@ -36,17 +34,14 @@ test("mounted receiving and notification APIs enforce auth, RBAC, ownership and 
       prisma.productOwner.create({ data: { ownerName: `receiving-api-owner-a-${tag}` } }),
       prisma.productOwner.create({ data: { ownerName: `receiving-api-owner-b-${tag}` } })
     ]);
-    ownerIds.push(ownerA.id, ownerB.id);
     const [warehouseA, warehouseB] = await Promise.all([
       prisma.warehouse.create({ data: { warehouseName: `receiving-api-warehouse-a-${tag}` } }),
       prisma.warehouse.create({ data: { warehouseName: `receiving-api-warehouse-b-${tag}` } })
     ]);
-    warehouseIds.push(warehouseA.id, warehouseB.id);
     const [productA, productB] = await Promise.all([
       prisma.product.create({ data: { ownerId: ownerA.id, sku: `receiving-api-a-${tag}`, productName: "API Product A", unit: "each" } }),
       prisma.product.create({ data: { ownerId: ownerB.id, sku: `receiving-api-b-${tag}`, productName: "API Product B", unit: "each" } })
     ]);
-    productIds.push(productA.id, productB.id);
 
     for (const permissionName of ["receiving.read", "receiving.create", "receiving.approve"]) {
       await prisma.permission.upsert({ where: { permissionName }, create: { permissionName }, update: {} });
@@ -56,7 +51,6 @@ test("mounted receiving and notification APIs enforce auth, RBAC, ownership and 
       prisma.role.create({ data: { roleName: `RECEIVING_API_READ_${tag}` } }),
       prisma.role.create({ data: { roleName: `RECEIVING_API_EMPTY_${tag}` } })
     ]);
-    roleIds.push(fullRole.id, readRole.id, emptyRole.id);
     const permissions = await prisma.permission.findMany({ where: { permissionName: { in: ["receiving.read", "receiving.create", "receiving.approve"] } } });
     await prisma.rolePermission.createMany({ data: permissions.map((permission) => ({ roleId: fullRole.id, permissionId: permission.id })) });
     const readPermission = permissions.find((permission) => permission.permissionName === "receiving.read")!;
@@ -68,7 +62,6 @@ test("mounted receiving and notification APIs enforce auth, RBAC, ownership and 
       prisma.user.create({ data: { fullName: "Receiving API Read User", email: emailB, passwordHash, userRoles: { create: { roleId: readRole.id } }, productOwnerAssignments: { create: { ownerId: ownerB.id } } } }),
       prisma.user.create({ data: { fullName: "Receiving API Empty User", email: emailC, passwordHash, userRoles: { create: { roleId: emptyRole.id } }, productOwnerAssignments: { create: { ownerId: ownerA.id } } } })
     ]);
-    userIds.push(userA.id, userB.id, userC.id);
 
     server = app.listen(0);
     server.on("connection", (socket) => { observedIp = socket.remoteAddress; });
@@ -171,7 +164,7 @@ test("mounted receiving and notification APIs enforce auth, RBAC, ownership and 
     });
     assert.equal(negativeInspection.status, 400);
     const inspectionResponse = await request(base, `/api/receiving/goods-receipts/${receipt.id}/items/${receiptItemId}/inspection`, tokenA, "PUT", {
-      receivedQuantity: 4, acceptedQuantity: 2, rejectedQuantity: 1, damagedQuantity: 1, overReceivedQuantity: 0, inspectionComplete: true, inspectionNotes: "API inspected"
+      receivedQuantity: 4, acceptedQuantity: 2, rejectedQuantity: 1, damagedQuantity: 1, damageReason: "Crushed carton", overReceivedQuantity: 0, inspectionComplete: true, inspectionNotes: "API inspected"
     });
     assert.equal(inspectionResponse.status, 200);
     assert.equal((await request(base, `/api/receiving/goods-receipts/${receipt.id}/items/${receiptItemId}`, tokenA)).status, 200);
@@ -224,26 +217,6 @@ test("mounted receiving and notification APIs enforce auth, RBAC, ownership and 
       await prisma.inboundRequestItem.deleteMany({ where: { inboundRequestId: { in: inboundIds } } });
       await prisma.inboundRequest.deleteMany({ where: { id: { in: inboundIds } } });
     }
-    if (userIds.length) {
-      try {
-        await prisma.authSession.deleteMany({ where: { userId: { in: userIds } } });
-      } catch (cleanupError) {
-        console.error("authSession cleanup failed:", cleanupError);
-      }
-      try {
-        await prisma.auditLog.deleteMany({ where: { userId: { in: userIds } } });
-      } catch (cleanupError) {
-        console.error("auditLog cleanup failed:", cleanupError);
-      }
-      try {
-        await prisma.user.deleteMany({ where: { id: { in: userIds } } });
-      } catch (cleanupError) {
-        console.error("user cleanup failed:", cleanupError);
-      }
-    }
-    if (roleIds.length) await prisma.role.deleteMany({ where: { id: { in: roleIds } } });
-    if (productIds.length) await prisma.product.deleteMany({ where: { id: { in: productIds } } });
-    if (ownerIds.length) await prisma.productOwner.deleteMany({ where: { id: { in: ownerIds } } });
-    if (warehouseIds.length) await prisma.warehouse.deleteMany({ where: { id: { in: warehouseIds } } });
+    // Login creates immutable audit events. Preserve their isolated fixture graph.
   }
 });
