@@ -2,9 +2,9 @@
 // Never accepts a destination URL or a development database name.
 import pg from "pg";
 import { createHash, randomBytes } from "node:crypto";
-import { readFile, readdir, mkdtemp, writeFile } from "node:fs/promises";
+import { readFile, readdir } from "node:fs/promises";
 import { spawnSync } from "node:child_process";
-import { tmpdir } from "node:os";
+
 import { resolve } from "node:path";
 import assert from "node:assert/strict";
 
@@ -43,7 +43,51 @@ async function verifyHistory(c, count) {
   }
 }
 
+// Only the reviewed isolated fixtures may be converted. Never infer purpose from BIN alone.
+async function reviewLocations(c) {
+  const {
+    rows: [result],
+  } = await c.query(`
+    WITH bins AS (
+      SELECT l.location_id,l.location_code,l.zone_id,z.zone_name,z.warehouse_id,w.warehouse_name,
+             l.capacity,l.active,z.active AS zone_active,w.active AS warehouse_active,
+             l.location_type,l.row_no,l.level_no,l.bay_no
+      FROM legacy8."STORAGE_LOCATIONS" l
+      JOIN legacy8."WAREHOUSE_ZONES" z USING(zone_id)
+      JOIN legacy8."WAREHOUSES" w USING(warehouse_id)
+      WHERE location_type='BIN'
+    )
+    SELECT encode(sha256(convert_to(string_agg(to_jsonb(b)::text,chr(10) ORDER BY location_id),'UTF8')),'hex') digest,
+      count(*) AS n, array_agg(location_id ORDER BY location_id) FILTER (WHERE (
+        active AND zone_active AND warehouse_active AND (
+          (warehouse_name ~ '^stage3-[0-9]+-[0-9]+$' AND zone_name='A' AND
+            ((capacity=100 AND location_code IN (warehouse_name||'-100-0', warehouse_name||'-100-1'))
+              OR (capacity=2 AND location_code=warehouse_name||'-2-2')))
+          OR (warehouse_name ~ '^receiving-[a-z0-9]+-[0-9]+$' AND zone_name=warehouse_name
+            AND capacity=1000 AND location_code IN (warehouse_name||'-0',warehouse_name||'-1'))
+          OR (warehouse_name='Warehouse '||split_part(location_code,'-',2) AND zone_name='A'
+            AND ((location_code ~ '^LOC-[a-z0-9]+$' AND capacity=20)
+              OR (location_code ~ '^(UNUSED|RACELOC)-[a-z0-9]+$' AND capacity IS NULL)))
+        )) IS NOT TRUE) AS ambiguous
+    FROM bins b`);
+  if (result.ambiguous)
+    assert.fail(
+      "Location review required for IDs " + result.ambiguous.join(","),
+    );
+  assert.ok(
+    result.n === "2354" &&
+      result.digest ===
+        "7e4d4206af3fdd644548c97c000963a98271e525c6cbb5aed8ce265482c7de56",
+    "BIN population differs from reviewed fixture. Review all changed IDs before transfer.",
+  );
+  console.log("Reviewed regular storage locations", result.n);
+}
+
+const reviewedType =
+  "CASE WHEN location_type='BIN' THEN 'STORAGE' ELSE location_type::text END";
+
 async function restore(c) {
+  await reviewLocations(c);
   // Preserve original numeric precision and timestamps by doing the copy inside PostgreSQL.
   const { rows } = await c.query(`
     SELECT table_name, array_agg(column_name::text ORDER BY ordinal_position) AS cols
@@ -82,7 +126,7 @@ async function restore(c) {
     const from = cols.map((col) => {
       if (table === items && col === "approval_id") return "NULL";
       if (table === "STORAGE_LOCATIONS" && col === "location_type")
-        return "location_type::text::public.location_type";
+        return `(${reviewedType})::public.location_type`;
       return quote(col);
     });
     const to = cols.map(quote);
@@ -112,9 +156,16 @@ async function restore(c) {
   let total = 0;
   for (const { table_name: t, cols } of rows) {
     // Text projection also compares JSON fields without relying on a JSON equality operator.
-    const projection = cols.map((col) => quote(col) + "::text");
+    const projection = (schema) =>
+      cols.map((col) =>
+        schema === "legacy8" &&
+        t === "STORAGE_LOCATIONS" &&
+        col === "location_type"
+          ? reviewedType
+          : quote(col) + "::text",
+      );
     const select = (schema) =>
-      `SELECT ${projection} FROM ${schema}.${quote(t)}`;
+      `SELECT ${projection(schema)} FROM ${schema}.${quote(t)}`;
     const old = select("legacy8"),
       current = select("public");
     const {
@@ -183,8 +234,6 @@ async function run() {
     const deploy = cli("migrate", "deploy");
     assert.equal(deploy.status, 0, "Prisma deploy failed on clone");
     await verifyHistory(c, 16);
-    // Isolated experiment only. BIN retains its original label and no new eligibility.
-    await c.query("ALTER TYPE public.location_type ADD VALUE 'BIN'");
     await c.query("BEGIN");
     await restore(c);
     await c.query("COMMIT");
@@ -200,28 +249,8 @@ async function run() {
         "--exit-code",
       );
     const canonical = "prisma/schema.prisma";
-    const original = diff(canonical);
-    assert.equal(
-      original.status,
-      2,
-      "Expected the rehearsal-only BIN deviation",
-    );
-    const folder = await mkdtemp(resolve(tmpdir(), "siamhub-bin-"));
-    const schema = resolve(folder, "schema.prisma");
-    const text = await readFile(canonical, "utf8");
-    await writeFile(
-      schema,
-      text.replace(
-        /enum LocationType \{([\s\S]*?)@@map/,
-        "enum LocationType {$1BIN\n  @@map",
-      ),
-    );
-    assert.equal(
-      diff(schema).status,
-      0,
-      "Unexpected drift beyond the isolated BIN enum",
-    );
-    console.log("Migration status current. Only modeled difference is BIN.");
+    assert.equal(diff(canonical).status, 0, "Unexpected schema drift");
+    console.log("Migration status current. No modeled schema drift.");
   } catch (error) {
     await c.query("ROLLBACK");
     throw error;

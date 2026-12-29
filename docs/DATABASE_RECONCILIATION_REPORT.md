@@ -4,7 +4,7 @@ The development database remains at eight migrations. The proposed target is the
 
 ## Populated upgrade decision
 
-The eight-migration warehouse fixture passed a side-by-side rehearsal. Direct in-place deployment remains unsafe. Do not deploy the test-only enum change to a shared database. The checked-in schema, generated client and all 16 SQL files are unchanged by this rehearsal.
+The eight-migration warehouse fixture passed a side-by-side rehearsal. Direct in-place deployment remains unsafe. The rehearsal no longer adds BIN to the enum. The checked-in schema, generated client and all 16 SQL files are unchanged by this rehearsal.
 
 ### Why migration 10 stops
 
@@ -16,9 +16,9 @@ From the backend root, use the existing isolated Stage 3 test environment with S
 
 1. Clone the isolated template database. Verify the eight ledger entries and file checksums. Retain the original schema and migration ledger under legacy8 on the clone. Create an empty public schema there. The source itself is unchanged.
 2. Apply all 16 migrations in sequence to the empty public schema and verify the full ledger. This avoids evaluating intermediate constraints against incompatible rows. Do not manually mark migrations applied.
-3. Add BIN verbatim to the clone enum only. Legacy documentation uses BIN as a location example, without defining whether a bin is sellable, staging or quarantine. Of 2,354 BIN locations, 658 have balance rows. No business mapping follows from this evidence.
+3. Check the reviewed fixture signatures and SHA-256 fingerprint of the complete location identity and hierarchy set. Only after both checks succeed, project the legacy BIN type as STORAGE. Existing operational types remain unchanged. Unrecognized shapes report location IDs and abort the copy. Even a matching shape with an altered population blocks the transfer.
 4. Check each discrepancy against both the original item approval ID and approval reference. Require an existing balance and no item backlink for adjustments. Abort on unknown types or ambiguous links. Copy rows in foreign-key order in a transaction. Delay the legacy nullable item backlink until the typed approval exists, then restore it. No original row is edited. Preserve adjustment reference IDs, reasons, users, status and audit links.
-5. Force deferred balance checks, advance used sequences and compare every original column in both directions using EXCEPT ALL over text projections. Validate typed links and stock bounds before committing. Compare Prisma against both the repository schema and a temporary BIN-inclusive schema. Retain failed clones for diagnosis. Never direct applications to a failed clone.
+5. Force deferred balance checks, advance used sequences and compare every original column in both directions using EXCEPT ALL over text projections. Validate typed links and stock bounds before committing. Project only the approved type change for comparison. Compare the public schema directly against the checked-in Prisma schema. Retain failed clones for diagnosis. Never direct applications to a failed clone.
 
 ### Authentication and cutover limits
 
@@ -26,7 +26,29 @@ Existing camel-case sessions and refresh credentials copied exactly. The target 
 
 Team deployment history is unknown. Remote Git contains the merged files, which cannot establish deployment. Before rollout collect each environment's migration names, checksums, finished and rollback timestamps, schema diff and non-sensitive location-type counts. Stop on divergent or partly applied histories. Do not rewrite SQL or reuse a failed namespace.
 
-The team must either approve an explicit per-location mapping or approve a forward-only legacy enum extension with a matching Prisma client and reviewed stock eligibility. Existing STORAGE-only checks exclude BIN from allocation and fulfillment. The isolated extension is not a production fix. Rehearse the approved version including open reservations and PDA operations. For production use a separate secured destination with approved access controls, a write freeze, verified snapshot and rollback plan. Do not expose the retained legacy schema to runtime accounts. No cutover authorized.
+### Approved location classification
+
+PostgreSQL and Prisma use the existing StorageLocation model with exactly STORAGE, STAGING and QUARANTINE. A physical location code such as BIN-01 is independent of the type. Location IDs, codes, warehouse and zone links, capacity, active flags and all other columns remain unchanged.
+
+The 2,354 records are isolated test fixtures, not a general sample of physical warehouse locations. The original generators at 1a6617d wrote BIN. Their corresponding test definitions now explicitly use STORAGE. Classification was verified by reconstructing those generators' code, capacity, parent and zone patterns. Operational counts below are distinct locations per relationship, not task counts.
+
+| Fixture family | Rows | Balance | Putaway task | Movement | Pick item | Evidence |
+|---|---:|---:|---:|---:|---:|---|
+| stage3 | 1,170 | 208 | 182 | 208 | 0 | tests/stage3.integration.mjs creates groups of three in zone A with capacities 100, 100 and 2 |
+| receiving | 1,120 | 429 | 430 | 429 | 134 | tests/warehouse-fixture.mjs creates pairs with matching warehouse and zone names and capacity 1,000 |
+| LOC | 22 | 21 | 0 | 21 | 0 | tests/master-data.integration.mjs creates the standard CRUD storage fixture and updates capacity to 20 |
+| UNUSED | 22 | 0 | 0 | 0 | 0 | Same generator explicitly tests storage deactivation and reactivation |
+| RACELOC | 20 | 0 | 0 | 0 | 0 | Same generator explicitly tests duplicate creation of storage locations |
+
+All 2,354 matched, including 1,696 without a balance. The unused fixtures are classified by their exact creation contract, never by absence of stock. Zero ambiguous records in this dataset. Never extend this fixture allowlist to an unreviewed warehouse. Obtain a separate approved location inventory there.
+
+The new populated target reconcile_a6bc57ab3be0 has zero modeled drift. The earlier diagnostic databases are retained in isolation. The temporary BIN extension and alternate-schema comparison have been removed from the process. No historical migration was edited.
+
+Normal putaway requires active STORAGE at task creation and completion. Ordinary transfers may move unreserved inventory between active STORAGE and STAGING in one warehouse. QUARANTINE is excluded from ordinary transfers in either direction. Holding areas still count toward physical stock, but are unavailable for allocation, picking and packing. Expiry, allocation and seller rules continue to apply. The web inventory detail displays the original code and type separately.
+
+### Deployment boundary
+
+For production use a separate secured destination with approved access controls, a write freeze, verified snapshot and rollback plan. Do not expose the retained legacy schema to runtime accounts. No cutover authorized.
 
 ## Lineage and findings
 
