@@ -28,6 +28,13 @@ export const profileInclude = {
   productOwnerAssignments: { include: { owner: true } },
 } as const;
 type ProfileRecord = Prisma.UserGetPayload<{ include: typeof profileInclude }>;
+// Explicit assignments take precedence, even when every linked owner is inactive.
+export function activeOwnerIds(user: Pick<ProfileRecord, "ownerId" | "owner" | "productOwnerAssignments">) {
+  if (!user.productOwnerAssignments.length)
+    return user.ownerId && user.owner?.active ? [user.ownerId] : [];
+  return user.productOwnerAssignments.filter(a => a.owner.active).map(a => a.ownerId).sort((a,b) => a-b);
+}
+
 export function safeUser(user: ProfileRecord) {
   const roles = [
     ...new Set(user.userRoles.map((r) => normalizeRole(r.role.roleName))),
@@ -47,7 +54,7 @@ export function safeUser(user: ProfileRecord) {
     hasPassword: !!user.passwordHash,
     roles,
     permissions,
-    ownerIds: user.productOwnerAssignments.filter((a) => a.owner.active).map((a) => a.ownerId).sort((a, b) => a - b),
+    ownerIds: activeOwnerIds(user),
     createdAt: user.createdAt,
   };
 }
@@ -104,7 +111,7 @@ export class AuthService {
       user.status === "ACTIVE" &&
       !user.twoFactorEnabled &&
       user.userRoles.length > 0 &&
-      user.productOwnerAssignments.some((a) => a.owner.active)
+      (!user.userRoles.some(r => normalizeRole(r.role.roleName) === "SELLER") || activeOwnerIds(user).length > 0)
     );
   }
   async rateLimit(key: string, limit: number, windowSeconds = 900) {
@@ -171,6 +178,8 @@ export class AuthService {
           error: new DomainError("WRONG_CHANNEL", warehouseMessage, 403),
         };
       }
+      // A verified login ends this account's failed-attempt window. Keep the IP limit.
+      await tx.authRateLimit.deleteMany({ where: { key: digest(`login-email:${input.email}`) } });
       if (upgraded)
         await tx.user.update({
           where: { id: user!.id },

@@ -1,7 +1,7 @@
 import { AdjustmentService } from "../adjustments/service.js";
 import type { Options } from "../stage3/service.js";
 import { FulfillmentService } from "../fulfillment/service.js";
-import { AuthService, allowed, securityLock } from "./service.js";
+import { AuthService, activeOwnerIds, allowed, securityLock } from "./service.js";
 import { requireThat } from "../stage3/validation.js";
 const operationPermissions: Record<string, string> = {
   CREATE_RECEIPT: "receiving.create",
@@ -42,7 +42,7 @@ export async function authorizedStage3(auth: AuthService, accessToken: string) {
         where: { id: userId },
         include: { owner: true, productOwnerAssignments: { include: { owner: true } } },
       });
-      return user?.productOwnerAssignments.filter((assignment) => assignment.owner.active).map((assignment) => assignment.ownerId) ?? [];
+      return user ? activeOwnerIds(user) : [];
     },
   };
   return { actor: { userId: identity.id }, service: new FulfillmentService(auth.db, options),
