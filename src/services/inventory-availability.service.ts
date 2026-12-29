@@ -8,7 +8,7 @@ export async function getAvailableQuantity(productId: number, asOf = new Date())
   const totals = await prisma.inventoryBalance.aggregate({
     where: {
       productId,
-      location: { is: { locationType: LocationType.STORAGE } },
+      location: { is: { locationType: LocationType.STORAGE, active: true, zone: { active: true, warehouse: { active: true } } } },
       OR: [
         { lotId: null, product: { tracksExpiry: false } },
         { lot: { is: { expiryDate: null } }, product: { tracksExpiry: false } },

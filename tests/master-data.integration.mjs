@@ -712,3 +712,13 @@ test("product search, active filter and multi-page sorting return deterministic 
     422,
   );
 });
+
+test("BIN is a physical code, never an operational type", async () => {
+  const body = {zoneId:zone.id,locationCode:"BIN-"+stamp,locationType:"BIN"};
+  assert.equal((await call("/locations",{method:"POST",body})).status,422);
+  for (const locationType of ["STORAGE","STAGING","QUARANTINE"]) {
+    const row = await create("/locations",{...body,locationCode:body.locationCode+"-"+locationType,locationType});
+    assert.equal(row.locationType,locationType);
+    assert.equal(row.locationCode,body.locationCode+"-"+locationType);
+  }
+});

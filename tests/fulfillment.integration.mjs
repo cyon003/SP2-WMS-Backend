@@ -200,3 +200,18 @@ test("concurrent session creation and foreign packing lines cannot corrupt conte
   await post(url+"/complete",{parcels:[{contents:[{orderItemId:foreign.orderItemId,quantity:8}]}]},409);
   assert.equal((await get(url)).parcels.length,0);
 });
+
+test("picking and packing recheck the reserved location type",async()=>{
+  const x=await setup();
+  const change=locationType=>db.storageLocation.update({where:{id:x.f.locations[0].id},data:{locationType}});
+  await change("STAGING");
+  await post(x.path+"/start",{},409);
+  await change("STORAGE");
+  const p=await post(x.path+"/start");
+  for(const i of p.pickTaskItems) await post(x.path+"/confirm",scan(i));
+  await post(x.path+"/complete");
+  await change("QUARANTINE");
+  await post(S,{orderId:x.orderId,...staff},409,M);
+  await change("STORAGE");
+  await post(S,{orderId:x.orderId,...staff},201,M);
+});
