@@ -1,5 +1,17 @@
 # Consolidation verification · December 29, 2026
 
+## Follow-up verification on refactor/backend-consolidation
+
+- Fresh isolated database siamhub_review581 applied all 16 original branch migrations and returned zero modeled drift. The same twelve suites below ran sequentially again, 133 passed, zero failed or skipped. Build, TypeScript no-emit and Prisma validation passed.
+- Populated fixture siamhub_stage3 at eight migrations was cloned. The final rehearsal reconcile_a175b0824e7b passed the transactional transfer and migration status checks. Exactly 51,249 rows across 36 legacy application tables matched all original column values and multiplicities. No source rows were deleted. The original ledger remains separate.
+- Verified 175 discrepancy item links and 31 adjustment balance references. All 691 balances matched, with 4,194 physical units, 805 allocated and zero invalid balances. Preserved 248 allocations, 1,344 movements and 9,672 audit rows.
+- Preserved 6,618 users, 6,618 user-role rows, 34 roles, 59 permissions, 218 role-permission rows, 1,629 sessions and 1,745 refresh credentials. Original account and session fields were compared without printing values.
+- All 2,354 BIN labels survived verbatim. Repository diff on the populated target returned exit 2 as expected. Diff against an otherwise identical temporary schema including BIN returned zero. This test covers data preservation, not business eligibility of BIN or a regenerated client. Regression suites ran on the canonical fresh target, not against the preserved clone.
+- First copy verification encountered PostgreSQL 42883 because JSON lacks equality for EXCEPT ALL. The transaction rolled back. Comparing original columns as text resolved this. A separate development comparison initially refused the inherited test port. Rerunning from the normal environment matched all 388 development application rows and the migration ledger across 37 tables.
+- Direct in-place migration 10 remains incompatible. See DATABASE_RECONCILIATION_REPORT.md for the tested alternative and rollout conditions.
+
+## Consolidation baseline
+
 Backend Node 22.14.0. Ran npx --no-install tsc --noEmit, npm run build and npx --no-install prisma validate successfully. No backend lint script. On a fresh isolated PostgreSQL database, ran prisma migrate deploy and prisma migrate diff --from-config-datasource --to-schema prisma/schema.prisma --exit-code. No modeled difference. prisma migrate status on the isolated 16-migration target was current.
 
 For reproduction use an empty dedicated local rehearsal database on port 55438 matching tests/isolated-database.mjs. Set DATABASE_URL, STAGE3_DATABASE_URL and FOUNDATION_DATABASE_URL to that target before loading the app. The foundation suite needs database creation rights on this isolated server. Run npm run followed by each script below in order. Do not point tests at development.

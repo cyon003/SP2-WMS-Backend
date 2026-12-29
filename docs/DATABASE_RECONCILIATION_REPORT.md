@@ -2,6 +2,32 @@
 
 The development database remains at eight migrations. The proposed target is the checked-in Prisma schema plus SQL constraints from 16 migrations. Only isolated databases received migration 16. Do not deploy this branch automatically.
 
+## Populated upgrade decision
+
+The eight-migration warehouse fixture passed a side-by-side rehearsal. Direct in-place deployment remains unsafe. Do not deploy the test-only enum change to a shared database. The checked-in schema, generated client and all 16 SQL files are unchanged by this rehearsal.
+
+### Why migration 10 stops
+
+The inbound migration adds two nullable foreign keys, immediately requires exactly one, and does no backfill. Every legacy row initially has neither. A discrepancy has a receipt item, but an adjustment references a balance, so assigning fake inbound targets would corrupt meaning. Migration 16 is unreachable by a direct upgrade. Migration 11 independently rejects BIN before attempting the cast.
+
+### Tested path
+
+From the backend root, use the existing isolated Stage 3 test environment with STAGE3_DATABASE_URL on loopback port 55438, database siamhub_stage3. Stop other fixture clients first. Run `node scripts/rehearse-populated-upgrade.mjs`. This script requires PostgreSQL database creation privileges and creates a new randomly named database per attempt. No development URL or destination argument is accepted. Keep the clone private because it contains authentication and audit data.
+
+1. Clone the isolated template database. Verify the eight ledger entries and file checksums. Retain the original schema and migration ledger under legacy8 on the clone. Create an empty public schema there. The source itself is unchanged.
+2. Apply all 16 migrations in sequence to the empty public schema and verify the full ledger. This avoids evaluating intermediate constraints against incompatible rows. Do not manually mark migrations applied.
+3. Add BIN verbatim to the clone enum only. Legacy documentation uses BIN as a location example, without defining whether a bin is sellable, staging or quarantine. Of 2,354 BIN locations, 658 have balance rows. No business mapping follows from this evidence.
+4. Check each discrepancy against both the original item approval ID and approval reference. Require an existing balance and no item backlink for adjustments. Abort on unknown types or ambiguous links. Copy rows in foreign-key order in a transaction. Delay the legacy nullable item backlink until the typed approval exists, then restore it. No original row is edited. Preserve adjustment reference IDs, reasons, users, status and audit links.
+5. Force deferred balance checks, advance used sequences and compare every original column in both directions using EXCEPT ALL over text projections. Validate typed links and stock bounds before committing. Compare Prisma against both the repository schema and a temporary BIN-inclusive schema. Retain failed clones for diagnosis. Never direct applications to a failed clone.
+
+### Authentication and cutover limits
+
+Existing camel-case sessions and refresh credentials copied exactly. The target is built on the main lineage, so the alternate snake-case auth creation path is skipped. No password updates, role grants or session removal. Existing seller links stay intact. No additional owner grants are inferred. Preserving a session does not renew expired credentials.
+
+Team deployment history is unknown. Remote Git contains the merged files, which cannot establish deployment. Before rollout collect each environment's migration names, checksums, finished and rollback timestamps, schema diff and non-sensitive location-type counts. Stop on divergent or partly applied histories. Do not rewrite SQL or reuse a failed namespace.
+
+The team must either approve an explicit per-location mapping or approve a forward-only legacy enum extension with a matching Prisma client and reviewed stock eligibility. Existing STORAGE-only checks exclude BIN from allocation and fulfillment. The isolated extension is not a production fix. Rehearse the approved version including open reservations and PDA operations. For production use a separate secured destination with approved access controls, a write freeze, verified snapshot and rollback plan. Do not expose the retained legacy schema to runtime accounts. No cutover authorized.
+
 ## Lineage and findings
 
 - 1–6 establish the existing application, RBAC, warehouse hierarchy, receiving, balances, allocations, picking, packing and handover. 7 extends authentication and inventory. 8 adds master lifecycle flags. All original SQL remains unchanged.
@@ -11,7 +37,7 @@ The development database remains at eight migrations. The proposed target is the
 - 12 introduces notifications and integration records. 13 conditionally creates auth tables and adds owner assignments. Existing camel-case session columns must remain authoritative on the main lineage. 14 conditionally handles the alternative expiry column. 15 has a separate reconciliation path gated by the absence of the receipt item approval column. Never run that path on an unknown lineage without a clone rehearsal.
 - 16 replaces the approval check with a positive balance reference for STOCK_ADJUSTMENT and preserves exclusive typed targets for other approvals. A partial unique index prevents simultaneous pending adjustments per balance. The polymorphic reference is still service-validated, not a balance foreign key. The receipt check allows unclassified arrivals and requires final totals including overage to equal receipts. Damage requires a nonblank reason. No generated type changes.
 
-## Deployment decision
+## Preflight for direct deployment
 
 Fresh 15 and fresh 16 succeeded. An eight-migration fixture with a user, session and refresh credential reached 16 with identical values. That result does not certify arbitrary warehouse data. Prisma diff reports no modeled drift on the isolated target. Prisma diff alone cannot establish equivalence of SQL-only checks, triggers or partial indexes.
 
