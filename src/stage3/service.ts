@@ -531,6 +531,7 @@ export class Stage3Service {
             data: {
               requestedById: actor.userId,
               requestType: "RECEIVING_DISCREPANCY",
+              goodsReceiptItemId: item.id,
               referenceId: item.id,
               reason:
                 input.inspectionNotes ??
@@ -1386,7 +1387,7 @@ export class Stage3Service {
                 onHand: b.quantityOnHand,
                 allocated: b.quantityAllocated,
                 available:
-                  !expiryEligible(expiryStatus)
+                  b.location.locationType !== "STORAGE" || !expiryEligible(expiryStatus)
                     ? 0
                     : b.quantityOnHand - b.quantityAllocated,
               };
@@ -1550,7 +1551,8 @@ export class Stage3Service {
         const expiryStatus = expiryState(lot.expiryDate, now, q.warningDays, lot.product.tracksExpiry);
         const onHand = inventoryBalances.reduce((n,b)=>n+b.quantityOnHand,0);
         const allocated = inventoryBalances.reduce((n,b)=>n+b.quantityAllocated,0);
-        return { ...lot, expiryStatus, remainingDays: shelfDays(lot.expiryDate, now), onHand, allocated, available: expiryEligible(expiryStatus) ? onHand-allocated : 0,
+        return { ...lot, expiryStatus, remainingDays: shelfDays(lot.expiryDate, now), onHand, allocated, available: expiryEligible(expiryStatus) ? inventoryBalances.reduce((n,b) =>
+          b.location.locationType === "STORAGE" ? n + b.quantityOnHand - b.quantityAllocated : n, 0) : 0,
           locations: inventoryBalances };
       });
       return { total, page: q.page, pageSize: q.pageSize, rows };

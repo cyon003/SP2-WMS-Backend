@@ -1,17 +1,18 @@
+import { validDate, warehouseDate } from "../stage3/validation.js";
 import { prisma } from "../lib/prisma.js";
 import { LocationType } from "../generated/prisma/enums.js";
 
 /** Returns on-hand storage inventory minus allocations, excluding expired lots. */
 export async function getAvailableQuantity(productId: number, asOf = new Date()): Promise<number> {
-  const date = new Date(Date.UTC(asOf.getUTCFullYear(), asOf.getUTCMonth(), asOf.getUTCDate()));
+  const date = validDate(warehouseDate(asOf));
   const totals = await prisma.inventoryBalance.aggregate({
     where: {
       productId,
       location: { is: { locationType: LocationType.STORAGE } },
       OR: [
-        { lotId: null },
-        { lot: { is: { expiryDate: null } } },
-        { lot: { is: { expiryDate: { gte: date } } } }
+        { lotId: null, product: { tracksExpiry: false } },
+        { lot: { is: { expiryDate: null } }, product: { tracksExpiry: false } },
+        { lot: { is: { expiryDate: { gt: date } } } }
       ]
     },
     _sum: {

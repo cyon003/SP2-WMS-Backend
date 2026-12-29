@@ -1,3 +1,4 @@
+import { verifyReceivingMaster } from "./receiving-master.js";
 import { prisma } from "../lib/prisma.js";
 import { createGoodsReceiptSchema } from "../validation/receiving.schemas.js";
 import { ReceivingConflictError, ReceivingNotFoundError } from "./receiving.errors.js";
@@ -8,15 +9,13 @@ export async function createGoodsReceipt(input: unknown, actorId: number) {
 
   return prisma.$transaction(async (tx) => {
     if (data.inboundRequestId) {
-      const request = await tx.inboundRequest.findUnique({ where: { id: data.inboundRequestId }, select: { id: true, ownerId: true } });
+      const request = await tx.inboundRequest.findUnique({ where: { id: data.inboundRequestId }, select: { id: true, ownerId: true, warehouseId: true, status: true } });
       if (!request) throw new ReceivingNotFoundError("Inbound request", data.inboundRequestId);
+      if (request.status !== "APPROVED" || request.warehouseId !== data.warehouseId) throw new ReceivingConflictError("An approved request for this warehouse is required");
       if (request.ownerId !== data.ownerId) throw new ReceivingConflictError("Goods receipt owner must match its inbound request owner");
     }
 
-    const productIds = [...new Set(data.items.map((item) => item.productId))];
-    const ownedProducts = await tx.product.findMany({ where: { id: { in: productIds }, ownerId: data.ownerId }, select: { id: true } });
-    if (ownedProducts.length !== productIds.length) throw new ReceivingConflictError("Every goods receipt product must belong to the selected owner");
-
+    await verifyReceivingMaster(tx, data.ownerId, data.warehouseId, data.items);
     const receiptItems = [];
     for (const item of data.items) {
       if (item.inboundRequestItemId && !data.inboundRequestId) {

@@ -53,7 +53,7 @@ export const schemas = {
       levelNo: optionalText(50),
       bayNo: optionalText(50),
       capacity: integer.nullable().optional(),
-      locationType: text(50),
+      locationType: z.enum(["STORAGE", "STAGING", "QUARANTINE"]),
       active: z.boolean().optional(),
     })
     .strict(),
