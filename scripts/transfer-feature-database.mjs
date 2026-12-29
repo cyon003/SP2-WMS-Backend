@@ -95,7 +95,17 @@ async function snapshot(c, table) {
   ).rows.map((r) => r.row);
 }
 const lifecycleTables = new Set(["Products", "WAREHOUSES", "WAREHOUSE_ZONES", "STORAGE_LOCATIONS"]);
+const addedColumns = new Map([
+  ["Goods_Receipts", { inbound_request_id: null }],
+  ["Goods_Receipt_Items", { inbound_request_item_id: null, over_received_quantity: 0, over_received_disposition: null }],
+  ["approval_requests", { inbound_request_id: null, goods_receipt_item_id: null }],
+]);
 function mapped(table, row) {
+  if (table === "STORAGE_LOCATIONS")
+    requireThat(["STORAGE","STAGING","QUARANTINE"].includes(row.location_type), "LOCATION_MAPPING_REQUIRED");
+  if (table === "approval_requests" && row.request_type !== "STOCK_ADJUSTMENT")
+    throw new Error("APPROVAL_MAPPING_REQUIRED");
+  row = { ...addedColumns.get(table), ...row };
   if (lifecycleTables.has(table)) return { ...row, active: true };
   if (table !== "Goods_Receipts") return row;
   const { grn_id, ...rest } = row;
@@ -181,7 +191,9 @@ export async function transferFeatureDatabase(
             : r.column_name,
         )
         .sort();
-      if (lifecycleTables.has(table)) { sourceColumns.push("active"); sourceColumns.sort(); }
+      if (lifecycleTables.has(table)) sourceColumns.push("active");
+      sourceColumns.push(...Object.keys(addedColumns.get(table) ?? {}));
+      sourceColumns.sort();
       const targetColumns = (
         await target.query(
           "SELECT column_name FROM information_schema.columns WHERE table_schema='public' AND table_name=$1",

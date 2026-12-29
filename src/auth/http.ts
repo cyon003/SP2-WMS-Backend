@@ -78,7 +78,7 @@ export function authRouter(auth: AuthService) {
   const cookieOptions = {
     httpOnly: true,
     secure: cfg.secureCookies,
-    sameSite: "lax" as const,
+    sameSite: "strict" as const,
     path: "/api/auth",
   };
   const cookie = (req: Request) => {

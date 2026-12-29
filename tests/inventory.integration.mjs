@@ -120,3 +120,21 @@ test("grouped stock, lot pagination and expiry windows retain seller scope",asyn
   assert.equal((await get('/lots?productId='+product+'&pageSize=1&page=2')).total,2);
   await get('/summary?groupBy=unknown',"ADMIN",422);
 });
+
+test("staging holds stock without availability and quarantine blocks ordinary transfers",async()=>{
+  const change = locationType => db.storageLocation.update({where:{id:destinationId},data:{locationType}});
+  const bin = () => get('/products/'+product).then(r=>r.rows[0].lots.find(l=>l.locationId===destinationId));
+  await change("STAGING");
+  const staged = await bin();
+  assert.equal(staged.locationType,"STAGING");
+  assert.deepEqual([staged.onHand,staged.available],[4,0]);
+  const reverse = {balanceId:staged.balanceId,destinationId:source.locationId,quantity:1,reason:"Return"};
+  await send(reverse);
+  await change("QUARANTINE");
+  await send(reverse,422);
+  await send(move(1),422);
+  assert.equal((await bin()).available,0);
+  assert.equal((await summary()).onHand,6);
+  await change("STORAGE");
+  assert.equal((await summary()).available,4);
+});

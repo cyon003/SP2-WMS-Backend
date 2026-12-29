@@ -40,7 +40,7 @@ async function reservations(tx:Tx, orderId:number, status:string, now:Date) {
       warehouses.add(zone.warehouseId);
       requireThat(a.status==="ALLOCATED" && a.allocatedQuantity>0 && b.productId===i.productId &&
         b.quantityAllocated>=a.allocatedQuantity && b.quantityOnHand>=b.quantityAllocated &&
-        b.location.active && zone.active && zone.warehouse.active,"Reservation no longer eligible");
+        b.location.locationType === "STORAGE" && b.location.active && zone.active && zone.warehouse.active,"Reservation no longer eligible");
       verifyReservedDate(b.lot?.expiryDate ?? null, i.product.tracksExpiry, now);
     }
   }

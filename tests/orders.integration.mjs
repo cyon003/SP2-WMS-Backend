@@ -128,3 +128,27 @@ test("failed audit rolls back reservations, status and retry key",async()=>{
     assert.equal(await db.inventoryRequest.count({where:{key:k}}),0);
   }finally{await new Promise(r=>server.close(r));}
 });
+
+test("holding areas preserve physical stock but cannot supply orders or normal putaway", async () => {
+  const f = await fixture();
+  await ready(f);
+  const t = await task(f);
+  const complete = status => ok("/putaway-tasks/"+t.id+"/complete","POST",completion(f,t),"WAREHOUSE_STAFF",status);
+  const setType = locationType => db.storageLocation.update({where:{id:f.locations[0].id},data:{locationType}});
+  for (const type of ["STAGING", "QUARANTINE"]) {
+    await setType(type);
+    await complete(422);
+    assert.equal((await stock(f)).onHand,0);
+  }
+  await setType("STORAGE");
+  await complete(200);
+  const o = await create(f);
+  for (const type of ["STAGING", "QUARANTINE"]) {
+    await setType(type);
+    const summary = await stock(f);
+    assert.deepEqual([summary.onHand,summary.available],[10,0]);
+    await allocate(o,f,409);
+  }
+  await setType("STORAGE");
+  await allocate(o,f,200);
+});

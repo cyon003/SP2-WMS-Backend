@@ -1,3 +1,4 @@
+import "./isolated-database.mjs";
 import assert from "node:assert/strict";
 import { after, test } from "node:test";
 import { PrismaPg } from "@prisma/adapter-pg";
@@ -5,11 +6,6 @@ import { PrismaClient } from "../dist/generated/prisma/client.js";
 import { Stage3Service } from "../dist/stage3/service.js";
 
 // Deliberate guard against ever loading the existing project database by mistake.
-assert.equal(
-  process.env.STAGE3_DATABASE_URL,
-  "postgresql://stage3@127.0.0.1:55438/siamhub_stage3",
-  "Set only the disposable Stage 3 database URL",
-);
 const db = new PrismaClient({
   adapter: new PrismaPg({ connectionString: process.env.STAGE3_DATABASE_URL }),
 });
@@ -60,7 +56,7 @@ async function fixture() {
         data: {
           zoneId: zone.id,
           locationCode: `${suffix}-${capacity}-${locations.length}`,
-          locationType: "BIN",
+          locationType: "STORAGE",
           capacity,
         },
       }),

@@ -64,7 +64,7 @@ Zone:
 Location:
 
 ```json
-{"zoneId":1,"locationCode":"A-01-01","rowNo":"A","levelNo":"01","bayNo":"01","locationType":"BIN","capacity":100}
+{"zoneId":1,"locationCode":"A-01-01","rowNo":"A","levelNo":"01","bayNo":"01","locationType":"STORAGE","capacity":100}
 ```
 
 Barcode create/update:
@@ -170,3 +170,5 @@ FOUNDATION_DATABASE_URL=postgresql://stage3@127.0.0.1:55438/siamhub_stage3 npm r
 ```
 
 The foundation suite creates uniquely named databases only on that isolated server. The original historical Stage 1–2 `database-check.mjs` is not a current schema test. No lint script exists in this backend; strict TypeScript checks are part of `npm run build`. No dependency upgrades were made.
+
+Location codes such as `BIN-01` identify physical places. The separate locationType accepts STORAGE (normal putaway and allocation), STAGING (temporary holding) and QUARANTINE (restricted). BIN is not an API type. Standard internal transfers can move unreserved stock between storage and staging. Quarantine requires a separate authorized workflow.

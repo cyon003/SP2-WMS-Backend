@@ -1,7 +1,7 @@
 import { z } from "zod";
 
-const positiveId = z.number().int().positive();
-const nonNegativeQuantity = z.number().int().nonnegative();
+import { id as positiveId, quantity as nonNegativeQuantity } from "../stage3/validation.js";
+
 
 export const createInboundRequestSchema = z.object({
   ownerId: positiveId,
@@ -10,7 +10,7 @@ export const createInboundRequestSchema = z.object({
   requestedArrivalDate: z.coerce.date(),
   items: z.array(z.object({
     productId: positiveId,
-    expectedQuantity: nonNegativeQuantity
+    expectedQuantity: positiveId
   }))
 });
 
@@ -26,7 +26,7 @@ export const updateInboundRequestDraftSchema = z.object({
   warehouseId: positiveId.optional(),
   requestNumber: z.string().trim().min(1).optional(),
   requestedArrivalDate: z.coerce.date().optional(),
-  items: z.array(z.object({ productId: positiveId, expectedQuantity: nonNegativeQuantity })).optional()
+  items: z.array(z.object({ productId: positiveId, expectedQuantity: positiveId })).optional()
 }).strict().refine((value) => Object.keys(value).length > 0, "At least one draft field is required");
 
 export const inboundRequestListSchema = paginationSchema.extend({
@@ -72,13 +72,13 @@ export const createGoodsReceiptSchema = z.object({
     productId: positiveId,
     lotId: positiveId.optional(),
     inboundRequestItemId: positiveId.optional(),
-    expectedQuantity: nonNegativeQuantity.optional(),
+    expectedQuantity: positiveId.optional(),
     receivedQuantity: nonNegativeQuantity
   }))
 });
 
 export const inspectionInputSchema = z.object({
-  expectedQuantity: nonNegativeQuantity.optional(),
+  expectedQuantity: positiveId.optional(),
   receivedQuantity: nonNegativeQuantity,
   acceptedQuantity: nonNegativeQuantity,
   rejectedQuantity: nonNegativeQuantity,
@@ -87,14 +87,13 @@ export const inspectionInputSchema = z.object({
   inspectionComplete: z.boolean(),
   inspectionNotes: z.string().nullable().optional(),
   damageReason: z.string().nullable().optional(),
-  condition: z.string().nullable().optional(),
+  condition: z.enum(["GOOD","WRONG_BATCH","EXPIRED","INCORRECT_PRODUCT"]).nullable().optional(),
   overReceivedDisposition: z.string().nullable().optional()
 }).superRefine((value, context) => {
-  if (
-    value.inspectionComplete &&
-    value.receivedQuantity !== value.acceptedQuantity + value.rejectedQuantity +
-      value.damagedQuantity + value.overReceivedQuantity
-  ) {
+  if (value.damagedQuantity && !value.damageReason?.trim())
+    context.addIssue({ code: "custom", message: "Damage reason required", path: ["damageReason"] });
+  const classified = value.acceptedQuantity + value.rejectedQuantity + value.damagedQuantity + value.overReceivedQuantity;
+  if (classified > value.receivedQuantity || (value.inspectionComplete && classified !== value.receivedQuantity)) {
     context.addIssue({
       code: "custom",
       message: "Completed inspection quantities must sum to receivedQuantity",

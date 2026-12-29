@@ -1,11 +1,6 @@
+import "./isolated-database.mjs";
 import assert from "node:assert/strict";
 import { after, test } from "node:test";
-assert.equal(
-  process.env.STAGE3_DATABASE_URL,
-  "postgresql://stage3@127.0.0.1:55438/siamhub_stage3",
-  "Use only the disposable authentication database",
-);
-process.env.DATABASE_URL = process.env.STAGE3_DATABASE_URL;
 process.env.FRONTEND_URL = "http://localhost:5173";
 const { PrismaClient } = await import("../dist/generated/prisma/client.js");
 const { PrismaPg } = await import("@prisma/adapter-pg");
@@ -26,7 +21,10 @@ const password = "Isolated-auth-fixture-2026!";
 const hash = await hashPassword(password);
 let sequence = 0;
 async function fixture() {
-  const suffix = `${Date.now()}-${++sequence}`;
+  // Numeric ID searches also match email substrings. Keep fixture suffixes alphabetic.
+  const suffix = `${Date.now()}-${++sequence}`.replace(/\d/g, digit =>
+    String.fromCharCode(97 + Number(digit)),
+  );
   const delivery = [];
   const auth = new AuthService(db, async (email, token) => {
     delivery.push({ email, token });

@@ -1,3 +1,4 @@
+import { verifyReceivingMaster } from "./receiving-master.js";
 import { InboundRequestStatus } from "../generated/prisma/enums.js";
 import { prisma } from "../lib/prisma.js";
 import { InvalidInboundRequestTransitionError, ReceivingConflictError, ReceivingNotFoundError } from "./receiving.errors.js";
@@ -8,9 +9,7 @@ export async function createInboundRequestDraft(input: unknown, actorId: number)
   const actor = inboundTransitionSchema.shape.actorId.parse(actorId);
 
   return prisma.$transaction(async (tx) => {
-    const productIds = [...new Set(data.items.map((item) => item.productId))];
-    const products = await tx.product.findMany({ where: { id: { in: productIds }, ownerId: data.ownerId }, select: { id: true } });
-    if (products.length !== productIds.length) throw new ReceivingConflictError("Every inbound request product must belong to the selected owner");
+    await verifyReceivingMaster(tx, data.ownerId, data.warehouseId, data.items);
     return tx.inboundRequest.create({
       data: {
         ownerId: data.ownerId,
@@ -36,12 +35,7 @@ export async function updateInboundRequestDraft(requestId: number, input: unknow
     if (!current) throw new ReceivingNotFoundError("Inbound request", id);
     if (current.status !== InboundRequestStatus.DRAFT) throw new ReceivingConflictError("Only draft inbound requests can be edited");
     const ownerId = data.ownerId ?? current.ownerId;
-    const effectiveProductIds = data.items?.map((item) => item.productId) ?? (ownerId === current.ownerId ? [] : current.items.map((item) => item.productId));
-    if (effectiveProductIds.length) {
-      const productIds = [...new Set(effectiveProductIds)];
-      const products = await tx.product.findMany({ where: { id: { in: productIds }, ownerId }, select: { id: true } });
-      if (products.length !== productIds.length) throw new ReceivingConflictError("Every inbound request product must belong to the selected owner");
-    }
+    await verifyReceivingMaster(tx, ownerId, data.warehouseId ?? current.warehouseId, data.items ?? current.items);
     const sameLines = data.items === undefined || (current.items.length === data.items.length && current.items.every((item, index) => item.productId === data.items![index].productId && item.expectedQuantity === data.items![index].expectedQuantity));
     if (data.items) {
       if (!sameLines && current.items.some((item) => item.goodsReceiptItems.length > 0)) throw new ReceivingConflictError("Draft lines linked to goods receipt items cannot be replaced");

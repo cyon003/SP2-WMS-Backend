@@ -86,3 +86,7 @@ The source debit, destination credit, TRANSFER entry referencing the source bala
 Errors use the shared envelope, for example `{"error":{"code":"INSUFFICIENT_STOCK","message":"Insufficient unallocated stock"}}`. Expect 401 for invalid sessions, 403 for forbidden operations, 404 for missing details, 409 for insufficient stock, capacity or key conflicts, 422 for invalid input or hierarchy, 413 for oversized JSON and 500 for unexpected failures.
 
 Frontend clients should reuse the existing authenticated request adapter and use summary totals across pages. Android clients can use barcode, locationId and lotId filters with a permitted identity. The current Warehouse Staff role cannot call these routes. Keep using assigned receipt lookups and putaway task details until a grant change is approved. See the [verification report](INVENTORY_MANAGEMENT_IMPLEMENTATION_REPORT.md) for testing and limitations.
+
+### Physical identifiers and operational type
+
+Inventory product detail returns locationId, locationCode and locationType on each balance in rows[].lots[]. Keep the scanned code exactly as returned. A code like BIN-01 may have type STORAGE. Only active STORAGE under an active zone and warehouse contributes to available quantity, subject to expiry and reservations. STAGING and QUARANTINE retain on-hand counts. Ordinary transfers support temporary staging but reject either endpoint in quarantine with HTTP 422. Normal inbound putaway must use STORAGE.

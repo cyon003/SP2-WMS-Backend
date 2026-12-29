@@ -128,7 +128,7 @@ export class OrderService extends Stage3Service {
     requireThat(await tx.warehouse.findFirst({where:{id:warehouseId,active:true}}),"Active warehouse required","VALIDATION",422);
     const balances=await tx.inventoryBalance.findMany({where:{
       productId:{in:o.orderItems.map(i=>i.productId)},quantityOnHand:{gt:0},
-      location:{active:true,zone:{active:true,warehouseId}}},
+      location:{active:true,locationType:"STORAGE",zone:{active:true,warehouseId}}},
       include:{lot:true},orderBy:[{lot:{expiryDate:{sort:"asc",nulls:"last"}}},{id:"asc"}]});
     const now=this.now();
     return o.orderItems.map(i=>{
@@ -194,7 +194,7 @@ export class OrderService extends Stage3Service {
               requireThat(result.count===1,"Reservation changed");
               await tx.stockAllocation.update({where:{id:a.id},data:{status:"RELEASED"}});
             } else {
-              requireThat(b.location.active && b.location.zone.active && b.location.zone.warehouse.active,"Reservation no longer eligible");
+              requireThat(b.location.locationType === "STORAGE" && b.location.active && b.location.zone.active && b.location.zone.warehouse.active,"Reservation no longer eligible");
               verifyReservedDate(b.lot?.expiryDate ?? null, i.product.tracksExpiry, this.now());
             }
           }

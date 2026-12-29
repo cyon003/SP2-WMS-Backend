@@ -53,6 +53,15 @@ function canonical(value: unknown): string {
 const json = (value: unknown): Prisma.InputJsonValue =>
   JSON.parse(JSON.stringify(value));
 
+function sellableLocation(location: {
+  locationType: string;
+  active: boolean;
+  zone: { active: boolean; warehouse: { active: boolean } };
+}) {
+  return location.locationType === "STORAGE" && location.active &&
+    location.zone.active && location.zone.warehouse.active;
+}
+
 /** Transactional domain implementation. Shared by internal callers and authenticated Receiving REST endpoints. */
 export class Stage3Service {
   protected now: () => Date;
@@ -531,6 +540,7 @@ export class Stage3Service {
             data: {
               requestedById: actor.userId,
               requestType: "RECEIVING_DISCREPANCY",
+              goodsReceiptItemId: item.id,
               referenceId: item.id,
               reason:
                 input.inspectionNotes ??
@@ -823,6 +833,7 @@ export class Stage3Service {
           "Putaway exceeds accepted quantity",
         );
         const location = await this.location(tx, input.locationId);
+        requireThat(sellableLocation(location), "Normal putaway requires STORAGE", "VALIDATION", 422);
         requireThat(
           location.zone.warehouseId === item.goodsReceipt.warehouseId,
           "Destination is outside receiving warehouse",
@@ -933,6 +944,7 @@ export class Stage3Service {
           403,
         );
         requireThat(task.status === "ASSIGNED", "Task is already complete");
+        requireThat(task.location.locationType === "STORAGE", "Normal putaway requires STORAGE", "VALIDATION", 422);
         await this.activeReceiptMasters(tx, task.goodsReceiptItem.goodsReceipt.ownerId, task.goodsReceiptItem.goodsReceipt.warehouseId);
         requireThat(task.goodsReceiptItem.product.active, "Active product required", "VALIDATION", 422);
         requireThat(["READY_FOR_PUTAWAY", "PUTAWAY_IN_PROGRESS"].includes(task.goodsReceiptItem.goodsReceipt.status), "Receipt is not open for putaway");
@@ -1028,6 +1040,8 @@ export class Stage3Service {
         );
         const origin = await this.location(tx, source.locationId);
         const destination = await this.location(tx, input.destinationId);
+        requireThat(origin.locationType !== "QUARANTINE" && destination.locationType !== "QUARANTINE",
+          "Restricted locations cannot participate in ordinary transfers", "VALIDATION", 422);
         requireThat(source.product.active && source.product.owner.active,
           "Active product and seller required", "VALIDATION", 422);
         requireThat(origin.zone.warehouseId === destination.zone.warehouseId,
@@ -1376,6 +1390,7 @@ export class Stage3Service {
                 zoneName: b.location.zone.zoneName,
                 locationId: b.locationId,
                 locationCode: b.location.locationCode,
+                locationType: b.location.locationType,
                 warehouseId: b.location.zone.warehouseId,
                 zoneId: b.location.zoneId,
                 lotId: b.lotId,
@@ -1386,7 +1401,7 @@ export class Stage3Service {
                 onHand: b.quantityOnHand,
                 allocated: b.quantityAllocated,
                 available:
-                  !expiryEligible(expiryStatus)
+                  !sellableLocation(b.location) || !expiryEligible(expiryStatus)
                     ? 0
                     : b.quantityOnHand - b.quantityAllocated,
               };
@@ -1545,12 +1560,13 @@ export class Stage3Service {
       const total = await tx.inventoryLot.count({ where });
       const records = await tx.inventoryLot.findMany({ where, skip: (q.page-1)*q.pageSize, take: q.pageSize, orderBy: { id: q.direction },
         include: { product: { select: { ownerId: true, sku: true, productName: true, tracksExpiry: true, barcodes: { select: { barcodeValue: true } } } },
-          inventoryBalances: { where: { location }, include: { location: { include: { zone: true } } } } } });
+          inventoryBalances: { where: { location }, include: { location: { include: { zone: { include: { warehouse: { select: { active: true } } } } } } } } } });
       const rows = records.map(({inventoryBalances, ...lot}) => {
         const expiryStatus = expiryState(lot.expiryDate, now, q.warningDays, lot.product.tracksExpiry);
         const onHand = inventoryBalances.reduce((n,b)=>n+b.quantityOnHand,0);
         const allocated = inventoryBalances.reduce((n,b)=>n+b.quantityAllocated,0);
-        return { ...lot, expiryStatus, remainingDays: shelfDays(lot.expiryDate, now), onHand, allocated, available: expiryEligible(expiryStatus) ? onHand-allocated : 0,
+        return { ...lot, expiryStatus, remainingDays: shelfDays(lot.expiryDate, now), onHand, allocated, available: expiryEligible(expiryStatus) ? inventoryBalances.reduce((n,b) =>
+          sellableLocation(b.location) ? n + b.quantityOnHand - b.quantityAllocated : n, 0) : 0,
           locations: inventoryBalances };
       });
       return { total, page: q.page, pageSize: q.pageSize, rows };
