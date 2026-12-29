@@ -9,6 +9,62 @@ datasource db {
   provider = "postgresql"
 }
 
+enum InboundRequestStatus {
+  DRAFT
+  SUBMITTED
+  APPROVED
+  REJECTED
+  PARTIALLY_RECEIVED
+  RECEIVED
+  CANCELLED
+
+  @@map("inbound_request_status")
+}
+
+enum LocationType {
+  STORAGE
+  STAGING
+  QUARANTINE
+
+  @@map("location_type")
+}
+
+enum NotificationType {
+  APPROVAL_REQUEST
+  APPROVAL_RESULT
+  RECEIVING_UPDATE
+  PUTAWAY_ASSIGNMENT
+  PICKING_ASSIGNMENT
+  SYSTEM
+
+  @@map("notification_type")
+}
+
+enum IntegrationStatus {
+  ACTIVE
+  INACTIVE
+  ERROR
+
+  @@map("integration_status")
+}
+
+enum IntegrationOperation {
+  IMPORT
+  EXPORT
+  SYNC
+  WEBHOOK
+
+  @@map("integration_operation")
+}
+
+enum IntegrationLogStatus {
+  SUCCESS
+  FAILED
+  RETRYING
+
+  @@map("integration_log_status")
+}
+
 model User {
   id               Int      @id @default(autoincrement()) @map("user_id")
   fullName         String   @map("full_name") @db.VarChar(150)
@@ -37,10 +93,18 @@ model User {
   requestedApprovals    ApprovalRequest[]  @relation("ApprovalRequester")
   approvedApprovals     ApprovalRequest[]  @relation("ApprovalApprover")
 
-  createdHandoverDocuments HandoverDocument[]
-  packingSessions          PackingSession[]
-  assignedPickTasks        PickTask[]
-  importedBatches          ImportBatch[]
+  createdHandoverDocuments   HandoverDocument[]
+  packingSessions            PackingSession[]
+  assignedPickTasks          PickTask[]
+  importedBatches            ImportBatch[]
+  submittedInboundRequests   InboundRequest[]        @relation("InboundSubmitter")
+  cancelledInboundRequests   InboundRequest[]        @relation("InboundCanceller")
+  uploadedInboundAttachments InboundAttachment[]
+  inboundRequestHistory      InboundRequestHistory[]
+  assignedTaskHistories      TaskAssignmentHistory[] @relation("TaskAssignee")
+  assignedTasksByUser        TaskAssignmentHistory[] @relation("TaskAssigner")
+  notificationRecipients     NotificationRecipient[]
+  productOwnerAssignments    UserProductOwner[]
 
   @@map("Users")
 }
@@ -119,14 +183,22 @@ model ApprovalRequest {
   requestedAt   DateTime  @default(now()) @map("requested_at")
   approvedAt    DateTime? @map("approved_at")
 
-  receivingItem GoodsReceiptItem?
-  requestedBy   User              @relation("ApprovalRequester", fields: [requestedById], references: [id], onDelete: Restrict, onUpdate: Cascade)
-  approvedBy    User?             @relation("ApprovalApprover", fields: [approvedById], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  inboundRequestId   Int? @map("inbound_request_id")
+  goodsReceiptItemId Int? @map("goods_receipt_item_id")
+
+  receivingItem   GoodsReceiptItem? @relation("LegacyReceivingApproval")
+  inboundRequest  InboundRequest?   @relation(fields: [inboundRequestId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  discrepancyItem GoodsReceiptItem? @relation("ReceivingDiscrepancyApproval", fields: [goodsReceiptItemId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  requestedBy     User              @relation("ApprovalRequester", fields: [requestedById], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  approvedBy      User?             @relation("ApprovalApprover", fields: [approvedById], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  notifications   Notification[]
 
   @@index([requestedById])
   @@index([approvedById])
   @@index([requestType, referenceId])
   @@index([status])
+  @@index([inboundRequestId])
+  @@index([goodsReceiptItemId])
   @@map("approval_requests")
 }
 
@@ -142,7 +214,9 @@ model ProductOwner {
   onlineStores  OnlineStore[]
   products      Product[]
 
-  orders Order[]
+  orders            Order[]
+  inboundRequests   InboundRequest[]
+  userProductOwners UserProductOwner[]
 
   @@map("Product_Owners")
 }
@@ -178,7 +252,9 @@ model Product {
   owner             ProductOwner       @relation(fields: [ownerId], references: [id], onDelete: Restrict, onUpdate: Cascade)
   barcodes          ProductBarcode[]
 
-  orderItems OrderItem[]
+  orderItems          OrderItem[]
+  inboundRequestItems InboundRequestItem[]
+  externalReferences  ExternalReference[]
 
   @@unique([ownerId, sku])
   @@index([sku])
@@ -203,8 +279,9 @@ model Warehouse {
   address       String?  @db.Text
   createdAt     DateTime @default(now()) @map("created_at")
 
-  goodsReceipts GoodsReceipt[]
-  zones         WarehouseZone[]
+  goodsReceipts   GoodsReceipt[]
+  zones           WarehouseZone[]
+  inboundRequests InboundRequest[]
 
   @@map("WAREHOUSES")
 }
@@ -225,15 +302,15 @@ model WarehouseZone {
 }
 
 model StorageLocation {
-  active       Boolean @default(true)
-  id           Int     @id @default(autoincrement()) @map("location_id")
-  zoneId       Int     @map("zone_id")
-  locationCode String  @unique @map("location_code") @db.VarChar
-  rowNo        String? @map("row_no") @db.VarChar
-  levelNo      String? @map("level_no") @db.VarChar
-  bayNo        String? @map("bay_no") @db.VarChar
+  active       Boolean      @default(true)
+  id           Int          @id @default(autoincrement()) @map("location_id")
+  zoneId       Int          @map("zone_id")
+  locationCode String       @unique @map("location_code") @db.VarChar
+  rowNo        String?      @map("row_no") @db.VarChar
+  levelNo      String?      @map("level_no") @db.VarChar
+  bayNo        String?      @map("bay_no") @db.VarChar
   capacity     Int?
-  locationType String  @map("location_type") @db.VarChar
+  locationType LocationType @map("location_type")
 
   inventoryBalances      InventoryBalance[]
   putawayTasks           PutawayTask[]
@@ -250,22 +327,27 @@ model StorageLocation {
 
 // Stage 3: extensions beyond the supplied ERD are documented in docs/STAGE3.md.
 model GoodsReceipt {
-  id           Int                @id @default(autoincrement()) @map("goods_receipt_id")
-  ownerId      Int                @map("owner_id")
-  warehouseId  Int                @map("warehouse_id")
-  referenceNo  String             @unique @map("reference_no") @db.VarChar(100)
-  status       String             @default("PENDING") @db.VarChar(30)
-  createdById  Int                @map("created_by")
-  receivedById Int?               @map("received_by")
-  notes        String?            @db.Text
-  receivedAt   DateTime?          @map("received_at")
-  completedAt  DateTime?          @map("completed_at")
-  createdAt    DateTime           @default(now()) @map("created_at")
-  owner        ProductOwner       @relation(fields: [ownerId], references: [id], onDelete: Restrict)
-  warehouse    Warehouse          @relation(fields: [warehouseId], references: [id], onDelete: Restrict)
-  createdBy    User               @relation("ReceiptCreator", fields: [createdById], references: [id], onDelete: Restrict)
-  receivedBy   User?              @relation("ReceiptAssignee", fields: [receivedById], references: [id], onDelete: Restrict)
-  items        GoodsReceiptItem[]
+  id                      Int                     @id @default(autoincrement()) @map("goods_receipt_id")
+  ownerId                 Int                     @map("owner_id")
+  warehouseId             Int                     @map("warehouse_id")
+  referenceNo             String                  @unique @map("reference_no") @db.VarChar(100)
+  status                  String                  @default("PENDING") @db.VarChar(30)
+  createdById             Int                     @map("created_by")
+  receivedById            Int?                    @map("received_by")
+  inboundRequestId        Int?                    @map("inbound_request_id")
+  notes                   String?                 @db.Text
+  receivedAt              DateTime?               @map("received_at")
+  completedAt             DateTime?               @map("completed_at")
+  createdAt               DateTime                @default(now()) @map("created_at")
+  owner                   ProductOwner            @relation(fields: [ownerId], references: [id], onDelete: Restrict)
+  warehouse               Warehouse               @relation(fields: [warehouseId], references: [id], onDelete: Restrict)
+  createdBy               User                    @relation("ReceiptCreator", fields: [createdById], references: [id], onDelete: Restrict)
+  receivedBy              User?                   @relation("ReceiptAssignee", fields: [receivedById], references: [id], onDelete: Restrict)
+  items                   GoodsReceiptItem[]
+  inboundRequest          InboundRequest?         @relation(fields: [inboundRequestId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  taskAssignmentHistories TaskAssignmentHistory[]
+  notifications           Notification[]
+  externalReferences      ExternalReference[]
 
   @@index([ownerId, status])
   @@index([receivedById, status])
@@ -274,31 +356,38 @@ model GoodsReceipt {
   @@index([receivedById])
   @@index([referenceNo])
   @@index([status])
+  @@index([inboundRequestId])
   @@map("Goods_Receipts")
 }
 
 model GoodsReceiptItem {
-  id                 Int              @id @default(autoincrement()) @map("grn_item_id")
-  grnId              Int              @map("grn_id")
-  productId          Int              @map("product_id")
-  lotId              Int?             @map("lot_id")
-  expectedQuantity   Int              @map("expected_quantity")
-  receivedQuantity   Int              @default(0) @map("received_quantity")
-  acceptedQuantity   Int              @default(0) @map("accepted_quantity")
-  rejectedQuantity   Int              @default(0) @map("rejected_quantity")
-  damagedQuantity    Int              @default(0) @map("damaged_quantity")
-  inspectionComplete Boolean          @default(false) @map("inspection_complete")
-  inspectionNotes    String?          @map("inspection_notes") @db.Text
-  damageReason       String?          @map("damage_reason") @db.Text
-  condition          String           @default("GOOD") @db.VarChar(30)
-  approvalId         Int?             @unique @map("approval_id")
-  approval           ApprovalRequest? @relation(fields: [approvalId], references: [id], onDelete: Restrict)
-  goodsReceipt       GoodsReceipt     @relation(fields: [grnId], references: [id], onDelete: Restrict)
-  product            Product          @relation(fields: [productId], references: [id], onDelete: Restrict)
-  lot                InventoryLot?    @relation(fields: [lotId, productId], references: [id, productId], onDelete: Restrict)
-  putawayTasks       PutawayTask[]
+  id                      Int                 @id @default(autoincrement()) @map("grn_item_id")
+  grnId                   Int                 @map("grn_id")
+  productId               Int                 @map("product_id")
+  lotId                   Int?                @map("lot_id")
+  expectedQuantity        Int                 @map("expected_quantity")
+  receivedQuantity        Int                 @default(0) @map("received_quantity")
+  acceptedQuantity        Int                 @default(0) @map("accepted_quantity")
+  rejectedQuantity        Int                 @default(0) @map("rejected_quantity")
+  damagedQuantity         Int                 @default(0) @map("damaged_quantity")
+  overReceivedQuantity    Int                 @default(0) @map("over_received_quantity")
+  overReceivedDisposition String?             @map("over_received_disposition") @db.VarChar(50)
+  inboundRequestItemId    Int?                @map("inbound_request_item_id")
+  inspectionComplete      Boolean             @default(false) @map("inspection_complete")
+  inspectionNotes         String?             @map("inspection_notes") @db.Text
+  damageReason            String?             @map("damage_reason") @db.Text
+  condition               String              @default("GOOD") @db.VarChar(30)
+  approvalId              Int?                @unique @map("approval_id")
+  approval                ApprovalRequest?    @relation("LegacyReceivingApproval", fields: [approvalId], references: [id], onDelete: Restrict)
+  discrepancyApprovals    ApprovalRequest[]   @relation("ReceivingDiscrepancyApproval")
+  inboundRequestItem      InboundRequestItem? @relation(fields: [inboundRequestItemId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  goodsReceipt            GoodsReceipt        @relation(fields: [grnId], references: [id], onDelete: Restrict)
+  product                 Product             @relation(fields: [productId], references: [id], onDelete: Restrict)
+  lot                     InventoryLot?       @relation(fields: [lotId, productId], references: [id, productId], onDelete: Restrict)
+  putawayTasks            PutawayTask[]
 
   @@index([grnId])
+  @@index([inboundRequestItemId])
   @@index([productId, lotId])
   @@index([productId])
   @@index([lotId])
@@ -374,16 +463,18 @@ model StockMovement {
 }
 
 model PutawayTask {
-  id               Int              @id @default(autoincrement()) @map("putaway_id")
-  grnItemId        Int              @map("grn_item_id")
-  locationId       Int              @map("location_id")
-  assignedToId     Int              @map("assigned_to")
-  quantity         Int
-  status           String           @default("ASSIGNED") @db.VarChar(30)
-  completedAt      DateTime?        @map("completed_at")
-  goodsReceiptItem GoodsReceiptItem @relation(fields: [grnItemId], references: [id], onDelete: Restrict)
-  location         StorageLocation  @relation(fields: [locationId], references: [id], onDelete: Restrict)
-  assignedTo       User             @relation(fields: [assignedToId], references: [id], onDelete: Restrict)
+  id                Int                     @id @default(autoincrement()) @map("putaway_id")
+  grnItemId         Int                     @map("grn_item_id")
+  locationId        Int                     @map("location_id")
+  assignedToId      Int                     @map("assigned_to")
+  quantity          Int
+  status            String                  @default("ASSIGNED") @db.VarChar(30)
+  completedAt       DateTime?               @map("completed_at")
+  goodsReceiptItem  GoodsReceiptItem        @relation(fields: [grnItemId], references: [id], onDelete: Restrict)
+  location          StorageLocation         @relation(fields: [locationId], references: [id], onDelete: Restrict)
+  assignedTo        User                    @relation(fields: [assignedToId], references: [id], onDelete: Restrict)
+  assignmentHistory TaskAssignmentHistory[]
+  notifications     Notification[]
 
   @@index([grnItemId])
   @@index([assignedToId, status])
@@ -485,11 +576,12 @@ model Order {
   status         String   @default("PENDING") @db.VarChar(30)
   createdAt      DateTime @default(now()) @map("created_at")
 
-  batch           ImportBatch?     @relation(fields: [batchId], references: [id], onDelete: Restrict, onUpdate: Cascade)
-  owner           ProductOwner     @relation(fields: [ownerId], references: [id], onDelete: Restrict, onUpdate: Cascade)
-  orderItems      OrderItem[]
-  pickTasks       PickTask[]
-  packingSessions PackingSession[]
+  batch              ImportBatch?        @relation(fields: [batchId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  owner              ProductOwner        @relation(fields: [ownerId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  orderItems         OrderItem[]
+  pickTasks          PickTask[]
+  packingSessions    PackingSession[]
+  externalReferences ExternalReference[]
 
   @@unique([ownerId, orderNumber])
   @@index([batchId])
@@ -542,9 +634,11 @@ model PickTask {
   createdAt    DateTime  @default(now()) @map("created_at")
   completedAt  DateTime? @map("completed_at")
 
-  order         Order          @relation(fields: [orderId], references: [id], onDelete: Restrict, onUpdate: Cascade)
-  assignedTo    User?          @relation(fields: [assignedToId], references: [id], onDelete: Restrict, onUpdate: Cascade)
-  pickTaskItems PickTaskItem[]
+  order                   Order                   @relation(fields: [orderId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  assignedTo              User?                   @relation(fields: [assignedToId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  pickTaskItems           PickTaskItem[]
+  taskAssignmentHistories TaskAssignmentHistory[]
+  notifications           Notification[]
 
   @@index([orderId])
   @@index([assignedToId])
@@ -656,4 +750,220 @@ model HandoverParcel {
   @@unique([handoverId, parcelId])
   @@index([parcelId])
   @@map("handover_parcels")
+}
+
+model InboundRequest {
+  id                   Int                  @id @default(autoincrement()) @map("id")
+  ownerId              Int                  @map("owner_id")
+  submittedById        Int                  @map("submitted_by_id")
+  warehouseId          Int                  @map("warehouse_id")
+  requestNumber        String               @unique @map("request_number")
+  status               InboundRequestStatus @default(DRAFT)
+  requestedArrivalDate DateTime             @map("requested_arrival_date") @db.Date
+  rejectionReason      String?              @map("rejection_reason") @db.Text
+  submittedAt          DateTime?            @map("submitted_at")
+  cancelledAt          DateTime?            @map("cancelled_at")
+  cancelledById        Int?                 @map("cancelled_by_id")
+  createdAt            DateTime             @default(now()) @map("created_at")
+
+  owner         ProductOwner            @relation(fields: [ownerId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  submittedBy   User                    @relation("InboundSubmitter", fields: [submittedById], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  warehouse     Warehouse               @relation(fields: [warehouseId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  cancelledBy   User?                   @relation("InboundCanceller", fields: [cancelledById], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  items         InboundRequestItem[]
+  attachments   InboundAttachment[]
+  history       InboundRequestHistory[]
+  approvals     ApprovalRequest[]
+  goodsReceipts GoodsReceipt[]
+  notifications Notification[]
+
+  @@index([ownerId])
+  @@index([submittedById])
+  @@index([warehouseId])
+  @@index([cancelledById])
+  @@index([status])
+  @@map("inbound_requests")
+}
+
+model InboundRequestItem {
+  id               Int @id @default(autoincrement()) @map("id")
+  inboundRequestId Int @map("inbound_request_id")
+  productId        Int @map("product_id")
+  expectedQuantity Int @map("expected_quantity")
+
+  inboundRequest    InboundRequest     @relation(fields: [inboundRequestId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  product           Product            @relation(fields: [productId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  goodsReceiptItems GoodsReceiptItem[]
+
+  @@index([inboundRequestId])
+  @@index([productId])
+  @@map("inbound_request_items")
+}
+
+model InboundAttachment {
+  id               Int      @id @default(autoincrement()) @map("id")
+  inboundRequestId Int      @map("inbound_request_id")
+  fileName         String   @map("file_name")
+  storageKey       String   @map("storage_key")
+  uploadedById     Int      @map("uploaded_by_id")
+  uploadedAt       DateTime @default(now()) @map("uploaded_at")
+
+  inboundRequest InboundRequest @relation(fields: [inboundRequestId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  uploadedBy     User           @relation(fields: [uploadedById], references: [id], onDelete: Restrict, onUpdate: Cascade)
+
+  @@index([inboundRequestId])
+  @@index([uploadedById])
+  @@map("inbound_attachments")
+}
+
+model InboundRequestHistory {
+  id               Int                  @id @default(autoincrement()) @map("id")
+  inboundRequestId Int                  @map("inbound_request_id")
+  previousStatus   InboundRequestStatus @map("previous_status")
+  newStatus        InboundRequestStatus @map("new_status")
+  note             String?              @db.Text
+  changedById      Int                  @map("changed_by_id")
+  createdAt        DateTime             @default(now()) @map("created_at")
+
+  inboundRequest InboundRequest @relation(fields: [inboundRequestId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  changedBy      User           @relation(fields: [changedById], references: [id], onDelete: Restrict, onUpdate: Cascade)
+
+  @@index([inboundRequestId])
+  @@index([changedById])
+  @@index([createdAt])
+  @@map("inbound_request_history")
+}
+
+model TaskAssignmentHistory {
+  id             Int      @id @default(autoincrement()) @map("id")
+  putawayTaskId  Int?     @map("putaway_task_id")
+  pickTaskId     Int?     @map("pick_task_id")
+  goodsReceiptId Int?     @map("goods_receipt_id")
+  assignedById   Int      @map("assigned_by_id")
+  assignedToId   Int      @map("assigned_to_id")
+  note           String?  @db.Text
+  assignedAt     DateTime @default(now()) @map("assigned_at")
+
+  putawayTask  PutawayTask?  @relation(fields: [putawayTaskId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  pickTask     PickTask?     @relation(fields: [pickTaskId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  goodsReceipt GoodsReceipt? @relation(fields: [goodsReceiptId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  assignedBy   User          @relation("TaskAssigner", fields: [assignedById], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  assignedTo   User          @relation("TaskAssignee", fields: [assignedToId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+
+  @@index([putawayTaskId])
+  @@index([pickTaskId])
+  @@index([goodsReceiptId])
+  @@index([assignedById])
+  @@index([assignedToId])
+  @@map("task_assignment_history")
+}
+
+model Notification {
+  id                Int              @id @default(autoincrement()) @map("id")
+  title             String           @db.Text
+  message           String           @db.Text
+  notificationType  NotificationType @map("notification_type")
+  inboundRequestId  Int?             @map("inbound_request_id")
+  approvalRequestId Int?             @map("approval_request_id")
+  goodsReceiptId    Int?             @map("goods_receipt_id")
+  putawayTaskId     Int?             @map("putaway_task_id")
+  pickTaskId        Int?             @map("pick_task_id")
+
+  inboundRequest  InboundRequest?         @relation(fields: [inboundRequestId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  approvalRequest ApprovalRequest?        @relation(fields: [approvalRequestId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  goodsReceipt    GoodsReceipt?           @relation(fields: [goodsReceiptId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  putawayTask     PutawayTask?            @relation(fields: [putawayTaskId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  pickTask        PickTask?               @relation(fields: [pickTaskId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  recipients      NotificationRecipient[]
+
+  @@index([inboundRequestId])
+  @@index([approvalRequestId])
+  @@index([goodsReceiptId])
+  @@index([putawayTaskId])
+  @@index([pickTaskId])
+  @@index([notificationType])
+  @@map("notifications")
+}
+
+model NotificationRecipient {
+  id             Int       @id @default(autoincrement()) @map("id")
+  notificationId Int       @map("notification_id")
+  userId         Int       @map("user_id")
+  isRead         Boolean   @map("is_read")
+  readAt         DateTime? @map("read_at")
+
+  notification Notification @relation(fields: [notificationId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  user         User         @relation(fields: [userId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+
+  @@unique([notificationId, userId])
+  @@index([userId])
+  @@map("notification_recipients")
+}
+
+model Integration {
+  id              Int               @id @default(autoincrement()) @map("id")
+  integrationName String            @map("integration_name")
+  provider        String            @db.Text
+  status          IntegrationStatus
+  configuration   Json              @db.Json
+  createdAt       DateTime          @default(now()) @map("created_at")
+  updatedAt       DateTime          @default(now()) @updatedAt @map("updated_at")
+
+  logs               IntegrationLog[]
+  externalReferences ExternalReference[]
+
+  @@index([status])
+  @@map("integrations")
+}
+
+model IntegrationLog {
+  id              Int                  @id @default(autoincrement()) @map("id")
+  integrationId   Int                  @map("integration_id")
+  operation       IntegrationOperation
+  status          IntegrationLogStatus
+  requestPayload  Json?                @map("request_payload") @db.Json
+  responsePayload Json?                @map("response_payload") @db.Json
+  errorMessage    String?              @map("error_message") @db.Text
+  createdAt       DateTime             @default(now()) @map("created_at")
+
+  integration Integration @relation(fields: [integrationId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+
+  @@index([integrationId])
+  @@index([operation])
+  @@index([status])
+  @@index([createdAt])
+  @@map("integration_logs")
+}
+
+model ExternalReference {
+  id             Int      @id @default(autoincrement()) @map("id")
+  integrationId  Int      @map("integration_id")
+  goodsReceiptId Int?     @map("goods_receipt_id")
+  orderId        Int?     @map("order_id")
+  productId      Int?     @map("product_id")
+  externalId     String   @map("external_id")
+  createdAt      DateTime @default(now()) @map("created_at")
+
+  integration  Integration   @relation(fields: [integrationId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  goodsReceipt GoodsReceipt? @relation(fields: [goodsReceiptId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  order        Order?        @relation(fields: [orderId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  product      Product?      @relation(fields: [productId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+
+  @@unique([integrationId, externalId])
+  @@index([goodsReceiptId])
+  @@index([orderId])
+  @@index([productId])
+  @@map("external_references")
+}
+
+model UserProductOwner {
+  userId  Int @map("user_id")
+  ownerId Int @map("owner_id")
+
+  user  User         @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  owner ProductOwner @relation(fields: [ownerId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  @@id([userId, ownerId])
+  @@index([ownerId])
+  @@map("User_Product_Owners")
 }

@@ -54,13 +54,12 @@ export const requireAnyPermission =
     }
   };
 export function requireOwnerAccess(actor: Identity, ownerId: number) {
-  if (actor.roles.includes("SELLER"))
-    requireThat(
-      actor.ownerIds.includes(ownerId),
-      "Resource not found",
-      "NOT_FOUND",
-      404,
-    );
+  requireThat(
+    actor.ownerIds.includes(ownerId),
+    "Resource not found",
+    "NOT_FOUND",
+    404,
+  );
 }
 export function requireAssignedTask(actor: Identity, assignedToId: number) {
   if (
@@ -79,7 +78,7 @@ export function authRouter(auth: AuthService) {
   const cookieOptions = {
     httpOnly: true,
     secure: cfg.secureCookies,
-    sameSite: "strict" as const,
+    sameSite: "lax" as const,
     path: "/api/auth",
   };
   const cookie = (req: Request) => {
@@ -139,7 +138,7 @@ export function authRouter(auth: AuthService) {
         next(e);
       }
     };
-  router.post("/auth/login", rate("login", 50), async (req, res) => {
+  router.post("/auth/login", rate("login", 20), async (req, res) => {
     const ch = channel(req);
     sendSession(res, await auth.login(req.body, ch), ch);
   });

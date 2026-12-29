@@ -40,9 +40,9 @@ export async function authorizedStage3(auth: AuthService, accessToken: string) {
     async ownerIdsForUser(userId, tx) {
       const user = await tx.user.findUnique({
         where: { id: userId },
-        include: { owner: true },
+        include: { owner: true, productOwnerAssignments: { include: { owner: true } } },
       });
-      return user?.ownerId && user.owner?.active ? [user.ownerId] : [];
+      return user?.productOwnerAssignments.filter((assignment) => assignment.owner.active).map((assignment) => assignment.ownerId) ?? [];
     },
   };
   return { actor: { userId: identity.id }, service: new FulfillmentService(auth.db, options),

@@ -168,6 +168,13 @@ export class AdminService {
           email: input.email,
           status: "ENROLLMENT_REQUIRED",
           ownerId: input.ownerId,
+          ...(input.ownerId
+            ? {
+                productOwnerAssignments: {
+                  create: [{ ownerId: input.ownerId }],
+                },
+              }
+            : {}),
           userRoles: {
             create: [...new Set(input.roleIds)].map((roleId) => ({ roleId })),
           },
@@ -233,6 +240,14 @@ export class AdminService {
       }
       if (input.status !== undefined)
         this.validateStatus(input.status, !!user.passwordHash);
+      if (input.ownerId !== undefined) {
+        await tx.userProductOwner.deleteMany({ where: { userId } });
+        if (input.ownerId !== null) {
+          await tx.userProductOwner.create({
+            data: { userId, ownerId: input.ownerId },
+          });
+        }
+      }
       await tx.user.update({
         where: { id: userId },
         data: {
@@ -367,31 +382,59 @@ export class AdminService {
           where: { id: parse(id, userId) },
           include: profileInclude,
         });
-        if (raw === undefined)
-          return { ownerIds: user.ownerId ? [user.ownerId] : [] };
+        if (raw === undefined) {
+          const assigned = user.productOwnerAssignments.map((a) => a.ownerId);
+          return {
+            ownerIds:
+              assigned.length > 0
+                ? assigned.sort((a, b) => a - b)
+                : user.ownerId
+                  ? [user.ownerId]
+                  : [],
+          };
+        }
         await this.manageableUser(tx, token, userId);
         allowed(await this.auth.authenticate(token, tx), "users.assign_roles");
         const { ownerIds } = parse(
-          z.object({ ownerIds: z.array(id).max(1) }).strict(),
+          z.object({ ownerIds: z.array(id) }).strict(),
           raw,
         );
+        const uniqueOwnerIds = [...new Set(ownerIds)].sort((a, b) => a - b);
+        if (uniqueOwnerIds.length > 0) {
+          const activeOwners = await tx.productOwner.findMany({
+            where: { id: { in: uniqueOwnerIds }, active: true },
+            select: { id: true },
+          });
+          requireThat(
+            activeOwners.length === uniqueOwnerIds.length,
+            "All assigned product owners must be active",
+            "VALIDATION",
+            422,
+          );
+        }
         await this.validateRoles(
           tx,
           user.userRoles.map((r) => r.roleId),
-          ownerIds[0] ?? null,
+          uniqueOwnerIds[0] ?? null,
         );
+        await tx.userProductOwner.deleteMany({ where: { userId } });
+        if (uniqueOwnerIds.length > 0) {
+          await tx.userProductOwner.createMany({
+            data: uniqueOwnerIds.map((ownerId) => ({ userId, ownerId })),
+          });
+        }
         await tx.user.update({
           where: { id: userId },
-          data: { ownerId: ownerIds[0] ?? null },
+          data: { ownerId: uniqueOwnerIds[0] ?? null },
         });
         await tx.authSession.updateMany({
           where: { userId },
           data: { revokedAt: this.auth.now() },
         });
         await securityAudit(tx, actor, "USER_OWNER_CHANGED", userId, {
-          ownerIds,
+          ownerIds: uniqueOwnerIds,
         });
-        return { ownerIds };
+        return { ownerIds: uniqueOwnerIds };
       },
     );
   }

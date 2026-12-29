@@ -25,6 +25,7 @@ export const profileInclude = {
     },
   },
   owner: true,
+  productOwnerAssignments: { include: { owner: true } },
 } as const;
 type ProfileRecord = Prisma.UserGetPayload<{ include: typeof profileInclude }>;
 export function safeUser(user: ProfileRecord) {
@@ -46,7 +47,7 @@ export function safeUser(user: ProfileRecord) {
     hasPassword: !!user.passwordHash,
     roles,
     permissions,
-    ownerIds: user.ownerId && user.owner?.active ? [user.ownerId] : [],
+    ownerIds: user.productOwnerAssignments.filter((a) => a.owner.active).map((a) => a.ownerId).sort((a, b) => a - b),
     createdAt: user.createdAt,
   };
 }
@@ -103,10 +104,7 @@ export class AuthService {
       user.status === "ACTIVE" &&
       !user.twoFactorEnabled &&
       user.userRoles.length > 0 &&
-      (!user.userRoles.some(
-        (r) => normalizeRole(r.role.roleName) === "SELLER",
-      ) ||
-        (!!user.ownerId && user.owner?.active))
+      user.productOwnerAssignments.some((a) => a.owner.active)
     );
   }
   async rateLimit(key: string, limit: number, windowSeconds = 900) {
@@ -134,7 +132,7 @@ export class AuthService {
         .strict(),
       raw,
     );
-    await this.rateLimit(`login-email:${input.email}`, 20);
+    await this.rateLimit(`login-email:${input.email}`, 5);
     const initial = await this.db.user.findUnique({
       where: { email: input.email },
       include: profileInclude,
@@ -181,8 +179,8 @@ export class AuthService {
       const accessToken = credential(),
         refreshToken = credential();
       const now = this.now();
-      const lifetime = (input.remember ? 30 : 7) * 86400000;
-      const idleSeconds = (input.remember ? 7 : 1) * 86400;
+      const lifetime = input.remember ? 30 * 86400000 : 8 * 60 * 60 * 1000;
+      const idleSeconds = Math.floor(lifetime / 1000);
       const session = await tx.authSession.create({
         data: {
           userId: user!.id,
