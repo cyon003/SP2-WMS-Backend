@@ -68,7 +68,7 @@ export async function seed(client, feature) {
   );
   const loc = await one(
     'INSERT INTO "STORAGE_LOCATIONS" (zone_id,location_code,location_type) VALUES ($1,$2,$3) RETURNING location_id',
-    [zone, "A-01", "BIN"],
+    [zone, "A-01", "STORAGE"],
   );
   const lot = await one(
     'INSERT INTO "Inventory_Lots" (product_id,lot_number) VALUES ($1,$2) RETURNING lot_id',

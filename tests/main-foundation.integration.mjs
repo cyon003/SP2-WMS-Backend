@@ -32,14 +32,14 @@ const names = (
   .map((x) => x.name)
   .sort();
 const dir = await mkdtemp(join(tmpdir(), "siamhub-foundation-"));
-for (const kind of ["main", "feature", "foundation", "full"]) {
+for (const kind of ["main", "feature", "foundation", "lifecycle", "full"]) {
   for (const name of kind === "feature"
     ? names.slice(0, 3)
     : kind === "main"
       ? names.filter((n) => n < extension)
       : kind === "foundation"
         ? names.filter((n) => n <= extension)
-        : names) {
+        : kind === "lifecycle" ? names.slice(0, 8) : names) {
     await mkdir(join(dir, kind, name), { recursive: true });
     await copyFile(
       join(root, "prisma/migrations", name, "migration.sql"),
@@ -102,6 +102,27 @@ async function snapshot(c) {
   return result;
 }
 try {
+  await test("eight-migration upgrade preserves sessions and refresh credentials", async () => {
+    const url = await database();
+    assert.equal((await deploy("lifecycle", url)).status, 0);
+    const c = await client(url);
+    try {
+      await c.query(`
+        INSERT INTO "Users" (full_name,email,password_hash) VALUES ('Fixture','session@example.invalid','fixture-only');
+        INSERT INTO auth_sessions (id,"userId",channel,"accessHash","accessExpiresAt","expiresAt","idleExpiresAt","idleSeconds")
+        VALUES ('test-session',1,'WEB',repeat('a',64),now(),now(),now(),600);
+        INSERT INTO refresh_credentials (hash,"sessionId") VALUES (repeat('b',64),'test-session');
+      `);
+      const before = await snapshot(c);
+      const result = await deploy("full", url);
+      assert.equal(result.status, 0, result.log);
+      const after = await snapshot(c);
+      for (const table of ["Users", "auth_sessions", "refresh_credentials"])
+        assert.deepEqual(after[table], before[table]);
+    } finally {
+      await c.end();
+    }
+  });
   await test("main master records upgrade without changing existing values", async () => {
     const url = await database();
     assert.equal((await deploy("main", url)).status, 0);
@@ -118,7 +139,7 @@ try {
         for (let i = 0; i < rows.length; i++)
           for (const [key, value] of Object.entries(rows[i]))
             assert.deepEqual(after[table][i][key], value);
-      assert.equal(Object.keys(after).length, 36);
+      assert.equal(Object.keys(after).length, 47);
     } finally {
       await c.end();
     }
@@ -160,6 +181,9 @@ try {
       await s.query('UPDATE "Users" SET password_hash=$1', [
         await hashPassword(password),
       ]);
+      // Expose the original single-owner projection to the merged Prisma reader.
+      // A view leaves the historical source table set and records unchanged.
+      await s.query('CREATE VIEW "User_Product_Owners" AS SELECT user_id, owner_id FROM "Users" WHERE owner_id IS NOT NULL');
       const sourceDb = new PrismaClient({
         adapter: new PrismaPg({ connectionString: source }),
       });
@@ -222,7 +246,7 @@ try {
     const c = await client(url);
     try {
       await c.query(
-        `INSERT INTO "Product_Owners" (owner_name) VALUES ('Preserved owner'); INSERT INTO "Products" (owner_id,sku,product_name,unit) VALUES (1,'PRESERVED','Preserved product','piece'); INSERT INTO "WAREHOUSES" (warehouse_name) VALUES ('Preserved warehouse'); INSERT INTO "WAREHOUSE_ZONES" (warehouse_id,zone_name) VALUES (1,'A'); INSERT INTO "STORAGE_LOCATIONS" (zone_id,location_code,location_type) VALUES (1,'PRESERVED','BIN')`,
+        `INSERT INTO "Product_Owners" (owner_name) VALUES ('Preserved owner'); INSERT INTO "Products" (owner_id,sku,product_name,unit) VALUES (1,'PRESERVED','Preserved product','piece'); INSERT INTO "WAREHOUSES" (warehouse_name) VALUES ('Preserved warehouse'); INSERT INTO "WAREHOUSE_ZONES" (warehouse_id,zone_name) VALUES (1,'A'); INSERT INTO "STORAGE_LOCATIONS" (zone_id,location_code,location_type) VALUES (1,'PRESERVED','STORAGE')`,
       );
       const before = await snapshot(c);
       const result = await deploy("full", url);
