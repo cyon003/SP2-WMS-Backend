@@ -1,0 +1,29 @@
+# Consolidation verification · December 29, 2026
+
+Backend Node 22.14.0. Ran npx --no-install tsc --noEmit, npm run build and npx --no-install prisma validate successfully. No backend lint script. On a fresh isolated PostgreSQL database, ran prisma migrate deploy and prisma migrate diff --from-config-datasource --to-schema prisma/schema.prisma --exit-code. No modeled difference. prisma migrate status on the isolated 16-migration target was current.
+
+For reproduction use an empty dedicated local rehearsal database on port 55438 matching tests/isolated-database.mjs. Set DATABASE_URL, STAGE3_DATABASE_URL and FOUNDATION_DATABASE_URL to that target before loading the app. The foundation suite needs database creation rights on this isolated server. Run npm run followed by each script below in order. Do not point tests at development.
+
+| Script | Final passes |
+|---|---:|
+| test:fulfillment | 8 |
+| test | 11 |
+| test:auth | 26 |
+| test:master-data | 18 |
+| test:stage3 | 13 |
+| test:receiving | 17 |
+| test:foundation | 5 |
+| test:inventory | 8 |
+| test:orders | 8 |
+| test:expiry | 6 |
+| test:adjustments | 10 |
+| test:foundation-api | 3 |
+| Total | 133 |
+
+Zero failed or skipped in the final sequential run. Includes notification and inspection checks, seller isolation, allocation, fulfillment and stock adjustment regressions. An intermediate run rejected valid empty inbound drafts. Added owner validation for the empty case. One intermittent numeric user search matched seven timestamped email addresses. Alphabetic test suffixes eliminated the collision without changing production search or weakening assertions. Targeted and fresh full reruns passed.
+
+Frontend npm run lint and npm run build passed, including the production preview marker check. Node 22.14.0 lacked the Zstandard API required by installed undici and failed to initialize ten Vitest workers. Used the installed Node 26.8.2 to run node node_modules/vitest/vitest.mjs run with VITE_INTEGRATION_API_URL pointing to an isolated backend and SIAMHUB_TEST_ACCESS_TOKEN supplied in memory. All 161 tests in 16 files passed, including backend, database and AI health and authenticated Socket.IO readiness. Authenticated HTTP inventory list, conditional product detail and notification smoke script exited successfully. No manual cross-browser or production deployment certification. A pg concurrent-query deprecation warning warrants investigation before updating pg.
+
+Development comparison used sorted SHA-256 hashes of each row serialized as PostgreSQL JSONB per table. All 388 application records across 36 tables and eight migration ledger rows matched, including 30 sessions. No grants, migration deployment or account edits on development. Isolated test databases retained. Git whitespace checks passed. No generated Prisma duplicate files ending in space-2.ts.
+
+Fresh and supported populated upgrades passed. The incompatible populated warehouse rehearsal failed at migration 10. See DATABASE_RECONCILIATION_REPORT.md before any rollout. Passing application tests do not remove that blocker.
