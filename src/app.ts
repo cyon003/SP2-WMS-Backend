@@ -1,4 +1,5 @@
 import { adjustmentRouter } from "./adjustments/http.js";
+import { damageReturnRouter } from "./damage-return/http.js";
 import { fulfillmentRouter } from "./fulfillment/http.js";
 import { orderRouter } from "./orders/http.js";
 import { inventoryRouter } from "./stage3/inventory-http.js";
@@ -101,6 +102,7 @@ export function createApp(
     }
   });
 
+  app.use("/api", damageReturnRouter(auth));
   app.use(securityErrors);
   return app;
 }

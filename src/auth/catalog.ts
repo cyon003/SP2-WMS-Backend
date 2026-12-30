@@ -12,9 +12,13 @@ export const fulfillmentGrants: Record<string,string[]> = {
   WAREHOUSE_STAFF: ["picking.read","picking.work","packing.read","packing.work"],
 };
 const adjustments = ["adjustments.read", "adjustments.request", "adjustments.approve", "adjustments.reject"];
+const damages = ["damages.read", "damages.request", "damages.approve", "damages.reject"];
+const returns = ["returns.read", "returns.request", "returns.approve", "returns.reject", "returns.receive"];
 export const adjustmentGrants = { ADMIN: adjustments, SUPERVISOR: adjustments };
 export const permissionCatalog = [
   ...adjustments,
+  ...damages,
+  ...returns,
   ...managers, "picking.work", "packing.work",
   ...orderGrants.ADMIN,
   "users.read",
@@ -78,6 +82,8 @@ export const roleCatalog: Record<string, readonly string[]> = {
   ADMIN: permissionCatalog,
   SUPERVISOR: [
     ...adjustments,
+    ...damages,
+    ...returns,
     ...managers,
     ...orderGrants.SUPERVISOR,
     ...reads,
@@ -90,6 +96,10 @@ export const roleCatalog: Record<string, readonly string[]> = {
   ],
   OFFICE_STAFF: [
     ...orderGrants.OFFICE_STAFF,
+    "damages.read",
+    "damages.request",
+    "returns.read",
+    "returns.request",
     ...reads,
     "products.create",
     "products.update",
@@ -100,6 +110,10 @@ export const roleCatalog: Record<string, readonly string[]> = {
   ],
   WAREHOUSE_STAFF: [
     ...fulfillmentGrants.WAREHOUSE_STAFF,
+    "damages.read",
+    "damages.request",
+    "returns.read",
+    "returns.receive",
     "receiving.read",
     "receiving.inspect",
     "receiving.complete",
@@ -108,6 +122,10 @@ export const roleCatalog: Record<string, readonly string[]> = {
   ],
   SELLER: [
     ...orderGrants.SELLER,
+    "damages.read",
+    "damages.request",
+    "returns.read",
+    "returns.request",
     "products.read",
     "owners.read",
     "stores.read",

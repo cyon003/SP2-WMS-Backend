@@ -108,6 +108,16 @@ export type InventoryLot = Prisma.InventoryLotModel
  */
 export type InventoryBalance = Prisma.InventoryBalanceModel
 /**
+ * Model DamageReport
+ * 
+ */
+export type DamageReport = Prisma.DamageReportModel
+/**
+ * Model StockReturn
+ * 
+ */
+export type StockReturn = Prisma.StockReturnModel
+/**
  * Model StockMovement
  * 
  */

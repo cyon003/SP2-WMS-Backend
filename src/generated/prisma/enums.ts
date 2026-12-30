@@ -69,3 +69,32 @@ export const IntegrationLogStatus = {
 } as const
 
 export type IntegrationLogStatus = (typeof IntegrationLogStatus)[keyof typeof IntegrationLogStatus]
+
+
+export const DamageReportStatus = {
+  PENDING: 'PENDING',
+  CONFIRMED: 'CONFIRMED',
+  REJECTED: 'REJECTED',
+  CANCELLED: 'CANCELLED'
+} as const
+
+export type DamageReportStatus = (typeof DamageReportStatus)[keyof typeof DamageReportStatus]
+
+
+export const DamageSource = {
+  AVAILABLE: 'AVAILABLE',
+  RESERVED: 'RESERVED'
+} as const
+
+export type DamageSource = (typeof DamageSource)[keyof typeof DamageSource]
+
+
+export const StockReturnStatus = {
+  PENDING: 'PENDING',
+  APPROVED: 'APPROVED',
+  RECEIVED: 'RECEIVED',
+  REJECTED: 'REJECTED',
+  CANCELLED: 'CANCELLED'
+} as const
+
+export type StockReturnStatus = (typeof StockReturnStatus)[keyof typeof StockReturnStatus]

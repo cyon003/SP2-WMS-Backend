@@ -297,6 +297,57 @@ export type EnumLocationTypeWithAggregatesFilter<$PrismaModel = never> = {
   _max?: Prisma.NestedEnumLocationTypeFilter<$PrismaModel>
 }
 
+export type EnumDamageSourceFilter<$PrismaModel = never> = {
+  equals?: $Enums.DamageSource | Prisma.EnumDamageSourceFieldRefInput<$PrismaModel>
+  in?: $Enums.DamageSource[] | Prisma.ListEnumDamageSourceFieldRefInput<$PrismaModel>
+  notIn?: $Enums.DamageSource[] | Prisma.ListEnumDamageSourceFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumDamageSourceFilter<$PrismaModel> | $Enums.DamageSource
+}
+
+export type EnumDamageReportStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.DamageReportStatus | Prisma.EnumDamageReportStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.DamageReportStatus[] | Prisma.ListEnumDamageReportStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.DamageReportStatus[] | Prisma.ListEnumDamageReportStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumDamageReportStatusFilter<$PrismaModel> | $Enums.DamageReportStatus
+}
+
+export type EnumDamageSourceWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.DamageSource | Prisma.EnumDamageSourceFieldRefInput<$PrismaModel>
+  in?: $Enums.DamageSource[] | Prisma.ListEnumDamageSourceFieldRefInput<$PrismaModel>
+  notIn?: $Enums.DamageSource[] | Prisma.ListEnumDamageSourceFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumDamageSourceWithAggregatesFilter<$PrismaModel> | $Enums.DamageSource
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumDamageSourceFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumDamageSourceFilter<$PrismaModel>
+}
+
+export type EnumDamageReportStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.DamageReportStatus | Prisma.EnumDamageReportStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.DamageReportStatus[] | Prisma.ListEnumDamageReportStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.DamageReportStatus[] | Prisma.ListEnumDamageReportStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumDamageReportStatusWithAggregatesFilter<$PrismaModel> | $Enums.DamageReportStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumDamageReportStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumDamageReportStatusFilter<$PrismaModel>
+}
+
+export type EnumStockReturnStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.StockReturnStatus | Prisma.EnumStockReturnStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.StockReturnStatus[] | Prisma.ListEnumStockReturnStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.StockReturnStatus[] | Prisma.ListEnumStockReturnStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumStockReturnStatusFilter<$PrismaModel> | $Enums.StockReturnStatus
+}
+
+export type EnumStockReturnStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.StockReturnStatus | Prisma.EnumStockReturnStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.StockReturnStatus[] | Prisma.ListEnumStockReturnStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.StockReturnStatus[] | Prisma.ListEnumStockReturnStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumStockReturnStatusWithAggregatesFilter<$PrismaModel> | $Enums.StockReturnStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumStockReturnStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumStockReturnStatusFilter<$PrismaModel>
+}
+
 export type JsonFilter<$PrismaModel = never> =
 | Prisma.PatchUndefined<
     Prisma.Either<Required<JsonFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonFilterBase<$PrismaModel>>, 'path'>>,
@@ -700,6 +751,57 @@ export type NestedEnumLocationTypeWithAggregatesFilter<$PrismaModel = never> = {
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedEnumLocationTypeFilter<$PrismaModel>
   _max?: Prisma.NestedEnumLocationTypeFilter<$PrismaModel>
+}
+
+export type NestedEnumDamageSourceFilter<$PrismaModel = never> = {
+  equals?: $Enums.DamageSource | Prisma.EnumDamageSourceFieldRefInput<$PrismaModel>
+  in?: $Enums.DamageSource[] | Prisma.ListEnumDamageSourceFieldRefInput<$PrismaModel>
+  notIn?: $Enums.DamageSource[] | Prisma.ListEnumDamageSourceFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumDamageSourceFilter<$PrismaModel> | $Enums.DamageSource
+}
+
+export type NestedEnumDamageReportStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.DamageReportStatus | Prisma.EnumDamageReportStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.DamageReportStatus[] | Prisma.ListEnumDamageReportStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.DamageReportStatus[] | Prisma.ListEnumDamageReportStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumDamageReportStatusFilter<$PrismaModel> | $Enums.DamageReportStatus
+}
+
+export type NestedEnumDamageSourceWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.DamageSource | Prisma.EnumDamageSourceFieldRefInput<$PrismaModel>
+  in?: $Enums.DamageSource[] | Prisma.ListEnumDamageSourceFieldRefInput<$PrismaModel>
+  notIn?: $Enums.DamageSource[] | Prisma.ListEnumDamageSourceFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumDamageSourceWithAggregatesFilter<$PrismaModel> | $Enums.DamageSource
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumDamageSourceFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumDamageSourceFilter<$PrismaModel>
+}
+
+export type NestedEnumDamageReportStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.DamageReportStatus | Prisma.EnumDamageReportStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.DamageReportStatus[] | Prisma.ListEnumDamageReportStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.DamageReportStatus[] | Prisma.ListEnumDamageReportStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumDamageReportStatusWithAggregatesFilter<$PrismaModel> | $Enums.DamageReportStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumDamageReportStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumDamageReportStatusFilter<$PrismaModel>
+}
+
+export type NestedEnumStockReturnStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.StockReturnStatus | Prisma.EnumStockReturnStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.StockReturnStatus[] | Prisma.ListEnumStockReturnStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.StockReturnStatus[] | Prisma.ListEnumStockReturnStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumStockReturnStatusFilter<$PrismaModel> | $Enums.StockReturnStatus
+}
+
+export type NestedEnumStockReturnStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.StockReturnStatus | Prisma.EnumStockReturnStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.StockReturnStatus[] | Prisma.ListEnumStockReturnStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.StockReturnStatus[] | Prisma.ListEnumStockReturnStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumStockReturnStatusWithAggregatesFilter<$PrismaModel> | $Enums.StockReturnStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumStockReturnStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumStockReturnStatusFilter<$PrismaModel>
 }
 
 export type NestedJsonFilter<$PrismaModel = never> =
