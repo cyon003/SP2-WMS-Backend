@@ -96,6 +96,8 @@ async function snapshot(c, table) {
 }
 const lifecycleTables = new Set(["Products", "WAREHOUSES", "WAREHOUSE_ZONES", "STORAGE_LOCATIONS"]);
 const addedColumns = new Map([
+  // Legacy products have no category information; preserve that absence in the additive catalog column.
+  ["Products", { category_id: null }],
   ["Goods_Receipts", { inbound_request_id: null }],
   ["Goods_Receipt_Items", { inbound_request_item_id: null, over_received_quantity: 0, over_received_disposition: null }],
   ["approval_requests", { inbound_request_id: null, goods_receipt_item_id: null }],

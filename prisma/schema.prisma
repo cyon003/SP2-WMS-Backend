@@ -213,6 +213,8 @@ model ProductOwner {
   goodsReceipts GoodsReceipt[]
   onlineStores  OnlineStore[]
   products      Product[]
+  // Categories belong to the same product owner as the products they classify.
+  categories    ProductCategory[]
 
   orders            Order[]
   inboundRequests   InboundRequest[]
@@ -244,6 +246,8 @@ model Product {
   tracksLot     Boolean  @default(false) @map("tracks_lot")
   tracksExpiry  Boolean  @default(false) @map("tracks_expiry")
   minStockLevel Int      @default(0) @map("min_stock_level")
+  // Existing products stay uncategorized until an authorized user assigns a category.
+  categoryId    Int?     @map("category_id")
 
   goodsReceiptItems GoodsReceiptItem[]
   inventoryLots     InventoryLot[]
@@ -251,6 +255,9 @@ model Product {
   stockMovements    StockMovement[]
   owner             ProductOwner       @relation(fields: [ownerId], references: [id], onDelete: Restrict, onUpdate: Cascade)
   barcodes          ProductBarcode[]
+  // Including ownerId in this relation prevents assigning another seller's category.
+  category          ProductCategory? @relation(fields: [ownerId, categoryId], references: [ownerId, id], onDelete: Restrict, onUpdate: Cascade)
+  images            ProductImage[]
 
   orderItems          OrderItem[]
   inboundRequestItems InboundRequestItem[]
@@ -258,7 +265,51 @@ model Product {
 
   @@unique([ownerId, sku])
   @@index([sku])
+  // Match product filtering and the owner-qualified category foreign key.
+  @@index([ownerId, categoryId])
   @@map("Products")
+}
+
+// A seller can organize categories as a tree, including the client's three-level category data.
+model ProductCategory {
+  id           Int      @id @default(autoincrement()) @map("category_id")
+  ownerId      Int      @map("owner_id")
+  categoryName String   @map("category_name") @db.VarChar(150)
+  description  String?  @db.Text
+  parentId     Int?     @map("parent_id")
+  active       Boolean  @default(true)
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @default(now()) @updatedAt @map("updated_at")
+
+  // Composite parent references enforce seller isolation in the database too.
+  owner    ProductOwner     @relation(fields: [ownerId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  parent   ProductCategory? @relation("CategoryTree", fields: [ownerId, parentId], references: [ownerId, id], onDelete: Restrict, onUpdate: Cascade)
+  children ProductCategory[] @relation("CategoryTree")
+  products Product[]
+
+  @@unique([ownerId, id])
+  @@index([ownerId, parentId])
+  // The migration adds case-insensitive unique sibling-name indexes, including roots.
+  @@map("product_categories")
+}
+
+// Image links are metadata only: the backend does not download or store remote image files.
+model ProductImage {
+  id        Int      @id @default(autoincrement()) @map("image_id")
+  productId Int      @map("product_id")
+  imageUrl  String   @map("image_url") @db.VarChar(2048)
+  altText   String?  @map("alt_text") @db.VarChar(255)
+  sortOrder Int      @default(0) @map("sort_order")
+  isPrimary Boolean  @default(false) @map("is_primary")
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @default(now()) @updatedAt @map("updated_at")
+
+  product Product @relation(fields: [productId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  @@unique([productId, imageUrl])
+  @@index([productId, sortOrder])
+  // A partial unique index in SQL permits at most one primary image per product.
+  @@map("product_images")
 }
 
 model ProductBarcode {

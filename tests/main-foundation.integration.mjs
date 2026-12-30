@@ -32,14 +32,28 @@ const names = (
   .map((x) => x.name)
   .sort();
 const dir = await mkdtemp(join(tmpdir(), "siamhub-foundation-"));
-for (const kind of ["main", "feature", "foundation", "lifecycle", "full"]) {
+// Keep the pre-catalog lineage so the additive upgrade can be checked on populated master records.
+for (const kind of [
+  "main",
+  "feature",
+  "foundation",
+  "lifecycle",
+  "catalog-base",
+  "full",
+]) {
   for (const name of kind === "feature"
     ? names.slice(0, 3)
     : kind === "main"
       ? names.filter((n) => n < extension)
       : kind === "foundation"
         ? names.filter((n) => n <= extension)
-        : kind === "lifecycle" ? names.slice(0, 8) : names) {
+        : kind === "lifecycle"
+          ? names.slice(0, 8)
+          : kind === "catalog-base"
+            ? names.filter(
+                (n) => n < "20261230010000_product_images_categories",
+              )
+            : names) {
     await mkdir(join(dir, kind, name), { recursive: true });
     await copyFile(
       join(root, "prisma/migrations", name, "migration.sql"),
@@ -139,7 +153,35 @@ try {
         for (let i = 0; i < rows.length; i++)
           for (const [key, value] of Object.entries(rows[i]))
             assert.deepEqual(after[table][i][key], value);
-      assert.equal(Object.keys(after).length, 47);
+      // Two additive catalog tables extend the existing 47-table schema without replacing legacy rows.
+      assert.equal(Object.keys(after).length, 49);
+      assert.deepEqual(after.product_categories, []);
+      assert.deepEqual(after.product_images, []);
+    } finally {
+      await c.end();
+    }
+  });
+  await test("catalog migration preserves populated sixteen-migration product records", async () => {
+    const url = await database();
+    assert.equal((await deploy("catalog-base", url)).status, 0);
+    const c = await client(url);
+    try {
+      // Insert ordinary legacy product data before the new nullable classification column exists.
+      await c.query(`INSERT INTO "Product_Owners" (owner_name) VALUES ('Catalog preserved owner');
+        INSERT INTO "Products" (owner_id,sku,product_name,unit,weight,min_stock_level)
+        VALUES (1,'PRESERVED-CATALOG-SKU','Preserved catalog product','piece',1.25,4)`);
+      const before = await snapshot(c);
+      const upgraded = await deploy("full", url);
+      assert.equal(upgraded.status, 0, upgraded.log);
+      const after = await snapshot(c);
+      // Compare original fields across all original tables; new catalog tables should start empty.
+      for (const [table, rows] of Object.entries(before))
+        for (let i = 0; i < rows.length; i++)
+          for (const [key, value] of Object.entries(rows[i]))
+            assert.deepEqual(after[table][i][key], value);
+      assert.equal(after.Products[0].category_id, null);
+      assert.deepEqual(after.product_categories, []);
+      assert.deepEqual(after.product_images, []);
     } finally {
       await c.end();
     }
@@ -183,7 +225,9 @@ try {
       ]);
       // Expose the original single-owner projection to the merged Prisma reader.
       // A view leaves the historical source table set and records unchanged.
-      await s.query('CREATE VIEW "User_Product_Owners" AS SELECT user_id, owner_id FROM "Users" WHERE owner_id IS NOT NULL');
+      await s.query(
+        'CREATE VIEW "User_Product_Owners" AS SELECT user_id, owner_id FROM "Users" WHERE owner_id IS NOT NULL',
+      );
       const sourceDb = new PrismaClient({
         adapter: new PrismaPg({ connectionString: source }),
       });
@@ -209,6 +253,12 @@ try {
         apply: true,
       });
       assert.equal(result.verified, true);
+      // The legacy transfer must keep source rows intact and must not invent category or image metadata.
+      const transferred = await snapshot(t);
+      assert.ok(transferred.Products.length > 0);
+      assert.ok(transferred.Products.every((row) => row.category_id === null));
+      assert.deepEqual(transferred.product_categories, []);
+      assert.deepEqual(transferred.product_images, []);
       assert.deepEqual(await snapshot(s), before);
       assert.equal(
         (await t.query('SELECT goods_receipt_id FROM "Goods_Receipts"')).rows[0]

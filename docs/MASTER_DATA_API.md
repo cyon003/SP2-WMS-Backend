@@ -1,5 +1,7 @@
 # Master Data REST APIs — Issue #27
 
+Current extension: [Issue #51 product images and categories](PRODUCT_IMAGES_CATEGORIES_API.md) adds owner-scoped classification, product filters, and image URL galleries. The original Issue #27 implementation record follows.
+
 Implemented on `27-master-data-rest-apis-Cyon`. Base path **`/api`** preserves the existing authentication/API convention; no `/api/v1` migration is introduced. All endpoints require a valid existing opaque Bearer access token. Responses are JSON and non-cacheable. Existing origin/CSRF rules and sanitized error middleware apply. The existing `GET /api/owners` dropdown contract is unchanged; seller CRUD uses `/api/sellers`.
 
 ## Endpoints and permissions

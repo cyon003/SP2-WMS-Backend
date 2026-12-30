@@ -1,3 +1,7 @@
+# Product images and categories: 30 December 2026
+
+Issue #51 adds owner-scoped category trees, optional product classification, and image URL galleries on `51-product-images-categories`. Nine new routes reuse product permissions, enforce seller isolation, and record transactional audits. All 156 backend tests and 162 frontend tests passed. Migration 17 preserves existing product values; the separate local demo retains 10 stock units. Frontend management-screen wiring remains separate. See the [API contract](PRODUCT_IMAGES_CATEGORIES_API.md) and [verification report](PRODUCT_IMAGES_CATEGORIES_IMPLEMENTATION_REPORT.md).
+
 # Stock adjustment and approval — 28 December 2026
 
 Issue 46 adds seven adjustment routes, independent review and atomic stock corrections. All 129 checks passed. Development fingerprints matched for 357 records and eight migration entries. Existing accounts require separately approved permission synchronization. See the [API guide](STOCK_ADJUSTMENT_APPROVAL_API.md) and [verification report](STOCK_ADJUSTMENT_APPROVAL_IMPLEMENTATION_REPORT.md).

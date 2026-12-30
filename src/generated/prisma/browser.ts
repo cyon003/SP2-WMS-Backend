@@ -68,6 +68,16 @@ export type OnlineStore = Prisma.OnlineStoreModel
  */
 export type Product = Prisma.ProductModel
 /**
+ * Model ProductCategory
+ *
+ */
+export type ProductCategory = Prisma.ProductCategoryModel
+/**
+ * Model ProductImage
+ *
+ */
+export type ProductImage = Prisma.ProductImageModel
+/**
  * Model ProductBarcode
  * 
  */
