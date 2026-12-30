@@ -216,6 +216,7 @@ export type InventoryLotWhereInput = {
   goodsReceiptItems?: Prisma.GoodsReceiptItemListRelationFilter
   inventoryBalances?: Prisma.InventoryBalanceListRelationFilter
   movements?: Prisma.StockMovementListRelationFilter
+  stockReturns?: Prisma.StockReturnListRelationFilter
 }
 
 export type InventoryLotOrderByWithRelationInput = {
@@ -227,6 +228,7 @@ export type InventoryLotOrderByWithRelationInput = {
   goodsReceiptItems?: Prisma.GoodsReceiptItemOrderByRelationAggregateInput
   inventoryBalances?: Prisma.InventoryBalanceOrderByRelationAggregateInput
   movements?: Prisma.StockMovementOrderByRelationAggregateInput
+  stockReturns?: Prisma.StockReturnOrderByRelationAggregateInput
 }
 
 export type InventoryLotWhereUniqueInput = Prisma.AtLeast<{
@@ -243,6 +245,7 @@ export type InventoryLotWhereUniqueInput = Prisma.AtLeast<{
   goodsReceiptItems?: Prisma.GoodsReceiptItemListRelationFilter
   inventoryBalances?: Prisma.InventoryBalanceListRelationFilter
   movements?: Prisma.StockMovementListRelationFilter
+  stockReturns?: Prisma.StockReturnListRelationFilter
 }, "id" | "productId_lotNumber" | "id_productId">
 
 export type InventoryLotOrderByWithAggregationInput = {
@@ -274,6 +277,7 @@ export type InventoryLotCreateInput = {
   goodsReceiptItems?: Prisma.GoodsReceiptItemCreateNestedManyWithoutLotInput
   inventoryBalances?: Prisma.InventoryBalanceCreateNestedManyWithoutLotInput
   movements?: Prisma.StockMovementCreateNestedManyWithoutLotInput
+  stockReturns?: Prisma.StockReturnCreateNestedManyWithoutLotInput
 }
 
 export type InventoryLotUncheckedCreateInput = {
@@ -284,6 +288,7 @@ export type InventoryLotUncheckedCreateInput = {
   goodsReceiptItems?: Prisma.GoodsReceiptItemUncheckedCreateNestedManyWithoutLotInput
   inventoryBalances?: Prisma.InventoryBalanceUncheckedCreateNestedManyWithoutLotInput
   movements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutLotInput
+  stockReturns?: Prisma.StockReturnUncheckedCreateNestedManyWithoutLotInput
 }
 
 export type InventoryLotUpdateInput = {
@@ -293,6 +298,7 @@ export type InventoryLotUpdateInput = {
   goodsReceiptItems?: Prisma.GoodsReceiptItemUpdateManyWithoutLotNestedInput
   inventoryBalances?: Prisma.InventoryBalanceUpdateManyWithoutLotNestedInput
   movements?: Prisma.StockMovementUpdateManyWithoutLotNestedInput
+  stockReturns?: Prisma.StockReturnUpdateManyWithoutLotNestedInput
 }
 
 export type InventoryLotUncheckedUpdateInput = {
@@ -303,6 +309,7 @@ export type InventoryLotUncheckedUpdateInput = {
   goodsReceiptItems?: Prisma.GoodsReceiptItemUncheckedUpdateManyWithoutLotNestedInput
   inventoryBalances?: Prisma.InventoryBalanceUncheckedUpdateManyWithoutLotNestedInput
   movements?: Prisma.StockMovementUncheckedUpdateManyWithoutLotNestedInput
+  stockReturns?: Prisma.StockReturnUncheckedUpdateManyWithoutLotNestedInput
 }
 
 export type InventoryLotCreateManyInput = {
@@ -454,6 +461,22 @@ export type InventoryLotUpdateOneWithoutInventoryBalancesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.InventoryLotUpdateToOneWithWhereWithoutInventoryBalancesInput, Prisma.InventoryLotUpdateWithoutInventoryBalancesInput>, Prisma.InventoryLotUncheckedUpdateWithoutInventoryBalancesInput>
 }
 
+export type InventoryLotCreateNestedOneWithoutStockReturnsInput = {
+  create?: Prisma.XOR<Prisma.InventoryLotCreateWithoutStockReturnsInput, Prisma.InventoryLotUncheckedCreateWithoutStockReturnsInput>
+  connectOrCreate?: Prisma.InventoryLotCreateOrConnectWithoutStockReturnsInput
+  connect?: Prisma.InventoryLotWhereUniqueInput
+}
+
+export type InventoryLotUpdateOneWithoutStockReturnsNestedInput = {
+  create?: Prisma.XOR<Prisma.InventoryLotCreateWithoutStockReturnsInput, Prisma.InventoryLotUncheckedCreateWithoutStockReturnsInput>
+  connectOrCreate?: Prisma.InventoryLotCreateOrConnectWithoutStockReturnsInput
+  upsert?: Prisma.InventoryLotUpsertWithoutStockReturnsInput
+  disconnect?: Prisma.InventoryLotWhereInput | boolean
+  delete?: Prisma.InventoryLotWhereInput | boolean
+  connect?: Prisma.InventoryLotWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.InventoryLotUpdateToOneWithWhereWithoutStockReturnsInput, Prisma.InventoryLotUpdateWithoutStockReturnsInput>, Prisma.InventoryLotUncheckedUpdateWithoutStockReturnsInput>
+}
+
 export type InventoryLotCreateNestedOneWithoutMovementsInput = {
   create?: Prisma.XOR<Prisma.InventoryLotCreateWithoutMovementsInput, Prisma.InventoryLotUncheckedCreateWithoutMovementsInput>
   connectOrCreate?: Prisma.InventoryLotCreateOrConnectWithoutMovementsInput
@@ -476,6 +499,7 @@ export type InventoryLotCreateWithoutProductInput = {
   goodsReceiptItems?: Prisma.GoodsReceiptItemCreateNestedManyWithoutLotInput
   inventoryBalances?: Prisma.InventoryBalanceCreateNestedManyWithoutLotInput
   movements?: Prisma.StockMovementCreateNestedManyWithoutLotInput
+  stockReturns?: Prisma.StockReturnCreateNestedManyWithoutLotInput
 }
 
 export type InventoryLotUncheckedCreateWithoutProductInput = {
@@ -485,6 +509,7 @@ export type InventoryLotUncheckedCreateWithoutProductInput = {
   goodsReceiptItems?: Prisma.GoodsReceiptItemUncheckedCreateNestedManyWithoutLotInput
   inventoryBalances?: Prisma.InventoryBalanceUncheckedCreateNestedManyWithoutLotInput
   movements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutLotInput
+  stockReturns?: Prisma.StockReturnUncheckedCreateNestedManyWithoutLotInput
 }
 
 export type InventoryLotCreateOrConnectWithoutProductInput = {
@@ -529,6 +554,7 @@ export type InventoryLotCreateWithoutGoodsReceiptItemsInput = {
   product: Prisma.ProductCreateNestedOneWithoutInventoryLotsInput
   inventoryBalances?: Prisma.InventoryBalanceCreateNestedManyWithoutLotInput
   movements?: Prisma.StockMovementCreateNestedManyWithoutLotInput
+  stockReturns?: Prisma.StockReturnCreateNestedManyWithoutLotInput
 }
 
 export type InventoryLotUncheckedCreateWithoutGoodsReceiptItemsInput = {
@@ -538,6 +564,7 @@ export type InventoryLotUncheckedCreateWithoutGoodsReceiptItemsInput = {
   expiryDate?: Date | string | null
   inventoryBalances?: Prisma.InventoryBalanceUncheckedCreateNestedManyWithoutLotInput
   movements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutLotInput
+  stockReturns?: Prisma.StockReturnUncheckedCreateNestedManyWithoutLotInput
 }
 
 export type InventoryLotCreateOrConnectWithoutGoodsReceiptItemsInput = {
@@ -562,6 +589,7 @@ export type InventoryLotUpdateWithoutGoodsReceiptItemsInput = {
   product?: Prisma.ProductUpdateOneRequiredWithoutInventoryLotsNestedInput
   inventoryBalances?: Prisma.InventoryBalanceUpdateManyWithoutLotNestedInput
   movements?: Prisma.StockMovementUpdateManyWithoutLotNestedInput
+  stockReturns?: Prisma.StockReturnUpdateManyWithoutLotNestedInput
 }
 
 export type InventoryLotUncheckedUpdateWithoutGoodsReceiptItemsInput = {
@@ -571,6 +599,7 @@ export type InventoryLotUncheckedUpdateWithoutGoodsReceiptItemsInput = {
   expiryDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   inventoryBalances?: Prisma.InventoryBalanceUncheckedUpdateManyWithoutLotNestedInput
   movements?: Prisma.StockMovementUncheckedUpdateManyWithoutLotNestedInput
+  stockReturns?: Prisma.StockReturnUncheckedUpdateManyWithoutLotNestedInput
 }
 
 export type InventoryLotCreateWithoutInventoryBalancesInput = {
@@ -579,6 +608,7 @@ export type InventoryLotCreateWithoutInventoryBalancesInput = {
   product: Prisma.ProductCreateNestedOneWithoutInventoryLotsInput
   goodsReceiptItems?: Prisma.GoodsReceiptItemCreateNestedManyWithoutLotInput
   movements?: Prisma.StockMovementCreateNestedManyWithoutLotInput
+  stockReturns?: Prisma.StockReturnCreateNestedManyWithoutLotInput
 }
 
 export type InventoryLotUncheckedCreateWithoutInventoryBalancesInput = {
@@ -588,6 +618,7 @@ export type InventoryLotUncheckedCreateWithoutInventoryBalancesInput = {
   expiryDate?: Date | string | null
   goodsReceiptItems?: Prisma.GoodsReceiptItemUncheckedCreateNestedManyWithoutLotInput
   movements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutLotInput
+  stockReturns?: Prisma.StockReturnUncheckedCreateNestedManyWithoutLotInput
 }
 
 export type InventoryLotCreateOrConnectWithoutInventoryBalancesInput = {
@@ -612,6 +643,7 @@ export type InventoryLotUpdateWithoutInventoryBalancesInput = {
   product?: Prisma.ProductUpdateOneRequiredWithoutInventoryLotsNestedInput
   goodsReceiptItems?: Prisma.GoodsReceiptItemUpdateManyWithoutLotNestedInput
   movements?: Prisma.StockMovementUpdateManyWithoutLotNestedInput
+  stockReturns?: Prisma.StockReturnUpdateManyWithoutLotNestedInput
 }
 
 export type InventoryLotUncheckedUpdateWithoutInventoryBalancesInput = {
@@ -621,6 +653,61 @@ export type InventoryLotUncheckedUpdateWithoutInventoryBalancesInput = {
   expiryDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   goodsReceiptItems?: Prisma.GoodsReceiptItemUncheckedUpdateManyWithoutLotNestedInput
   movements?: Prisma.StockMovementUncheckedUpdateManyWithoutLotNestedInput
+  stockReturns?: Prisma.StockReturnUncheckedUpdateManyWithoutLotNestedInput
+}
+
+export type InventoryLotCreateWithoutStockReturnsInput = {
+  lotNumber: string
+  expiryDate?: Date | string | null
+  product: Prisma.ProductCreateNestedOneWithoutInventoryLotsInput
+  goodsReceiptItems?: Prisma.GoodsReceiptItemCreateNestedManyWithoutLotInput
+  inventoryBalances?: Prisma.InventoryBalanceCreateNestedManyWithoutLotInput
+  movements?: Prisma.StockMovementCreateNestedManyWithoutLotInput
+}
+
+export type InventoryLotUncheckedCreateWithoutStockReturnsInput = {
+  id?: number
+  productId: number
+  lotNumber: string
+  expiryDate?: Date | string | null
+  goodsReceiptItems?: Prisma.GoodsReceiptItemUncheckedCreateNestedManyWithoutLotInput
+  inventoryBalances?: Prisma.InventoryBalanceUncheckedCreateNestedManyWithoutLotInput
+  movements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutLotInput
+}
+
+export type InventoryLotCreateOrConnectWithoutStockReturnsInput = {
+  where: Prisma.InventoryLotWhereUniqueInput
+  create: Prisma.XOR<Prisma.InventoryLotCreateWithoutStockReturnsInput, Prisma.InventoryLotUncheckedCreateWithoutStockReturnsInput>
+}
+
+export type InventoryLotUpsertWithoutStockReturnsInput = {
+  update: Prisma.XOR<Prisma.InventoryLotUpdateWithoutStockReturnsInput, Prisma.InventoryLotUncheckedUpdateWithoutStockReturnsInput>
+  create: Prisma.XOR<Prisma.InventoryLotCreateWithoutStockReturnsInput, Prisma.InventoryLotUncheckedCreateWithoutStockReturnsInput>
+  where?: Prisma.InventoryLotWhereInput
+}
+
+export type InventoryLotUpdateToOneWithWhereWithoutStockReturnsInput = {
+  where?: Prisma.InventoryLotWhereInput
+  data: Prisma.XOR<Prisma.InventoryLotUpdateWithoutStockReturnsInput, Prisma.InventoryLotUncheckedUpdateWithoutStockReturnsInput>
+}
+
+export type InventoryLotUpdateWithoutStockReturnsInput = {
+  lotNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  expiryDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  product?: Prisma.ProductUpdateOneRequiredWithoutInventoryLotsNestedInput
+  goodsReceiptItems?: Prisma.GoodsReceiptItemUpdateManyWithoutLotNestedInput
+  inventoryBalances?: Prisma.InventoryBalanceUpdateManyWithoutLotNestedInput
+  movements?: Prisma.StockMovementUpdateManyWithoutLotNestedInput
+}
+
+export type InventoryLotUncheckedUpdateWithoutStockReturnsInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  productId?: Prisma.IntFieldUpdateOperationsInput | number
+  lotNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  expiryDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  goodsReceiptItems?: Prisma.GoodsReceiptItemUncheckedUpdateManyWithoutLotNestedInput
+  inventoryBalances?: Prisma.InventoryBalanceUncheckedUpdateManyWithoutLotNestedInput
+  movements?: Prisma.StockMovementUncheckedUpdateManyWithoutLotNestedInput
 }
 
 export type InventoryLotCreateWithoutMovementsInput = {
@@ -629,6 +716,7 @@ export type InventoryLotCreateWithoutMovementsInput = {
   product: Prisma.ProductCreateNestedOneWithoutInventoryLotsInput
   goodsReceiptItems?: Prisma.GoodsReceiptItemCreateNestedManyWithoutLotInput
   inventoryBalances?: Prisma.InventoryBalanceCreateNestedManyWithoutLotInput
+  stockReturns?: Prisma.StockReturnCreateNestedManyWithoutLotInput
 }
 
 export type InventoryLotUncheckedCreateWithoutMovementsInput = {
@@ -638,6 +726,7 @@ export type InventoryLotUncheckedCreateWithoutMovementsInput = {
   expiryDate?: Date | string | null
   goodsReceiptItems?: Prisma.GoodsReceiptItemUncheckedCreateNestedManyWithoutLotInput
   inventoryBalances?: Prisma.InventoryBalanceUncheckedCreateNestedManyWithoutLotInput
+  stockReturns?: Prisma.StockReturnUncheckedCreateNestedManyWithoutLotInput
 }
 
 export type InventoryLotCreateOrConnectWithoutMovementsInput = {
@@ -662,6 +751,7 @@ export type InventoryLotUpdateWithoutMovementsInput = {
   product?: Prisma.ProductUpdateOneRequiredWithoutInventoryLotsNestedInput
   goodsReceiptItems?: Prisma.GoodsReceiptItemUpdateManyWithoutLotNestedInput
   inventoryBalances?: Prisma.InventoryBalanceUpdateManyWithoutLotNestedInput
+  stockReturns?: Prisma.StockReturnUpdateManyWithoutLotNestedInput
 }
 
 export type InventoryLotUncheckedUpdateWithoutMovementsInput = {
@@ -671,6 +761,7 @@ export type InventoryLotUncheckedUpdateWithoutMovementsInput = {
   expiryDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   goodsReceiptItems?: Prisma.GoodsReceiptItemUncheckedUpdateManyWithoutLotNestedInput
   inventoryBalances?: Prisma.InventoryBalanceUncheckedUpdateManyWithoutLotNestedInput
+  stockReturns?: Prisma.StockReturnUncheckedUpdateManyWithoutLotNestedInput
 }
 
 export type InventoryLotCreateManyProductInput = {
@@ -685,6 +776,7 @@ export type InventoryLotUpdateWithoutProductInput = {
   goodsReceiptItems?: Prisma.GoodsReceiptItemUpdateManyWithoutLotNestedInput
   inventoryBalances?: Prisma.InventoryBalanceUpdateManyWithoutLotNestedInput
   movements?: Prisma.StockMovementUpdateManyWithoutLotNestedInput
+  stockReturns?: Prisma.StockReturnUpdateManyWithoutLotNestedInput
 }
 
 export type InventoryLotUncheckedUpdateWithoutProductInput = {
@@ -694,6 +786,7 @@ export type InventoryLotUncheckedUpdateWithoutProductInput = {
   goodsReceiptItems?: Prisma.GoodsReceiptItemUncheckedUpdateManyWithoutLotNestedInput
   inventoryBalances?: Prisma.InventoryBalanceUncheckedUpdateManyWithoutLotNestedInput
   movements?: Prisma.StockMovementUncheckedUpdateManyWithoutLotNestedInput
+  stockReturns?: Prisma.StockReturnUncheckedUpdateManyWithoutLotNestedInput
 }
 
 export type InventoryLotUncheckedUpdateManyWithoutProductInput = {
@@ -711,12 +804,14 @@ export type InventoryLotCountOutputType = {
   goodsReceiptItems: number
   inventoryBalances: number
   movements: number
+  stockReturns: number
 }
 
 export type InventoryLotCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   goodsReceiptItems?: boolean | InventoryLotCountOutputTypeCountGoodsReceiptItemsArgs
   inventoryBalances?: boolean | InventoryLotCountOutputTypeCountInventoryBalancesArgs
   movements?: boolean | InventoryLotCountOutputTypeCountMovementsArgs
+  stockReturns?: boolean | InventoryLotCountOutputTypeCountStockReturnsArgs
 }
 
 /**
@@ -750,6 +845,13 @@ export type InventoryLotCountOutputTypeCountMovementsArgs<ExtArgs extends runtim
   where?: Prisma.StockMovementWhereInput
 }
 
+/**
+ * InventoryLotCountOutputType without action
+ */
+export type InventoryLotCountOutputTypeCountStockReturnsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.StockReturnWhereInput
+}
+
 
 export type InventoryLotSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -760,6 +862,7 @@ export type InventoryLotSelect<ExtArgs extends runtime.Types.Extensions.Internal
   goodsReceiptItems?: boolean | Prisma.InventoryLot$goodsReceiptItemsArgs<ExtArgs>
   inventoryBalances?: boolean | Prisma.InventoryLot$inventoryBalancesArgs<ExtArgs>
   movements?: boolean | Prisma.InventoryLot$movementsArgs<ExtArgs>
+  stockReturns?: boolean | Prisma.InventoryLot$stockReturnsArgs<ExtArgs>
   _count?: boolean | Prisma.InventoryLotCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["inventoryLot"]>
 
@@ -792,6 +895,7 @@ export type InventoryLotInclude<ExtArgs extends runtime.Types.Extensions.Interna
   goodsReceiptItems?: boolean | Prisma.InventoryLot$goodsReceiptItemsArgs<ExtArgs>
   inventoryBalances?: boolean | Prisma.InventoryLot$inventoryBalancesArgs<ExtArgs>
   movements?: boolean | Prisma.InventoryLot$movementsArgs<ExtArgs>
+  stockReturns?: boolean | Prisma.InventoryLot$stockReturnsArgs<ExtArgs>
   _count?: boolean | Prisma.InventoryLotCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type InventoryLotIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -808,6 +912,7 @@ export type $InventoryLotPayload<ExtArgs extends runtime.Types.Extensions.Intern
     goodsReceiptItems: Prisma.$GoodsReceiptItemPayload<ExtArgs>[]
     inventoryBalances: Prisma.$InventoryBalancePayload<ExtArgs>[]
     movements: Prisma.$StockMovementPayload<ExtArgs>[]
+    stockReturns: Prisma.$StockReturnPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
@@ -1212,6 +1317,7 @@ export interface Prisma__InventoryLotClient<T, Null = never, ExtArgs extends run
   goodsReceiptItems<T extends Prisma.InventoryLot$goodsReceiptItemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.InventoryLot$goodsReceiptItemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$GoodsReceiptItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   inventoryBalances<T extends Prisma.InventoryLot$inventoryBalancesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.InventoryLot$inventoryBalancesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InventoryBalancePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   movements<T extends Prisma.InventoryLot$movementsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.InventoryLot$movementsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StockMovementPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  stockReturns<T extends Prisma.InventoryLot$stockReturnsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.InventoryLot$stockReturnsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StockReturnPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1715,6 +1821,30 @@ export type InventoryLot$movementsArgs<ExtArgs extends runtime.Types.Extensions.
   take?: number
   skip?: number
   distinct?: Prisma.StockMovementScalarFieldEnum | Prisma.StockMovementScalarFieldEnum[]
+}
+
+/**
+ * InventoryLot.stockReturns
+ */
+export type InventoryLot$stockReturnsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the StockReturn
+   */
+  select?: Prisma.StockReturnSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the StockReturn
+   */
+  omit?: Prisma.StockReturnOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.StockReturnInclude<ExtArgs> | null
+  where?: Prisma.StockReturnWhereInput
+  orderBy?: Prisma.StockReturnOrderByWithRelationInput | Prisma.StockReturnOrderByWithRelationInput[]
+  cursor?: Prisma.StockReturnWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.StockReturnScalarFieldEnum | Prisma.StockReturnScalarFieldEnum[]
 }
 
 /**

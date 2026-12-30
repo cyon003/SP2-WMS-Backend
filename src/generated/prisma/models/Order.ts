@@ -246,6 +246,7 @@ export type OrderWhereInput = {
   pickTasks?: Prisma.PickTaskListRelationFilter
   packingSessions?: Prisma.PackingSessionListRelationFilter
   externalReferences?: Prisma.ExternalReferenceListRelationFilter
+  stockReturns?: Prisma.StockReturnListRelationFilter
 }
 
 export type OrderOrderByWithRelationInput = {
@@ -262,6 +263,7 @@ export type OrderOrderByWithRelationInput = {
   pickTasks?: Prisma.PickTaskOrderByRelationAggregateInput
   packingSessions?: Prisma.PackingSessionOrderByRelationAggregateInput
   externalReferences?: Prisma.ExternalReferenceOrderByRelationAggregateInput
+  stockReturns?: Prisma.StockReturnOrderByRelationAggregateInput
 }
 
 export type OrderWhereUniqueInput = Prisma.AtLeast<{
@@ -282,6 +284,7 @@ export type OrderWhereUniqueInput = Prisma.AtLeast<{
   pickTasks?: Prisma.PickTaskListRelationFilter
   packingSessions?: Prisma.PackingSessionListRelationFilter
   externalReferences?: Prisma.ExternalReferenceListRelationFilter
+  stockReturns?: Prisma.StockReturnListRelationFilter
 }, "id" | "ownerId_orderNumber">
 
 export type OrderOrderByWithAggregationInput = {
@@ -323,6 +326,7 @@ export type OrderCreateInput = {
   pickTasks?: Prisma.PickTaskCreateNestedManyWithoutOrderInput
   packingSessions?: Prisma.PackingSessionCreateNestedManyWithoutOrderInput
   externalReferences?: Prisma.ExternalReferenceCreateNestedManyWithoutOrderInput
+  stockReturns?: Prisma.StockReturnCreateNestedManyWithoutOrderInput
 }
 
 export type OrderUncheckedCreateInput = {
@@ -337,6 +341,7 @@ export type OrderUncheckedCreateInput = {
   pickTasks?: Prisma.PickTaskUncheckedCreateNestedManyWithoutOrderInput
   packingSessions?: Prisma.PackingSessionUncheckedCreateNestedManyWithoutOrderInput
   externalReferences?: Prisma.ExternalReferenceUncheckedCreateNestedManyWithoutOrderInput
+  stockReturns?: Prisma.StockReturnUncheckedCreateNestedManyWithoutOrderInput
 }
 
 export type OrderUpdateInput = {
@@ -350,6 +355,7 @@ export type OrderUpdateInput = {
   pickTasks?: Prisma.PickTaskUpdateManyWithoutOrderNestedInput
   packingSessions?: Prisma.PackingSessionUpdateManyWithoutOrderNestedInput
   externalReferences?: Prisma.ExternalReferenceUpdateManyWithoutOrderNestedInput
+  stockReturns?: Prisma.StockReturnUpdateManyWithoutOrderNestedInput
 }
 
 export type OrderUncheckedUpdateInput = {
@@ -364,6 +370,7 @@ export type OrderUncheckedUpdateInput = {
   pickTasks?: Prisma.PickTaskUncheckedUpdateManyWithoutOrderNestedInput
   packingSessions?: Prisma.PackingSessionUncheckedUpdateManyWithoutOrderNestedInput
   externalReferences?: Prisma.ExternalReferenceUncheckedUpdateManyWithoutOrderNestedInput
+  stockReturns?: Prisma.StockReturnUncheckedUpdateManyWithoutOrderNestedInput
 }
 
 export type OrderCreateManyInput = {
@@ -401,6 +408,11 @@ export type OrderListRelationFilter = {
 
 export type OrderOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
+}
+
+export type OrderNullableScalarRelationFilter = {
+  is?: Prisma.OrderWhereInput | null
+  isNot?: Prisma.OrderWhereInput | null
 }
 
 export type OrderOwnerIdOrderNumberCompoundUniqueInput = {
@@ -455,11 +467,6 @@ export type OrderScalarRelationFilter = {
   isNot?: Prisma.OrderWhereInput
 }
 
-export type OrderNullableScalarRelationFilter = {
-  is?: Prisma.OrderWhereInput | null
-  isNot?: Prisma.OrderWhereInput | null
-}
-
 export type OrderCreateNestedManyWithoutOwnerInput = {
   create?: Prisma.XOR<Prisma.OrderCreateWithoutOwnerInput, Prisma.OrderUncheckedCreateWithoutOwnerInput> | Prisma.OrderCreateWithoutOwnerInput[] | Prisma.OrderUncheckedCreateWithoutOwnerInput[]
   connectOrCreate?: Prisma.OrderCreateOrConnectWithoutOwnerInput | Prisma.OrderCreateOrConnectWithoutOwnerInput[]
@@ -500,6 +507,22 @@ export type OrderUncheckedUpdateManyWithoutOwnerNestedInput = {
   update?: Prisma.OrderUpdateWithWhereUniqueWithoutOwnerInput | Prisma.OrderUpdateWithWhereUniqueWithoutOwnerInput[]
   updateMany?: Prisma.OrderUpdateManyWithWhereWithoutOwnerInput | Prisma.OrderUpdateManyWithWhereWithoutOwnerInput[]
   deleteMany?: Prisma.OrderScalarWhereInput | Prisma.OrderScalarWhereInput[]
+}
+
+export type OrderCreateNestedOneWithoutStockReturnsInput = {
+  create?: Prisma.XOR<Prisma.OrderCreateWithoutStockReturnsInput, Prisma.OrderUncheckedCreateWithoutStockReturnsInput>
+  connectOrCreate?: Prisma.OrderCreateOrConnectWithoutStockReturnsInput
+  connect?: Prisma.OrderWhereUniqueInput
+}
+
+export type OrderUpdateOneWithoutStockReturnsNestedInput = {
+  create?: Prisma.XOR<Prisma.OrderCreateWithoutStockReturnsInput, Prisma.OrderUncheckedCreateWithoutStockReturnsInput>
+  connectOrCreate?: Prisma.OrderCreateOrConnectWithoutStockReturnsInput
+  upsert?: Prisma.OrderUpsertWithoutStockReturnsInput
+  disconnect?: Prisma.OrderWhereInput | boolean
+  delete?: Prisma.OrderWhereInput | boolean
+  connect?: Prisma.OrderWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.OrderUpdateToOneWithWhereWithoutStockReturnsInput, Prisma.OrderUpdateWithoutStockReturnsInput>, Prisma.OrderUncheckedUpdateWithoutStockReturnsInput>
 }
 
 export type OrderCreateNestedManyWithoutBatchInput = {
@@ -612,6 +635,7 @@ export type OrderCreateWithoutOwnerInput = {
   pickTasks?: Prisma.PickTaskCreateNestedManyWithoutOrderInput
   packingSessions?: Prisma.PackingSessionCreateNestedManyWithoutOrderInput
   externalReferences?: Prisma.ExternalReferenceCreateNestedManyWithoutOrderInput
+  stockReturns?: Prisma.StockReturnCreateNestedManyWithoutOrderInput
 }
 
 export type OrderUncheckedCreateWithoutOwnerInput = {
@@ -625,6 +649,7 @@ export type OrderUncheckedCreateWithoutOwnerInput = {
   pickTasks?: Prisma.PickTaskUncheckedCreateNestedManyWithoutOrderInput
   packingSessions?: Prisma.PackingSessionUncheckedCreateNestedManyWithoutOrderInput
   externalReferences?: Prisma.ExternalReferenceUncheckedCreateNestedManyWithoutOrderInput
+  stockReturns?: Prisma.StockReturnUncheckedCreateNestedManyWithoutOrderInput
 }
 
 export type OrderCreateOrConnectWithoutOwnerInput = {
@@ -666,6 +691,76 @@ export type OrderScalarWhereInput = {
   createdAt?: Prisma.DateTimeFilter<"Order"> | Date | string
 }
 
+export type OrderCreateWithoutStockReturnsInput = {
+  orderNumber: string
+  trackingNumber?: string | null
+  status?: string
+  createdAt?: Date | string
+  batch?: Prisma.ImportBatchCreateNestedOneWithoutOrdersInput
+  owner: Prisma.ProductOwnerCreateNestedOneWithoutOrdersInput
+  orderItems?: Prisma.OrderItemCreateNestedManyWithoutOrderInput
+  pickTasks?: Prisma.PickTaskCreateNestedManyWithoutOrderInput
+  packingSessions?: Prisma.PackingSessionCreateNestedManyWithoutOrderInput
+  externalReferences?: Prisma.ExternalReferenceCreateNestedManyWithoutOrderInput
+}
+
+export type OrderUncheckedCreateWithoutStockReturnsInput = {
+  id?: number
+  batchId?: number | null
+  ownerId: number
+  orderNumber: string
+  trackingNumber?: string | null
+  status?: string
+  createdAt?: Date | string
+  orderItems?: Prisma.OrderItemUncheckedCreateNestedManyWithoutOrderInput
+  pickTasks?: Prisma.PickTaskUncheckedCreateNestedManyWithoutOrderInput
+  packingSessions?: Prisma.PackingSessionUncheckedCreateNestedManyWithoutOrderInput
+  externalReferences?: Prisma.ExternalReferenceUncheckedCreateNestedManyWithoutOrderInput
+}
+
+export type OrderCreateOrConnectWithoutStockReturnsInput = {
+  where: Prisma.OrderWhereUniqueInput
+  create: Prisma.XOR<Prisma.OrderCreateWithoutStockReturnsInput, Prisma.OrderUncheckedCreateWithoutStockReturnsInput>
+}
+
+export type OrderUpsertWithoutStockReturnsInput = {
+  update: Prisma.XOR<Prisma.OrderUpdateWithoutStockReturnsInput, Prisma.OrderUncheckedUpdateWithoutStockReturnsInput>
+  create: Prisma.XOR<Prisma.OrderCreateWithoutStockReturnsInput, Prisma.OrderUncheckedCreateWithoutStockReturnsInput>
+  where?: Prisma.OrderWhereInput
+}
+
+export type OrderUpdateToOneWithWhereWithoutStockReturnsInput = {
+  where?: Prisma.OrderWhereInput
+  data: Prisma.XOR<Prisma.OrderUpdateWithoutStockReturnsInput, Prisma.OrderUncheckedUpdateWithoutStockReturnsInput>
+}
+
+export type OrderUpdateWithoutStockReturnsInput = {
+  orderNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  trackingNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  batch?: Prisma.ImportBatchUpdateOneWithoutOrdersNestedInput
+  owner?: Prisma.ProductOwnerUpdateOneRequiredWithoutOrdersNestedInput
+  orderItems?: Prisma.OrderItemUpdateManyWithoutOrderNestedInput
+  pickTasks?: Prisma.PickTaskUpdateManyWithoutOrderNestedInput
+  packingSessions?: Prisma.PackingSessionUpdateManyWithoutOrderNestedInput
+  externalReferences?: Prisma.ExternalReferenceUpdateManyWithoutOrderNestedInput
+}
+
+export type OrderUncheckedUpdateWithoutStockReturnsInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  batchId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  ownerId?: Prisma.IntFieldUpdateOperationsInput | number
+  orderNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  trackingNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  orderItems?: Prisma.OrderItemUncheckedUpdateManyWithoutOrderNestedInput
+  pickTasks?: Prisma.PickTaskUncheckedUpdateManyWithoutOrderNestedInput
+  packingSessions?: Prisma.PackingSessionUncheckedUpdateManyWithoutOrderNestedInput
+  externalReferences?: Prisma.ExternalReferenceUncheckedUpdateManyWithoutOrderNestedInput
+}
+
 export type OrderCreateWithoutBatchInput = {
   orderNumber: string
   trackingNumber?: string | null
@@ -676,6 +771,7 @@ export type OrderCreateWithoutBatchInput = {
   pickTasks?: Prisma.PickTaskCreateNestedManyWithoutOrderInput
   packingSessions?: Prisma.PackingSessionCreateNestedManyWithoutOrderInput
   externalReferences?: Prisma.ExternalReferenceCreateNestedManyWithoutOrderInput
+  stockReturns?: Prisma.StockReturnCreateNestedManyWithoutOrderInput
 }
 
 export type OrderUncheckedCreateWithoutBatchInput = {
@@ -689,6 +785,7 @@ export type OrderUncheckedCreateWithoutBatchInput = {
   pickTasks?: Prisma.PickTaskUncheckedCreateNestedManyWithoutOrderInput
   packingSessions?: Prisma.PackingSessionUncheckedCreateNestedManyWithoutOrderInput
   externalReferences?: Prisma.ExternalReferenceUncheckedCreateNestedManyWithoutOrderInput
+  stockReturns?: Prisma.StockReturnUncheckedCreateNestedManyWithoutOrderInput
 }
 
 export type OrderCreateOrConnectWithoutBatchInput = {
@@ -727,6 +824,7 @@ export type OrderCreateWithoutOrderItemsInput = {
   pickTasks?: Prisma.PickTaskCreateNestedManyWithoutOrderInput
   packingSessions?: Prisma.PackingSessionCreateNestedManyWithoutOrderInput
   externalReferences?: Prisma.ExternalReferenceCreateNestedManyWithoutOrderInput
+  stockReturns?: Prisma.StockReturnCreateNestedManyWithoutOrderInput
 }
 
 export type OrderUncheckedCreateWithoutOrderItemsInput = {
@@ -740,6 +838,7 @@ export type OrderUncheckedCreateWithoutOrderItemsInput = {
   pickTasks?: Prisma.PickTaskUncheckedCreateNestedManyWithoutOrderInput
   packingSessions?: Prisma.PackingSessionUncheckedCreateNestedManyWithoutOrderInput
   externalReferences?: Prisma.ExternalReferenceUncheckedCreateNestedManyWithoutOrderInput
+  stockReturns?: Prisma.StockReturnUncheckedCreateNestedManyWithoutOrderInput
 }
 
 export type OrderCreateOrConnectWithoutOrderItemsInput = {
@@ -768,6 +867,7 @@ export type OrderUpdateWithoutOrderItemsInput = {
   pickTasks?: Prisma.PickTaskUpdateManyWithoutOrderNestedInput
   packingSessions?: Prisma.PackingSessionUpdateManyWithoutOrderNestedInput
   externalReferences?: Prisma.ExternalReferenceUpdateManyWithoutOrderNestedInput
+  stockReturns?: Prisma.StockReturnUpdateManyWithoutOrderNestedInput
 }
 
 export type OrderUncheckedUpdateWithoutOrderItemsInput = {
@@ -781,6 +881,7 @@ export type OrderUncheckedUpdateWithoutOrderItemsInput = {
   pickTasks?: Prisma.PickTaskUncheckedUpdateManyWithoutOrderNestedInput
   packingSessions?: Prisma.PackingSessionUncheckedUpdateManyWithoutOrderNestedInput
   externalReferences?: Prisma.ExternalReferenceUncheckedUpdateManyWithoutOrderNestedInput
+  stockReturns?: Prisma.StockReturnUncheckedUpdateManyWithoutOrderNestedInput
 }
 
 export type OrderCreateWithoutPickTasksInput = {
@@ -793,6 +894,7 @@ export type OrderCreateWithoutPickTasksInput = {
   orderItems?: Prisma.OrderItemCreateNestedManyWithoutOrderInput
   packingSessions?: Prisma.PackingSessionCreateNestedManyWithoutOrderInput
   externalReferences?: Prisma.ExternalReferenceCreateNestedManyWithoutOrderInput
+  stockReturns?: Prisma.StockReturnCreateNestedManyWithoutOrderInput
 }
 
 export type OrderUncheckedCreateWithoutPickTasksInput = {
@@ -806,6 +908,7 @@ export type OrderUncheckedCreateWithoutPickTasksInput = {
   orderItems?: Prisma.OrderItemUncheckedCreateNestedManyWithoutOrderInput
   packingSessions?: Prisma.PackingSessionUncheckedCreateNestedManyWithoutOrderInput
   externalReferences?: Prisma.ExternalReferenceUncheckedCreateNestedManyWithoutOrderInput
+  stockReturns?: Prisma.StockReturnUncheckedCreateNestedManyWithoutOrderInput
 }
 
 export type OrderCreateOrConnectWithoutPickTasksInput = {
@@ -834,6 +937,7 @@ export type OrderUpdateWithoutPickTasksInput = {
   orderItems?: Prisma.OrderItemUpdateManyWithoutOrderNestedInput
   packingSessions?: Prisma.PackingSessionUpdateManyWithoutOrderNestedInput
   externalReferences?: Prisma.ExternalReferenceUpdateManyWithoutOrderNestedInput
+  stockReturns?: Prisma.StockReturnUpdateManyWithoutOrderNestedInput
 }
 
 export type OrderUncheckedUpdateWithoutPickTasksInput = {
@@ -847,6 +951,7 @@ export type OrderUncheckedUpdateWithoutPickTasksInput = {
   orderItems?: Prisma.OrderItemUncheckedUpdateManyWithoutOrderNestedInput
   packingSessions?: Prisma.PackingSessionUncheckedUpdateManyWithoutOrderNestedInput
   externalReferences?: Prisma.ExternalReferenceUncheckedUpdateManyWithoutOrderNestedInput
+  stockReturns?: Prisma.StockReturnUncheckedUpdateManyWithoutOrderNestedInput
 }
 
 export type OrderCreateWithoutPackingSessionsInput = {
@@ -859,6 +964,7 @@ export type OrderCreateWithoutPackingSessionsInput = {
   orderItems?: Prisma.OrderItemCreateNestedManyWithoutOrderInput
   pickTasks?: Prisma.PickTaskCreateNestedManyWithoutOrderInput
   externalReferences?: Prisma.ExternalReferenceCreateNestedManyWithoutOrderInput
+  stockReturns?: Prisma.StockReturnCreateNestedManyWithoutOrderInput
 }
 
 export type OrderUncheckedCreateWithoutPackingSessionsInput = {
@@ -872,6 +978,7 @@ export type OrderUncheckedCreateWithoutPackingSessionsInput = {
   orderItems?: Prisma.OrderItemUncheckedCreateNestedManyWithoutOrderInput
   pickTasks?: Prisma.PickTaskUncheckedCreateNestedManyWithoutOrderInput
   externalReferences?: Prisma.ExternalReferenceUncheckedCreateNestedManyWithoutOrderInput
+  stockReturns?: Prisma.StockReturnUncheckedCreateNestedManyWithoutOrderInput
 }
 
 export type OrderCreateOrConnectWithoutPackingSessionsInput = {
@@ -900,6 +1007,7 @@ export type OrderUpdateWithoutPackingSessionsInput = {
   orderItems?: Prisma.OrderItemUpdateManyWithoutOrderNestedInput
   pickTasks?: Prisma.PickTaskUpdateManyWithoutOrderNestedInput
   externalReferences?: Prisma.ExternalReferenceUpdateManyWithoutOrderNestedInput
+  stockReturns?: Prisma.StockReturnUpdateManyWithoutOrderNestedInput
 }
 
 export type OrderUncheckedUpdateWithoutPackingSessionsInput = {
@@ -913,6 +1021,7 @@ export type OrderUncheckedUpdateWithoutPackingSessionsInput = {
   orderItems?: Prisma.OrderItemUncheckedUpdateManyWithoutOrderNestedInput
   pickTasks?: Prisma.PickTaskUncheckedUpdateManyWithoutOrderNestedInput
   externalReferences?: Prisma.ExternalReferenceUncheckedUpdateManyWithoutOrderNestedInput
+  stockReturns?: Prisma.StockReturnUncheckedUpdateManyWithoutOrderNestedInput
 }
 
 export type OrderCreateWithoutExternalReferencesInput = {
@@ -925,6 +1034,7 @@ export type OrderCreateWithoutExternalReferencesInput = {
   orderItems?: Prisma.OrderItemCreateNestedManyWithoutOrderInput
   pickTasks?: Prisma.PickTaskCreateNestedManyWithoutOrderInput
   packingSessions?: Prisma.PackingSessionCreateNestedManyWithoutOrderInput
+  stockReturns?: Prisma.StockReturnCreateNestedManyWithoutOrderInput
 }
 
 export type OrderUncheckedCreateWithoutExternalReferencesInput = {
@@ -938,6 +1048,7 @@ export type OrderUncheckedCreateWithoutExternalReferencesInput = {
   orderItems?: Prisma.OrderItemUncheckedCreateNestedManyWithoutOrderInput
   pickTasks?: Prisma.PickTaskUncheckedCreateNestedManyWithoutOrderInput
   packingSessions?: Prisma.PackingSessionUncheckedCreateNestedManyWithoutOrderInput
+  stockReturns?: Prisma.StockReturnUncheckedCreateNestedManyWithoutOrderInput
 }
 
 export type OrderCreateOrConnectWithoutExternalReferencesInput = {
@@ -966,6 +1077,7 @@ export type OrderUpdateWithoutExternalReferencesInput = {
   orderItems?: Prisma.OrderItemUpdateManyWithoutOrderNestedInput
   pickTasks?: Prisma.PickTaskUpdateManyWithoutOrderNestedInput
   packingSessions?: Prisma.PackingSessionUpdateManyWithoutOrderNestedInput
+  stockReturns?: Prisma.StockReturnUpdateManyWithoutOrderNestedInput
 }
 
 export type OrderUncheckedUpdateWithoutExternalReferencesInput = {
@@ -979,6 +1091,7 @@ export type OrderUncheckedUpdateWithoutExternalReferencesInput = {
   orderItems?: Prisma.OrderItemUncheckedUpdateManyWithoutOrderNestedInput
   pickTasks?: Prisma.PickTaskUncheckedUpdateManyWithoutOrderNestedInput
   packingSessions?: Prisma.PackingSessionUncheckedUpdateManyWithoutOrderNestedInput
+  stockReturns?: Prisma.StockReturnUncheckedUpdateManyWithoutOrderNestedInput
 }
 
 export type OrderCreateManyOwnerInput = {
@@ -1000,6 +1113,7 @@ export type OrderUpdateWithoutOwnerInput = {
   pickTasks?: Prisma.PickTaskUpdateManyWithoutOrderNestedInput
   packingSessions?: Prisma.PackingSessionUpdateManyWithoutOrderNestedInput
   externalReferences?: Prisma.ExternalReferenceUpdateManyWithoutOrderNestedInput
+  stockReturns?: Prisma.StockReturnUpdateManyWithoutOrderNestedInput
 }
 
 export type OrderUncheckedUpdateWithoutOwnerInput = {
@@ -1013,6 +1127,7 @@ export type OrderUncheckedUpdateWithoutOwnerInput = {
   pickTasks?: Prisma.PickTaskUncheckedUpdateManyWithoutOrderNestedInput
   packingSessions?: Prisma.PackingSessionUncheckedUpdateManyWithoutOrderNestedInput
   externalReferences?: Prisma.ExternalReferenceUncheckedUpdateManyWithoutOrderNestedInput
+  stockReturns?: Prisma.StockReturnUncheckedUpdateManyWithoutOrderNestedInput
 }
 
 export type OrderUncheckedUpdateManyWithoutOwnerInput = {
@@ -1043,6 +1158,7 @@ export type OrderUpdateWithoutBatchInput = {
   pickTasks?: Prisma.PickTaskUpdateManyWithoutOrderNestedInput
   packingSessions?: Prisma.PackingSessionUpdateManyWithoutOrderNestedInput
   externalReferences?: Prisma.ExternalReferenceUpdateManyWithoutOrderNestedInput
+  stockReturns?: Prisma.StockReturnUpdateManyWithoutOrderNestedInput
 }
 
 export type OrderUncheckedUpdateWithoutBatchInput = {
@@ -1056,6 +1172,7 @@ export type OrderUncheckedUpdateWithoutBatchInput = {
   pickTasks?: Prisma.PickTaskUncheckedUpdateManyWithoutOrderNestedInput
   packingSessions?: Prisma.PackingSessionUncheckedUpdateManyWithoutOrderNestedInput
   externalReferences?: Prisma.ExternalReferenceUncheckedUpdateManyWithoutOrderNestedInput
+  stockReturns?: Prisma.StockReturnUncheckedUpdateManyWithoutOrderNestedInput
 }
 
 export type OrderUncheckedUpdateManyWithoutBatchInput = {
@@ -1077,6 +1194,7 @@ export type OrderCountOutputType = {
   pickTasks: number
   packingSessions: number
   externalReferences: number
+  stockReturns: number
 }
 
 export type OrderCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1084,6 +1202,7 @@ export type OrderCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.
   pickTasks?: boolean | OrderCountOutputTypeCountPickTasksArgs
   packingSessions?: boolean | OrderCountOutputTypeCountPackingSessionsArgs
   externalReferences?: boolean | OrderCountOutputTypeCountExternalReferencesArgs
+  stockReturns?: boolean | OrderCountOutputTypeCountStockReturnsArgs
 }
 
 /**
@@ -1124,6 +1243,13 @@ export type OrderCountOutputTypeCountExternalReferencesArgs<ExtArgs extends runt
   where?: Prisma.ExternalReferenceWhereInput
 }
 
+/**
+ * OrderCountOutputType without action
+ */
+export type OrderCountOutputTypeCountStockReturnsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.StockReturnWhereInput
+}
+
 
 export type OrderSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1139,6 +1265,7 @@ export type OrderSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   pickTasks?: boolean | Prisma.Order$pickTasksArgs<ExtArgs>
   packingSessions?: boolean | Prisma.Order$packingSessionsArgs<ExtArgs>
   externalReferences?: boolean | Prisma.Order$externalReferencesArgs<ExtArgs>
+  stockReturns?: boolean | Prisma.Order$stockReturnsArgs<ExtArgs>
   _count?: boolean | Prisma.OrderCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["order"]>
 
@@ -1184,6 +1311,7 @@ export type OrderInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   pickTasks?: boolean | Prisma.Order$pickTasksArgs<ExtArgs>
   packingSessions?: boolean | Prisma.Order$packingSessionsArgs<ExtArgs>
   externalReferences?: boolean | Prisma.Order$externalReferencesArgs<ExtArgs>
+  stockReturns?: boolean | Prisma.Order$stockReturnsArgs<ExtArgs>
   _count?: boolean | Prisma.OrderCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type OrderIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1204,6 +1332,7 @@ export type $OrderPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     pickTasks: Prisma.$PickTaskPayload<ExtArgs>[]
     packingSessions: Prisma.$PackingSessionPayload<ExtArgs>[]
     externalReferences: Prisma.$ExternalReferencePayload<ExtArgs>[]
+    stockReturns: Prisma.$StockReturnPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
@@ -1613,6 +1742,7 @@ export interface Prisma__OrderClient<T, Null = never, ExtArgs extends runtime.Ty
   pickTasks<T extends Prisma.Order$pickTasksArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Order$pickTasksArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PickTaskPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   packingSessions<T extends Prisma.Order$packingSessionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Order$packingSessionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PackingSessionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   externalReferences<T extends Prisma.Order$externalReferencesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Order$externalReferencesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ExternalReferencePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  stockReturns<T extends Prisma.Order$stockReturnsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Order$stockReturnsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StockReturnPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2162,6 +2292,30 @@ export type Order$externalReferencesArgs<ExtArgs extends runtime.Types.Extension
   take?: number
   skip?: number
   distinct?: Prisma.ExternalReferenceScalarFieldEnum | Prisma.ExternalReferenceScalarFieldEnum[]
+}
+
+/**
+ * Order.stockReturns
+ */
+export type Order$stockReturnsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the StockReturn
+   */
+  select?: Prisma.StockReturnSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the StockReturn
+   */
+  omit?: Prisma.StockReturnOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.StockReturnInclude<ExtArgs> | null
+  where?: Prisma.StockReturnWhereInput
+  orderBy?: Prisma.StockReturnOrderByWithRelationInput | Prisma.StockReturnOrderByWithRelationInput[]
+  cursor?: Prisma.StockReturnWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.StockReturnScalarFieldEnum | Prisma.StockReturnScalarFieldEnum[]
 }
 
 /**

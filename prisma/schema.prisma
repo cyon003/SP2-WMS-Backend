@@ -65,6 +65,32 @@ enum IntegrationLogStatus {
   @@map("integration_log_status")
 }
 
+enum DamageReportStatus {
+  PENDING
+  CONFIRMED
+  REJECTED
+  CANCELLED
+
+  @@map("damage_report_status")
+}
+
+enum DamageSource {
+  AVAILABLE
+  RESERVED
+
+  @@map("damage_source")
+}
+
+enum StockReturnStatus {
+  PENDING
+  APPROVED
+  RECEIVED
+  REJECTED
+  CANCELLED
+
+  @@map("stock_return_status")
+}
+
 model User {
   id               Int      @id @default(autoincrement()) @map("user_id")
   fullName         String   @map("full_name") @db.VarChar(150)
@@ -105,6 +131,11 @@ model User {
   assignedTasksByUser        TaskAssignmentHistory[] @relation("TaskAssigner")
   notificationRecipients     NotificationRecipient[]
   productOwnerAssignments    UserProductOwner[]
+  reportedDamages            DamageReport[]          @relation("DamageReporter")
+  reviewedDamages            DamageReport[]          @relation("DamageReviewer")
+  requestedReturns           StockReturn[]           @relation("ReturnRequester")
+  reviewedReturns            StockReturn[]           @relation("ReturnReviewer")
+  receivedReturns            StockReturn[]           @relation("ReturnReceiver")
 
   @@map("Users")
 }
@@ -217,6 +248,8 @@ model ProductOwner {
   orders            Order[]
   inboundRequests   InboundRequest[]
   userProductOwners UserProductOwner[]
+  damageReports     DamageReport[]
+  stockReturns      StockReturn[]
 
   @@map("Product_Owners")
 }
@@ -255,6 +288,7 @@ model Product {
   orderItems          OrderItem[]
   inboundRequestItems InboundRequestItem[]
   externalReferences  ExternalReference[]
+  stockReturns        StockReturn[]
 
   @@unique([ownerId, sku])
   @@index([sku])
@@ -282,6 +316,7 @@ model Warehouse {
   goodsReceipts   GoodsReceipt[]
   zones           WarehouseZone[]
   inboundRequests InboundRequest[]
+  stockReturns    StockReturn[]
 
   @@map("WAREHOUSES")
 }
@@ -319,6 +354,7 @@ model StorageLocation {
   zone                   WarehouseZone      @relation(fields: [zoneId], references: [id], onDelete: Restrict, onUpdate: Cascade)
 
   pickTaskItems PickTaskItem[]
+  stockReturns  StockReturn[]
 
   @@index([zoneId])
   @@index([locationType])
@@ -403,6 +439,7 @@ model InventoryLot {
   goodsReceiptItems GoodsReceiptItem[]
   inventoryBalances InventoryBalance[]
   movements         StockMovement[]
+  stockReturns      StockReturn[]
 
   @@unique([productId, lotNumber])
   @@unique([id, productId])
@@ -424,11 +461,74 @@ model InventoryBalance {
 
   // SQL migration uses NULLS NOT DISTINCT so untracked products cannot duplicate balances.
   stockAllocations StockAllocation[]
+  damageReports    DamageReport[]
 
   @@unique([productId, locationId, lotId])
   @@index([locationId])
   @@index([lotId])
   @@map("Inventory_Balances")
+}
+
+model DamageReport {
+  id           Int                @id @default(autoincrement()) @map("damage_report_id")
+  ownerId      Int                @map("owner_id")
+  balanceId    Int                @map("balance_id")
+  source       DamageSource
+  quantity     Int
+  reason       String             @db.Text
+  status       DamageReportStatus @default(PENDING)
+  reportedById Int                @map("reported_by")
+  reviewedById Int?               @map("reviewed_by")
+  reportedAt   DateTime           @default(now()) @map("reported_at")
+  reviewedAt   DateTime?          @map("reviewed_at")
+  remarks      String?            @db.Text
+
+  owner      ProductOwner     @relation(fields: [ownerId], references: [id], onDelete: Restrict)
+  balance    InventoryBalance @relation(fields: [balanceId], references: [id], onDelete: Restrict)
+  reportedBy User             @relation("DamageReporter", fields: [reportedById], references: [id], onDelete: Restrict)
+  reviewedBy User?            @relation("DamageReviewer", fields: [reviewedById], references: [id], onDelete: Restrict)
+
+  @@index([ownerId, status])
+  @@index([balanceId, status])
+  @@index([reportedById])
+  @@map("damage_reports")
+}
+
+model StockReturn {
+  id            Int               @id @default(autoincrement()) @map("return_id")
+  ownerId       Int               @map("owner_id")
+  warehouseId   Int               @map("warehouse_id")
+  locationId    Int?              @map("location_id")
+  orderId       Int?              @map("order_id")
+  productId     Int               @map("product_id")
+  lotId         Int?              @map("lot_id")
+  quantity      Int
+  reason        String            @db.Text
+  status        StockReturnStatus @default(PENDING)
+  requestedById Int               @map("requested_by")
+  reviewedById  Int?              @map("reviewed_by")
+  receivedById  Int?              @map("received_by")
+  requestedAt   DateTime          @default(now()) @map("requested_at")
+  reviewedAt    DateTime?         @map("reviewed_at")
+  receivedAt    DateTime?         @map("received_at")
+  remarks       String?           @db.Text
+
+  owner       ProductOwner     @relation(fields: [ownerId], references: [id], onDelete: Restrict)
+  warehouse   Warehouse        @relation(fields: [warehouseId], references: [id], onDelete: Restrict)
+  location    StorageLocation? @relation(fields: [locationId], references: [id], onDelete: Restrict)
+  order       Order?           @relation(fields: [orderId], references: [id], onDelete: Restrict)
+  product     Product          @relation(fields: [productId], references: [id], onDelete: Restrict)
+  lot         InventoryLot?    @relation(fields: [lotId, productId], references: [id, productId], onDelete: Restrict)
+  requestedBy User             @relation("ReturnRequester", fields: [requestedById], references: [id], onDelete: Restrict)
+  reviewedBy  User?            @relation("ReturnReviewer", fields: [reviewedById], references: [id], onDelete: Restrict)
+  receivedBy  User?            @relation("ReturnReceiver", fields: [receivedById], references: [id], onDelete: Restrict)
+
+  @@index([ownerId, status])
+  @@index([warehouseId, status])
+  @@index([orderId])
+  @@index([productId])
+  @@index([lotId])
+  @@map("stock_returns")
 }
 
 model StockMovement {
@@ -582,6 +682,7 @@ model Order {
   pickTasks          PickTask[]
   packingSessions    PackingSession[]
   externalReferences ExternalReference[]
+  stockReturns       StockReturn[]
 
   @@unique([ownerId, orderNumber])
   @@index([batchId])
