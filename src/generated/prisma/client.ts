@@ -92,6 +92,16 @@ export type OnlineStore = Prisma.OnlineStoreModel
  */
 export type Product = Prisma.ProductModel
 /**
+ * Model ProductCategory
+ *
+ */
+export type ProductCategory = Prisma.ProductCategoryModel
+/**
+ * Model ProductImage
+ *
+ */
+export type ProductImage = Prisma.ProductImageModel
+/**
  * Model ProductBarcode
  * 
  */
@@ -133,12 +143,12 @@ export type InventoryLot = Prisma.InventoryLotModel
 export type InventoryBalance = Prisma.InventoryBalanceModel
 /**
  * Model DamageReport
- * 
+ *
  */
 export type DamageReport = Prisma.DamageReportModel
 /**
  * Model StockReturn
- * 
+ *
  */
 export type StockReturn = Prisma.StockReturnModel
 /**

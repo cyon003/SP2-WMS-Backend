@@ -102,6 +102,7 @@ export function createApp(
     }
   });
 
+  // Keep main's damage/return endpoints mounted alongside the catalog routes above.
   app.use("/api", damageReturnRouter(auth));
   app.use(securityErrors);
   return app;

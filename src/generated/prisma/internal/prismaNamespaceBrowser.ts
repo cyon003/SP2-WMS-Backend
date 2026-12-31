@@ -61,6 +61,8 @@ export const ModelName = {
   ProductOwner: 'ProductOwner',
   OnlineStore: 'OnlineStore',
   Product: 'Product',
+  ProductCategory: 'ProductCategory',
+  ProductImage: 'ProductImage',
   ProductBarcode: 'ProductBarcode',
   Warehouse: 'Warehouse',
   WarehouseZone: 'WarehouseZone',
@@ -232,10 +234,39 @@ export const ProductScalarFieldEnum = {
   weight: 'weight',
   tracksLot: 'tracksLot',
   tracksExpiry: 'tracksExpiry',
-  minStockLevel: 'minStockLevel'
+  minStockLevel: 'minStockLevel',
+  categoryId: 'categoryId'
 } as const
 
 export type ProductScalarFieldEnum = (typeof ProductScalarFieldEnum)[keyof typeof ProductScalarFieldEnum]
+
+
+export const ProductCategoryScalarFieldEnum = {
+  id: 'id',
+  ownerId: 'ownerId',
+  categoryName: 'categoryName',
+  description: 'description',
+  parentId: 'parentId',
+  active: 'active',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ProductCategoryScalarFieldEnum = (typeof ProductCategoryScalarFieldEnum)[keyof typeof ProductCategoryScalarFieldEnum]
+
+
+export const ProductImageScalarFieldEnum = {
+  id: 'id',
+  productId: 'productId',
+  imageUrl: 'imageUrl',
+  altText: 'altText',
+  sortOrder: 'sortOrder',
+  isPrimary: 'isPrimary',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ProductImageScalarFieldEnum = (typeof ProductImageScalarFieldEnum)[keyof typeof ProductImageScalarFieldEnum]
 
 
 export const ProductBarcodeScalarFieldEnum = {

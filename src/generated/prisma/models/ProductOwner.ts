@@ -220,6 +220,7 @@ export type ProductOwnerWhereInput = {
   goodsReceipts?: Prisma.GoodsReceiptListRelationFilter
   onlineStores?: Prisma.OnlineStoreListRelationFilter
   products?: Prisma.ProductListRelationFilter
+  categories?: Prisma.ProductCategoryListRelationFilter
   orders?: Prisma.OrderListRelationFilter
   inboundRequests?: Prisma.InboundRequestListRelationFilter
   userProductOwners?: Prisma.UserProductOwnerListRelationFilter
@@ -237,6 +238,7 @@ export type ProductOwnerOrderByWithRelationInput = {
   goodsReceipts?: Prisma.GoodsReceiptOrderByRelationAggregateInput
   onlineStores?: Prisma.OnlineStoreOrderByRelationAggregateInput
   products?: Prisma.ProductOrderByRelationAggregateInput
+  categories?: Prisma.ProductCategoryOrderByRelationAggregateInput
   orders?: Prisma.OrderOrderByRelationAggregateInput
   inboundRequests?: Prisma.InboundRequestOrderByRelationAggregateInput
   userProductOwners?: Prisma.UserProductOwnerOrderByRelationAggregateInput
@@ -257,6 +259,7 @@ export type ProductOwnerWhereUniqueInput = Prisma.AtLeast<{
   goodsReceipts?: Prisma.GoodsReceiptListRelationFilter
   onlineStores?: Prisma.OnlineStoreListRelationFilter
   products?: Prisma.ProductListRelationFilter
+  categories?: Prisma.ProductCategoryListRelationFilter
   orders?: Prisma.OrderListRelationFilter
   inboundRequests?: Prisma.InboundRequestListRelationFilter
   userProductOwners?: Prisma.UserProductOwnerListRelationFilter
@@ -297,6 +300,7 @@ export type ProductOwnerCreateInput = {
   goodsReceipts?: Prisma.GoodsReceiptCreateNestedManyWithoutOwnerInput
   onlineStores?: Prisma.OnlineStoreCreateNestedManyWithoutOwnerInput
   products?: Prisma.ProductCreateNestedManyWithoutOwnerInput
+  categories?: Prisma.ProductCategoryCreateNestedManyWithoutOwnerInput
   orders?: Prisma.OrderCreateNestedManyWithoutOwnerInput
   inboundRequests?: Prisma.InboundRequestCreateNestedManyWithoutOwnerInput
   userProductOwners?: Prisma.UserProductOwnerCreateNestedManyWithoutOwnerInput
@@ -314,6 +318,7 @@ export type ProductOwnerUncheckedCreateInput = {
   goodsReceipts?: Prisma.GoodsReceiptUncheckedCreateNestedManyWithoutOwnerInput
   onlineStores?: Prisma.OnlineStoreUncheckedCreateNestedManyWithoutOwnerInput
   products?: Prisma.ProductUncheckedCreateNestedManyWithoutOwnerInput
+  categories?: Prisma.ProductCategoryUncheckedCreateNestedManyWithoutOwnerInput
   orders?: Prisma.OrderUncheckedCreateNestedManyWithoutOwnerInput
   inboundRequests?: Prisma.InboundRequestUncheckedCreateNestedManyWithoutOwnerInput
   userProductOwners?: Prisma.UserProductOwnerUncheckedCreateNestedManyWithoutOwnerInput
@@ -330,6 +335,7 @@ export type ProductOwnerUpdateInput = {
   goodsReceipts?: Prisma.GoodsReceiptUpdateManyWithoutOwnerNestedInput
   onlineStores?: Prisma.OnlineStoreUpdateManyWithoutOwnerNestedInput
   products?: Prisma.ProductUpdateManyWithoutOwnerNestedInput
+  categories?: Prisma.ProductCategoryUpdateManyWithoutOwnerNestedInput
   orders?: Prisma.OrderUpdateManyWithoutOwnerNestedInput
   inboundRequests?: Prisma.InboundRequestUpdateManyWithoutOwnerNestedInput
   userProductOwners?: Prisma.UserProductOwnerUpdateManyWithoutOwnerNestedInput
@@ -347,6 +353,7 @@ export type ProductOwnerUncheckedUpdateInput = {
   goodsReceipts?: Prisma.GoodsReceiptUncheckedUpdateManyWithoutOwnerNestedInput
   onlineStores?: Prisma.OnlineStoreUncheckedUpdateManyWithoutOwnerNestedInput
   products?: Prisma.ProductUncheckedUpdateManyWithoutOwnerNestedInput
+  categories?: Prisma.ProductCategoryUncheckedUpdateManyWithoutOwnerNestedInput
   orders?: Prisma.OrderUncheckedUpdateManyWithoutOwnerNestedInput
   inboundRequests?: Prisma.InboundRequestUncheckedUpdateManyWithoutOwnerNestedInput
   userProductOwners?: Prisma.UserProductOwnerUncheckedUpdateManyWithoutOwnerNestedInput
@@ -463,6 +470,20 @@ export type ProductOwnerUpdateOneRequiredWithoutProductsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.ProductOwnerUpdateToOneWithWhereWithoutProductsInput, Prisma.ProductOwnerUpdateWithoutProductsInput>, Prisma.ProductOwnerUncheckedUpdateWithoutProductsInput>
 }
 
+export type ProductOwnerCreateNestedOneWithoutCategoriesInput = {
+  create?: Prisma.XOR<Prisma.ProductOwnerCreateWithoutCategoriesInput, Prisma.ProductOwnerUncheckedCreateWithoutCategoriesInput>
+  connectOrCreate?: Prisma.ProductOwnerCreateOrConnectWithoutCategoriesInput
+  connect?: Prisma.ProductOwnerWhereUniqueInput
+}
+
+export type ProductOwnerUpdateOneRequiredWithoutCategoriesNestedInput = {
+  create?: Prisma.XOR<Prisma.ProductOwnerCreateWithoutCategoriesInput, Prisma.ProductOwnerUncheckedCreateWithoutCategoriesInput>
+  connectOrCreate?: Prisma.ProductOwnerCreateOrConnectWithoutCategoriesInput
+  upsert?: Prisma.ProductOwnerUpsertWithoutCategoriesInput
+  connect?: Prisma.ProductOwnerWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ProductOwnerUpdateToOneWithWhereWithoutCategoriesInput, Prisma.ProductOwnerUpdateWithoutCategoriesInput>, Prisma.ProductOwnerUncheckedUpdateWithoutCategoriesInput>
+}
+
 export type ProductOwnerCreateNestedOneWithoutGoodsReceiptsInput = {
   create?: Prisma.XOR<Prisma.ProductOwnerCreateWithoutGoodsReceiptsInput, Prisma.ProductOwnerUncheckedCreateWithoutGoodsReceiptsInput>
   connectOrCreate?: Prisma.ProductOwnerCreateOrConnectWithoutGoodsReceiptsInput
@@ -555,6 +576,7 @@ export type ProductOwnerCreateWithoutUsersInput = {
   goodsReceipts?: Prisma.GoodsReceiptCreateNestedManyWithoutOwnerInput
   onlineStores?: Prisma.OnlineStoreCreateNestedManyWithoutOwnerInput
   products?: Prisma.ProductCreateNestedManyWithoutOwnerInput
+  categories?: Prisma.ProductCategoryCreateNestedManyWithoutOwnerInput
   orders?: Prisma.OrderCreateNestedManyWithoutOwnerInput
   inboundRequests?: Prisma.InboundRequestCreateNestedManyWithoutOwnerInput
   userProductOwners?: Prisma.UserProductOwnerCreateNestedManyWithoutOwnerInput
@@ -571,6 +593,7 @@ export type ProductOwnerUncheckedCreateWithoutUsersInput = {
   goodsReceipts?: Prisma.GoodsReceiptUncheckedCreateNestedManyWithoutOwnerInput
   onlineStores?: Prisma.OnlineStoreUncheckedCreateNestedManyWithoutOwnerInput
   products?: Prisma.ProductUncheckedCreateNestedManyWithoutOwnerInput
+  categories?: Prisma.ProductCategoryUncheckedCreateNestedManyWithoutOwnerInput
   orders?: Prisma.OrderUncheckedCreateNestedManyWithoutOwnerInput
   inboundRequests?: Prisma.InboundRequestUncheckedCreateNestedManyWithoutOwnerInput
   userProductOwners?: Prisma.UserProductOwnerUncheckedCreateNestedManyWithoutOwnerInput
@@ -602,6 +625,7 @@ export type ProductOwnerUpdateWithoutUsersInput = {
   goodsReceipts?: Prisma.GoodsReceiptUpdateManyWithoutOwnerNestedInput
   onlineStores?: Prisma.OnlineStoreUpdateManyWithoutOwnerNestedInput
   products?: Prisma.ProductUpdateManyWithoutOwnerNestedInput
+  categories?: Prisma.ProductCategoryUpdateManyWithoutOwnerNestedInput
   orders?: Prisma.OrderUpdateManyWithoutOwnerNestedInput
   inboundRequests?: Prisma.InboundRequestUpdateManyWithoutOwnerNestedInput
   userProductOwners?: Prisma.UserProductOwnerUpdateManyWithoutOwnerNestedInput
@@ -618,6 +642,7 @@ export type ProductOwnerUncheckedUpdateWithoutUsersInput = {
   goodsReceipts?: Prisma.GoodsReceiptUncheckedUpdateManyWithoutOwnerNestedInput
   onlineStores?: Prisma.OnlineStoreUncheckedUpdateManyWithoutOwnerNestedInput
   products?: Prisma.ProductUncheckedUpdateManyWithoutOwnerNestedInput
+  categories?: Prisma.ProductCategoryUncheckedUpdateManyWithoutOwnerNestedInput
   orders?: Prisma.OrderUncheckedUpdateManyWithoutOwnerNestedInput
   inboundRequests?: Prisma.InboundRequestUncheckedUpdateManyWithoutOwnerNestedInput
   userProductOwners?: Prisma.UserProductOwnerUncheckedUpdateManyWithoutOwnerNestedInput
@@ -633,6 +658,7 @@ export type ProductOwnerCreateWithoutOnlineStoresInput = {
   users?: Prisma.UserCreateNestedManyWithoutOwnerInput
   goodsReceipts?: Prisma.GoodsReceiptCreateNestedManyWithoutOwnerInput
   products?: Prisma.ProductCreateNestedManyWithoutOwnerInput
+  categories?: Prisma.ProductCategoryCreateNestedManyWithoutOwnerInput
   orders?: Prisma.OrderCreateNestedManyWithoutOwnerInput
   inboundRequests?: Prisma.InboundRequestCreateNestedManyWithoutOwnerInput
   userProductOwners?: Prisma.UserProductOwnerCreateNestedManyWithoutOwnerInput
@@ -649,6 +675,7 @@ export type ProductOwnerUncheckedCreateWithoutOnlineStoresInput = {
   users?: Prisma.UserUncheckedCreateNestedManyWithoutOwnerInput
   goodsReceipts?: Prisma.GoodsReceiptUncheckedCreateNestedManyWithoutOwnerInput
   products?: Prisma.ProductUncheckedCreateNestedManyWithoutOwnerInput
+  categories?: Prisma.ProductCategoryUncheckedCreateNestedManyWithoutOwnerInput
   orders?: Prisma.OrderUncheckedCreateNestedManyWithoutOwnerInput
   inboundRequests?: Prisma.InboundRequestUncheckedCreateNestedManyWithoutOwnerInput
   userProductOwners?: Prisma.UserProductOwnerUncheckedCreateNestedManyWithoutOwnerInput
@@ -680,6 +707,7 @@ export type ProductOwnerUpdateWithoutOnlineStoresInput = {
   users?: Prisma.UserUpdateManyWithoutOwnerNestedInput
   goodsReceipts?: Prisma.GoodsReceiptUpdateManyWithoutOwnerNestedInput
   products?: Prisma.ProductUpdateManyWithoutOwnerNestedInput
+  categories?: Prisma.ProductCategoryUpdateManyWithoutOwnerNestedInput
   orders?: Prisma.OrderUpdateManyWithoutOwnerNestedInput
   inboundRequests?: Prisma.InboundRequestUpdateManyWithoutOwnerNestedInput
   userProductOwners?: Prisma.UserProductOwnerUpdateManyWithoutOwnerNestedInput
@@ -696,6 +724,7 @@ export type ProductOwnerUncheckedUpdateWithoutOnlineStoresInput = {
   users?: Prisma.UserUncheckedUpdateManyWithoutOwnerNestedInput
   goodsReceipts?: Prisma.GoodsReceiptUncheckedUpdateManyWithoutOwnerNestedInput
   products?: Prisma.ProductUncheckedUpdateManyWithoutOwnerNestedInput
+  categories?: Prisma.ProductCategoryUncheckedUpdateManyWithoutOwnerNestedInput
   orders?: Prisma.OrderUncheckedUpdateManyWithoutOwnerNestedInput
   inboundRequests?: Prisma.InboundRequestUncheckedUpdateManyWithoutOwnerNestedInput
   userProductOwners?: Prisma.UserProductOwnerUncheckedUpdateManyWithoutOwnerNestedInput
@@ -711,6 +740,7 @@ export type ProductOwnerCreateWithoutProductsInput = {
   users?: Prisma.UserCreateNestedManyWithoutOwnerInput
   goodsReceipts?: Prisma.GoodsReceiptCreateNestedManyWithoutOwnerInput
   onlineStores?: Prisma.OnlineStoreCreateNestedManyWithoutOwnerInput
+  categories?: Prisma.ProductCategoryCreateNestedManyWithoutOwnerInput
   orders?: Prisma.OrderCreateNestedManyWithoutOwnerInput
   inboundRequests?: Prisma.InboundRequestCreateNestedManyWithoutOwnerInput
   userProductOwners?: Prisma.UserProductOwnerCreateNestedManyWithoutOwnerInput
@@ -727,6 +757,7 @@ export type ProductOwnerUncheckedCreateWithoutProductsInput = {
   users?: Prisma.UserUncheckedCreateNestedManyWithoutOwnerInput
   goodsReceipts?: Prisma.GoodsReceiptUncheckedCreateNestedManyWithoutOwnerInput
   onlineStores?: Prisma.OnlineStoreUncheckedCreateNestedManyWithoutOwnerInput
+  categories?: Prisma.ProductCategoryUncheckedCreateNestedManyWithoutOwnerInput
   orders?: Prisma.OrderUncheckedCreateNestedManyWithoutOwnerInput
   inboundRequests?: Prisma.InboundRequestUncheckedCreateNestedManyWithoutOwnerInput
   userProductOwners?: Prisma.UserProductOwnerUncheckedCreateNestedManyWithoutOwnerInput
@@ -758,6 +789,7 @@ export type ProductOwnerUpdateWithoutProductsInput = {
   users?: Prisma.UserUpdateManyWithoutOwnerNestedInput
   goodsReceipts?: Prisma.GoodsReceiptUpdateManyWithoutOwnerNestedInput
   onlineStores?: Prisma.OnlineStoreUpdateManyWithoutOwnerNestedInput
+  categories?: Prisma.ProductCategoryUpdateManyWithoutOwnerNestedInput
   orders?: Prisma.OrderUpdateManyWithoutOwnerNestedInput
   inboundRequests?: Prisma.InboundRequestUpdateManyWithoutOwnerNestedInput
   userProductOwners?: Prisma.UserProductOwnerUpdateManyWithoutOwnerNestedInput
@@ -774,6 +806,89 @@ export type ProductOwnerUncheckedUpdateWithoutProductsInput = {
   users?: Prisma.UserUncheckedUpdateManyWithoutOwnerNestedInput
   goodsReceipts?: Prisma.GoodsReceiptUncheckedUpdateManyWithoutOwnerNestedInput
   onlineStores?: Prisma.OnlineStoreUncheckedUpdateManyWithoutOwnerNestedInput
+  categories?: Prisma.ProductCategoryUncheckedUpdateManyWithoutOwnerNestedInput
+  orders?: Prisma.OrderUncheckedUpdateManyWithoutOwnerNestedInput
+  inboundRequests?: Prisma.InboundRequestUncheckedUpdateManyWithoutOwnerNestedInput
+  userProductOwners?: Prisma.UserProductOwnerUncheckedUpdateManyWithoutOwnerNestedInput
+  damageReports?: Prisma.DamageReportUncheckedUpdateManyWithoutOwnerNestedInput
+  stockReturns?: Prisma.StockReturnUncheckedUpdateManyWithoutOwnerNestedInput
+}
+
+export type ProductOwnerCreateWithoutCategoriesInput = {
+  ownerName: string
+  address?: string | null
+  createdAt?: Date | string
+  active?: boolean
+  users?: Prisma.UserCreateNestedManyWithoutOwnerInput
+  goodsReceipts?: Prisma.GoodsReceiptCreateNestedManyWithoutOwnerInput
+  onlineStores?: Prisma.OnlineStoreCreateNestedManyWithoutOwnerInput
+  products?: Prisma.ProductCreateNestedManyWithoutOwnerInput
+  orders?: Prisma.OrderCreateNestedManyWithoutOwnerInput
+  inboundRequests?: Prisma.InboundRequestCreateNestedManyWithoutOwnerInput
+  userProductOwners?: Prisma.UserProductOwnerCreateNestedManyWithoutOwnerInput
+  damageReports?: Prisma.DamageReportCreateNestedManyWithoutOwnerInput
+  stockReturns?: Prisma.StockReturnCreateNestedManyWithoutOwnerInput
+}
+
+export type ProductOwnerUncheckedCreateWithoutCategoriesInput = {
+  id?: number
+  ownerName: string
+  address?: string | null
+  createdAt?: Date | string
+  active?: boolean
+  users?: Prisma.UserUncheckedCreateNestedManyWithoutOwnerInput
+  goodsReceipts?: Prisma.GoodsReceiptUncheckedCreateNestedManyWithoutOwnerInput
+  onlineStores?: Prisma.OnlineStoreUncheckedCreateNestedManyWithoutOwnerInput
+  products?: Prisma.ProductUncheckedCreateNestedManyWithoutOwnerInput
+  orders?: Prisma.OrderUncheckedCreateNestedManyWithoutOwnerInput
+  inboundRequests?: Prisma.InboundRequestUncheckedCreateNestedManyWithoutOwnerInput
+  userProductOwners?: Prisma.UserProductOwnerUncheckedCreateNestedManyWithoutOwnerInput
+  damageReports?: Prisma.DamageReportUncheckedCreateNestedManyWithoutOwnerInput
+  stockReturns?: Prisma.StockReturnUncheckedCreateNestedManyWithoutOwnerInput
+}
+
+export type ProductOwnerCreateOrConnectWithoutCategoriesInput = {
+  where: Prisma.ProductOwnerWhereUniqueInput
+  create: Prisma.XOR<Prisma.ProductOwnerCreateWithoutCategoriesInput, Prisma.ProductOwnerUncheckedCreateWithoutCategoriesInput>
+}
+
+export type ProductOwnerUpsertWithoutCategoriesInput = {
+  update: Prisma.XOR<Prisma.ProductOwnerUpdateWithoutCategoriesInput, Prisma.ProductOwnerUncheckedUpdateWithoutCategoriesInput>
+  create: Prisma.XOR<Prisma.ProductOwnerCreateWithoutCategoriesInput, Prisma.ProductOwnerUncheckedCreateWithoutCategoriesInput>
+  where?: Prisma.ProductOwnerWhereInput
+}
+
+export type ProductOwnerUpdateToOneWithWhereWithoutCategoriesInput = {
+  where?: Prisma.ProductOwnerWhereInput
+  data: Prisma.XOR<Prisma.ProductOwnerUpdateWithoutCategoriesInput, Prisma.ProductOwnerUncheckedUpdateWithoutCategoriesInput>
+}
+
+export type ProductOwnerUpdateWithoutCategoriesInput = {
+  ownerName?: Prisma.StringFieldUpdateOperationsInput | string
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  users?: Prisma.UserUpdateManyWithoutOwnerNestedInput
+  goodsReceipts?: Prisma.GoodsReceiptUpdateManyWithoutOwnerNestedInput
+  onlineStores?: Prisma.OnlineStoreUpdateManyWithoutOwnerNestedInput
+  products?: Prisma.ProductUpdateManyWithoutOwnerNestedInput
+  orders?: Prisma.OrderUpdateManyWithoutOwnerNestedInput
+  inboundRequests?: Prisma.InboundRequestUpdateManyWithoutOwnerNestedInput
+  userProductOwners?: Prisma.UserProductOwnerUpdateManyWithoutOwnerNestedInput
+  damageReports?: Prisma.DamageReportUpdateManyWithoutOwnerNestedInput
+  stockReturns?: Prisma.StockReturnUpdateManyWithoutOwnerNestedInput
+}
+
+export type ProductOwnerUncheckedUpdateWithoutCategoriesInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  ownerName?: Prisma.StringFieldUpdateOperationsInput | string
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  users?: Prisma.UserUncheckedUpdateManyWithoutOwnerNestedInput
+  goodsReceipts?: Prisma.GoodsReceiptUncheckedUpdateManyWithoutOwnerNestedInput
+  onlineStores?: Prisma.OnlineStoreUncheckedUpdateManyWithoutOwnerNestedInput
+  products?: Prisma.ProductUncheckedUpdateManyWithoutOwnerNestedInput
   orders?: Prisma.OrderUncheckedUpdateManyWithoutOwnerNestedInput
   inboundRequests?: Prisma.InboundRequestUncheckedUpdateManyWithoutOwnerNestedInput
   userProductOwners?: Prisma.UserProductOwnerUncheckedUpdateManyWithoutOwnerNestedInput
@@ -789,6 +904,7 @@ export type ProductOwnerCreateWithoutGoodsReceiptsInput = {
   users?: Prisma.UserCreateNestedManyWithoutOwnerInput
   onlineStores?: Prisma.OnlineStoreCreateNestedManyWithoutOwnerInput
   products?: Prisma.ProductCreateNestedManyWithoutOwnerInput
+  categories?: Prisma.ProductCategoryCreateNestedManyWithoutOwnerInput
   orders?: Prisma.OrderCreateNestedManyWithoutOwnerInput
   inboundRequests?: Prisma.InboundRequestCreateNestedManyWithoutOwnerInput
   userProductOwners?: Prisma.UserProductOwnerCreateNestedManyWithoutOwnerInput
@@ -805,6 +921,7 @@ export type ProductOwnerUncheckedCreateWithoutGoodsReceiptsInput = {
   users?: Prisma.UserUncheckedCreateNestedManyWithoutOwnerInput
   onlineStores?: Prisma.OnlineStoreUncheckedCreateNestedManyWithoutOwnerInput
   products?: Prisma.ProductUncheckedCreateNestedManyWithoutOwnerInput
+  categories?: Prisma.ProductCategoryUncheckedCreateNestedManyWithoutOwnerInput
   orders?: Prisma.OrderUncheckedCreateNestedManyWithoutOwnerInput
   inboundRequests?: Prisma.InboundRequestUncheckedCreateNestedManyWithoutOwnerInput
   userProductOwners?: Prisma.UserProductOwnerUncheckedCreateNestedManyWithoutOwnerInput
@@ -836,6 +953,7 @@ export type ProductOwnerUpdateWithoutGoodsReceiptsInput = {
   users?: Prisma.UserUpdateManyWithoutOwnerNestedInput
   onlineStores?: Prisma.OnlineStoreUpdateManyWithoutOwnerNestedInput
   products?: Prisma.ProductUpdateManyWithoutOwnerNestedInput
+  categories?: Prisma.ProductCategoryUpdateManyWithoutOwnerNestedInput
   orders?: Prisma.OrderUpdateManyWithoutOwnerNestedInput
   inboundRequests?: Prisma.InboundRequestUpdateManyWithoutOwnerNestedInput
   userProductOwners?: Prisma.UserProductOwnerUpdateManyWithoutOwnerNestedInput
@@ -852,6 +970,7 @@ export type ProductOwnerUncheckedUpdateWithoutGoodsReceiptsInput = {
   users?: Prisma.UserUncheckedUpdateManyWithoutOwnerNestedInput
   onlineStores?: Prisma.OnlineStoreUncheckedUpdateManyWithoutOwnerNestedInput
   products?: Prisma.ProductUncheckedUpdateManyWithoutOwnerNestedInput
+  categories?: Prisma.ProductCategoryUncheckedUpdateManyWithoutOwnerNestedInput
   orders?: Prisma.OrderUncheckedUpdateManyWithoutOwnerNestedInput
   inboundRequests?: Prisma.InboundRequestUncheckedUpdateManyWithoutOwnerNestedInput
   userProductOwners?: Prisma.UserProductOwnerUncheckedUpdateManyWithoutOwnerNestedInput
@@ -868,6 +987,7 @@ export type ProductOwnerCreateWithoutDamageReportsInput = {
   goodsReceipts?: Prisma.GoodsReceiptCreateNestedManyWithoutOwnerInput
   onlineStores?: Prisma.OnlineStoreCreateNestedManyWithoutOwnerInput
   products?: Prisma.ProductCreateNestedManyWithoutOwnerInput
+  categories?: Prisma.ProductCategoryCreateNestedManyWithoutOwnerInput
   orders?: Prisma.OrderCreateNestedManyWithoutOwnerInput
   inboundRequests?: Prisma.InboundRequestCreateNestedManyWithoutOwnerInput
   userProductOwners?: Prisma.UserProductOwnerCreateNestedManyWithoutOwnerInput
@@ -884,6 +1004,7 @@ export type ProductOwnerUncheckedCreateWithoutDamageReportsInput = {
   goodsReceipts?: Prisma.GoodsReceiptUncheckedCreateNestedManyWithoutOwnerInput
   onlineStores?: Prisma.OnlineStoreUncheckedCreateNestedManyWithoutOwnerInput
   products?: Prisma.ProductUncheckedCreateNestedManyWithoutOwnerInput
+  categories?: Prisma.ProductCategoryUncheckedCreateNestedManyWithoutOwnerInput
   orders?: Prisma.OrderUncheckedCreateNestedManyWithoutOwnerInput
   inboundRequests?: Prisma.InboundRequestUncheckedCreateNestedManyWithoutOwnerInput
   userProductOwners?: Prisma.UserProductOwnerUncheckedCreateNestedManyWithoutOwnerInput
@@ -915,6 +1036,7 @@ export type ProductOwnerUpdateWithoutDamageReportsInput = {
   goodsReceipts?: Prisma.GoodsReceiptUpdateManyWithoutOwnerNestedInput
   onlineStores?: Prisma.OnlineStoreUpdateManyWithoutOwnerNestedInput
   products?: Prisma.ProductUpdateManyWithoutOwnerNestedInput
+  categories?: Prisma.ProductCategoryUpdateManyWithoutOwnerNestedInput
   orders?: Prisma.OrderUpdateManyWithoutOwnerNestedInput
   inboundRequests?: Prisma.InboundRequestUpdateManyWithoutOwnerNestedInput
   userProductOwners?: Prisma.UserProductOwnerUpdateManyWithoutOwnerNestedInput
@@ -931,6 +1053,7 @@ export type ProductOwnerUncheckedUpdateWithoutDamageReportsInput = {
   goodsReceipts?: Prisma.GoodsReceiptUncheckedUpdateManyWithoutOwnerNestedInput
   onlineStores?: Prisma.OnlineStoreUncheckedUpdateManyWithoutOwnerNestedInput
   products?: Prisma.ProductUncheckedUpdateManyWithoutOwnerNestedInput
+  categories?: Prisma.ProductCategoryUncheckedUpdateManyWithoutOwnerNestedInput
   orders?: Prisma.OrderUncheckedUpdateManyWithoutOwnerNestedInput
   inboundRequests?: Prisma.InboundRequestUncheckedUpdateManyWithoutOwnerNestedInput
   userProductOwners?: Prisma.UserProductOwnerUncheckedUpdateManyWithoutOwnerNestedInput
@@ -946,6 +1069,7 @@ export type ProductOwnerCreateWithoutStockReturnsInput = {
   goodsReceipts?: Prisma.GoodsReceiptCreateNestedManyWithoutOwnerInput
   onlineStores?: Prisma.OnlineStoreCreateNestedManyWithoutOwnerInput
   products?: Prisma.ProductCreateNestedManyWithoutOwnerInput
+  categories?: Prisma.ProductCategoryCreateNestedManyWithoutOwnerInput
   orders?: Prisma.OrderCreateNestedManyWithoutOwnerInput
   inboundRequests?: Prisma.InboundRequestCreateNestedManyWithoutOwnerInput
   userProductOwners?: Prisma.UserProductOwnerCreateNestedManyWithoutOwnerInput
@@ -962,6 +1086,7 @@ export type ProductOwnerUncheckedCreateWithoutStockReturnsInput = {
   goodsReceipts?: Prisma.GoodsReceiptUncheckedCreateNestedManyWithoutOwnerInput
   onlineStores?: Prisma.OnlineStoreUncheckedCreateNestedManyWithoutOwnerInput
   products?: Prisma.ProductUncheckedCreateNestedManyWithoutOwnerInput
+  categories?: Prisma.ProductCategoryUncheckedCreateNestedManyWithoutOwnerInput
   orders?: Prisma.OrderUncheckedCreateNestedManyWithoutOwnerInput
   inboundRequests?: Prisma.InboundRequestUncheckedCreateNestedManyWithoutOwnerInput
   userProductOwners?: Prisma.UserProductOwnerUncheckedCreateNestedManyWithoutOwnerInput
@@ -993,6 +1118,7 @@ export type ProductOwnerUpdateWithoutStockReturnsInput = {
   goodsReceipts?: Prisma.GoodsReceiptUpdateManyWithoutOwnerNestedInput
   onlineStores?: Prisma.OnlineStoreUpdateManyWithoutOwnerNestedInput
   products?: Prisma.ProductUpdateManyWithoutOwnerNestedInput
+  categories?: Prisma.ProductCategoryUpdateManyWithoutOwnerNestedInput
   orders?: Prisma.OrderUpdateManyWithoutOwnerNestedInput
   inboundRequests?: Prisma.InboundRequestUpdateManyWithoutOwnerNestedInput
   userProductOwners?: Prisma.UserProductOwnerUpdateManyWithoutOwnerNestedInput
@@ -1009,6 +1135,7 @@ export type ProductOwnerUncheckedUpdateWithoutStockReturnsInput = {
   goodsReceipts?: Prisma.GoodsReceiptUncheckedUpdateManyWithoutOwnerNestedInput
   onlineStores?: Prisma.OnlineStoreUncheckedUpdateManyWithoutOwnerNestedInput
   products?: Prisma.ProductUncheckedUpdateManyWithoutOwnerNestedInput
+  categories?: Prisma.ProductCategoryUncheckedUpdateManyWithoutOwnerNestedInput
   orders?: Prisma.OrderUncheckedUpdateManyWithoutOwnerNestedInput
   inboundRequests?: Prisma.InboundRequestUncheckedUpdateManyWithoutOwnerNestedInput
   userProductOwners?: Prisma.UserProductOwnerUncheckedUpdateManyWithoutOwnerNestedInput
@@ -1024,6 +1151,7 @@ export type ProductOwnerCreateWithoutOrdersInput = {
   goodsReceipts?: Prisma.GoodsReceiptCreateNestedManyWithoutOwnerInput
   onlineStores?: Prisma.OnlineStoreCreateNestedManyWithoutOwnerInput
   products?: Prisma.ProductCreateNestedManyWithoutOwnerInput
+  categories?: Prisma.ProductCategoryCreateNestedManyWithoutOwnerInput
   inboundRequests?: Prisma.InboundRequestCreateNestedManyWithoutOwnerInput
   userProductOwners?: Prisma.UserProductOwnerCreateNestedManyWithoutOwnerInput
   damageReports?: Prisma.DamageReportCreateNestedManyWithoutOwnerInput
@@ -1040,6 +1168,7 @@ export type ProductOwnerUncheckedCreateWithoutOrdersInput = {
   goodsReceipts?: Prisma.GoodsReceiptUncheckedCreateNestedManyWithoutOwnerInput
   onlineStores?: Prisma.OnlineStoreUncheckedCreateNestedManyWithoutOwnerInput
   products?: Prisma.ProductUncheckedCreateNestedManyWithoutOwnerInput
+  categories?: Prisma.ProductCategoryUncheckedCreateNestedManyWithoutOwnerInput
   inboundRequests?: Prisma.InboundRequestUncheckedCreateNestedManyWithoutOwnerInput
   userProductOwners?: Prisma.UserProductOwnerUncheckedCreateNestedManyWithoutOwnerInput
   damageReports?: Prisma.DamageReportUncheckedCreateNestedManyWithoutOwnerInput
@@ -1071,6 +1200,7 @@ export type ProductOwnerUpdateWithoutOrdersInput = {
   goodsReceipts?: Prisma.GoodsReceiptUpdateManyWithoutOwnerNestedInput
   onlineStores?: Prisma.OnlineStoreUpdateManyWithoutOwnerNestedInput
   products?: Prisma.ProductUpdateManyWithoutOwnerNestedInput
+  categories?: Prisma.ProductCategoryUpdateManyWithoutOwnerNestedInput
   inboundRequests?: Prisma.InboundRequestUpdateManyWithoutOwnerNestedInput
   userProductOwners?: Prisma.UserProductOwnerUpdateManyWithoutOwnerNestedInput
   damageReports?: Prisma.DamageReportUpdateManyWithoutOwnerNestedInput
@@ -1087,6 +1217,7 @@ export type ProductOwnerUncheckedUpdateWithoutOrdersInput = {
   goodsReceipts?: Prisma.GoodsReceiptUncheckedUpdateManyWithoutOwnerNestedInput
   onlineStores?: Prisma.OnlineStoreUncheckedUpdateManyWithoutOwnerNestedInput
   products?: Prisma.ProductUncheckedUpdateManyWithoutOwnerNestedInput
+  categories?: Prisma.ProductCategoryUncheckedUpdateManyWithoutOwnerNestedInput
   inboundRequests?: Prisma.InboundRequestUncheckedUpdateManyWithoutOwnerNestedInput
   userProductOwners?: Prisma.UserProductOwnerUncheckedUpdateManyWithoutOwnerNestedInput
   damageReports?: Prisma.DamageReportUncheckedUpdateManyWithoutOwnerNestedInput
@@ -1102,6 +1233,7 @@ export type ProductOwnerCreateWithoutInboundRequestsInput = {
   goodsReceipts?: Prisma.GoodsReceiptCreateNestedManyWithoutOwnerInput
   onlineStores?: Prisma.OnlineStoreCreateNestedManyWithoutOwnerInput
   products?: Prisma.ProductCreateNestedManyWithoutOwnerInput
+  categories?: Prisma.ProductCategoryCreateNestedManyWithoutOwnerInput
   orders?: Prisma.OrderCreateNestedManyWithoutOwnerInput
   userProductOwners?: Prisma.UserProductOwnerCreateNestedManyWithoutOwnerInput
   damageReports?: Prisma.DamageReportCreateNestedManyWithoutOwnerInput
@@ -1118,6 +1250,7 @@ export type ProductOwnerUncheckedCreateWithoutInboundRequestsInput = {
   goodsReceipts?: Prisma.GoodsReceiptUncheckedCreateNestedManyWithoutOwnerInput
   onlineStores?: Prisma.OnlineStoreUncheckedCreateNestedManyWithoutOwnerInput
   products?: Prisma.ProductUncheckedCreateNestedManyWithoutOwnerInput
+  categories?: Prisma.ProductCategoryUncheckedCreateNestedManyWithoutOwnerInput
   orders?: Prisma.OrderUncheckedCreateNestedManyWithoutOwnerInput
   userProductOwners?: Prisma.UserProductOwnerUncheckedCreateNestedManyWithoutOwnerInput
   damageReports?: Prisma.DamageReportUncheckedCreateNestedManyWithoutOwnerInput
@@ -1149,6 +1282,7 @@ export type ProductOwnerUpdateWithoutInboundRequestsInput = {
   goodsReceipts?: Prisma.GoodsReceiptUpdateManyWithoutOwnerNestedInput
   onlineStores?: Prisma.OnlineStoreUpdateManyWithoutOwnerNestedInput
   products?: Prisma.ProductUpdateManyWithoutOwnerNestedInput
+  categories?: Prisma.ProductCategoryUpdateManyWithoutOwnerNestedInput
   orders?: Prisma.OrderUpdateManyWithoutOwnerNestedInput
   userProductOwners?: Prisma.UserProductOwnerUpdateManyWithoutOwnerNestedInput
   damageReports?: Prisma.DamageReportUpdateManyWithoutOwnerNestedInput
@@ -1165,6 +1299,7 @@ export type ProductOwnerUncheckedUpdateWithoutInboundRequestsInput = {
   goodsReceipts?: Prisma.GoodsReceiptUncheckedUpdateManyWithoutOwnerNestedInput
   onlineStores?: Prisma.OnlineStoreUncheckedUpdateManyWithoutOwnerNestedInput
   products?: Prisma.ProductUncheckedUpdateManyWithoutOwnerNestedInput
+  categories?: Prisma.ProductCategoryUncheckedUpdateManyWithoutOwnerNestedInput
   orders?: Prisma.OrderUncheckedUpdateManyWithoutOwnerNestedInput
   userProductOwners?: Prisma.UserProductOwnerUncheckedUpdateManyWithoutOwnerNestedInput
   damageReports?: Prisma.DamageReportUncheckedUpdateManyWithoutOwnerNestedInput
@@ -1180,6 +1315,7 @@ export type ProductOwnerCreateWithoutUserProductOwnersInput = {
   goodsReceipts?: Prisma.GoodsReceiptCreateNestedManyWithoutOwnerInput
   onlineStores?: Prisma.OnlineStoreCreateNestedManyWithoutOwnerInput
   products?: Prisma.ProductCreateNestedManyWithoutOwnerInput
+  categories?: Prisma.ProductCategoryCreateNestedManyWithoutOwnerInput
   orders?: Prisma.OrderCreateNestedManyWithoutOwnerInput
   inboundRequests?: Prisma.InboundRequestCreateNestedManyWithoutOwnerInput
   damageReports?: Prisma.DamageReportCreateNestedManyWithoutOwnerInput
@@ -1196,6 +1332,7 @@ export type ProductOwnerUncheckedCreateWithoutUserProductOwnersInput = {
   goodsReceipts?: Prisma.GoodsReceiptUncheckedCreateNestedManyWithoutOwnerInput
   onlineStores?: Prisma.OnlineStoreUncheckedCreateNestedManyWithoutOwnerInput
   products?: Prisma.ProductUncheckedCreateNestedManyWithoutOwnerInput
+  categories?: Prisma.ProductCategoryUncheckedCreateNestedManyWithoutOwnerInput
   orders?: Prisma.OrderUncheckedCreateNestedManyWithoutOwnerInput
   inboundRequests?: Prisma.InboundRequestUncheckedCreateNestedManyWithoutOwnerInput
   damageReports?: Prisma.DamageReportUncheckedCreateNestedManyWithoutOwnerInput
@@ -1227,6 +1364,7 @@ export type ProductOwnerUpdateWithoutUserProductOwnersInput = {
   goodsReceipts?: Prisma.GoodsReceiptUpdateManyWithoutOwnerNestedInput
   onlineStores?: Prisma.OnlineStoreUpdateManyWithoutOwnerNestedInput
   products?: Prisma.ProductUpdateManyWithoutOwnerNestedInput
+  categories?: Prisma.ProductCategoryUpdateManyWithoutOwnerNestedInput
   orders?: Prisma.OrderUpdateManyWithoutOwnerNestedInput
   inboundRequests?: Prisma.InboundRequestUpdateManyWithoutOwnerNestedInput
   damageReports?: Prisma.DamageReportUpdateManyWithoutOwnerNestedInput
@@ -1243,6 +1381,7 @@ export type ProductOwnerUncheckedUpdateWithoutUserProductOwnersInput = {
   goodsReceipts?: Prisma.GoodsReceiptUncheckedUpdateManyWithoutOwnerNestedInput
   onlineStores?: Prisma.OnlineStoreUncheckedUpdateManyWithoutOwnerNestedInput
   products?: Prisma.ProductUncheckedUpdateManyWithoutOwnerNestedInput
+  categories?: Prisma.ProductCategoryUncheckedUpdateManyWithoutOwnerNestedInput
   orders?: Prisma.OrderUncheckedUpdateManyWithoutOwnerNestedInput
   inboundRequests?: Prisma.InboundRequestUncheckedUpdateManyWithoutOwnerNestedInput
   damageReports?: Prisma.DamageReportUncheckedUpdateManyWithoutOwnerNestedInput
@@ -1259,6 +1398,7 @@ export type ProductOwnerCountOutputType = {
   goodsReceipts: number
   onlineStores: number
   products: number
+  categories: number
   orders: number
   inboundRequests: number
   userProductOwners: number
@@ -1271,6 +1411,7 @@ export type ProductOwnerCountOutputTypeSelect<ExtArgs extends runtime.Types.Exte
   goodsReceipts?: boolean | ProductOwnerCountOutputTypeCountGoodsReceiptsArgs
   onlineStores?: boolean | ProductOwnerCountOutputTypeCountOnlineStoresArgs
   products?: boolean | ProductOwnerCountOutputTypeCountProductsArgs
+  categories?: boolean | ProductOwnerCountOutputTypeCountCategoriesArgs
   orders?: boolean | ProductOwnerCountOutputTypeCountOrdersArgs
   inboundRequests?: boolean | ProductOwnerCountOutputTypeCountInboundRequestsArgs
   userProductOwners?: boolean | ProductOwnerCountOutputTypeCountUserProductOwnersArgs
@@ -1319,6 +1460,13 @@ export type ProductOwnerCountOutputTypeCountProductsArgs<ExtArgs extends runtime
 /**
  * ProductOwnerCountOutputType without action
  */
+export type ProductOwnerCountOutputTypeCountCategoriesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ProductCategoryWhereInput
+}
+
+/**
+ * ProductOwnerCountOutputType without action
+ */
 export type ProductOwnerCountOutputTypeCountOrdersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.OrderWhereInput
 }
@@ -1362,6 +1510,7 @@ export type ProductOwnerSelect<ExtArgs extends runtime.Types.Extensions.Internal
   goodsReceipts?: boolean | Prisma.ProductOwner$goodsReceiptsArgs<ExtArgs>
   onlineStores?: boolean | Prisma.ProductOwner$onlineStoresArgs<ExtArgs>
   products?: boolean | Prisma.ProductOwner$productsArgs<ExtArgs>
+  categories?: boolean | Prisma.ProductOwner$categoriesArgs<ExtArgs>
   orders?: boolean | Prisma.ProductOwner$ordersArgs<ExtArgs>
   inboundRequests?: boolean | Prisma.ProductOwner$inboundRequestsArgs<ExtArgs>
   userProductOwners?: boolean | Prisma.ProductOwner$userProductOwnersArgs<ExtArgs>
@@ -1400,6 +1549,7 @@ export type ProductOwnerInclude<ExtArgs extends runtime.Types.Extensions.Interna
   goodsReceipts?: boolean | Prisma.ProductOwner$goodsReceiptsArgs<ExtArgs>
   onlineStores?: boolean | Prisma.ProductOwner$onlineStoresArgs<ExtArgs>
   products?: boolean | Prisma.ProductOwner$productsArgs<ExtArgs>
+  categories?: boolean | Prisma.ProductOwner$categoriesArgs<ExtArgs>
   orders?: boolean | Prisma.ProductOwner$ordersArgs<ExtArgs>
   inboundRequests?: boolean | Prisma.ProductOwner$inboundRequestsArgs<ExtArgs>
   userProductOwners?: boolean | Prisma.ProductOwner$userProductOwnersArgs<ExtArgs>
@@ -1417,6 +1567,7 @@ export type $ProductOwnerPayload<ExtArgs extends runtime.Types.Extensions.Intern
     goodsReceipts: Prisma.$GoodsReceiptPayload<ExtArgs>[]
     onlineStores: Prisma.$OnlineStorePayload<ExtArgs>[]
     products: Prisma.$ProductPayload<ExtArgs>[]
+    categories: Prisma.$ProductCategoryPayload<ExtArgs>[]
     orders: Prisma.$OrderPayload<ExtArgs>[]
     inboundRequests: Prisma.$InboundRequestPayload<ExtArgs>[]
     userProductOwners: Prisma.$UserProductOwnerPayload<ExtArgs>[]
@@ -1827,6 +1978,7 @@ export interface Prisma__ProductOwnerClient<T, Null = never, ExtArgs extends run
   goodsReceipts<T extends Prisma.ProductOwner$goodsReceiptsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ProductOwner$goodsReceiptsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$GoodsReceiptPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   onlineStores<T extends Prisma.ProductOwner$onlineStoresArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ProductOwner$onlineStoresArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OnlineStorePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   products<T extends Prisma.ProductOwner$productsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ProductOwner$productsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProductPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  categories<T extends Prisma.ProductOwner$categoriesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ProductOwner$categoriesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProductCategoryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   orders<T extends Prisma.ProductOwner$ordersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ProductOwner$ordersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OrderPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   inboundRequests<T extends Prisma.ProductOwner$inboundRequestsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ProductOwner$inboundRequestsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InboundRequestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   userProductOwners<T extends Prisma.ProductOwner$userProductOwnersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ProductOwner$userProductOwnersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$UserProductOwnerPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -2352,6 +2504,30 @@ export type ProductOwner$productsArgs<ExtArgs extends runtime.Types.Extensions.I
   take?: number
   skip?: number
   distinct?: Prisma.ProductScalarFieldEnum | Prisma.ProductScalarFieldEnum[]
+}
+
+/**
+ * ProductOwner.categories
+ */
+export type ProductOwner$categoriesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ProductCategory
+   */
+  select?: Prisma.ProductCategorySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ProductCategory
+   */
+  omit?: Prisma.ProductCategoryOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ProductCategoryInclude<ExtArgs> | null
+  where?: Prisma.ProductCategoryWhereInput
+  orderBy?: Prisma.ProductCategoryOrderByWithRelationInput | Prisma.ProductCategoryOrderByWithRelationInput[]
+  cursor?: Prisma.ProductCategoryWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ProductCategoryScalarFieldEnum | Prisma.ProductCategoryScalarFieldEnum[]
 }
 
 /**

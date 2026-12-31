@@ -161,6 +161,20 @@ Mounted method and path pairs from the production Express app. Source paths are 
 - `POST /api/inventory/transfers`
 - `GET /api/inventory/:id`
 
+## Product catalog extension (master-data/http, Issue #51)
+
+- `GET /api/product-categories`
+- `GET /api/product-categories/:id`
+- `POST /api/product-categories`
+- `PATCH /api/product-categories/:id`
+- `GET /api/products/:id/images`
+- `GET /api/products/:id/images/:imageId`
+- `POST /api/products/:id/images`
+- `PATCH /api/products/:id/images/:imageId`
+- `DELETE /api/products/:id/images/:imageId`
+
+Product reads additionally expose category and image metadata. See [the catalog guide](PRODUCT_IMAGES_CATEGORIES_API.md) for ownership, filters and gallery rules.
+
 ## Infrastructure
 
 - `GET /api/health`

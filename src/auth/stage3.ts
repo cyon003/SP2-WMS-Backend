@@ -17,6 +17,7 @@ const operationPermissions: Record<string, string> = {
   ASSIGN_PUTAWAY: "putaway.assign",
   COMPLETE_PUTAWAY: "putaway.complete",
   TRANSFER: "inventory.transfer",
+  // Retain main's permission names so merged damage/return commands use the same transaction checks.
   "damages.request": "damages.request",
   "damages.approve": "damages.approve",
   "damages.reject": "damages.reject",
@@ -53,6 +54,7 @@ export async function authorizedStage3(auth: AuthService, accessToken: string) {
       return user ? activeOwnerIds(user) : [];
     },
   };
+  // Share the same session and permission rechecks across fulfillment, adjustments, and damage/returns.
   return { actor: { userId: identity.id }, service: new FulfillmentService(auth.db, options),
     adjustments: new AdjustmentService(auth.db, options),
     damageReturns: new DamageReturnService(auth.db, options) };
