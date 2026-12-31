@@ -300,6 +300,11 @@ export type UserWhereInput = {
   assignedTasksByUser?: Prisma.TaskAssignmentHistoryListRelationFilter
   notificationRecipients?: Prisma.NotificationRecipientListRelationFilter
   productOwnerAssignments?: Prisma.UserProductOwnerListRelationFilter
+  reportedDamages?: Prisma.DamageReportListRelationFilter
+  reviewedDamages?: Prisma.DamageReportListRelationFilter
+  requestedReturns?: Prisma.StockReturnListRelationFilter
+  reviewedReturns?: Prisma.StockReturnListRelationFilter
+  receivedReturns?: Prisma.StockReturnListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
@@ -339,6 +344,11 @@ export type UserOrderByWithRelationInput = {
   assignedTasksByUser?: Prisma.TaskAssignmentHistoryOrderByRelationAggregateInput
   notificationRecipients?: Prisma.NotificationRecipientOrderByRelationAggregateInput
   productOwnerAssignments?: Prisma.UserProductOwnerOrderByRelationAggregateInput
+  reportedDamages?: Prisma.DamageReportOrderByRelationAggregateInput
+  reviewedDamages?: Prisma.DamageReportOrderByRelationAggregateInput
+  requestedReturns?: Prisma.StockReturnOrderByRelationAggregateInput
+  reviewedReturns?: Prisma.StockReturnOrderByRelationAggregateInput
+  receivedReturns?: Prisma.StockReturnOrderByRelationAggregateInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -381,6 +391,11 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   assignedTasksByUser?: Prisma.TaskAssignmentHistoryListRelationFilter
   notificationRecipients?: Prisma.NotificationRecipientListRelationFilter
   productOwnerAssignments?: Prisma.UserProductOwnerListRelationFilter
+  reportedDamages?: Prisma.DamageReportListRelationFilter
+  reviewedDamages?: Prisma.DamageReportListRelationFilter
+  requestedReturns?: Prisma.StockReturnListRelationFilter
+  reviewedReturns?: Prisma.StockReturnListRelationFilter
+  receivedReturns?: Prisma.StockReturnListRelationFilter
 }, "id" | "email" | "legacyId">
 
 export type UserOrderByWithAggregationInput = {
@@ -456,6 +471,11 @@ export type UserCreateInput = {
   assignedTasksByUser?: Prisma.TaskAssignmentHistoryCreateNestedManyWithoutAssignedByInput
   notificationRecipients?: Prisma.NotificationRecipientCreateNestedManyWithoutUserInput
   productOwnerAssignments?: Prisma.UserProductOwnerCreateNestedManyWithoutUserInput
+  reportedDamages?: Prisma.DamageReportCreateNestedManyWithoutReportedByInput
+  reviewedDamages?: Prisma.DamageReportCreateNestedManyWithoutReviewedByInput
+  requestedReturns?: Prisma.StockReturnCreateNestedManyWithoutRequestedByInput
+  reviewedReturns?: Prisma.StockReturnCreateNestedManyWithoutReviewedByInput
+  receivedReturns?: Prisma.StockReturnCreateNestedManyWithoutReceivedByInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -494,6 +514,11 @@ export type UserUncheckedCreateInput = {
   assignedTasksByUser?: Prisma.TaskAssignmentHistoryUncheckedCreateNestedManyWithoutAssignedByInput
   notificationRecipients?: Prisma.NotificationRecipientUncheckedCreateNestedManyWithoutUserInput
   productOwnerAssignments?: Prisma.UserProductOwnerUncheckedCreateNestedManyWithoutUserInput
+  reportedDamages?: Prisma.DamageReportUncheckedCreateNestedManyWithoutReportedByInput
+  reviewedDamages?: Prisma.DamageReportUncheckedCreateNestedManyWithoutReviewedByInput
+  requestedReturns?: Prisma.StockReturnUncheckedCreateNestedManyWithoutRequestedByInput
+  reviewedReturns?: Prisma.StockReturnUncheckedCreateNestedManyWithoutReviewedByInput
+  receivedReturns?: Prisma.StockReturnUncheckedCreateNestedManyWithoutReceivedByInput
 }
 
 export type UserUpdateInput = {
@@ -531,6 +556,11 @@ export type UserUpdateInput = {
   assignedTasksByUser?: Prisma.TaskAssignmentHistoryUpdateManyWithoutAssignedByNestedInput
   notificationRecipients?: Prisma.NotificationRecipientUpdateManyWithoutUserNestedInput
   productOwnerAssignments?: Prisma.UserProductOwnerUpdateManyWithoutUserNestedInput
+  reportedDamages?: Prisma.DamageReportUpdateManyWithoutReportedByNestedInput
+  reviewedDamages?: Prisma.DamageReportUpdateManyWithoutReviewedByNestedInput
+  requestedReturns?: Prisma.StockReturnUpdateManyWithoutRequestedByNestedInput
+  reviewedReturns?: Prisma.StockReturnUpdateManyWithoutReviewedByNestedInput
+  receivedReturns?: Prisma.StockReturnUpdateManyWithoutReceivedByNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -569,6 +599,11 @@ export type UserUncheckedUpdateInput = {
   assignedTasksByUser?: Prisma.TaskAssignmentHistoryUncheckedUpdateManyWithoutAssignedByNestedInput
   notificationRecipients?: Prisma.NotificationRecipientUncheckedUpdateManyWithoutUserNestedInput
   productOwnerAssignments?: Prisma.UserProductOwnerUncheckedUpdateManyWithoutUserNestedInput
+  reportedDamages?: Prisma.DamageReportUncheckedUpdateManyWithoutReportedByNestedInput
+  reviewedDamages?: Prisma.DamageReportUncheckedUpdateManyWithoutReviewedByNestedInput
+  requestedReturns?: Prisma.StockReturnUncheckedUpdateManyWithoutRequestedByNestedInput
+  reviewedReturns?: Prisma.StockReturnUncheckedUpdateManyWithoutReviewedByNestedInput
+  receivedReturns?: Prisma.StockReturnUncheckedUpdateManyWithoutReceivedByNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -857,6 +892,82 @@ export type UserUpdateOneWithoutReceivedGoodsReceiptsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutReceivedGoodsReceiptsInput, Prisma.UserUpdateWithoutReceivedGoodsReceiptsInput>, Prisma.UserUncheckedUpdateWithoutReceivedGoodsReceiptsInput>
 }
 
+export type UserCreateNestedOneWithoutReportedDamagesInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutReportedDamagesInput, Prisma.UserUncheckedCreateWithoutReportedDamagesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutReportedDamagesInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserCreateNestedOneWithoutReviewedDamagesInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutReviewedDamagesInput, Prisma.UserUncheckedCreateWithoutReviewedDamagesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutReviewedDamagesInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutReportedDamagesNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutReportedDamagesInput, Prisma.UserUncheckedCreateWithoutReportedDamagesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutReportedDamagesInput
+  upsert?: Prisma.UserUpsertWithoutReportedDamagesInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutReportedDamagesInput, Prisma.UserUpdateWithoutReportedDamagesInput>, Prisma.UserUncheckedUpdateWithoutReportedDamagesInput>
+}
+
+export type UserUpdateOneWithoutReviewedDamagesNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutReviewedDamagesInput, Prisma.UserUncheckedCreateWithoutReviewedDamagesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutReviewedDamagesInput
+  upsert?: Prisma.UserUpsertWithoutReviewedDamagesInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutReviewedDamagesInput, Prisma.UserUpdateWithoutReviewedDamagesInput>, Prisma.UserUncheckedUpdateWithoutReviewedDamagesInput>
+}
+
+export type UserCreateNestedOneWithoutRequestedReturnsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutRequestedReturnsInput, Prisma.UserUncheckedCreateWithoutRequestedReturnsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutRequestedReturnsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserCreateNestedOneWithoutReviewedReturnsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutReviewedReturnsInput, Prisma.UserUncheckedCreateWithoutReviewedReturnsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutReviewedReturnsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserCreateNestedOneWithoutReceivedReturnsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutReceivedReturnsInput, Prisma.UserUncheckedCreateWithoutReceivedReturnsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutReceivedReturnsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutRequestedReturnsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutRequestedReturnsInput, Prisma.UserUncheckedCreateWithoutRequestedReturnsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutRequestedReturnsInput
+  upsert?: Prisma.UserUpsertWithoutRequestedReturnsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutRequestedReturnsInput, Prisma.UserUpdateWithoutRequestedReturnsInput>, Prisma.UserUncheckedUpdateWithoutRequestedReturnsInput>
+}
+
+export type UserUpdateOneWithoutReviewedReturnsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutReviewedReturnsInput, Prisma.UserUncheckedCreateWithoutReviewedReturnsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutReviewedReturnsInput
+  upsert?: Prisma.UserUpsertWithoutReviewedReturnsInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutReviewedReturnsInput, Prisma.UserUpdateWithoutReviewedReturnsInput>, Prisma.UserUncheckedUpdateWithoutReviewedReturnsInput>
+}
+
+export type UserUpdateOneWithoutReceivedReturnsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutReceivedReturnsInput, Prisma.UserUncheckedCreateWithoutReceivedReturnsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutReceivedReturnsInput
+  upsert?: Prisma.UserUpsertWithoutReceivedReturnsInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutReceivedReturnsInput, Prisma.UserUpdateWithoutReceivedReturnsInput>, Prisma.UserUncheckedUpdateWithoutReceivedReturnsInput>
+}
+
 export type UserCreateNestedOneWithoutCreatedStockMovementsInput = {
   create?: Prisma.XOR<Prisma.UserCreateWithoutCreatedStockMovementsInput, Prisma.UserUncheckedCreateWithoutCreatedStockMovementsInput>
   connectOrCreate?: Prisma.UserCreateOrConnectWithoutCreatedStockMovementsInput
@@ -1133,6 +1244,11 @@ export type UserCreateWithoutUserRolesInput = {
   assignedTasksByUser?: Prisma.TaskAssignmentHistoryCreateNestedManyWithoutAssignedByInput
   notificationRecipients?: Prisma.NotificationRecipientCreateNestedManyWithoutUserInput
   productOwnerAssignments?: Prisma.UserProductOwnerCreateNestedManyWithoutUserInput
+  reportedDamages?: Prisma.DamageReportCreateNestedManyWithoutReportedByInput
+  reviewedDamages?: Prisma.DamageReportCreateNestedManyWithoutReviewedByInput
+  requestedReturns?: Prisma.StockReturnCreateNestedManyWithoutRequestedByInput
+  reviewedReturns?: Prisma.StockReturnCreateNestedManyWithoutReviewedByInput
+  receivedReturns?: Prisma.StockReturnCreateNestedManyWithoutReceivedByInput
 }
 
 export type UserUncheckedCreateWithoutUserRolesInput = {
@@ -1170,6 +1286,11 @@ export type UserUncheckedCreateWithoutUserRolesInput = {
   assignedTasksByUser?: Prisma.TaskAssignmentHistoryUncheckedCreateNestedManyWithoutAssignedByInput
   notificationRecipients?: Prisma.NotificationRecipientUncheckedCreateNestedManyWithoutUserInput
   productOwnerAssignments?: Prisma.UserProductOwnerUncheckedCreateNestedManyWithoutUserInput
+  reportedDamages?: Prisma.DamageReportUncheckedCreateNestedManyWithoutReportedByInput
+  reviewedDamages?: Prisma.DamageReportUncheckedCreateNestedManyWithoutReviewedByInput
+  requestedReturns?: Prisma.StockReturnUncheckedCreateNestedManyWithoutRequestedByInput
+  reviewedReturns?: Prisma.StockReturnUncheckedCreateNestedManyWithoutReviewedByInput
+  receivedReturns?: Prisma.StockReturnUncheckedCreateNestedManyWithoutReceivedByInput
 }
 
 export type UserCreateOrConnectWithoutUserRolesInput = {
@@ -1222,6 +1343,11 @@ export type UserUpdateWithoutUserRolesInput = {
   assignedTasksByUser?: Prisma.TaskAssignmentHistoryUpdateManyWithoutAssignedByNestedInput
   notificationRecipients?: Prisma.NotificationRecipientUpdateManyWithoutUserNestedInput
   productOwnerAssignments?: Prisma.UserProductOwnerUpdateManyWithoutUserNestedInput
+  reportedDamages?: Prisma.DamageReportUpdateManyWithoutReportedByNestedInput
+  reviewedDamages?: Prisma.DamageReportUpdateManyWithoutReviewedByNestedInput
+  requestedReturns?: Prisma.StockReturnUpdateManyWithoutRequestedByNestedInput
+  reviewedReturns?: Prisma.StockReturnUpdateManyWithoutReviewedByNestedInput
+  receivedReturns?: Prisma.StockReturnUpdateManyWithoutReceivedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutUserRolesInput = {
@@ -1259,6 +1385,11 @@ export type UserUncheckedUpdateWithoutUserRolesInput = {
   assignedTasksByUser?: Prisma.TaskAssignmentHistoryUncheckedUpdateManyWithoutAssignedByNestedInput
   notificationRecipients?: Prisma.NotificationRecipientUncheckedUpdateManyWithoutUserNestedInput
   productOwnerAssignments?: Prisma.UserProductOwnerUncheckedUpdateManyWithoutUserNestedInput
+  reportedDamages?: Prisma.DamageReportUncheckedUpdateManyWithoutReportedByNestedInput
+  reviewedDamages?: Prisma.DamageReportUncheckedUpdateManyWithoutReviewedByNestedInput
+  requestedReturns?: Prisma.StockReturnUncheckedUpdateManyWithoutRequestedByNestedInput
+  reviewedReturns?: Prisma.StockReturnUncheckedUpdateManyWithoutReviewedByNestedInput
+  receivedReturns?: Prisma.StockReturnUncheckedUpdateManyWithoutReceivedByNestedInput
 }
 
 export type UserCreateWithoutAuditLogsInput = {
@@ -1295,6 +1426,11 @@ export type UserCreateWithoutAuditLogsInput = {
   assignedTasksByUser?: Prisma.TaskAssignmentHistoryCreateNestedManyWithoutAssignedByInput
   notificationRecipients?: Prisma.NotificationRecipientCreateNestedManyWithoutUserInput
   productOwnerAssignments?: Prisma.UserProductOwnerCreateNestedManyWithoutUserInput
+  reportedDamages?: Prisma.DamageReportCreateNestedManyWithoutReportedByInput
+  reviewedDamages?: Prisma.DamageReportCreateNestedManyWithoutReviewedByInput
+  requestedReturns?: Prisma.StockReturnCreateNestedManyWithoutRequestedByInput
+  reviewedReturns?: Prisma.StockReturnCreateNestedManyWithoutReviewedByInput
+  receivedReturns?: Prisma.StockReturnCreateNestedManyWithoutReceivedByInput
 }
 
 export type UserUncheckedCreateWithoutAuditLogsInput = {
@@ -1332,6 +1468,11 @@ export type UserUncheckedCreateWithoutAuditLogsInput = {
   assignedTasksByUser?: Prisma.TaskAssignmentHistoryUncheckedCreateNestedManyWithoutAssignedByInput
   notificationRecipients?: Prisma.NotificationRecipientUncheckedCreateNestedManyWithoutUserInput
   productOwnerAssignments?: Prisma.UserProductOwnerUncheckedCreateNestedManyWithoutUserInput
+  reportedDamages?: Prisma.DamageReportUncheckedCreateNestedManyWithoutReportedByInput
+  reviewedDamages?: Prisma.DamageReportUncheckedCreateNestedManyWithoutReviewedByInput
+  requestedReturns?: Prisma.StockReturnUncheckedCreateNestedManyWithoutRequestedByInput
+  reviewedReturns?: Prisma.StockReturnUncheckedCreateNestedManyWithoutReviewedByInput
+  receivedReturns?: Prisma.StockReturnUncheckedCreateNestedManyWithoutReceivedByInput
 }
 
 export type UserCreateOrConnectWithoutAuditLogsInput = {
@@ -1384,6 +1525,11 @@ export type UserUpdateWithoutAuditLogsInput = {
   assignedTasksByUser?: Prisma.TaskAssignmentHistoryUpdateManyWithoutAssignedByNestedInput
   notificationRecipients?: Prisma.NotificationRecipientUpdateManyWithoutUserNestedInput
   productOwnerAssignments?: Prisma.UserProductOwnerUpdateManyWithoutUserNestedInput
+  reportedDamages?: Prisma.DamageReportUpdateManyWithoutReportedByNestedInput
+  reviewedDamages?: Prisma.DamageReportUpdateManyWithoutReviewedByNestedInput
+  requestedReturns?: Prisma.StockReturnUpdateManyWithoutRequestedByNestedInput
+  reviewedReturns?: Prisma.StockReturnUpdateManyWithoutReviewedByNestedInput
+  receivedReturns?: Prisma.StockReturnUpdateManyWithoutReceivedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAuditLogsInput = {
@@ -1421,6 +1567,11 @@ export type UserUncheckedUpdateWithoutAuditLogsInput = {
   assignedTasksByUser?: Prisma.TaskAssignmentHistoryUncheckedUpdateManyWithoutAssignedByNestedInput
   notificationRecipients?: Prisma.NotificationRecipientUncheckedUpdateManyWithoutUserNestedInput
   productOwnerAssignments?: Prisma.UserProductOwnerUncheckedUpdateManyWithoutUserNestedInput
+  reportedDamages?: Prisma.DamageReportUncheckedUpdateManyWithoutReportedByNestedInput
+  reviewedDamages?: Prisma.DamageReportUncheckedUpdateManyWithoutReviewedByNestedInput
+  requestedReturns?: Prisma.StockReturnUncheckedUpdateManyWithoutRequestedByNestedInput
+  reviewedReturns?: Prisma.StockReturnUncheckedUpdateManyWithoutReviewedByNestedInput
+  receivedReturns?: Prisma.StockReturnUncheckedUpdateManyWithoutReceivedByNestedInput
 }
 
 export type UserCreateWithoutRequestedApprovalsInput = {
@@ -1457,6 +1608,11 @@ export type UserCreateWithoutRequestedApprovalsInput = {
   assignedTasksByUser?: Prisma.TaskAssignmentHistoryCreateNestedManyWithoutAssignedByInput
   notificationRecipients?: Prisma.NotificationRecipientCreateNestedManyWithoutUserInput
   productOwnerAssignments?: Prisma.UserProductOwnerCreateNestedManyWithoutUserInput
+  reportedDamages?: Prisma.DamageReportCreateNestedManyWithoutReportedByInput
+  reviewedDamages?: Prisma.DamageReportCreateNestedManyWithoutReviewedByInput
+  requestedReturns?: Prisma.StockReturnCreateNestedManyWithoutRequestedByInput
+  reviewedReturns?: Prisma.StockReturnCreateNestedManyWithoutReviewedByInput
+  receivedReturns?: Prisma.StockReturnCreateNestedManyWithoutReceivedByInput
 }
 
 export type UserUncheckedCreateWithoutRequestedApprovalsInput = {
@@ -1494,6 +1650,11 @@ export type UserUncheckedCreateWithoutRequestedApprovalsInput = {
   assignedTasksByUser?: Prisma.TaskAssignmentHistoryUncheckedCreateNestedManyWithoutAssignedByInput
   notificationRecipients?: Prisma.NotificationRecipientUncheckedCreateNestedManyWithoutUserInput
   productOwnerAssignments?: Prisma.UserProductOwnerUncheckedCreateNestedManyWithoutUserInput
+  reportedDamages?: Prisma.DamageReportUncheckedCreateNestedManyWithoutReportedByInput
+  reviewedDamages?: Prisma.DamageReportUncheckedCreateNestedManyWithoutReviewedByInput
+  requestedReturns?: Prisma.StockReturnUncheckedCreateNestedManyWithoutRequestedByInput
+  reviewedReturns?: Prisma.StockReturnUncheckedCreateNestedManyWithoutReviewedByInput
+  receivedReturns?: Prisma.StockReturnUncheckedCreateNestedManyWithoutReceivedByInput
 }
 
 export type UserCreateOrConnectWithoutRequestedApprovalsInput = {
@@ -1535,6 +1696,11 @@ export type UserCreateWithoutApprovedApprovalsInput = {
   assignedTasksByUser?: Prisma.TaskAssignmentHistoryCreateNestedManyWithoutAssignedByInput
   notificationRecipients?: Prisma.NotificationRecipientCreateNestedManyWithoutUserInput
   productOwnerAssignments?: Prisma.UserProductOwnerCreateNestedManyWithoutUserInput
+  reportedDamages?: Prisma.DamageReportCreateNestedManyWithoutReportedByInput
+  reviewedDamages?: Prisma.DamageReportCreateNestedManyWithoutReviewedByInput
+  requestedReturns?: Prisma.StockReturnCreateNestedManyWithoutRequestedByInput
+  reviewedReturns?: Prisma.StockReturnCreateNestedManyWithoutReviewedByInput
+  receivedReturns?: Prisma.StockReturnCreateNestedManyWithoutReceivedByInput
 }
 
 export type UserUncheckedCreateWithoutApprovedApprovalsInput = {
@@ -1572,6 +1738,11 @@ export type UserUncheckedCreateWithoutApprovedApprovalsInput = {
   assignedTasksByUser?: Prisma.TaskAssignmentHistoryUncheckedCreateNestedManyWithoutAssignedByInput
   notificationRecipients?: Prisma.NotificationRecipientUncheckedCreateNestedManyWithoutUserInput
   productOwnerAssignments?: Prisma.UserProductOwnerUncheckedCreateNestedManyWithoutUserInput
+  reportedDamages?: Prisma.DamageReportUncheckedCreateNestedManyWithoutReportedByInput
+  reviewedDamages?: Prisma.DamageReportUncheckedCreateNestedManyWithoutReviewedByInput
+  requestedReturns?: Prisma.StockReturnUncheckedCreateNestedManyWithoutRequestedByInput
+  reviewedReturns?: Prisma.StockReturnUncheckedCreateNestedManyWithoutReviewedByInput
+  receivedReturns?: Prisma.StockReturnUncheckedCreateNestedManyWithoutReceivedByInput
 }
 
 export type UserCreateOrConnectWithoutApprovedApprovalsInput = {
@@ -1624,6 +1795,11 @@ export type UserUpdateWithoutRequestedApprovalsInput = {
   assignedTasksByUser?: Prisma.TaskAssignmentHistoryUpdateManyWithoutAssignedByNestedInput
   notificationRecipients?: Prisma.NotificationRecipientUpdateManyWithoutUserNestedInput
   productOwnerAssignments?: Prisma.UserProductOwnerUpdateManyWithoutUserNestedInput
+  reportedDamages?: Prisma.DamageReportUpdateManyWithoutReportedByNestedInput
+  reviewedDamages?: Prisma.DamageReportUpdateManyWithoutReviewedByNestedInput
+  requestedReturns?: Prisma.StockReturnUpdateManyWithoutRequestedByNestedInput
+  reviewedReturns?: Prisma.StockReturnUpdateManyWithoutReviewedByNestedInput
+  receivedReturns?: Prisma.StockReturnUpdateManyWithoutReceivedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRequestedApprovalsInput = {
@@ -1661,6 +1837,11 @@ export type UserUncheckedUpdateWithoutRequestedApprovalsInput = {
   assignedTasksByUser?: Prisma.TaskAssignmentHistoryUncheckedUpdateManyWithoutAssignedByNestedInput
   notificationRecipients?: Prisma.NotificationRecipientUncheckedUpdateManyWithoutUserNestedInput
   productOwnerAssignments?: Prisma.UserProductOwnerUncheckedUpdateManyWithoutUserNestedInput
+  reportedDamages?: Prisma.DamageReportUncheckedUpdateManyWithoutReportedByNestedInput
+  reviewedDamages?: Prisma.DamageReportUncheckedUpdateManyWithoutReviewedByNestedInput
+  requestedReturns?: Prisma.StockReturnUncheckedUpdateManyWithoutRequestedByNestedInput
+  reviewedReturns?: Prisma.StockReturnUncheckedUpdateManyWithoutReviewedByNestedInput
+  receivedReturns?: Prisma.StockReturnUncheckedUpdateManyWithoutReceivedByNestedInput
 }
 
 export type UserUpsertWithoutApprovedApprovalsInput = {
@@ -1708,6 +1889,11 @@ export type UserUpdateWithoutApprovedApprovalsInput = {
   assignedTasksByUser?: Prisma.TaskAssignmentHistoryUpdateManyWithoutAssignedByNestedInput
   notificationRecipients?: Prisma.NotificationRecipientUpdateManyWithoutUserNestedInput
   productOwnerAssignments?: Prisma.UserProductOwnerUpdateManyWithoutUserNestedInput
+  reportedDamages?: Prisma.DamageReportUpdateManyWithoutReportedByNestedInput
+  reviewedDamages?: Prisma.DamageReportUpdateManyWithoutReviewedByNestedInput
+  requestedReturns?: Prisma.StockReturnUpdateManyWithoutRequestedByNestedInput
+  reviewedReturns?: Prisma.StockReturnUpdateManyWithoutReviewedByNestedInput
+  receivedReturns?: Prisma.StockReturnUpdateManyWithoutReceivedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutApprovedApprovalsInput = {
@@ -1745,6 +1931,11 @@ export type UserUncheckedUpdateWithoutApprovedApprovalsInput = {
   assignedTasksByUser?: Prisma.TaskAssignmentHistoryUncheckedUpdateManyWithoutAssignedByNestedInput
   notificationRecipients?: Prisma.NotificationRecipientUncheckedUpdateManyWithoutUserNestedInput
   productOwnerAssignments?: Prisma.UserProductOwnerUncheckedUpdateManyWithoutUserNestedInput
+  reportedDamages?: Prisma.DamageReportUncheckedUpdateManyWithoutReportedByNestedInput
+  reviewedDamages?: Prisma.DamageReportUncheckedUpdateManyWithoutReviewedByNestedInput
+  requestedReturns?: Prisma.StockReturnUncheckedUpdateManyWithoutRequestedByNestedInput
+  reviewedReturns?: Prisma.StockReturnUncheckedUpdateManyWithoutReviewedByNestedInput
+  receivedReturns?: Prisma.StockReturnUncheckedUpdateManyWithoutReceivedByNestedInput
 }
 
 export type UserCreateWithoutOwnerInput = {
@@ -1781,6 +1972,11 @@ export type UserCreateWithoutOwnerInput = {
   assignedTasksByUser?: Prisma.TaskAssignmentHistoryCreateNestedManyWithoutAssignedByInput
   notificationRecipients?: Prisma.NotificationRecipientCreateNestedManyWithoutUserInput
   productOwnerAssignments?: Prisma.UserProductOwnerCreateNestedManyWithoutUserInput
+  reportedDamages?: Prisma.DamageReportCreateNestedManyWithoutReportedByInput
+  reviewedDamages?: Prisma.DamageReportCreateNestedManyWithoutReviewedByInput
+  requestedReturns?: Prisma.StockReturnCreateNestedManyWithoutRequestedByInput
+  reviewedReturns?: Prisma.StockReturnCreateNestedManyWithoutReviewedByInput
+  receivedReturns?: Prisma.StockReturnCreateNestedManyWithoutReceivedByInput
 }
 
 export type UserUncheckedCreateWithoutOwnerInput = {
@@ -1818,6 +2014,11 @@ export type UserUncheckedCreateWithoutOwnerInput = {
   assignedTasksByUser?: Prisma.TaskAssignmentHistoryUncheckedCreateNestedManyWithoutAssignedByInput
   notificationRecipients?: Prisma.NotificationRecipientUncheckedCreateNestedManyWithoutUserInput
   productOwnerAssignments?: Prisma.UserProductOwnerUncheckedCreateNestedManyWithoutUserInput
+  reportedDamages?: Prisma.DamageReportUncheckedCreateNestedManyWithoutReportedByInput
+  reviewedDamages?: Prisma.DamageReportUncheckedCreateNestedManyWithoutReviewedByInput
+  requestedReturns?: Prisma.StockReturnUncheckedCreateNestedManyWithoutRequestedByInput
+  reviewedReturns?: Prisma.StockReturnUncheckedCreateNestedManyWithoutReviewedByInput
+  receivedReturns?: Prisma.StockReturnUncheckedCreateNestedManyWithoutReceivedByInput
 }
 
 export type UserCreateOrConnectWithoutOwnerInput = {
@@ -1898,6 +2099,11 @@ export type UserCreateWithoutCreatedReceiptsInput = {
   assignedTasksByUser?: Prisma.TaskAssignmentHistoryCreateNestedManyWithoutAssignedByInput
   notificationRecipients?: Prisma.NotificationRecipientCreateNestedManyWithoutUserInput
   productOwnerAssignments?: Prisma.UserProductOwnerCreateNestedManyWithoutUserInput
+  reportedDamages?: Prisma.DamageReportCreateNestedManyWithoutReportedByInput
+  reviewedDamages?: Prisma.DamageReportCreateNestedManyWithoutReviewedByInput
+  requestedReturns?: Prisma.StockReturnCreateNestedManyWithoutRequestedByInput
+  reviewedReturns?: Prisma.StockReturnCreateNestedManyWithoutReviewedByInput
+  receivedReturns?: Prisma.StockReturnCreateNestedManyWithoutReceivedByInput
 }
 
 export type UserUncheckedCreateWithoutCreatedReceiptsInput = {
@@ -1935,6 +2141,11 @@ export type UserUncheckedCreateWithoutCreatedReceiptsInput = {
   assignedTasksByUser?: Prisma.TaskAssignmentHistoryUncheckedCreateNestedManyWithoutAssignedByInput
   notificationRecipients?: Prisma.NotificationRecipientUncheckedCreateNestedManyWithoutUserInput
   productOwnerAssignments?: Prisma.UserProductOwnerUncheckedCreateNestedManyWithoutUserInput
+  reportedDamages?: Prisma.DamageReportUncheckedCreateNestedManyWithoutReportedByInput
+  reviewedDamages?: Prisma.DamageReportUncheckedCreateNestedManyWithoutReviewedByInput
+  requestedReturns?: Prisma.StockReturnUncheckedCreateNestedManyWithoutRequestedByInput
+  reviewedReturns?: Prisma.StockReturnUncheckedCreateNestedManyWithoutReviewedByInput
+  receivedReturns?: Prisma.StockReturnUncheckedCreateNestedManyWithoutReceivedByInput
 }
 
 export type UserCreateOrConnectWithoutCreatedReceiptsInput = {
@@ -1976,6 +2187,11 @@ export type UserCreateWithoutReceivedGoodsReceiptsInput = {
   assignedTasksByUser?: Prisma.TaskAssignmentHistoryCreateNestedManyWithoutAssignedByInput
   notificationRecipients?: Prisma.NotificationRecipientCreateNestedManyWithoutUserInput
   productOwnerAssignments?: Prisma.UserProductOwnerCreateNestedManyWithoutUserInput
+  reportedDamages?: Prisma.DamageReportCreateNestedManyWithoutReportedByInput
+  reviewedDamages?: Prisma.DamageReportCreateNestedManyWithoutReviewedByInput
+  requestedReturns?: Prisma.StockReturnCreateNestedManyWithoutRequestedByInput
+  reviewedReturns?: Prisma.StockReturnCreateNestedManyWithoutReviewedByInput
+  receivedReturns?: Prisma.StockReturnCreateNestedManyWithoutReceivedByInput
 }
 
 export type UserUncheckedCreateWithoutReceivedGoodsReceiptsInput = {
@@ -2013,6 +2229,11 @@ export type UserUncheckedCreateWithoutReceivedGoodsReceiptsInput = {
   assignedTasksByUser?: Prisma.TaskAssignmentHistoryUncheckedCreateNestedManyWithoutAssignedByInput
   notificationRecipients?: Prisma.NotificationRecipientUncheckedCreateNestedManyWithoutUserInput
   productOwnerAssignments?: Prisma.UserProductOwnerUncheckedCreateNestedManyWithoutUserInput
+  reportedDamages?: Prisma.DamageReportUncheckedCreateNestedManyWithoutReportedByInput
+  reviewedDamages?: Prisma.DamageReportUncheckedCreateNestedManyWithoutReviewedByInput
+  requestedReturns?: Prisma.StockReturnUncheckedCreateNestedManyWithoutRequestedByInput
+  reviewedReturns?: Prisma.StockReturnUncheckedCreateNestedManyWithoutReviewedByInput
+  receivedReturns?: Prisma.StockReturnUncheckedCreateNestedManyWithoutReceivedByInput
 }
 
 export type UserCreateOrConnectWithoutReceivedGoodsReceiptsInput = {
@@ -2065,6 +2286,11 @@ export type UserUpdateWithoutCreatedReceiptsInput = {
   assignedTasksByUser?: Prisma.TaskAssignmentHistoryUpdateManyWithoutAssignedByNestedInput
   notificationRecipients?: Prisma.NotificationRecipientUpdateManyWithoutUserNestedInput
   productOwnerAssignments?: Prisma.UserProductOwnerUpdateManyWithoutUserNestedInput
+  reportedDamages?: Prisma.DamageReportUpdateManyWithoutReportedByNestedInput
+  reviewedDamages?: Prisma.DamageReportUpdateManyWithoutReviewedByNestedInput
+  requestedReturns?: Prisma.StockReturnUpdateManyWithoutRequestedByNestedInput
+  reviewedReturns?: Prisma.StockReturnUpdateManyWithoutReviewedByNestedInput
+  receivedReturns?: Prisma.StockReturnUpdateManyWithoutReceivedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCreatedReceiptsInput = {
@@ -2102,6 +2328,11 @@ export type UserUncheckedUpdateWithoutCreatedReceiptsInput = {
   assignedTasksByUser?: Prisma.TaskAssignmentHistoryUncheckedUpdateManyWithoutAssignedByNestedInput
   notificationRecipients?: Prisma.NotificationRecipientUncheckedUpdateManyWithoutUserNestedInput
   productOwnerAssignments?: Prisma.UserProductOwnerUncheckedUpdateManyWithoutUserNestedInput
+  reportedDamages?: Prisma.DamageReportUncheckedUpdateManyWithoutReportedByNestedInput
+  reviewedDamages?: Prisma.DamageReportUncheckedUpdateManyWithoutReviewedByNestedInput
+  requestedReturns?: Prisma.StockReturnUncheckedUpdateManyWithoutRequestedByNestedInput
+  reviewedReturns?: Prisma.StockReturnUncheckedUpdateManyWithoutReviewedByNestedInput
+  receivedReturns?: Prisma.StockReturnUncheckedUpdateManyWithoutReceivedByNestedInput
 }
 
 export type UserUpsertWithoutReceivedGoodsReceiptsInput = {
@@ -2149,6 +2380,11 @@ export type UserUpdateWithoutReceivedGoodsReceiptsInput = {
   assignedTasksByUser?: Prisma.TaskAssignmentHistoryUpdateManyWithoutAssignedByNestedInput
   notificationRecipients?: Prisma.NotificationRecipientUpdateManyWithoutUserNestedInput
   productOwnerAssignments?: Prisma.UserProductOwnerUpdateManyWithoutUserNestedInput
+  reportedDamages?: Prisma.DamageReportUpdateManyWithoutReportedByNestedInput
+  reviewedDamages?: Prisma.DamageReportUpdateManyWithoutReviewedByNestedInput
+  requestedReturns?: Prisma.StockReturnUpdateManyWithoutRequestedByNestedInput
+  reviewedReturns?: Prisma.StockReturnUpdateManyWithoutReviewedByNestedInput
+  receivedReturns?: Prisma.StockReturnUpdateManyWithoutReceivedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutReceivedGoodsReceiptsInput = {
@@ -2186,6 +2422,921 @@ export type UserUncheckedUpdateWithoutReceivedGoodsReceiptsInput = {
   assignedTasksByUser?: Prisma.TaskAssignmentHistoryUncheckedUpdateManyWithoutAssignedByNestedInput
   notificationRecipients?: Prisma.NotificationRecipientUncheckedUpdateManyWithoutUserNestedInput
   productOwnerAssignments?: Prisma.UserProductOwnerUncheckedUpdateManyWithoutUserNestedInput
+  reportedDamages?: Prisma.DamageReportUncheckedUpdateManyWithoutReportedByNestedInput
+  reviewedDamages?: Prisma.DamageReportUncheckedUpdateManyWithoutReviewedByNestedInput
+  requestedReturns?: Prisma.StockReturnUncheckedUpdateManyWithoutRequestedByNestedInput
+  reviewedReturns?: Prisma.StockReturnUncheckedUpdateManyWithoutReviewedByNestedInput
+  receivedReturns?: Prisma.StockReturnUncheckedUpdateManyWithoutReceivedByNestedInput
+}
+
+export type UserCreateWithoutReportedDamagesInput = {
+  fullName: string
+  email: string
+  passwordHash?: string | null
+  pinHash?: string | null
+  status?: string
+  createdAt?: Date | string
+  twoFactorEnabled?: boolean
+  legacyId?: string | null
+  legacyRole?: string | null
+  legacyUpdatedAt?: Date | string | null
+  owner?: Prisma.ProductOwnerCreateNestedOneWithoutUsersInput
+  sessions?: Prisma.AuthSessionCreateNestedManyWithoutUserInput
+  passwordResets?: Prisma.PasswordResetCreateNestedManyWithoutUserInput
+  receivedGoodsReceipts?: Prisma.GoodsReceiptCreateNestedManyWithoutReceivedByInput
+  createdReceipts?: Prisma.GoodsReceiptCreateNestedManyWithoutCreatedByInput
+  assignedPutawayTasks?: Prisma.PutawayTaskCreateNestedManyWithoutAssignedToInput
+  createdStockMovements?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
+  inventoryRequests?: Prisma.InventoryRequestCreateNestedManyWithoutActorInput
+  userRoles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutUserInput
+  requestedApprovals?: Prisma.ApprovalRequestCreateNestedManyWithoutRequestedByInput
+  approvedApprovals?: Prisma.ApprovalRequestCreateNestedManyWithoutApprovedByInput
+  createdHandoverDocuments?: Prisma.HandoverDocumentCreateNestedManyWithoutCreatedByInput
+  packingSessions?: Prisma.PackingSessionCreateNestedManyWithoutPackedByInput
+  assignedPickTasks?: Prisma.PickTaskCreateNestedManyWithoutAssignedToInput
+  importedBatches?: Prisma.ImportBatchCreateNestedManyWithoutImportedByInput
+  submittedInboundRequests?: Prisma.InboundRequestCreateNestedManyWithoutSubmittedByInput
+  cancelledInboundRequests?: Prisma.InboundRequestCreateNestedManyWithoutCancelledByInput
+  uploadedInboundAttachments?: Prisma.InboundAttachmentCreateNestedManyWithoutUploadedByInput
+  inboundRequestHistory?: Prisma.InboundRequestHistoryCreateNestedManyWithoutChangedByInput
+  assignedTaskHistories?: Prisma.TaskAssignmentHistoryCreateNestedManyWithoutAssignedToInput
+  assignedTasksByUser?: Prisma.TaskAssignmentHistoryCreateNestedManyWithoutAssignedByInput
+  notificationRecipients?: Prisma.NotificationRecipientCreateNestedManyWithoutUserInput
+  productOwnerAssignments?: Prisma.UserProductOwnerCreateNestedManyWithoutUserInput
+  reviewedDamages?: Prisma.DamageReportCreateNestedManyWithoutReviewedByInput
+  requestedReturns?: Prisma.StockReturnCreateNestedManyWithoutRequestedByInput
+  reviewedReturns?: Prisma.StockReturnCreateNestedManyWithoutReviewedByInput
+  receivedReturns?: Prisma.StockReturnCreateNestedManyWithoutReceivedByInput
+}
+
+export type UserUncheckedCreateWithoutReportedDamagesInput = {
+  id?: number
+  fullName: string
+  email: string
+  passwordHash?: string | null
+  pinHash?: string | null
+  status?: string
+  createdAt?: Date | string
+  twoFactorEnabled?: boolean
+  ownerId?: number | null
+  legacyId?: string | null
+  legacyRole?: string | null
+  legacyUpdatedAt?: Date | string | null
+  sessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutUserInput
+  passwordResets?: Prisma.PasswordResetUncheckedCreateNestedManyWithoutUserInput
+  receivedGoodsReceipts?: Prisma.GoodsReceiptUncheckedCreateNestedManyWithoutReceivedByInput
+  createdReceipts?: Prisma.GoodsReceiptUncheckedCreateNestedManyWithoutCreatedByInput
+  assignedPutawayTasks?: Prisma.PutawayTaskUncheckedCreateNestedManyWithoutAssignedToInput
+  createdStockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
+  inventoryRequests?: Prisma.InventoryRequestUncheckedCreateNestedManyWithoutActorInput
+  userRoles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutUserInput
+  requestedApprovals?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutRequestedByInput
+  approvedApprovals?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutApprovedByInput
+  createdHandoverDocuments?: Prisma.HandoverDocumentUncheckedCreateNestedManyWithoutCreatedByInput
+  packingSessions?: Prisma.PackingSessionUncheckedCreateNestedManyWithoutPackedByInput
+  assignedPickTasks?: Prisma.PickTaskUncheckedCreateNestedManyWithoutAssignedToInput
+  importedBatches?: Prisma.ImportBatchUncheckedCreateNestedManyWithoutImportedByInput
+  submittedInboundRequests?: Prisma.InboundRequestUncheckedCreateNestedManyWithoutSubmittedByInput
+  cancelledInboundRequests?: Prisma.InboundRequestUncheckedCreateNestedManyWithoutCancelledByInput
+  uploadedInboundAttachments?: Prisma.InboundAttachmentUncheckedCreateNestedManyWithoutUploadedByInput
+  inboundRequestHistory?: Prisma.InboundRequestHistoryUncheckedCreateNestedManyWithoutChangedByInput
+  assignedTaskHistories?: Prisma.TaskAssignmentHistoryUncheckedCreateNestedManyWithoutAssignedToInput
+  assignedTasksByUser?: Prisma.TaskAssignmentHistoryUncheckedCreateNestedManyWithoutAssignedByInput
+  notificationRecipients?: Prisma.NotificationRecipientUncheckedCreateNestedManyWithoutUserInput
+  productOwnerAssignments?: Prisma.UserProductOwnerUncheckedCreateNestedManyWithoutUserInput
+  reviewedDamages?: Prisma.DamageReportUncheckedCreateNestedManyWithoutReviewedByInput
+  requestedReturns?: Prisma.StockReturnUncheckedCreateNestedManyWithoutRequestedByInput
+  reviewedReturns?: Prisma.StockReturnUncheckedCreateNestedManyWithoutReviewedByInput
+  receivedReturns?: Prisma.StockReturnUncheckedCreateNestedManyWithoutReceivedByInput
+}
+
+export type UserCreateOrConnectWithoutReportedDamagesInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutReportedDamagesInput, Prisma.UserUncheckedCreateWithoutReportedDamagesInput>
+}
+
+export type UserCreateWithoutReviewedDamagesInput = {
+  fullName: string
+  email: string
+  passwordHash?: string | null
+  pinHash?: string | null
+  status?: string
+  createdAt?: Date | string
+  twoFactorEnabled?: boolean
+  legacyId?: string | null
+  legacyRole?: string | null
+  legacyUpdatedAt?: Date | string | null
+  owner?: Prisma.ProductOwnerCreateNestedOneWithoutUsersInput
+  sessions?: Prisma.AuthSessionCreateNestedManyWithoutUserInput
+  passwordResets?: Prisma.PasswordResetCreateNestedManyWithoutUserInput
+  receivedGoodsReceipts?: Prisma.GoodsReceiptCreateNestedManyWithoutReceivedByInput
+  createdReceipts?: Prisma.GoodsReceiptCreateNestedManyWithoutCreatedByInput
+  assignedPutawayTasks?: Prisma.PutawayTaskCreateNestedManyWithoutAssignedToInput
+  createdStockMovements?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
+  inventoryRequests?: Prisma.InventoryRequestCreateNestedManyWithoutActorInput
+  userRoles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutUserInput
+  requestedApprovals?: Prisma.ApprovalRequestCreateNestedManyWithoutRequestedByInput
+  approvedApprovals?: Prisma.ApprovalRequestCreateNestedManyWithoutApprovedByInput
+  createdHandoverDocuments?: Prisma.HandoverDocumentCreateNestedManyWithoutCreatedByInput
+  packingSessions?: Prisma.PackingSessionCreateNestedManyWithoutPackedByInput
+  assignedPickTasks?: Prisma.PickTaskCreateNestedManyWithoutAssignedToInput
+  importedBatches?: Prisma.ImportBatchCreateNestedManyWithoutImportedByInput
+  submittedInboundRequests?: Prisma.InboundRequestCreateNestedManyWithoutSubmittedByInput
+  cancelledInboundRequests?: Prisma.InboundRequestCreateNestedManyWithoutCancelledByInput
+  uploadedInboundAttachments?: Prisma.InboundAttachmentCreateNestedManyWithoutUploadedByInput
+  inboundRequestHistory?: Prisma.InboundRequestHistoryCreateNestedManyWithoutChangedByInput
+  assignedTaskHistories?: Prisma.TaskAssignmentHistoryCreateNestedManyWithoutAssignedToInput
+  assignedTasksByUser?: Prisma.TaskAssignmentHistoryCreateNestedManyWithoutAssignedByInput
+  notificationRecipients?: Prisma.NotificationRecipientCreateNestedManyWithoutUserInput
+  productOwnerAssignments?: Prisma.UserProductOwnerCreateNestedManyWithoutUserInput
+  reportedDamages?: Prisma.DamageReportCreateNestedManyWithoutReportedByInput
+  requestedReturns?: Prisma.StockReturnCreateNestedManyWithoutRequestedByInput
+  reviewedReturns?: Prisma.StockReturnCreateNestedManyWithoutReviewedByInput
+  receivedReturns?: Prisma.StockReturnCreateNestedManyWithoutReceivedByInput
+}
+
+export type UserUncheckedCreateWithoutReviewedDamagesInput = {
+  id?: number
+  fullName: string
+  email: string
+  passwordHash?: string | null
+  pinHash?: string | null
+  status?: string
+  createdAt?: Date | string
+  twoFactorEnabled?: boolean
+  ownerId?: number | null
+  legacyId?: string | null
+  legacyRole?: string | null
+  legacyUpdatedAt?: Date | string | null
+  sessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutUserInput
+  passwordResets?: Prisma.PasswordResetUncheckedCreateNestedManyWithoutUserInput
+  receivedGoodsReceipts?: Prisma.GoodsReceiptUncheckedCreateNestedManyWithoutReceivedByInput
+  createdReceipts?: Prisma.GoodsReceiptUncheckedCreateNestedManyWithoutCreatedByInput
+  assignedPutawayTasks?: Prisma.PutawayTaskUncheckedCreateNestedManyWithoutAssignedToInput
+  createdStockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
+  inventoryRequests?: Prisma.InventoryRequestUncheckedCreateNestedManyWithoutActorInput
+  userRoles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutUserInput
+  requestedApprovals?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutRequestedByInput
+  approvedApprovals?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutApprovedByInput
+  createdHandoverDocuments?: Prisma.HandoverDocumentUncheckedCreateNestedManyWithoutCreatedByInput
+  packingSessions?: Prisma.PackingSessionUncheckedCreateNestedManyWithoutPackedByInput
+  assignedPickTasks?: Prisma.PickTaskUncheckedCreateNestedManyWithoutAssignedToInput
+  importedBatches?: Prisma.ImportBatchUncheckedCreateNestedManyWithoutImportedByInput
+  submittedInboundRequests?: Prisma.InboundRequestUncheckedCreateNestedManyWithoutSubmittedByInput
+  cancelledInboundRequests?: Prisma.InboundRequestUncheckedCreateNestedManyWithoutCancelledByInput
+  uploadedInboundAttachments?: Prisma.InboundAttachmentUncheckedCreateNestedManyWithoutUploadedByInput
+  inboundRequestHistory?: Prisma.InboundRequestHistoryUncheckedCreateNestedManyWithoutChangedByInput
+  assignedTaskHistories?: Prisma.TaskAssignmentHistoryUncheckedCreateNestedManyWithoutAssignedToInput
+  assignedTasksByUser?: Prisma.TaskAssignmentHistoryUncheckedCreateNestedManyWithoutAssignedByInput
+  notificationRecipients?: Prisma.NotificationRecipientUncheckedCreateNestedManyWithoutUserInput
+  productOwnerAssignments?: Prisma.UserProductOwnerUncheckedCreateNestedManyWithoutUserInput
+  reportedDamages?: Prisma.DamageReportUncheckedCreateNestedManyWithoutReportedByInput
+  requestedReturns?: Prisma.StockReturnUncheckedCreateNestedManyWithoutRequestedByInput
+  reviewedReturns?: Prisma.StockReturnUncheckedCreateNestedManyWithoutReviewedByInput
+  receivedReturns?: Prisma.StockReturnUncheckedCreateNestedManyWithoutReceivedByInput
+}
+
+export type UserCreateOrConnectWithoutReviewedDamagesInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutReviewedDamagesInput, Prisma.UserUncheckedCreateWithoutReviewedDamagesInput>
+}
+
+export type UserUpsertWithoutReportedDamagesInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutReportedDamagesInput, Prisma.UserUncheckedUpdateWithoutReportedDamagesInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutReportedDamagesInput, Prisma.UserUncheckedCreateWithoutReportedDamagesInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutReportedDamagesInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutReportedDamagesInput, Prisma.UserUncheckedUpdateWithoutReportedDamagesInput>
+}
+
+export type UserUpdateWithoutReportedDamagesInput = {
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pinHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  twoFactorEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  legacyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  legacyRole?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  legacyUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  owner?: Prisma.ProductOwnerUpdateOneWithoutUsersNestedInput
+  sessions?: Prisma.AuthSessionUpdateManyWithoutUserNestedInput
+  passwordResets?: Prisma.PasswordResetUpdateManyWithoutUserNestedInput
+  receivedGoodsReceipts?: Prisma.GoodsReceiptUpdateManyWithoutReceivedByNestedInput
+  createdReceipts?: Prisma.GoodsReceiptUpdateManyWithoutCreatedByNestedInput
+  assignedPutawayTasks?: Prisma.PutawayTaskUpdateManyWithoutAssignedToNestedInput
+  createdStockMovements?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
+  inventoryRequests?: Prisma.InventoryRequestUpdateManyWithoutActorNestedInput
+  userRoles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutUserNestedInput
+  requestedApprovals?: Prisma.ApprovalRequestUpdateManyWithoutRequestedByNestedInput
+  approvedApprovals?: Prisma.ApprovalRequestUpdateManyWithoutApprovedByNestedInput
+  createdHandoverDocuments?: Prisma.HandoverDocumentUpdateManyWithoutCreatedByNestedInput
+  packingSessions?: Prisma.PackingSessionUpdateManyWithoutPackedByNestedInput
+  assignedPickTasks?: Prisma.PickTaskUpdateManyWithoutAssignedToNestedInput
+  importedBatches?: Prisma.ImportBatchUpdateManyWithoutImportedByNestedInput
+  submittedInboundRequests?: Prisma.InboundRequestUpdateManyWithoutSubmittedByNestedInput
+  cancelledInboundRequests?: Prisma.InboundRequestUpdateManyWithoutCancelledByNestedInput
+  uploadedInboundAttachments?: Prisma.InboundAttachmentUpdateManyWithoutUploadedByNestedInput
+  inboundRequestHistory?: Prisma.InboundRequestHistoryUpdateManyWithoutChangedByNestedInput
+  assignedTaskHistories?: Prisma.TaskAssignmentHistoryUpdateManyWithoutAssignedToNestedInput
+  assignedTasksByUser?: Prisma.TaskAssignmentHistoryUpdateManyWithoutAssignedByNestedInput
+  notificationRecipients?: Prisma.NotificationRecipientUpdateManyWithoutUserNestedInput
+  productOwnerAssignments?: Prisma.UserProductOwnerUpdateManyWithoutUserNestedInput
+  reviewedDamages?: Prisma.DamageReportUpdateManyWithoutReviewedByNestedInput
+  requestedReturns?: Prisma.StockReturnUpdateManyWithoutRequestedByNestedInput
+  reviewedReturns?: Prisma.StockReturnUpdateManyWithoutReviewedByNestedInput
+  receivedReturns?: Prisma.StockReturnUpdateManyWithoutReceivedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutReportedDamagesInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pinHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  twoFactorEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  ownerId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  legacyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  legacyRole?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  legacyUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  sessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutUserNestedInput
+  passwordResets?: Prisma.PasswordResetUncheckedUpdateManyWithoutUserNestedInput
+  receivedGoodsReceipts?: Prisma.GoodsReceiptUncheckedUpdateManyWithoutReceivedByNestedInput
+  createdReceipts?: Prisma.GoodsReceiptUncheckedUpdateManyWithoutCreatedByNestedInput
+  assignedPutawayTasks?: Prisma.PutawayTaskUncheckedUpdateManyWithoutAssignedToNestedInput
+  createdStockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
+  inventoryRequests?: Prisma.InventoryRequestUncheckedUpdateManyWithoutActorNestedInput
+  userRoles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutUserNestedInput
+  requestedApprovals?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutRequestedByNestedInput
+  approvedApprovals?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdHandoverDocuments?: Prisma.HandoverDocumentUncheckedUpdateManyWithoutCreatedByNestedInput
+  packingSessions?: Prisma.PackingSessionUncheckedUpdateManyWithoutPackedByNestedInput
+  assignedPickTasks?: Prisma.PickTaskUncheckedUpdateManyWithoutAssignedToNestedInput
+  importedBatches?: Prisma.ImportBatchUncheckedUpdateManyWithoutImportedByNestedInput
+  submittedInboundRequests?: Prisma.InboundRequestUncheckedUpdateManyWithoutSubmittedByNestedInput
+  cancelledInboundRequests?: Prisma.InboundRequestUncheckedUpdateManyWithoutCancelledByNestedInput
+  uploadedInboundAttachments?: Prisma.InboundAttachmentUncheckedUpdateManyWithoutUploadedByNestedInput
+  inboundRequestHistory?: Prisma.InboundRequestHistoryUncheckedUpdateManyWithoutChangedByNestedInput
+  assignedTaskHistories?: Prisma.TaskAssignmentHistoryUncheckedUpdateManyWithoutAssignedToNestedInput
+  assignedTasksByUser?: Prisma.TaskAssignmentHistoryUncheckedUpdateManyWithoutAssignedByNestedInput
+  notificationRecipients?: Prisma.NotificationRecipientUncheckedUpdateManyWithoutUserNestedInput
+  productOwnerAssignments?: Prisma.UserProductOwnerUncheckedUpdateManyWithoutUserNestedInput
+  reviewedDamages?: Prisma.DamageReportUncheckedUpdateManyWithoutReviewedByNestedInput
+  requestedReturns?: Prisma.StockReturnUncheckedUpdateManyWithoutRequestedByNestedInput
+  reviewedReturns?: Prisma.StockReturnUncheckedUpdateManyWithoutReviewedByNestedInput
+  receivedReturns?: Prisma.StockReturnUncheckedUpdateManyWithoutReceivedByNestedInput
+}
+
+export type UserUpsertWithoutReviewedDamagesInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutReviewedDamagesInput, Prisma.UserUncheckedUpdateWithoutReviewedDamagesInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutReviewedDamagesInput, Prisma.UserUncheckedCreateWithoutReviewedDamagesInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutReviewedDamagesInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutReviewedDamagesInput, Prisma.UserUncheckedUpdateWithoutReviewedDamagesInput>
+}
+
+export type UserUpdateWithoutReviewedDamagesInput = {
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pinHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  twoFactorEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  legacyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  legacyRole?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  legacyUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  owner?: Prisma.ProductOwnerUpdateOneWithoutUsersNestedInput
+  sessions?: Prisma.AuthSessionUpdateManyWithoutUserNestedInput
+  passwordResets?: Prisma.PasswordResetUpdateManyWithoutUserNestedInput
+  receivedGoodsReceipts?: Prisma.GoodsReceiptUpdateManyWithoutReceivedByNestedInput
+  createdReceipts?: Prisma.GoodsReceiptUpdateManyWithoutCreatedByNestedInput
+  assignedPutawayTasks?: Prisma.PutawayTaskUpdateManyWithoutAssignedToNestedInput
+  createdStockMovements?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
+  inventoryRequests?: Prisma.InventoryRequestUpdateManyWithoutActorNestedInput
+  userRoles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutUserNestedInput
+  requestedApprovals?: Prisma.ApprovalRequestUpdateManyWithoutRequestedByNestedInput
+  approvedApprovals?: Prisma.ApprovalRequestUpdateManyWithoutApprovedByNestedInput
+  createdHandoverDocuments?: Prisma.HandoverDocumentUpdateManyWithoutCreatedByNestedInput
+  packingSessions?: Prisma.PackingSessionUpdateManyWithoutPackedByNestedInput
+  assignedPickTasks?: Prisma.PickTaskUpdateManyWithoutAssignedToNestedInput
+  importedBatches?: Prisma.ImportBatchUpdateManyWithoutImportedByNestedInput
+  submittedInboundRequests?: Prisma.InboundRequestUpdateManyWithoutSubmittedByNestedInput
+  cancelledInboundRequests?: Prisma.InboundRequestUpdateManyWithoutCancelledByNestedInput
+  uploadedInboundAttachments?: Prisma.InboundAttachmentUpdateManyWithoutUploadedByNestedInput
+  inboundRequestHistory?: Prisma.InboundRequestHistoryUpdateManyWithoutChangedByNestedInput
+  assignedTaskHistories?: Prisma.TaskAssignmentHistoryUpdateManyWithoutAssignedToNestedInput
+  assignedTasksByUser?: Prisma.TaskAssignmentHistoryUpdateManyWithoutAssignedByNestedInput
+  notificationRecipients?: Prisma.NotificationRecipientUpdateManyWithoutUserNestedInput
+  productOwnerAssignments?: Prisma.UserProductOwnerUpdateManyWithoutUserNestedInput
+  reportedDamages?: Prisma.DamageReportUpdateManyWithoutReportedByNestedInput
+  requestedReturns?: Prisma.StockReturnUpdateManyWithoutRequestedByNestedInput
+  reviewedReturns?: Prisma.StockReturnUpdateManyWithoutReviewedByNestedInput
+  receivedReturns?: Prisma.StockReturnUpdateManyWithoutReceivedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutReviewedDamagesInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pinHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  twoFactorEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  ownerId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  legacyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  legacyRole?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  legacyUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  sessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutUserNestedInput
+  passwordResets?: Prisma.PasswordResetUncheckedUpdateManyWithoutUserNestedInput
+  receivedGoodsReceipts?: Prisma.GoodsReceiptUncheckedUpdateManyWithoutReceivedByNestedInput
+  createdReceipts?: Prisma.GoodsReceiptUncheckedUpdateManyWithoutCreatedByNestedInput
+  assignedPutawayTasks?: Prisma.PutawayTaskUncheckedUpdateManyWithoutAssignedToNestedInput
+  createdStockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
+  inventoryRequests?: Prisma.InventoryRequestUncheckedUpdateManyWithoutActorNestedInput
+  userRoles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutUserNestedInput
+  requestedApprovals?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutRequestedByNestedInput
+  approvedApprovals?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdHandoverDocuments?: Prisma.HandoverDocumentUncheckedUpdateManyWithoutCreatedByNestedInput
+  packingSessions?: Prisma.PackingSessionUncheckedUpdateManyWithoutPackedByNestedInput
+  assignedPickTasks?: Prisma.PickTaskUncheckedUpdateManyWithoutAssignedToNestedInput
+  importedBatches?: Prisma.ImportBatchUncheckedUpdateManyWithoutImportedByNestedInput
+  submittedInboundRequests?: Prisma.InboundRequestUncheckedUpdateManyWithoutSubmittedByNestedInput
+  cancelledInboundRequests?: Prisma.InboundRequestUncheckedUpdateManyWithoutCancelledByNestedInput
+  uploadedInboundAttachments?: Prisma.InboundAttachmentUncheckedUpdateManyWithoutUploadedByNestedInput
+  inboundRequestHistory?: Prisma.InboundRequestHistoryUncheckedUpdateManyWithoutChangedByNestedInput
+  assignedTaskHistories?: Prisma.TaskAssignmentHistoryUncheckedUpdateManyWithoutAssignedToNestedInput
+  assignedTasksByUser?: Prisma.TaskAssignmentHistoryUncheckedUpdateManyWithoutAssignedByNestedInput
+  notificationRecipients?: Prisma.NotificationRecipientUncheckedUpdateManyWithoutUserNestedInput
+  productOwnerAssignments?: Prisma.UserProductOwnerUncheckedUpdateManyWithoutUserNestedInput
+  reportedDamages?: Prisma.DamageReportUncheckedUpdateManyWithoutReportedByNestedInput
+  requestedReturns?: Prisma.StockReturnUncheckedUpdateManyWithoutRequestedByNestedInput
+  reviewedReturns?: Prisma.StockReturnUncheckedUpdateManyWithoutReviewedByNestedInput
+  receivedReturns?: Prisma.StockReturnUncheckedUpdateManyWithoutReceivedByNestedInput
+}
+
+export type UserCreateWithoutRequestedReturnsInput = {
+  fullName: string
+  email: string
+  passwordHash?: string | null
+  pinHash?: string | null
+  status?: string
+  createdAt?: Date | string
+  twoFactorEnabled?: boolean
+  legacyId?: string | null
+  legacyRole?: string | null
+  legacyUpdatedAt?: Date | string | null
+  owner?: Prisma.ProductOwnerCreateNestedOneWithoutUsersInput
+  sessions?: Prisma.AuthSessionCreateNestedManyWithoutUserInput
+  passwordResets?: Prisma.PasswordResetCreateNestedManyWithoutUserInput
+  receivedGoodsReceipts?: Prisma.GoodsReceiptCreateNestedManyWithoutReceivedByInput
+  createdReceipts?: Prisma.GoodsReceiptCreateNestedManyWithoutCreatedByInput
+  assignedPutawayTasks?: Prisma.PutawayTaskCreateNestedManyWithoutAssignedToInput
+  createdStockMovements?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
+  inventoryRequests?: Prisma.InventoryRequestCreateNestedManyWithoutActorInput
+  userRoles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutUserInput
+  requestedApprovals?: Prisma.ApprovalRequestCreateNestedManyWithoutRequestedByInput
+  approvedApprovals?: Prisma.ApprovalRequestCreateNestedManyWithoutApprovedByInput
+  createdHandoverDocuments?: Prisma.HandoverDocumentCreateNestedManyWithoutCreatedByInput
+  packingSessions?: Prisma.PackingSessionCreateNestedManyWithoutPackedByInput
+  assignedPickTasks?: Prisma.PickTaskCreateNestedManyWithoutAssignedToInput
+  importedBatches?: Prisma.ImportBatchCreateNestedManyWithoutImportedByInput
+  submittedInboundRequests?: Prisma.InboundRequestCreateNestedManyWithoutSubmittedByInput
+  cancelledInboundRequests?: Prisma.InboundRequestCreateNestedManyWithoutCancelledByInput
+  uploadedInboundAttachments?: Prisma.InboundAttachmentCreateNestedManyWithoutUploadedByInput
+  inboundRequestHistory?: Prisma.InboundRequestHistoryCreateNestedManyWithoutChangedByInput
+  assignedTaskHistories?: Prisma.TaskAssignmentHistoryCreateNestedManyWithoutAssignedToInput
+  assignedTasksByUser?: Prisma.TaskAssignmentHistoryCreateNestedManyWithoutAssignedByInput
+  notificationRecipients?: Prisma.NotificationRecipientCreateNestedManyWithoutUserInput
+  productOwnerAssignments?: Prisma.UserProductOwnerCreateNestedManyWithoutUserInput
+  reportedDamages?: Prisma.DamageReportCreateNestedManyWithoutReportedByInput
+  reviewedDamages?: Prisma.DamageReportCreateNestedManyWithoutReviewedByInput
+  reviewedReturns?: Prisma.StockReturnCreateNestedManyWithoutReviewedByInput
+  receivedReturns?: Prisma.StockReturnCreateNestedManyWithoutReceivedByInput
+}
+
+export type UserUncheckedCreateWithoutRequestedReturnsInput = {
+  id?: number
+  fullName: string
+  email: string
+  passwordHash?: string | null
+  pinHash?: string | null
+  status?: string
+  createdAt?: Date | string
+  twoFactorEnabled?: boolean
+  ownerId?: number | null
+  legacyId?: string | null
+  legacyRole?: string | null
+  legacyUpdatedAt?: Date | string | null
+  sessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutUserInput
+  passwordResets?: Prisma.PasswordResetUncheckedCreateNestedManyWithoutUserInput
+  receivedGoodsReceipts?: Prisma.GoodsReceiptUncheckedCreateNestedManyWithoutReceivedByInput
+  createdReceipts?: Prisma.GoodsReceiptUncheckedCreateNestedManyWithoutCreatedByInput
+  assignedPutawayTasks?: Prisma.PutawayTaskUncheckedCreateNestedManyWithoutAssignedToInput
+  createdStockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
+  inventoryRequests?: Prisma.InventoryRequestUncheckedCreateNestedManyWithoutActorInput
+  userRoles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutUserInput
+  requestedApprovals?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutRequestedByInput
+  approvedApprovals?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutApprovedByInput
+  createdHandoverDocuments?: Prisma.HandoverDocumentUncheckedCreateNestedManyWithoutCreatedByInput
+  packingSessions?: Prisma.PackingSessionUncheckedCreateNestedManyWithoutPackedByInput
+  assignedPickTasks?: Prisma.PickTaskUncheckedCreateNestedManyWithoutAssignedToInput
+  importedBatches?: Prisma.ImportBatchUncheckedCreateNestedManyWithoutImportedByInput
+  submittedInboundRequests?: Prisma.InboundRequestUncheckedCreateNestedManyWithoutSubmittedByInput
+  cancelledInboundRequests?: Prisma.InboundRequestUncheckedCreateNestedManyWithoutCancelledByInput
+  uploadedInboundAttachments?: Prisma.InboundAttachmentUncheckedCreateNestedManyWithoutUploadedByInput
+  inboundRequestHistory?: Prisma.InboundRequestHistoryUncheckedCreateNestedManyWithoutChangedByInput
+  assignedTaskHistories?: Prisma.TaskAssignmentHistoryUncheckedCreateNestedManyWithoutAssignedToInput
+  assignedTasksByUser?: Prisma.TaskAssignmentHistoryUncheckedCreateNestedManyWithoutAssignedByInput
+  notificationRecipients?: Prisma.NotificationRecipientUncheckedCreateNestedManyWithoutUserInput
+  productOwnerAssignments?: Prisma.UserProductOwnerUncheckedCreateNestedManyWithoutUserInput
+  reportedDamages?: Prisma.DamageReportUncheckedCreateNestedManyWithoutReportedByInput
+  reviewedDamages?: Prisma.DamageReportUncheckedCreateNestedManyWithoutReviewedByInput
+  reviewedReturns?: Prisma.StockReturnUncheckedCreateNestedManyWithoutReviewedByInput
+  receivedReturns?: Prisma.StockReturnUncheckedCreateNestedManyWithoutReceivedByInput
+}
+
+export type UserCreateOrConnectWithoutRequestedReturnsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutRequestedReturnsInput, Prisma.UserUncheckedCreateWithoutRequestedReturnsInput>
+}
+
+export type UserCreateWithoutReviewedReturnsInput = {
+  fullName: string
+  email: string
+  passwordHash?: string | null
+  pinHash?: string | null
+  status?: string
+  createdAt?: Date | string
+  twoFactorEnabled?: boolean
+  legacyId?: string | null
+  legacyRole?: string | null
+  legacyUpdatedAt?: Date | string | null
+  owner?: Prisma.ProductOwnerCreateNestedOneWithoutUsersInput
+  sessions?: Prisma.AuthSessionCreateNestedManyWithoutUserInput
+  passwordResets?: Prisma.PasswordResetCreateNestedManyWithoutUserInput
+  receivedGoodsReceipts?: Prisma.GoodsReceiptCreateNestedManyWithoutReceivedByInput
+  createdReceipts?: Prisma.GoodsReceiptCreateNestedManyWithoutCreatedByInput
+  assignedPutawayTasks?: Prisma.PutawayTaskCreateNestedManyWithoutAssignedToInput
+  createdStockMovements?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
+  inventoryRequests?: Prisma.InventoryRequestCreateNestedManyWithoutActorInput
+  userRoles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutUserInput
+  requestedApprovals?: Prisma.ApprovalRequestCreateNestedManyWithoutRequestedByInput
+  approvedApprovals?: Prisma.ApprovalRequestCreateNestedManyWithoutApprovedByInput
+  createdHandoverDocuments?: Prisma.HandoverDocumentCreateNestedManyWithoutCreatedByInput
+  packingSessions?: Prisma.PackingSessionCreateNestedManyWithoutPackedByInput
+  assignedPickTasks?: Prisma.PickTaskCreateNestedManyWithoutAssignedToInput
+  importedBatches?: Prisma.ImportBatchCreateNestedManyWithoutImportedByInput
+  submittedInboundRequests?: Prisma.InboundRequestCreateNestedManyWithoutSubmittedByInput
+  cancelledInboundRequests?: Prisma.InboundRequestCreateNestedManyWithoutCancelledByInput
+  uploadedInboundAttachments?: Prisma.InboundAttachmentCreateNestedManyWithoutUploadedByInput
+  inboundRequestHistory?: Prisma.InboundRequestHistoryCreateNestedManyWithoutChangedByInput
+  assignedTaskHistories?: Prisma.TaskAssignmentHistoryCreateNestedManyWithoutAssignedToInput
+  assignedTasksByUser?: Prisma.TaskAssignmentHistoryCreateNestedManyWithoutAssignedByInput
+  notificationRecipients?: Prisma.NotificationRecipientCreateNestedManyWithoutUserInput
+  productOwnerAssignments?: Prisma.UserProductOwnerCreateNestedManyWithoutUserInput
+  reportedDamages?: Prisma.DamageReportCreateNestedManyWithoutReportedByInput
+  reviewedDamages?: Prisma.DamageReportCreateNestedManyWithoutReviewedByInput
+  requestedReturns?: Prisma.StockReturnCreateNestedManyWithoutRequestedByInput
+  receivedReturns?: Prisma.StockReturnCreateNestedManyWithoutReceivedByInput
+}
+
+export type UserUncheckedCreateWithoutReviewedReturnsInput = {
+  id?: number
+  fullName: string
+  email: string
+  passwordHash?: string | null
+  pinHash?: string | null
+  status?: string
+  createdAt?: Date | string
+  twoFactorEnabled?: boolean
+  ownerId?: number | null
+  legacyId?: string | null
+  legacyRole?: string | null
+  legacyUpdatedAt?: Date | string | null
+  sessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutUserInput
+  passwordResets?: Prisma.PasswordResetUncheckedCreateNestedManyWithoutUserInput
+  receivedGoodsReceipts?: Prisma.GoodsReceiptUncheckedCreateNestedManyWithoutReceivedByInput
+  createdReceipts?: Prisma.GoodsReceiptUncheckedCreateNestedManyWithoutCreatedByInput
+  assignedPutawayTasks?: Prisma.PutawayTaskUncheckedCreateNestedManyWithoutAssignedToInput
+  createdStockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
+  inventoryRequests?: Prisma.InventoryRequestUncheckedCreateNestedManyWithoutActorInput
+  userRoles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutUserInput
+  requestedApprovals?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutRequestedByInput
+  approvedApprovals?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutApprovedByInput
+  createdHandoverDocuments?: Prisma.HandoverDocumentUncheckedCreateNestedManyWithoutCreatedByInput
+  packingSessions?: Prisma.PackingSessionUncheckedCreateNestedManyWithoutPackedByInput
+  assignedPickTasks?: Prisma.PickTaskUncheckedCreateNestedManyWithoutAssignedToInput
+  importedBatches?: Prisma.ImportBatchUncheckedCreateNestedManyWithoutImportedByInput
+  submittedInboundRequests?: Prisma.InboundRequestUncheckedCreateNestedManyWithoutSubmittedByInput
+  cancelledInboundRequests?: Prisma.InboundRequestUncheckedCreateNestedManyWithoutCancelledByInput
+  uploadedInboundAttachments?: Prisma.InboundAttachmentUncheckedCreateNestedManyWithoutUploadedByInput
+  inboundRequestHistory?: Prisma.InboundRequestHistoryUncheckedCreateNestedManyWithoutChangedByInput
+  assignedTaskHistories?: Prisma.TaskAssignmentHistoryUncheckedCreateNestedManyWithoutAssignedToInput
+  assignedTasksByUser?: Prisma.TaskAssignmentHistoryUncheckedCreateNestedManyWithoutAssignedByInput
+  notificationRecipients?: Prisma.NotificationRecipientUncheckedCreateNestedManyWithoutUserInput
+  productOwnerAssignments?: Prisma.UserProductOwnerUncheckedCreateNestedManyWithoutUserInput
+  reportedDamages?: Prisma.DamageReportUncheckedCreateNestedManyWithoutReportedByInput
+  reviewedDamages?: Prisma.DamageReportUncheckedCreateNestedManyWithoutReviewedByInput
+  requestedReturns?: Prisma.StockReturnUncheckedCreateNestedManyWithoutRequestedByInput
+  receivedReturns?: Prisma.StockReturnUncheckedCreateNestedManyWithoutReceivedByInput
+}
+
+export type UserCreateOrConnectWithoutReviewedReturnsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutReviewedReturnsInput, Prisma.UserUncheckedCreateWithoutReviewedReturnsInput>
+}
+
+export type UserCreateWithoutReceivedReturnsInput = {
+  fullName: string
+  email: string
+  passwordHash?: string | null
+  pinHash?: string | null
+  status?: string
+  createdAt?: Date | string
+  twoFactorEnabled?: boolean
+  legacyId?: string | null
+  legacyRole?: string | null
+  legacyUpdatedAt?: Date | string | null
+  owner?: Prisma.ProductOwnerCreateNestedOneWithoutUsersInput
+  sessions?: Prisma.AuthSessionCreateNestedManyWithoutUserInput
+  passwordResets?: Prisma.PasswordResetCreateNestedManyWithoutUserInput
+  receivedGoodsReceipts?: Prisma.GoodsReceiptCreateNestedManyWithoutReceivedByInput
+  createdReceipts?: Prisma.GoodsReceiptCreateNestedManyWithoutCreatedByInput
+  assignedPutawayTasks?: Prisma.PutawayTaskCreateNestedManyWithoutAssignedToInput
+  createdStockMovements?: Prisma.StockMovementCreateNestedManyWithoutCreatedByInput
+  inventoryRequests?: Prisma.InventoryRequestCreateNestedManyWithoutActorInput
+  userRoles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutUserInput
+  requestedApprovals?: Prisma.ApprovalRequestCreateNestedManyWithoutRequestedByInput
+  approvedApprovals?: Prisma.ApprovalRequestCreateNestedManyWithoutApprovedByInput
+  createdHandoverDocuments?: Prisma.HandoverDocumentCreateNestedManyWithoutCreatedByInput
+  packingSessions?: Prisma.PackingSessionCreateNestedManyWithoutPackedByInput
+  assignedPickTasks?: Prisma.PickTaskCreateNestedManyWithoutAssignedToInput
+  importedBatches?: Prisma.ImportBatchCreateNestedManyWithoutImportedByInput
+  submittedInboundRequests?: Prisma.InboundRequestCreateNestedManyWithoutSubmittedByInput
+  cancelledInboundRequests?: Prisma.InboundRequestCreateNestedManyWithoutCancelledByInput
+  uploadedInboundAttachments?: Prisma.InboundAttachmentCreateNestedManyWithoutUploadedByInput
+  inboundRequestHistory?: Prisma.InboundRequestHistoryCreateNestedManyWithoutChangedByInput
+  assignedTaskHistories?: Prisma.TaskAssignmentHistoryCreateNestedManyWithoutAssignedToInput
+  assignedTasksByUser?: Prisma.TaskAssignmentHistoryCreateNestedManyWithoutAssignedByInput
+  notificationRecipients?: Prisma.NotificationRecipientCreateNestedManyWithoutUserInput
+  productOwnerAssignments?: Prisma.UserProductOwnerCreateNestedManyWithoutUserInput
+  reportedDamages?: Prisma.DamageReportCreateNestedManyWithoutReportedByInput
+  reviewedDamages?: Prisma.DamageReportCreateNestedManyWithoutReviewedByInput
+  requestedReturns?: Prisma.StockReturnCreateNestedManyWithoutRequestedByInput
+  reviewedReturns?: Prisma.StockReturnCreateNestedManyWithoutReviewedByInput
+}
+
+export type UserUncheckedCreateWithoutReceivedReturnsInput = {
+  id?: number
+  fullName: string
+  email: string
+  passwordHash?: string | null
+  pinHash?: string | null
+  status?: string
+  createdAt?: Date | string
+  twoFactorEnabled?: boolean
+  ownerId?: number | null
+  legacyId?: string | null
+  legacyRole?: string | null
+  legacyUpdatedAt?: Date | string | null
+  sessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutUserInput
+  passwordResets?: Prisma.PasswordResetUncheckedCreateNestedManyWithoutUserInput
+  receivedGoodsReceipts?: Prisma.GoodsReceiptUncheckedCreateNestedManyWithoutReceivedByInput
+  createdReceipts?: Prisma.GoodsReceiptUncheckedCreateNestedManyWithoutCreatedByInput
+  assignedPutawayTasks?: Prisma.PutawayTaskUncheckedCreateNestedManyWithoutAssignedToInput
+  createdStockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutCreatedByInput
+  inventoryRequests?: Prisma.InventoryRequestUncheckedCreateNestedManyWithoutActorInput
+  userRoles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutUserInput
+  requestedApprovals?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutRequestedByInput
+  approvedApprovals?: Prisma.ApprovalRequestUncheckedCreateNestedManyWithoutApprovedByInput
+  createdHandoverDocuments?: Prisma.HandoverDocumentUncheckedCreateNestedManyWithoutCreatedByInput
+  packingSessions?: Prisma.PackingSessionUncheckedCreateNestedManyWithoutPackedByInput
+  assignedPickTasks?: Prisma.PickTaskUncheckedCreateNestedManyWithoutAssignedToInput
+  importedBatches?: Prisma.ImportBatchUncheckedCreateNestedManyWithoutImportedByInput
+  submittedInboundRequests?: Prisma.InboundRequestUncheckedCreateNestedManyWithoutSubmittedByInput
+  cancelledInboundRequests?: Prisma.InboundRequestUncheckedCreateNestedManyWithoutCancelledByInput
+  uploadedInboundAttachments?: Prisma.InboundAttachmentUncheckedCreateNestedManyWithoutUploadedByInput
+  inboundRequestHistory?: Prisma.InboundRequestHistoryUncheckedCreateNestedManyWithoutChangedByInput
+  assignedTaskHistories?: Prisma.TaskAssignmentHistoryUncheckedCreateNestedManyWithoutAssignedToInput
+  assignedTasksByUser?: Prisma.TaskAssignmentHistoryUncheckedCreateNestedManyWithoutAssignedByInput
+  notificationRecipients?: Prisma.NotificationRecipientUncheckedCreateNestedManyWithoutUserInput
+  productOwnerAssignments?: Prisma.UserProductOwnerUncheckedCreateNestedManyWithoutUserInput
+  reportedDamages?: Prisma.DamageReportUncheckedCreateNestedManyWithoutReportedByInput
+  reviewedDamages?: Prisma.DamageReportUncheckedCreateNestedManyWithoutReviewedByInput
+  requestedReturns?: Prisma.StockReturnUncheckedCreateNestedManyWithoutRequestedByInput
+  reviewedReturns?: Prisma.StockReturnUncheckedCreateNestedManyWithoutReviewedByInput
+}
+
+export type UserCreateOrConnectWithoutReceivedReturnsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutReceivedReturnsInput, Prisma.UserUncheckedCreateWithoutReceivedReturnsInput>
+}
+
+export type UserUpsertWithoutRequestedReturnsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutRequestedReturnsInput, Prisma.UserUncheckedUpdateWithoutRequestedReturnsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutRequestedReturnsInput, Prisma.UserUncheckedCreateWithoutRequestedReturnsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutRequestedReturnsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutRequestedReturnsInput, Prisma.UserUncheckedUpdateWithoutRequestedReturnsInput>
+}
+
+export type UserUpdateWithoutRequestedReturnsInput = {
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pinHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  twoFactorEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  legacyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  legacyRole?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  legacyUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  owner?: Prisma.ProductOwnerUpdateOneWithoutUsersNestedInput
+  sessions?: Prisma.AuthSessionUpdateManyWithoutUserNestedInput
+  passwordResets?: Prisma.PasswordResetUpdateManyWithoutUserNestedInput
+  receivedGoodsReceipts?: Prisma.GoodsReceiptUpdateManyWithoutReceivedByNestedInput
+  createdReceipts?: Prisma.GoodsReceiptUpdateManyWithoutCreatedByNestedInput
+  assignedPutawayTasks?: Prisma.PutawayTaskUpdateManyWithoutAssignedToNestedInput
+  createdStockMovements?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
+  inventoryRequests?: Prisma.InventoryRequestUpdateManyWithoutActorNestedInput
+  userRoles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutUserNestedInput
+  requestedApprovals?: Prisma.ApprovalRequestUpdateManyWithoutRequestedByNestedInput
+  approvedApprovals?: Prisma.ApprovalRequestUpdateManyWithoutApprovedByNestedInput
+  createdHandoverDocuments?: Prisma.HandoverDocumentUpdateManyWithoutCreatedByNestedInput
+  packingSessions?: Prisma.PackingSessionUpdateManyWithoutPackedByNestedInput
+  assignedPickTasks?: Prisma.PickTaskUpdateManyWithoutAssignedToNestedInput
+  importedBatches?: Prisma.ImportBatchUpdateManyWithoutImportedByNestedInput
+  submittedInboundRequests?: Prisma.InboundRequestUpdateManyWithoutSubmittedByNestedInput
+  cancelledInboundRequests?: Prisma.InboundRequestUpdateManyWithoutCancelledByNestedInput
+  uploadedInboundAttachments?: Prisma.InboundAttachmentUpdateManyWithoutUploadedByNestedInput
+  inboundRequestHistory?: Prisma.InboundRequestHistoryUpdateManyWithoutChangedByNestedInput
+  assignedTaskHistories?: Prisma.TaskAssignmentHistoryUpdateManyWithoutAssignedToNestedInput
+  assignedTasksByUser?: Prisma.TaskAssignmentHistoryUpdateManyWithoutAssignedByNestedInput
+  notificationRecipients?: Prisma.NotificationRecipientUpdateManyWithoutUserNestedInput
+  productOwnerAssignments?: Prisma.UserProductOwnerUpdateManyWithoutUserNestedInput
+  reportedDamages?: Prisma.DamageReportUpdateManyWithoutReportedByNestedInput
+  reviewedDamages?: Prisma.DamageReportUpdateManyWithoutReviewedByNestedInput
+  reviewedReturns?: Prisma.StockReturnUpdateManyWithoutReviewedByNestedInput
+  receivedReturns?: Prisma.StockReturnUpdateManyWithoutReceivedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutRequestedReturnsInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pinHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  twoFactorEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  ownerId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  legacyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  legacyRole?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  legacyUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  sessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutUserNestedInput
+  passwordResets?: Prisma.PasswordResetUncheckedUpdateManyWithoutUserNestedInput
+  receivedGoodsReceipts?: Prisma.GoodsReceiptUncheckedUpdateManyWithoutReceivedByNestedInput
+  createdReceipts?: Prisma.GoodsReceiptUncheckedUpdateManyWithoutCreatedByNestedInput
+  assignedPutawayTasks?: Prisma.PutawayTaskUncheckedUpdateManyWithoutAssignedToNestedInput
+  createdStockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
+  inventoryRequests?: Prisma.InventoryRequestUncheckedUpdateManyWithoutActorNestedInput
+  userRoles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutUserNestedInput
+  requestedApprovals?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutRequestedByNestedInput
+  approvedApprovals?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdHandoverDocuments?: Prisma.HandoverDocumentUncheckedUpdateManyWithoutCreatedByNestedInput
+  packingSessions?: Prisma.PackingSessionUncheckedUpdateManyWithoutPackedByNestedInput
+  assignedPickTasks?: Prisma.PickTaskUncheckedUpdateManyWithoutAssignedToNestedInput
+  importedBatches?: Prisma.ImportBatchUncheckedUpdateManyWithoutImportedByNestedInput
+  submittedInboundRequests?: Prisma.InboundRequestUncheckedUpdateManyWithoutSubmittedByNestedInput
+  cancelledInboundRequests?: Prisma.InboundRequestUncheckedUpdateManyWithoutCancelledByNestedInput
+  uploadedInboundAttachments?: Prisma.InboundAttachmentUncheckedUpdateManyWithoutUploadedByNestedInput
+  inboundRequestHistory?: Prisma.InboundRequestHistoryUncheckedUpdateManyWithoutChangedByNestedInput
+  assignedTaskHistories?: Prisma.TaskAssignmentHistoryUncheckedUpdateManyWithoutAssignedToNestedInput
+  assignedTasksByUser?: Prisma.TaskAssignmentHistoryUncheckedUpdateManyWithoutAssignedByNestedInput
+  notificationRecipients?: Prisma.NotificationRecipientUncheckedUpdateManyWithoutUserNestedInput
+  productOwnerAssignments?: Prisma.UserProductOwnerUncheckedUpdateManyWithoutUserNestedInput
+  reportedDamages?: Prisma.DamageReportUncheckedUpdateManyWithoutReportedByNestedInput
+  reviewedDamages?: Prisma.DamageReportUncheckedUpdateManyWithoutReviewedByNestedInput
+  reviewedReturns?: Prisma.StockReturnUncheckedUpdateManyWithoutReviewedByNestedInput
+  receivedReturns?: Prisma.StockReturnUncheckedUpdateManyWithoutReceivedByNestedInput
+}
+
+export type UserUpsertWithoutReviewedReturnsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutReviewedReturnsInput, Prisma.UserUncheckedUpdateWithoutReviewedReturnsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutReviewedReturnsInput, Prisma.UserUncheckedCreateWithoutReviewedReturnsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutReviewedReturnsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutReviewedReturnsInput, Prisma.UserUncheckedUpdateWithoutReviewedReturnsInput>
+}
+
+export type UserUpdateWithoutReviewedReturnsInput = {
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pinHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  twoFactorEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  legacyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  legacyRole?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  legacyUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  owner?: Prisma.ProductOwnerUpdateOneWithoutUsersNestedInput
+  sessions?: Prisma.AuthSessionUpdateManyWithoutUserNestedInput
+  passwordResets?: Prisma.PasswordResetUpdateManyWithoutUserNestedInput
+  receivedGoodsReceipts?: Prisma.GoodsReceiptUpdateManyWithoutReceivedByNestedInput
+  createdReceipts?: Prisma.GoodsReceiptUpdateManyWithoutCreatedByNestedInput
+  assignedPutawayTasks?: Prisma.PutawayTaskUpdateManyWithoutAssignedToNestedInput
+  createdStockMovements?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
+  inventoryRequests?: Prisma.InventoryRequestUpdateManyWithoutActorNestedInput
+  userRoles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutUserNestedInput
+  requestedApprovals?: Prisma.ApprovalRequestUpdateManyWithoutRequestedByNestedInput
+  approvedApprovals?: Prisma.ApprovalRequestUpdateManyWithoutApprovedByNestedInput
+  createdHandoverDocuments?: Prisma.HandoverDocumentUpdateManyWithoutCreatedByNestedInput
+  packingSessions?: Prisma.PackingSessionUpdateManyWithoutPackedByNestedInput
+  assignedPickTasks?: Prisma.PickTaskUpdateManyWithoutAssignedToNestedInput
+  importedBatches?: Prisma.ImportBatchUpdateManyWithoutImportedByNestedInput
+  submittedInboundRequests?: Prisma.InboundRequestUpdateManyWithoutSubmittedByNestedInput
+  cancelledInboundRequests?: Prisma.InboundRequestUpdateManyWithoutCancelledByNestedInput
+  uploadedInboundAttachments?: Prisma.InboundAttachmentUpdateManyWithoutUploadedByNestedInput
+  inboundRequestHistory?: Prisma.InboundRequestHistoryUpdateManyWithoutChangedByNestedInput
+  assignedTaskHistories?: Prisma.TaskAssignmentHistoryUpdateManyWithoutAssignedToNestedInput
+  assignedTasksByUser?: Prisma.TaskAssignmentHistoryUpdateManyWithoutAssignedByNestedInput
+  notificationRecipients?: Prisma.NotificationRecipientUpdateManyWithoutUserNestedInput
+  productOwnerAssignments?: Prisma.UserProductOwnerUpdateManyWithoutUserNestedInput
+  reportedDamages?: Prisma.DamageReportUpdateManyWithoutReportedByNestedInput
+  reviewedDamages?: Prisma.DamageReportUpdateManyWithoutReviewedByNestedInput
+  requestedReturns?: Prisma.StockReturnUpdateManyWithoutRequestedByNestedInput
+  receivedReturns?: Prisma.StockReturnUpdateManyWithoutReceivedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutReviewedReturnsInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pinHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  twoFactorEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  ownerId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  legacyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  legacyRole?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  legacyUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  sessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutUserNestedInput
+  passwordResets?: Prisma.PasswordResetUncheckedUpdateManyWithoutUserNestedInput
+  receivedGoodsReceipts?: Prisma.GoodsReceiptUncheckedUpdateManyWithoutReceivedByNestedInput
+  createdReceipts?: Prisma.GoodsReceiptUncheckedUpdateManyWithoutCreatedByNestedInput
+  assignedPutawayTasks?: Prisma.PutawayTaskUncheckedUpdateManyWithoutAssignedToNestedInput
+  createdStockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
+  inventoryRequests?: Prisma.InventoryRequestUncheckedUpdateManyWithoutActorNestedInput
+  userRoles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutUserNestedInput
+  requestedApprovals?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutRequestedByNestedInput
+  approvedApprovals?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdHandoverDocuments?: Prisma.HandoverDocumentUncheckedUpdateManyWithoutCreatedByNestedInput
+  packingSessions?: Prisma.PackingSessionUncheckedUpdateManyWithoutPackedByNestedInput
+  assignedPickTasks?: Prisma.PickTaskUncheckedUpdateManyWithoutAssignedToNestedInput
+  importedBatches?: Prisma.ImportBatchUncheckedUpdateManyWithoutImportedByNestedInput
+  submittedInboundRequests?: Prisma.InboundRequestUncheckedUpdateManyWithoutSubmittedByNestedInput
+  cancelledInboundRequests?: Prisma.InboundRequestUncheckedUpdateManyWithoutCancelledByNestedInput
+  uploadedInboundAttachments?: Prisma.InboundAttachmentUncheckedUpdateManyWithoutUploadedByNestedInput
+  inboundRequestHistory?: Prisma.InboundRequestHistoryUncheckedUpdateManyWithoutChangedByNestedInput
+  assignedTaskHistories?: Prisma.TaskAssignmentHistoryUncheckedUpdateManyWithoutAssignedToNestedInput
+  assignedTasksByUser?: Prisma.TaskAssignmentHistoryUncheckedUpdateManyWithoutAssignedByNestedInput
+  notificationRecipients?: Prisma.NotificationRecipientUncheckedUpdateManyWithoutUserNestedInput
+  productOwnerAssignments?: Prisma.UserProductOwnerUncheckedUpdateManyWithoutUserNestedInput
+  reportedDamages?: Prisma.DamageReportUncheckedUpdateManyWithoutReportedByNestedInput
+  reviewedDamages?: Prisma.DamageReportUncheckedUpdateManyWithoutReviewedByNestedInput
+  requestedReturns?: Prisma.StockReturnUncheckedUpdateManyWithoutRequestedByNestedInput
+  receivedReturns?: Prisma.StockReturnUncheckedUpdateManyWithoutReceivedByNestedInput
+}
+
+export type UserUpsertWithoutReceivedReturnsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutReceivedReturnsInput, Prisma.UserUncheckedUpdateWithoutReceivedReturnsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutReceivedReturnsInput, Prisma.UserUncheckedCreateWithoutReceivedReturnsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutReceivedReturnsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutReceivedReturnsInput, Prisma.UserUncheckedUpdateWithoutReceivedReturnsInput>
+}
+
+export type UserUpdateWithoutReceivedReturnsInput = {
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pinHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  twoFactorEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  legacyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  legacyRole?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  legacyUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  owner?: Prisma.ProductOwnerUpdateOneWithoutUsersNestedInput
+  sessions?: Prisma.AuthSessionUpdateManyWithoutUserNestedInput
+  passwordResets?: Prisma.PasswordResetUpdateManyWithoutUserNestedInput
+  receivedGoodsReceipts?: Prisma.GoodsReceiptUpdateManyWithoutReceivedByNestedInput
+  createdReceipts?: Prisma.GoodsReceiptUpdateManyWithoutCreatedByNestedInput
+  assignedPutawayTasks?: Prisma.PutawayTaskUpdateManyWithoutAssignedToNestedInput
+  createdStockMovements?: Prisma.StockMovementUpdateManyWithoutCreatedByNestedInput
+  inventoryRequests?: Prisma.InventoryRequestUpdateManyWithoutActorNestedInput
+  userRoles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutUserNestedInput
+  requestedApprovals?: Prisma.ApprovalRequestUpdateManyWithoutRequestedByNestedInput
+  approvedApprovals?: Prisma.ApprovalRequestUpdateManyWithoutApprovedByNestedInput
+  createdHandoverDocuments?: Prisma.HandoverDocumentUpdateManyWithoutCreatedByNestedInput
+  packingSessions?: Prisma.PackingSessionUpdateManyWithoutPackedByNestedInput
+  assignedPickTasks?: Prisma.PickTaskUpdateManyWithoutAssignedToNestedInput
+  importedBatches?: Prisma.ImportBatchUpdateManyWithoutImportedByNestedInput
+  submittedInboundRequests?: Prisma.InboundRequestUpdateManyWithoutSubmittedByNestedInput
+  cancelledInboundRequests?: Prisma.InboundRequestUpdateManyWithoutCancelledByNestedInput
+  uploadedInboundAttachments?: Prisma.InboundAttachmentUpdateManyWithoutUploadedByNestedInput
+  inboundRequestHistory?: Prisma.InboundRequestHistoryUpdateManyWithoutChangedByNestedInput
+  assignedTaskHistories?: Prisma.TaskAssignmentHistoryUpdateManyWithoutAssignedToNestedInput
+  assignedTasksByUser?: Prisma.TaskAssignmentHistoryUpdateManyWithoutAssignedByNestedInput
+  notificationRecipients?: Prisma.NotificationRecipientUpdateManyWithoutUserNestedInput
+  productOwnerAssignments?: Prisma.UserProductOwnerUpdateManyWithoutUserNestedInput
+  reportedDamages?: Prisma.DamageReportUpdateManyWithoutReportedByNestedInput
+  reviewedDamages?: Prisma.DamageReportUpdateManyWithoutReviewedByNestedInput
+  requestedReturns?: Prisma.StockReturnUpdateManyWithoutRequestedByNestedInput
+  reviewedReturns?: Prisma.StockReturnUpdateManyWithoutReviewedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutReceivedReturnsInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pinHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  twoFactorEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  ownerId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  legacyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  legacyRole?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  legacyUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  sessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutUserNestedInput
+  passwordResets?: Prisma.PasswordResetUncheckedUpdateManyWithoutUserNestedInput
+  receivedGoodsReceipts?: Prisma.GoodsReceiptUncheckedUpdateManyWithoutReceivedByNestedInput
+  createdReceipts?: Prisma.GoodsReceiptUncheckedUpdateManyWithoutCreatedByNestedInput
+  assignedPutawayTasks?: Prisma.PutawayTaskUncheckedUpdateManyWithoutAssignedToNestedInput
+  createdStockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutCreatedByNestedInput
+  inventoryRequests?: Prisma.InventoryRequestUncheckedUpdateManyWithoutActorNestedInput
+  userRoles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutUserNestedInput
+  requestedApprovals?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutRequestedByNestedInput
+  approvedApprovals?: Prisma.ApprovalRequestUncheckedUpdateManyWithoutApprovedByNestedInput
+  createdHandoverDocuments?: Prisma.HandoverDocumentUncheckedUpdateManyWithoutCreatedByNestedInput
+  packingSessions?: Prisma.PackingSessionUncheckedUpdateManyWithoutPackedByNestedInput
+  assignedPickTasks?: Prisma.PickTaskUncheckedUpdateManyWithoutAssignedToNestedInput
+  importedBatches?: Prisma.ImportBatchUncheckedUpdateManyWithoutImportedByNestedInput
+  submittedInboundRequests?: Prisma.InboundRequestUncheckedUpdateManyWithoutSubmittedByNestedInput
+  cancelledInboundRequests?: Prisma.InboundRequestUncheckedUpdateManyWithoutCancelledByNestedInput
+  uploadedInboundAttachments?: Prisma.InboundAttachmentUncheckedUpdateManyWithoutUploadedByNestedInput
+  inboundRequestHistory?: Prisma.InboundRequestHistoryUncheckedUpdateManyWithoutChangedByNestedInput
+  assignedTaskHistories?: Prisma.TaskAssignmentHistoryUncheckedUpdateManyWithoutAssignedToNestedInput
+  assignedTasksByUser?: Prisma.TaskAssignmentHistoryUncheckedUpdateManyWithoutAssignedByNestedInput
+  notificationRecipients?: Prisma.NotificationRecipientUncheckedUpdateManyWithoutUserNestedInput
+  productOwnerAssignments?: Prisma.UserProductOwnerUncheckedUpdateManyWithoutUserNestedInput
+  reportedDamages?: Prisma.DamageReportUncheckedUpdateManyWithoutReportedByNestedInput
+  reviewedDamages?: Prisma.DamageReportUncheckedUpdateManyWithoutReviewedByNestedInput
+  requestedReturns?: Prisma.StockReturnUncheckedUpdateManyWithoutRequestedByNestedInput
+  reviewedReturns?: Prisma.StockReturnUncheckedUpdateManyWithoutReviewedByNestedInput
 }
 
 export type UserCreateWithoutCreatedStockMovementsInput = {
@@ -2222,6 +3373,11 @@ export type UserCreateWithoutCreatedStockMovementsInput = {
   assignedTasksByUser?: Prisma.TaskAssignmentHistoryCreateNestedManyWithoutAssignedByInput
   notificationRecipients?: Prisma.NotificationRecipientCreateNestedManyWithoutUserInput
   productOwnerAssignments?: Prisma.UserProductOwnerCreateNestedManyWithoutUserInput
+  reportedDamages?: Prisma.DamageReportCreateNestedManyWithoutReportedByInput
+  reviewedDamages?: Prisma.DamageReportCreateNestedManyWithoutReviewedByInput
+  requestedReturns?: Prisma.StockReturnCreateNestedManyWithoutRequestedByInput
+  reviewedReturns?: Prisma.StockReturnCreateNestedManyWithoutReviewedByInput
+  receivedReturns?: Prisma.StockReturnCreateNestedManyWithoutReceivedByInput
 }
 
 export type UserUncheckedCreateWithoutCreatedStockMovementsInput = {
@@ -2259,6 +3415,11 @@ export type UserUncheckedCreateWithoutCreatedStockMovementsInput = {
   assignedTasksByUser?: Prisma.TaskAssignmentHistoryUncheckedCreateNestedManyWithoutAssignedByInput
   notificationRecipients?: Prisma.NotificationRecipientUncheckedCreateNestedManyWithoutUserInput
   productOwnerAssignments?: Prisma.UserProductOwnerUncheckedCreateNestedManyWithoutUserInput
+  reportedDamages?: Prisma.DamageReportUncheckedCreateNestedManyWithoutReportedByInput
+  reviewedDamages?: Prisma.DamageReportUncheckedCreateNestedManyWithoutReviewedByInput
+  requestedReturns?: Prisma.StockReturnUncheckedCreateNestedManyWithoutRequestedByInput
+  reviewedReturns?: Prisma.StockReturnUncheckedCreateNestedManyWithoutReviewedByInput
+  receivedReturns?: Prisma.StockReturnUncheckedCreateNestedManyWithoutReceivedByInput
 }
 
 export type UserCreateOrConnectWithoutCreatedStockMovementsInput = {
@@ -2311,6 +3472,11 @@ export type UserUpdateWithoutCreatedStockMovementsInput = {
   assignedTasksByUser?: Prisma.TaskAssignmentHistoryUpdateManyWithoutAssignedByNestedInput
   notificationRecipients?: Prisma.NotificationRecipientUpdateManyWithoutUserNestedInput
   productOwnerAssignments?: Prisma.UserProductOwnerUpdateManyWithoutUserNestedInput
+  reportedDamages?: Prisma.DamageReportUpdateManyWithoutReportedByNestedInput
+  reviewedDamages?: Prisma.DamageReportUpdateManyWithoutReviewedByNestedInput
+  requestedReturns?: Prisma.StockReturnUpdateManyWithoutRequestedByNestedInput
+  reviewedReturns?: Prisma.StockReturnUpdateManyWithoutReviewedByNestedInput
+  receivedReturns?: Prisma.StockReturnUpdateManyWithoutReceivedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCreatedStockMovementsInput = {
@@ -2348,6 +3514,11 @@ export type UserUncheckedUpdateWithoutCreatedStockMovementsInput = {
   assignedTasksByUser?: Prisma.TaskAssignmentHistoryUncheckedUpdateManyWithoutAssignedByNestedInput
   notificationRecipients?: Prisma.NotificationRecipientUncheckedUpdateManyWithoutUserNestedInput
   productOwnerAssignments?: Prisma.UserProductOwnerUncheckedUpdateManyWithoutUserNestedInput
+  reportedDamages?: Prisma.DamageReportUncheckedUpdateManyWithoutReportedByNestedInput
+  reviewedDamages?: Prisma.DamageReportUncheckedUpdateManyWithoutReviewedByNestedInput
+  requestedReturns?: Prisma.StockReturnUncheckedUpdateManyWithoutRequestedByNestedInput
+  reviewedReturns?: Prisma.StockReturnUncheckedUpdateManyWithoutReviewedByNestedInput
+  receivedReturns?: Prisma.StockReturnUncheckedUpdateManyWithoutReceivedByNestedInput
 }
 
 export type UserCreateWithoutAssignedPutawayTasksInput = {
@@ -2384,6 +3555,11 @@ export type UserCreateWithoutAssignedPutawayTasksInput = {
   assignedTasksByUser?: Prisma.TaskAssignmentHistoryCreateNestedManyWithoutAssignedByInput
   notificationRecipients?: Prisma.NotificationRecipientCreateNestedManyWithoutUserInput
   productOwnerAssignments?: Prisma.UserProductOwnerCreateNestedManyWithoutUserInput
+  reportedDamages?: Prisma.DamageReportCreateNestedManyWithoutReportedByInput
+  reviewedDamages?: Prisma.DamageReportCreateNestedManyWithoutReviewedByInput
+  requestedReturns?: Prisma.StockReturnCreateNestedManyWithoutRequestedByInput
+  reviewedReturns?: Prisma.StockReturnCreateNestedManyWithoutReviewedByInput
+  receivedReturns?: Prisma.StockReturnCreateNestedManyWithoutReceivedByInput
 }
 
 export type UserUncheckedCreateWithoutAssignedPutawayTasksInput = {
@@ -2421,6 +3597,11 @@ export type UserUncheckedCreateWithoutAssignedPutawayTasksInput = {
   assignedTasksByUser?: Prisma.TaskAssignmentHistoryUncheckedCreateNestedManyWithoutAssignedByInput
   notificationRecipients?: Prisma.NotificationRecipientUncheckedCreateNestedManyWithoutUserInput
   productOwnerAssignments?: Prisma.UserProductOwnerUncheckedCreateNestedManyWithoutUserInput
+  reportedDamages?: Prisma.DamageReportUncheckedCreateNestedManyWithoutReportedByInput
+  reviewedDamages?: Prisma.DamageReportUncheckedCreateNestedManyWithoutReviewedByInput
+  requestedReturns?: Prisma.StockReturnUncheckedCreateNestedManyWithoutRequestedByInput
+  reviewedReturns?: Prisma.StockReturnUncheckedCreateNestedManyWithoutReviewedByInput
+  receivedReturns?: Prisma.StockReturnUncheckedCreateNestedManyWithoutReceivedByInput
 }
 
 export type UserCreateOrConnectWithoutAssignedPutawayTasksInput = {
@@ -2473,6 +3654,11 @@ export type UserUpdateWithoutAssignedPutawayTasksInput = {
   assignedTasksByUser?: Prisma.TaskAssignmentHistoryUpdateManyWithoutAssignedByNestedInput
   notificationRecipients?: Prisma.NotificationRecipientUpdateManyWithoutUserNestedInput
   productOwnerAssignments?: Prisma.UserProductOwnerUpdateManyWithoutUserNestedInput
+  reportedDamages?: Prisma.DamageReportUpdateManyWithoutReportedByNestedInput
+  reviewedDamages?: Prisma.DamageReportUpdateManyWithoutReviewedByNestedInput
+  requestedReturns?: Prisma.StockReturnUpdateManyWithoutRequestedByNestedInput
+  reviewedReturns?: Prisma.StockReturnUpdateManyWithoutReviewedByNestedInput
+  receivedReturns?: Prisma.StockReturnUpdateManyWithoutReceivedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAssignedPutawayTasksInput = {
@@ -2510,6 +3696,11 @@ export type UserUncheckedUpdateWithoutAssignedPutawayTasksInput = {
   assignedTasksByUser?: Prisma.TaskAssignmentHistoryUncheckedUpdateManyWithoutAssignedByNestedInput
   notificationRecipients?: Prisma.NotificationRecipientUncheckedUpdateManyWithoutUserNestedInput
   productOwnerAssignments?: Prisma.UserProductOwnerUncheckedUpdateManyWithoutUserNestedInput
+  reportedDamages?: Prisma.DamageReportUncheckedUpdateManyWithoutReportedByNestedInput
+  reviewedDamages?: Prisma.DamageReportUncheckedUpdateManyWithoutReviewedByNestedInput
+  requestedReturns?: Prisma.StockReturnUncheckedUpdateManyWithoutRequestedByNestedInput
+  reviewedReturns?: Prisma.StockReturnUncheckedUpdateManyWithoutReviewedByNestedInput
+  receivedReturns?: Prisma.StockReturnUncheckedUpdateManyWithoutReceivedByNestedInput
 }
 
 export type UserCreateWithoutInventoryRequestsInput = {
@@ -2546,6 +3737,11 @@ export type UserCreateWithoutInventoryRequestsInput = {
   assignedTasksByUser?: Prisma.TaskAssignmentHistoryCreateNestedManyWithoutAssignedByInput
   notificationRecipients?: Prisma.NotificationRecipientCreateNestedManyWithoutUserInput
   productOwnerAssignments?: Prisma.UserProductOwnerCreateNestedManyWithoutUserInput
+  reportedDamages?: Prisma.DamageReportCreateNestedManyWithoutReportedByInput
+  reviewedDamages?: Prisma.DamageReportCreateNestedManyWithoutReviewedByInput
+  requestedReturns?: Prisma.StockReturnCreateNestedManyWithoutRequestedByInput
+  reviewedReturns?: Prisma.StockReturnCreateNestedManyWithoutReviewedByInput
+  receivedReturns?: Prisma.StockReturnCreateNestedManyWithoutReceivedByInput
 }
 
 export type UserUncheckedCreateWithoutInventoryRequestsInput = {
@@ -2583,6 +3779,11 @@ export type UserUncheckedCreateWithoutInventoryRequestsInput = {
   assignedTasksByUser?: Prisma.TaskAssignmentHistoryUncheckedCreateNestedManyWithoutAssignedByInput
   notificationRecipients?: Prisma.NotificationRecipientUncheckedCreateNestedManyWithoutUserInput
   productOwnerAssignments?: Prisma.UserProductOwnerUncheckedCreateNestedManyWithoutUserInput
+  reportedDamages?: Prisma.DamageReportUncheckedCreateNestedManyWithoutReportedByInput
+  reviewedDamages?: Prisma.DamageReportUncheckedCreateNestedManyWithoutReviewedByInput
+  requestedReturns?: Prisma.StockReturnUncheckedCreateNestedManyWithoutRequestedByInput
+  reviewedReturns?: Prisma.StockReturnUncheckedCreateNestedManyWithoutReviewedByInput
+  receivedReturns?: Prisma.StockReturnUncheckedCreateNestedManyWithoutReceivedByInput
 }
 
 export type UserCreateOrConnectWithoutInventoryRequestsInput = {
@@ -2635,6 +3836,11 @@ export type UserUpdateWithoutInventoryRequestsInput = {
   assignedTasksByUser?: Prisma.TaskAssignmentHistoryUpdateManyWithoutAssignedByNestedInput
   notificationRecipients?: Prisma.NotificationRecipientUpdateManyWithoutUserNestedInput
   productOwnerAssignments?: Prisma.UserProductOwnerUpdateManyWithoutUserNestedInput
+  reportedDamages?: Prisma.DamageReportUpdateManyWithoutReportedByNestedInput
+  reviewedDamages?: Prisma.DamageReportUpdateManyWithoutReviewedByNestedInput
+  requestedReturns?: Prisma.StockReturnUpdateManyWithoutRequestedByNestedInput
+  reviewedReturns?: Prisma.StockReturnUpdateManyWithoutReviewedByNestedInput
+  receivedReturns?: Prisma.StockReturnUpdateManyWithoutReceivedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutInventoryRequestsInput = {
@@ -2672,6 +3878,11 @@ export type UserUncheckedUpdateWithoutInventoryRequestsInput = {
   assignedTasksByUser?: Prisma.TaskAssignmentHistoryUncheckedUpdateManyWithoutAssignedByNestedInput
   notificationRecipients?: Prisma.NotificationRecipientUncheckedUpdateManyWithoutUserNestedInput
   productOwnerAssignments?: Prisma.UserProductOwnerUncheckedUpdateManyWithoutUserNestedInput
+  reportedDamages?: Prisma.DamageReportUncheckedUpdateManyWithoutReportedByNestedInput
+  reviewedDamages?: Prisma.DamageReportUncheckedUpdateManyWithoutReviewedByNestedInput
+  requestedReturns?: Prisma.StockReturnUncheckedUpdateManyWithoutRequestedByNestedInput
+  reviewedReturns?: Prisma.StockReturnUncheckedUpdateManyWithoutReviewedByNestedInput
+  receivedReturns?: Prisma.StockReturnUncheckedUpdateManyWithoutReceivedByNestedInput
 }
 
 export type UserCreateWithoutSessionsInput = {
@@ -2708,6 +3919,11 @@ export type UserCreateWithoutSessionsInput = {
   assignedTasksByUser?: Prisma.TaskAssignmentHistoryCreateNestedManyWithoutAssignedByInput
   notificationRecipients?: Prisma.NotificationRecipientCreateNestedManyWithoutUserInput
   productOwnerAssignments?: Prisma.UserProductOwnerCreateNestedManyWithoutUserInput
+  reportedDamages?: Prisma.DamageReportCreateNestedManyWithoutReportedByInput
+  reviewedDamages?: Prisma.DamageReportCreateNestedManyWithoutReviewedByInput
+  requestedReturns?: Prisma.StockReturnCreateNestedManyWithoutRequestedByInput
+  reviewedReturns?: Prisma.StockReturnCreateNestedManyWithoutReviewedByInput
+  receivedReturns?: Prisma.StockReturnCreateNestedManyWithoutReceivedByInput
 }
 
 export type UserUncheckedCreateWithoutSessionsInput = {
@@ -2745,6 +3961,11 @@ export type UserUncheckedCreateWithoutSessionsInput = {
   assignedTasksByUser?: Prisma.TaskAssignmentHistoryUncheckedCreateNestedManyWithoutAssignedByInput
   notificationRecipients?: Prisma.NotificationRecipientUncheckedCreateNestedManyWithoutUserInput
   productOwnerAssignments?: Prisma.UserProductOwnerUncheckedCreateNestedManyWithoutUserInput
+  reportedDamages?: Prisma.DamageReportUncheckedCreateNestedManyWithoutReportedByInput
+  reviewedDamages?: Prisma.DamageReportUncheckedCreateNestedManyWithoutReviewedByInput
+  requestedReturns?: Prisma.StockReturnUncheckedCreateNestedManyWithoutRequestedByInput
+  reviewedReturns?: Prisma.StockReturnUncheckedCreateNestedManyWithoutReviewedByInput
+  receivedReturns?: Prisma.StockReturnUncheckedCreateNestedManyWithoutReceivedByInput
 }
 
 export type UserCreateOrConnectWithoutSessionsInput = {
@@ -2797,6 +4018,11 @@ export type UserUpdateWithoutSessionsInput = {
   assignedTasksByUser?: Prisma.TaskAssignmentHistoryUpdateManyWithoutAssignedByNestedInput
   notificationRecipients?: Prisma.NotificationRecipientUpdateManyWithoutUserNestedInput
   productOwnerAssignments?: Prisma.UserProductOwnerUpdateManyWithoutUserNestedInput
+  reportedDamages?: Prisma.DamageReportUpdateManyWithoutReportedByNestedInput
+  reviewedDamages?: Prisma.DamageReportUpdateManyWithoutReviewedByNestedInput
+  requestedReturns?: Prisma.StockReturnUpdateManyWithoutRequestedByNestedInput
+  reviewedReturns?: Prisma.StockReturnUpdateManyWithoutReviewedByNestedInput
+  receivedReturns?: Prisma.StockReturnUpdateManyWithoutReceivedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSessionsInput = {
@@ -2834,6 +4060,11 @@ export type UserUncheckedUpdateWithoutSessionsInput = {
   assignedTasksByUser?: Prisma.TaskAssignmentHistoryUncheckedUpdateManyWithoutAssignedByNestedInput
   notificationRecipients?: Prisma.NotificationRecipientUncheckedUpdateManyWithoutUserNestedInput
   productOwnerAssignments?: Prisma.UserProductOwnerUncheckedUpdateManyWithoutUserNestedInput
+  reportedDamages?: Prisma.DamageReportUncheckedUpdateManyWithoutReportedByNestedInput
+  reviewedDamages?: Prisma.DamageReportUncheckedUpdateManyWithoutReviewedByNestedInput
+  requestedReturns?: Prisma.StockReturnUncheckedUpdateManyWithoutRequestedByNestedInput
+  reviewedReturns?: Prisma.StockReturnUncheckedUpdateManyWithoutReviewedByNestedInput
+  receivedReturns?: Prisma.StockReturnUncheckedUpdateManyWithoutReceivedByNestedInput
 }
 
 export type UserCreateWithoutPasswordResetsInput = {
@@ -2870,6 +4101,11 @@ export type UserCreateWithoutPasswordResetsInput = {
   assignedTasksByUser?: Prisma.TaskAssignmentHistoryCreateNestedManyWithoutAssignedByInput
   notificationRecipients?: Prisma.NotificationRecipientCreateNestedManyWithoutUserInput
   productOwnerAssignments?: Prisma.UserProductOwnerCreateNestedManyWithoutUserInput
+  reportedDamages?: Prisma.DamageReportCreateNestedManyWithoutReportedByInput
+  reviewedDamages?: Prisma.DamageReportCreateNestedManyWithoutReviewedByInput
+  requestedReturns?: Prisma.StockReturnCreateNestedManyWithoutRequestedByInput
+  reviewedReturns?: Prisma.StockReturnCreateNestedManyWithoutReviewedByInput
+  receivedReturns?: Prisma.StockReturnCreateNestedManyWithoutReceivedByInput
 }
 
 export type UserUncheckedCreateWithoutPasswordResetsInput = {
@@ -2907,6 +4143,11 @@ export type UserUncheckedCreateWithoutPasswordResetsInput = {
   assignedTasksByUser?: Prisma.TaskAssignmentHistoryUncheckedCreateNestedManyWithoutAssignedByInput
   notificationRecipients?: Prisma.NotificationRecipientUncheckedCreateNestedManyWithoutUserInput
   productOwnerAssignments?: Prisma.UserProductOwnerUncheckedCreateNestedManyWithoutUserInput
+  reportedDamages?: Prisma.DamageReportUncheckedCreateNestedManyWithoutReportedByInput
+  reviewedDamages?: Prisma.DamageReportUncheckedCreateNestedManyWithoutReviewedByInput
+  requestedReturns?: Prisma.StockReturnUncheckedCreateNestedManyWithoutRequestedByInput
+  reviewedReturns?: Prisma.StockReturnUncheckedCreateNestedManyWithoutReviewedByInput
+  receivedReturns?: Prisma.StockReturnUncheckedCreateNestedManyWithoutReceivedByInput
 }
 
 export type UserCreateOrConnectWithoutPasswordResetsInput = {
@@ -2959,6 +4200,11 @@ export type UserUpdateWithoutPasswordResetsInput = {
   assignedTasksByUser?: Prisma.TaskAssignmentHistoryUpdateManyWithoutAssignedByNestedInput
   notificationRecipients?: Prisma.NotificationRecipientUpdateManyWithoutUserNestedInput
   productOwnerAssignments?: Prisma.UserProductOwnerUpdateManyWithoutUserNestedInput
+  reportedDamages?: Prisma.DamageReportUpdateManyWithoutReportedByNestedInput
+  reviewedDamages?: Prisma.DamageReportUpdateManyWithoutReviewedByNestedInput
+  requestedReturns?: Prisma.StockReturnUpdateManyWithoutRequestedByNestedInput
+  reviewedReturns?: Prisma.StockReturnUpdateManyWithoutReviewedByNestedInput
+  receivedReturns?: Prisma.StockReturnUpdateManyWithoutReceivedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutPasswordResetsInput = {
@@ -2996,6 +4242,11 @@ export type UserUncheckedUpdateWithoutPasswordResetsInput = {
   assignedTasksByUser?: Prisma.TaskAssignmentHistoryUncheckedUpdateManyWithoutAssignedByNestedInput
   notificationRecipients?: Prisma.NotificationRecipientUncheckedUpdateManyWithoutUserNestedInput
   productOwnerAssignments?: Prisma.UserProductOwnerUncheckedUpdateManyWithoutUserNestedInput
+  reportedDamages?: Prisma.DamageReportUncheckedUpdateManyWithoutReportedByNestedInput
+  reviewedDamages?: Prisma.DamageReportUncheckedUpdateManyWithoutReviewedByNestedInput
+  requestedReturns?: Prisma.StockReturnUncheckedUpdateManyWithoutRequestedByNestedInput
+  reviewedReturns?: Prisma.StockReturnUncheckedUpdateManyWithoutReviewedByNestedInput
+  receivedReturns?: Prisma.StockReturnUncheckedUpdateManyWithoutReceivedByNestedInput
 }
 
 export type UserCreateWithoutImportedBatchesInput = {
@@ -3032,6 +4283,11 @@ export type UserCreateWithoutImportedBatchesInput = {
   assignedTasksByUser?: Prisma.TaskAssignmentHistoryCreateNestedManyWithoutAssignedByInput
   notificationRecipients?: Prisma.NotificationRecipientCreateNestedManyWithoutUserInput
   productOwnerAssignments?: Prisma.UserProductOwnerCreateNestedManyWithoutUserInput
+  reportedDamages?: Prisma.DamageReportCreateNestedManyWithoutReportedByInput
+  reviewedDamages?: Prisma.DamageReportCreateNestedManyWithoutReviewedByInput
+  requestedReturns?: Prisma.StockReturnCreateNestedManyWithoutRequestedByInput
+  reviewedReturns?: Prisma.StockReturnCreateNestedManyWithoutReviewedByInput
+  receivedReturns?: Prisma.StockReturnCreateNestedManyWithoutReceivedByInput
 }
 
 export type UserUncheckedCreateWithoutImportedBatchesInput = {
@@ -3069,6 +4325,11 @@ export type UserUncheckedCreateWithoutImportedBatchesInput = {
   assignedTasksByUser?: Prisma.TaskAssignmentHistoryUncheckedCreateNestedManyWithoutAssignedByInput
   notificationRecipients?: Prisma.NotificationRecipientUncheckedCreateNestedManyWithoutUserInput
   productOwnerAssignments?: Prisma.UserProductOwnerUncheckedCreateNestedManyWithoutUserInput
+  reportedDamages?: Prisma.DamageReportUncheckedCreateNestedManyWithoutReportedByInput
+  reviewedDamages?: Prisma.DamageReportUncheckedCreateNestedManyWithoutReviewedByInput
+  requestedReturns?: Prisma.StockReturnUncheckedCreateNestedManyWithoutRequestedByInput
+  reviewedReturns?: Prisma.StockReturnUncheckedCreateNestedManyWithoutReviewedByInput
+  receivedReturns?: Prisma.StockReturnUncheckedCreateNestedManyWithoutReceivedByInput
 }
 
 export type UserCreateOrConnectWithoutImportedBatchesInput = {
@@ -3121,6 +4382,11 @@ export type UserUpdateWithoutImportedBatchesInput = {
   assignedTasksByUser?: Prisma.TaskAssignmentHistoryUpdateManyWithoutAssignedByNestedInput
   notificationRecipients?: Prisma.NotificationRecipientUpdateManyWithoutUserNestedInput
   productOwnerAssignments?: Prisma.UserProductOwnerUpdateManyWithoutUserNestedInput
+  reportedDamages?: Prisma.DamageReportUpdateManyWithoutReportedByNestedInput
+  reviewedDamages?: Prisma.DamageReportUpdateManyWithoutReviewedByNestedInput
+  requestedReturns?: Prisma.StockReturnUpdateManyWithoutRequestedByNestedInput
+  reviewedReturns?: Prisma.StockReturnUpdateManyWithoutReviewedByNestedInput
+  receivedReturns?: Prisma.StockReturnUpdateManyWithoutReceivedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutImportedBatchesInput = {
@@ -3158,6 +4424,11 @@ export type UserUncheckedUpdateWithoutImportedBatchesInput = {
   assignedTasksByUser?: Prisma.TaskAssignmentHistoryUncheckedUpdateManyWithoutAssignedByNestedInput
   notificationRecipients?: Prisma.NotificationRecipientUncheckedUpdateManyWithoutUserNestedInput
   productOwnerAssignments?: Prisma.UserProductOwnerUncheckedUpdateManyWithoutUserNestedInput
+  reportedDamages?: Prisma.DamageReportUncheckedUpdateManyWithoutReportedByNestedInput
+  reviewedDamages?: Prisma.DamageReportUncheckedUpdateManyWithoutReviewedByNestedInput
+  requestedReturns?: Prisma.StockReturnUncheckedUpdateManyWithoutRequestedByNestedInput
+  reviewedReturns?: Prisma.StockReturnUncheckedUpdateManyWithoutReviewedByNestedInput
+  receivedReturns?: Prisma.StockReturnUncheckedUpdateManyWithoutReceivedByNestedInput
 }
 
 export type UserCreateWithoutAssignedPickTasksInput = {
@@ -3194,6 +4465,11 @@ export type UserCreateWithoutAssignedPickTasksInput = {
   assignedTasksByUser?: Prisma.TaskAssignmentHistoryCreateNestedManyWithoutAssignedByInput
   notificationRecipients?: Prisma.NotificationRecipientCreateNestedManyWithoutUserInput
   productOwnerAssignments?: Prisma.UserProductOwnerCreateNestedManyWithoutUserInput
+  reportedDamages?: Prisma.DamageReportCreateNestedManyWithoutReportedByInput
+  reviewedDamages?: Prisma.DamageReportCreateNestedManyWithoutReviewedByInput
+  requestedReturns?: Prisma.StockReturnCreateNestedManyWithoutRequestedByInput
+  reviewedReturns?: Prisma.StockReturnCreateNestedManyWithoutReviewedByInput
+  receivedReturns?: Prisma.StockReturnCreateNestedManyWithoutReceivedByInput
 }
 
 export type UserUncheckedCreateWithoutAssignedPickTasksInput = {
@@ -3231,6 +4507,11 @@ export type UserUncheckedCreateWithoutAssignedPickTasksInput = {
   assignedTasksByUser?: Prisma.TaskAssignmentHistoryUncheckedCreateNestedManyWithoutAssignedByInput
   notificationRecipients?: Prisma.NotificationRecipientUncheckedCreateNestedManyWithoutUserInput
   productOwnerAssignments?: Prisma.UserProductOwnerUncheckedCreateNestedManyWithoutUserInput
+  reportedDamages?: Prisma.DamageReportUncheckedCreateNestedManyWithoutReportedByInput
+  reviewedDamages?: Prisma.DamageReportUncheckedCreateNestedManyWithoutReviewedByInput
+  requestedReturns?: Prisma.StockReturnUncheckedCreateNestedManyWithoutRequestedByInput
+  reviewedReturns?: Prisma.StockReturnUncheckedCreateNestedManyWithoutReviewedByInput
+  receivedReturns?: Prisma.StockReturnUncheckedCreateNestedManyWithoutReceivedByInput
 }
 
 export type UserCreateOrConnectWithoutAssignedPickTasksInput = {
@@ -3283,6 +4564,11 @@ export type UserUpdateWithoutAssignedPickTasksInput = {
   assignedTasksByUser?: Prisma.TaskAssignmentHistoryUpdateManyWithoutAssignedByNestedInput
   notificationRecipients?: Prisma.NotificationRecipientUpdateManyWithoutUserNestedInput
   productOwnerAssignments?: Prisma.UserProductOwnerUpdateManyWithoutUserNestedInput
+  reportedDamages?: Prisma.DamageReportUpdateManyWithoutReportedByNestedInput
+  reviewedDamages?: Prisma.DamageReportUpdateManyWithoutReviewedByNestedInput
+  requestedReturns?: Prisma.StockReturnUpdateManyWithoutRequestedByNestedInput
+  reviewedReturns?: Prisma.StockReturnUpdateManyWithoutReviewedByNestedInput
+  receivedReturns?: Prisma.StockReturnUpdateManyWithoutReceivedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAssignedPickTasksInput = {
@@ -3320,6 +4606,11 @@ export type UserUncheckedUpdateWithoutAssignedPickTasksInput = {
   assignedTasksByUser?: Prisma.TaskAssignmentHistoryUncheckedUpdateManyWithoutAssignedByNestedInput
   notificationRecipients?: Prisma.NotificationRecipientUncheckedUpdateManyWithoutUserNestedInput
   productOwnerAssignments?: Prisma.UserProductOwnerUncheckedUpdateManyWithoutUserNestedInput
+  reportedDamages?: Prisma.DamageReportUncheckedUpdateManyWithoutReportedByNestedInput
+  reviewedDamages?: Prisma.DamageReportUncheckedUpdateManyWithoutReviewedByNestedInput
+  requestedReturns?: Prisma.StockReturnUncheckedUpdateManyWithoutRequestedByNestedInput
+  reviewedReturns?: Prisma.StockReturnUncheckedUpdateManyWithoutReviewedByNestedInput
+  receivedReturns?: Prisma.StockReturnUncheckedUpdateManyWithoutReceivedByNestedInput
 }
 
 export type UserCreateWithoutPackingSessionsInput = {
@@ -3356,6 +4647,11 @@ export type UserCreateWithoutPackingSessionsInput = {
   assignedTasksByUser?: Prisma.TaskAssignmentHistoryCreateNestedManyWithoutAssignedByInput
   notificationRecipients?: Prisma.NotificationRecipientCreateNestedManyWithoutUserInput
   productOwnerAssignments?: Prisma.UserProductOwnerCreateNestedManyWithoutUserInput
+  reportedDamages?: Prisma.DamageReportCreateNestedManyWithoutReportedByInput
+  reviewedDamages?: Prisma.DamageReportCreateNestedManyWithoutReviewedByInput
+  requestedReturns?: Prisma.StockReturnCreateNestedManyWithoutRequestedByInput
+  reviewedReturns?: Prisma.StockReturnCreateNestedManyWithoutReviewedByInput
+  receivedReturns?: Prisma.StockReturnCreateNestedManyWithoutReceivedByInput
 }
 
 export type UserUncheckedCreateWithoutPackingSessionsInput = {
@@ -3393,6 +4689,11 @@ export type UserUncheckedCreateWithoutPackingSessionsInput = {
   assignedTasksByUser?: Prisma.TaskAssignmentHistoryUncheckedCreateNestedManyWithoutAssignedByInput
   notificationRecipients?: Prisma.NotificationRecipientUncheckedCreateNestedManyWithoutUserInput
   productOwnerAssignments?: Prisma.UserProductOwnerUncheckedCreateNestedManyWithoutUserInput
+  reportedDamages?: Prisma.DamageReportUncheckedCreateNestedManyWithoutReportedByInput
+  reviewedDamages?: Prisma.DamageReportUncheckedCreateNestedManyWithoutReviewedByInput
+  requestedReturns?: Prisma.StockReturnUncheckedCreateNestedManyWithoutRequestedByInput
+  reviewedReturns?: Prisma.StockReturnUncheckedCreateNestedManyWithoutReviewedByInput
+  receivedReturns?: Prisma.StockReturnUncheckedCreateNestedManyWithoutReceivedByInput
 }
 
 export type UserCreateOrConnectWithoutPackingSessionsInput = {
@@ -3445,6 +4746,11 @@ export type UserUpdateWithoutPackingSessionsInput = {
   assignedTasksByUser?: Prisma.TaskAssignmentHistoryUpdateManyWithoutAssignedByNestedInput
   notificationRecipients?: Prisma.NotificationRecipientUpdateManyWithoutUserNestedInput
   productOwnerAssignments?: Prisma.UserProductOwnerUpdateManyWithoutUserNestedInput
+  reportedDamages?: Prisma.DamageReportUpdateManyWithoutReportedByNestedInput
+  reviewedDamages?: Prisma.DamageReportUpdateManyWithoutReviewedByNestedInput
+  requestedReturns?: Prisma.StockReturnUpdateManyWithoutRequestedByNestedInput
+  reviewedReturns?: Prisma.StockReturnUpdateManyWithoutReviewedByNestedInput
+  receivedReturns?: Prisma.StockReturnUpdateManyWithoutReceivedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutPackingSessionsInput = {
@@ -3482,6 +4788,11 @@ export type UserUncheckedUpdateWithoutPackingSessionsInput = {
   assignedTasksByUser?: Prisma.TaskAssignmentHistoryUncheckedUpdateManyWithoutAssignedByNestedInput
   notificationRecipients?: Prisma.NotificationRecipientUncheckedUpdateManyWithoutUserNestedInput
   productOwnerAssignments?: Prisma.UserProductOwnerUncheckedUpdateManyWithoutUserNestedInput
+  reportedDamages?: Prisma.DamageReportUncheckedUpdateManyWithoutReportedByNestedInput
+  reviewedDamages?: Prisma.DamageReportUncheckedUpdateManyWithoutReviewedByNestedInput
+  requestedReturns?: Prisma.StockReturnUncheckedUpdateManyWithoutRequestedByNestedInput
+  reviewedReturns?: Prisma.StockReturnUncheckedUpdateManyWithoutReviewedByNestedInput
+  receivedReturns?: Prisma.StockReturnUncheckedUpdateManyWithoutReceivedByNestedInput
 }
 
 export type UserCreateWithoutCreatedHandoverDocumentsInput = {
@@ -3518,6 +4829,11 @@ export type UserCreateWithoutCreatedHandoverDocumentsInput = {
   assignedTasksByUser?: Prisma.TaskAssignmentHistoryCreateNestedManyWithoutAssignedByInput
   notificationRecipients?: Prisma.NotificationRecipientCreateNestedManyWithoutUserInput
   productOwnerAssignments?: Prisma.UserProductOwnerCreateNestedManyWithoutUserInput
+  reportedDamages?: Prisma.DamageReportCreateNestedManyWithoutReportedByInput
+  reviewedDamages?: Prisma.DamageReportCreateNestedManyWithoutReviewedByInput
+  requestedReturns?: Prisma.StockReturnCreateNestedManyWithoutRequestedByInput
+  reviewedReturns?: Prisma.StockReturnCreateNestedManyWithoutReviewedByInput
+  receivedReturns?: Prisma.StockReturnCreateNestedManyWithoutReceivedByInput
 }
 
 export type UserUncheckedCreateWithoutCreatedHandoverDocumentsInput = {
@@ -3555,6 +4871,11 @@ export type UserUncheckedCreateWithoutCreatedHandoverDocumentsInput = {
   assignedTasksByUser?: Prisma.TaskAssignmentHistoryUncheckedCreateNestedManyWithoutAssignedByInput
   notificationRecipients?: Prisma.NotificationRecipientUncheckedCreateNestedManyWithoutUserInput
   productOwnerAssignments?: Prisma.UserProductOwnerUncheckedCreateNestedManyWithoutUserInput
+  reportedDamages?: Prisma.DamageReportUncheckedCreateNestedManyWithoutReportedByInput
+  reviewedDamages?: Prisma.DamageReportUncheckedCreateNestedManyWithoutReviewedByInput
+  requestedReturns?: Prisma.StockReturnUncheckedCreateNestedManyWithoutRequestedByInput
+  reviewedReturns?: Prisma.StockReturnUncheckedCreateNestedManyWithoutReviewedByInput
+  receivedReturns?: Prisma.StockReturnUncheckedCreateNestedManyWithoutReceivedByInput
 }
 
 export type UserCreateOrConnectWithoutCreatedHandoverDocumentsInput = {
@@ -3607,6 +4928,11 @@ export type UserUpdateWithoutCreatedHandoverDocumentsInput = {
   assignedTasksByUser?: Prisma.TaskAssignmentHistoryUpdateManyWithoutAssignedByNestedInput
   notificationRecipients?: Prisma.NotificationRecipientUpdateManyWithoutUserNestedInput
   productOwnerAssignments?: Prisma.UserProductOwnerUpdateManyWithoutUserNestedInput
+  reportedDamages?: Prisma.DamageReportUpdateManyWithoutReportedByNestedInput
+  reviewedDamages?: Prisma.DamageReportUpdateManyWithoutReviewedByNestedInput
+  requestedReturns?: Prisma.StockReturnUpdateManyWithoutRequestedByNestedInput
+  reviewedReturns?: Prisma.StockReturnUpdateManyWithoutReviewedByNestedInput
+  receivedReturns?: Prisma.StockReturnUpdateManyWithoutReceivedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCreatedHandoverDocumentsInput = {
@@ -3644,6 +4970,11 @@ export type UserUncheckedUpdateWithoutCreatedHandoverDocumentsInput = {
   assignedTasksByUser?: Prisma.TaskAssignmentHistoryUncheckedUpdateManyWithoutAssignedByNestedInput
   notificationRecipients?: Prisma.NotificationRecipientUncheckedUpdateManyWithoutUserNestedInput
   productOwnerAssignments?: Prisma.UserProductOwnerUncheckedUpdateManyWithoutUserNestedInput
+  reportedDamages?: Prisma.DamageReportUncheckedUpdateManyWithoutReportedByNestedInput
+  reviewedDamages?: Prisma.DamageReportUncheckedUpdateManyWithoutReviewedByNestedInput
+  requestedReturns?: Prisma.StockReturnUncheckedUpdateManyWithoutRequestedByNestedInput
+  reviewedReturns?: Prisma.StockReturnUncheckedUpdateManyWithoutReviewedByNestedInput
+  receivedReturns?: Prisma.StockReturnUncheckedUpdateManyWithoutReceivedByNestedInput
 }
 
 export type UserCreateWithoutSubmittedInboundRequestsInput = {
@@ -3680,6 +5011,11 @@ export type UserCreateWithoutSubmittedInboundRequestsInput = {
   assignedTasksByUser?: Prisma.TaskAssignmentHistoryCreateNestedManyWithoutAssignedByInput
   notificationRecipients?: Prisma.NotificationRecipientCreateNestedManyWithoutUserInput
   productOwnerAssignments?: Prisma.UserProductOwnerCreateNestedManyWithoutUserInput
+  reportedDamages?: Prisma.DamageReportCreateNestedManyWithoutReportedByInput
+  reviewedDamages?: Prisma.DamageReportCreateNestedManyWithoutReviewedByInput
+  requestedReturns?: Prisma.StockReturnCreateNestedManyWithoutRequestedByInput
+  reviewedReturns?: Prisma.StockReturnCreateNestedManyWithoutReviewedByInput
+  receivedReturns?: Prisma.StockReturnCreateNestedManyWithoutReceivedByInput
 }
 
 export type UserUncheckedCreateWithoutSubmittedInboundRequestsInput = {
@@ -3717,6 +5053,11 @@ export type UserUncheckedCreateWithoutSubmittedInboundRequestsInput = {
   assignedTasksByUser?: Prisma.TaskAssignmentHistoryUncheckedCreateNestedManyWithoutAssignedByInput
   notificationRecipients?: Prisma.NotificationRecipientUncheckedCreateNestedManyWithoutUserInput
   productOwnerAssignments?: Prisma.UserProductOwnerUncheckedCreateNestedManyWithoutUserInput
+  reportedDamages?: Prisma.DamageReportUncheckedCreateNestedManyWithoutReportedByInput
+  reviewedDamages?: Prisma.DamageReportUncheckedCreateNestedManyWithoutReviewedByInput
+  requestedReturns?: Prisma.StockReturnUncheckedCreateNestedManyWithoutRequestedByInput
+  reviewedReturns?: Prisma.StockReturnUncheckedCreateNestedManyWithoutReviewedByInput
+  receivedReturns?: Prisma.StockReturnUncheckedCreateNestedManyWithoutReceivedByInput
 }
 
 export type UserCreateOrConnectWithoutSubmittedInboundRequestsInput = {
@@ -3758,6 +5099,11 @@ export type UserCreateWithoutCancelledInboundRequestsInput = {
   assignedTasksByUser?: Prisma.TaskAssignmentHistoryCreateNestedManyWithoutAssignedByInput
   notificationRecipients?: Prisma.NotificationRecipientCreateNestedManyWithoutUserInput
   productOwnerAssignments?: Prisma.UserProductOwnerCreateNestedManyWithoutUserInput
+  reportedDamages?: Prisma.DamageReportCreateNestedManyWithoutReportedByInput
+  reviewedDamages?: Prisma.DamageReportCreateNestedManyWithoutReviewedByInput
+  requestedReturns?: Prisma.StockReturnCreateNestedManyWithoutRequestedByInput
+  reviewedReturns?: Prisma.StockReturnCreateNestedManyWithoutReviewedByInput
+  receivedReturns?: Prisma.StockReturnCreateNestedManyWithoutReceivedByInput
 }
 
 export type UserUncheckedCreateWithoutCancelledInboundRequestsInput = {
@@ -3795,6 +5141,11 @@ export type UserUncheckedCreateWithoutCancelledInboundRequestsInput = {
   assignedTasksByUser?: Prisma.TaskAssignmentHistoryUncheckedCreateNestedManyWithoutAssignedByInput
   notificationRecipients?: Prisma.NotificationRecipientUncheckedCreateNestedManyWithoutUserInput
   productOwnerAssignments?: Prisma.UserProductOwnerUncheckedCreateNestedManyWithoutUserInput
+  reportedDamages?: Prisma.DamageReportUncheckedCreateNestedManyWithoutReportedByInput
+  reviewedDamages?: Prisma.DamageReportUncheckedCreateNestedManyWithoutReviewedByInput
+  requestedReturns?: Prisma.StockReturnUncheckedCreateNestedManyWithoutRequestedByInput
+  reviewedReturns?: Prisma.StockReturnUncheckedCreateNestedManyWithoutReviewedByInput
+  receivedReturns?: Prisma.StockReturnUncheckedCreateNestedManyWithoutReceivedByInput
 }
 
 export type UserCreateOrConnectWithoutCancelledInboundRequestsInput = {
@@ -3847,6 +5198,11 @@ export type UserUpdateWithoutSubmittedInboundRequestsInput = {
   assignedTasksByUser?: Prisma.TaskAssignmentHistoryUpdateManyWithoutAssignedByNestedInput
   notificationRecipients?: Prisma.NotificationRecipientUpdateManyWithoutUserNestedInput
   productOwnerAssignments?: Prisma.UserProductOwnerUpdateManyWithoutUserNestedInput
+  reportedDamages?: Prisma.DamageReportUpdateManyWithoutReportedByNestedInput
+  reviewedDamages?: Prisma.DamageReportUpdateManyWithoutReviewedByNestedInput
+  requestedReturns?: Prisma.StockReturnUpdateManyWithoutRequestedByNestedInput
+  reviewedReturns?: Prisma.StockReturnUpdateManyWithoutReviewedByNestedInput
+  receivedReturns?: Prisma.StockReturnUpdateManyWithoutReceivedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSubmittedInboundRequestsInput = {
@@ -3884,6 +5240,11 @@ export type UserUncheckedUpdateWithoutSubmittedInboundRequestsInput = {
   assignedTasksByUser?: Prisma.TaskAssignmentHistoryUncheckedUpdateManyWithoutAssignedByNestedInput
   notificationRecipients?: Prisma.NotificationRecipientUncheckedUpdateManyWithoutUserNestedInput
   productOwnerAssignments?: Prisma.UserProductOwnerUncheckedUpdateManyWithoutUserNestedInput
+  reportedDamages?: Prisma.DamageReportUncheckedUpdateManyWithoutReportedByNestedInput
+  reviewedDamages?: Prisma.DamageReportUncheckedUpdateManyWithoutReviewedByNestedInput
+  requestedReturns?: Prisma.StockReturnUncheckedUpdateManyWithoutRequestedByNestedInput
+  reviewedReturns?: Prisma.StockReturnUncheckedUpdateManyWithoutReviewedByNestedInput
+  receivedReturns?: Prisma.StockReturnUncheckedUpdateManyWithoutReceivedByNestedInput
 }
 
 export type UserUpsertWithoutCancelledInboundRequestsInput = {
@@ -3931,6 +5292,11 @@ export type UserUpdateWithoutCancelledInboundRequestsInput = {
   assignedTasksByUser?: Prisma.TaskAssignmentHistoryUpdateManyWithoutAssignedByNestedInput
   notificationRecipients?: Prisma.NotificationRecipientUpdateManyWithoutUserNestedInput
   productOwnerAssignments?: Prisma.UserProductOwnerUpdateManyWithoutUserNestedInput
+  reportedDamages?: Prisma.DamageReportUpdateManyWithoutReportedByNestedInput
+  reviewedDamages?: Prisma.DamageReportUpdateManyWithoutReviewedByNestedInput
+  requestedReturns?: Prisma.StockReturnUpdateManyWithoutRequestedByNestedInput
+  reviewedReturns?: Prisma.StockReturnUpdateManyWithoutReviewedByNestedInput
+  receivedReturns?: Prisma.StockReturnUpdateManyWithoutReceivedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCancelledInboundRequestsInput = {
@@ -3968,6 +5334,11 @@ export type UserUncheckedUpdateWithoutCancelledInboundRequestsInput = {
   assignedTasksByUser?: Prisma.TaskAssignmentHistoryUncheckedUpdateManyWithoutAssignedByNestedInput
   notificationRecipients?: Prisma.NotificationRecipientUncheckedUpdateManyWithoutUserNestedInput
   productOwnerAssignments?: Prisma.UserProductOwnerUncheckedUpdateManyWithoutUserNestedInput
+  reportedDamages?: Prisma.DamageReportUncheckedUpdateManyWithoutReportedByNestedInput
+  reviewedDamages?: Prisma.DamageReportUncheckedUpdateManyWithoutReviewedByNestedInput
+  requestedReturns?: Prisma.StockReturnUncheckedUpdateManyWithoutRequestedByNestedInput
+  reviewedReturns?: Prisma.StockReturnUncheckedUpdateManyWithoutReviewedByNestedInput
+  receivedReturns?: Prisma.StockReturnUncheckedUpdateManyWithoutReceivedByNestedInput
 }
 
 export type UserCreateWithoutUploadedInboundAttachmentsInput = {
@@ -4004,6 +5375,11 @@ export type UserCreateWithoutUploadedInboundAttachmentsInput = {
   assignedTasksByUser?: Prisma.TaskAssignmentHistoryCreateNestedManyWithoutAssignedByInput
   notificationRecipients?: Prisma.NotificationRecipientCreateNestedManyWithoutUserInput
   productOwnerAssignments?: Prisma.UserProductOwnerCreateNestedManyWithoutUserInput
+  reportedDamages?: Prisma.DamageReportCreateNestedManyWithoutReportedByInput
+  reviewedDamages?: Prisma.DamageReportCreateNestedManyWithoutReviewedByInput
+  requestedReturns?: Prisma.StockReturnCreateNestedManyWithoutRequestedByInput
+  reviewedReturns?: Prisma.StockReturnCreateNestedManyWithoutReviewedByInput
+  receivedReturns?: Prisma.StockReturnCreateNestedManyWithoutReceivedByInput
 }
 
 export type UserUncheckedCreateWithoutUploadedInboundAttachmentsInput = {
@@ -4041,6 +5417,11 @@ export type UserUncheckedCreateWithoutUploadedInboundAttachmentsInput = {
   assignedTasksByUser?: Prisma.TaskAssignmentHistoryUncheckedCreateNestedManyWithoutAssignedByInput
   notificationRecipients?: Prisma.NotificationRecipientUncheckedCreateNestedManyWithoutUserInput
   productOwnerAssignments?: Prisma.UserProductOwnerUncheckedCreateNestedManyWithoutUserInput
+  reportedDamages?: Prisma.DamageReportUncheckedCreateNestedManyWithoutReportedByInput
+  reviewedDamages?: Prisma.DamageReportUncheckedCreateNestedManyWithoutReviewedByInput
+  requestedReturns?: Prisma.StockReturnUncheckedCreateNestedManyWithoutRequestedByInput
+  reviewedReturns?: Prisma.StockReturnUncheckedCreateNestedManyWithoutReviewedByInput
+  receivedReturns?: Prisma.StockReturnUncheckedCreateNestedManyWithoutReceivedByInput
 }
 
 export type UserCreateOrConnectWithoutUploadedInboundAttachmentsInput = {
@@ -4093,6 +5474,11 @@ export type UserUpdateWithoutUploadedInboundAttachmentsInput = {
   assignedTasksByUser?: Prisma.TaskAssignmentHistoryUpdateManyWithoutAssignedByNestedInput
   notificationRecipients?: Prisma.NotificationRecipientUpdateManyWithoutUserNestedInput
   productOwnerAssignments?: Prisma.UserProductOwnerUpdateManyWithoutUserNestedInput
+  reportedDamages?: Prisma.DamageReportUpdateManyWithoutReportedByNestedInput
+  reviewedDamages?: Prisma.DamageReportUpdateManyWithoutReviewedByNestedInput
+  requestedReturns?: Prisma.StockReturnUpdateManyWithoutRequestedByNestedInput
+  reviewedReturns?: Prisma.StockReturnUpdateManyWithoutReviewedByNestedInput
+  receivedReturns?: Prisma.StockReturnUpdateManyWithoutReceivedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutUploadedInboundAttachmentsInput = {
@@ -4130,6 +5516,11 @@ export type UserUncheckedUpdateWithoutUploadedInboundAttachmentsInput = {
   assignedTasksByUser?: Prisma.TaskAssignmentHistoryUncheckedUpdateManyWithoutAssignedByNestedInput
   notificationRecipients?: Prisma.NotificationRecipientUncheckedUpdateManyWithoutUserNestedInput
   productOwnerAssignments?: Prisma.UserProductOwnerUncheckedUpdateManyWithoutUserNestedInput
+  reportedDamages?: Prisma.DamageReportUncheckedUpdateManyWithoutReportedByNestedInput
+  reviewedDamages?: Prisma.DamageReportUncheckedUpdateManyWithoutReviewedByNestedInput
+  requestedReturns?: Prisma.StockReturnUncheckedUpdateManyWithoutRequestedByNestedInput
+  reviewedReturns?: Prisma.StockReturnUncheckedUpdateManyWithoutReviewedByNestedInput
+  receivedReturns?: Prisma.StockReturnUncheckedUpdateManyWithoutReceivedByNestedInput
 }
 
 export type UserCreateWithoutInboundRequestHistoryInput = {
@@ -4166,6 +5557,11 @@ export type UserCreateWithoutInboundRequestHistoryInput = {
   assignedTasksByUser?: Prisma.TaskAssignmentHistoryCreateNestedManyWithoutAssignedByInput
   notificationRecipients?: Prisma.NotificationRecipientCreateNestedManyWithoutUserInput
   productOwnerAssignments?: Prisma.UserProductOwnerCreateNestedManyWithoutUserInput
+  reportedDamages?: Prisma.DamageReportCreateNestedManyWithoutReportedByInput
+  reviewedDamages?: Prisma.DamageReportCreateNestedManyWithoutReviewedByInput
+  requestedReturns?: Prisma.StockReturnCreateNestedManyWithoutRequestedByInput
+  reviewedReturns?: Prisma.StockReturnCreateNestedManyWithoutReviewedByInput
+  receivedReturns?: Prisma.StockReturnCreateNestedManyWithoutReceivedByInput
 }
 
 export type UserUncheckedCreateWithoutInboundRequestHistoryInput = {
@@ -4203,6 +5599,11 @@ export type UserUncheckedCreateWithoutInboundRequestHistoryInput = {
   assignedTasksByUser?: Prisma.TaskAssignmentHistoryUncheckedCreateNestedManyWithoutAssignedByInput
   notificationRecipients?: Prisma.NotificationRecipientUncheckedCreateNestedManyWithoutUserInput
   productOwnerAssignments?: Prisma.UserProductOwnerUncheckedCreateNestedManyWithoutUserInput
+  reportedDamages?: Prisma.DamageReportUncheckedCreateNestedManyWithoutReportedByInput
+  reviewedDamages?: Prisma.DamageReportUncheckedCreateNestedManyWithoutReviewedByInput
+  requestedReturns?: Prisma.StockReturnUncheckedCreateNestedManyWithoutRequestedByInput
+  reviewedReturns?: Prisma.StockReturnUncheckedCreateNestedManyWithoutReviewedByInput
+  receivedReturns?: Prisma.StockReturnUncheckedCreateNestedManyWithoutReceivedByInput
 }
 
 export type UserCreateOrConnectWithoutInboundRequestHistoryInput = {
@@ -4255,6 +5656,11 @@ export type UserUpdateWithoutInboundRequestHistoryInput = {
   assignedTasksByUser?: Prisma.TaskAssignmentHistoryUpdateManyWithoutAssignedByNestedInput
   notificationRecipients?: Prisma.NotificationRecipientUpdateManyWithoutUserNestedInput
   productOwnerAssignments?: Prisma.UserProductOwnerUpdateManyWithoutUserNestedInput
+  reportedDamages?: Prisma.DamageReportUpdateManyWithoutReportedByNestedInput
+  reviewedDamages?: Prisma.DamageReportUpdateManyWithoutReviewedByNestedInput
+  requestedReturns?: Prisma.StockReturnUpdateManyWithoutRequestedByNestedInput
+  reviewedReturns?: Prisma.StockReturnUpdateManyWithoutReviewedByNestedInput
+  receivedReturns?: Prisma.StockReturnUpdateManyWithoutReceivedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutInboundRequestHistoryInput = {
@@ -4292,6 +5698,11 @@ export type UserUncheckedUpdateWithoutInboundRequestHistoryInput = {
   assignedTasksByUser?: Prisma.TaskAssignmentHistoryUncheckedUpdateManyWithoutAssignedByNestedInput
   notificationRecipients?: Prisma.NotificationRecipientUncheckedUpdateManyWithoutUserNestedInput
   productOwnerAssignments?: Prisma.UserProductOwnerUncheckedUpdateManyWithoutUserNestedInput
+  reportedDamages?: Prisma.DamageReportUncheckedUpdateManyWithoutReportedByNestedInput
+  reviewedDamages?: Prisma.DamageReportUncheckedUpdateManyWithoutReviewedByNestedInput
+  requestedReturns?: Prisma.StockReturnUncheckedUpdateManyWithoutRequestedByNestedInput
+  reviewedReturns?: Prisma.StockReturnUncheckedUpdateManyWithoutReviewedByNestedInput
+  receivedReturns?: Prisma.StockReturnUncheckedUpdateManyWithoutReceivedByNestedInput
 }
 
 export type UserCreateWithoutAssignedTasksByUserInput = {
@@ -4328,6 +5739,11 @@ export type UserCreateWithoutAssignedTasksByUserInput = {
   assignedTaskHistories?: Prisma.TaskAssignmentHistoryCreateNestedManyWithoutAssignedToInput
   notificationRecipients?: Prisma.NotificationRecipientCreateNestedManyWithoutUserInput
   productOwnerAssignments?: Prisma.UserProductOwnerCreateNestedManyWithoutUserInput
+  reportedDamages?: Prisma.DamageReportCreateNestedManyWithoutReportedByInput
+  reviewedDamages?: Prisma.DamageReportCreateNestedManyWithoutReviewedByInput
+  requestedReturns?: Prisma.StockReturnCreateNestedManyWithoutRequestedByInput
+  reviewedReturns?: Prisma.StockReturnCreateNestedManyWithoutReviewedByInput
+  receivedReturns?: Prisma.StockReturnCreateNestedManyWithoutReceivedByInput
 }
 
 export type UserUncheckedCreateWithoutAssignedTasksByUserInput = {
@@ -4365,6 +5781,11 @@ export type UserUncheckedCreateWithoutAssignedTasksByUserInput = {
   assignedTaskHistories?: Prisma.TaskAssignmentHistoryUncheckedCreateNestedManyWithoutAssignedToInput
   notificationRecipients?: Prisma.NotificationRecipientUncheckedCreateNestedManyWithoutUserInput
   productOwnerAssignments?: Prisma.UserProductOwnerUncheckedCreateNestedManyWithoutUserInput
+  reportedDamages?: Prisma.DamageReportUncheckedCreateNestedManyWithoutReportedByInput
+  reviewedDamages?: Prisma.DamageReportUncheckedCreateNestedManyWithoutReviewedByInput
+  requestedReturns?: Prisma.StockReturnUncheckedCreateNestedManyWithoutRequestedByInput
+  reviewedReturns?: Prisma.StockReturnUncheckedCreateNestedManyWithoutReviewedByInput
+  receivedReturns?: Prisma.StockReturnUncheckedCreateNestedManyWithoutReceivedByInput
 }
 
 export type UserCreateOrConnectWithoutAssignedTasksByUserInput = {
@@ -4406,6 +5827,11 @@ export type UserCreateWithoutAssignedTaskHistoriesInput = {
   assignedTasksByUser?: Prisma.TaskAssignmentHistoryCreateNestedManyWithoutAssignedByInput
   notificationRecipients?: Prisma.NotificationRecipientCreateNestedManyWithoutUserInput
   productOwnerAssignments?: Prisma.UserProductOwnerCreateNestedManyWithoutUserInput
+  reportedDamages?: Prisma.DamageReportCreateNestedManyWithoutReportedByInput
+  reviewedDamages?: Prisma.DamageReportCreateNestedManyWithoutReviewedByInput
+  requestedReturns?: Prisma.StockReturnCreateNestedManyWithoutRequestedByInput
+  reviewedReturns?: Prisma.StockReturnCreateNestedManyWithoutReviewedByInput
+  receivedReturns?: Prisma.StockReturnCreateNestedManyWithoutReceivedByInput
 }
 
 export type UserUncheckedCreateWithoutAssignedTaskHistoriesInput = {
@@ -4443,6 +5869,11 @@ export type UserUncheckedCreateWithoutAssignedTaskHistoriesInput = {
   assignedTasksByUser?: Prisma.TaskAssignmentHistoryUncheckedCreateNestedManyWithoutAssignedByInput
   notificationRecipients?: Prisma.NotificationRecipientUncheckedCreateNestedManyWithoutUserInput
   productOwnerAssignments?: Prisma.UserProductOwnerUncheckedCreateNestedManyWithoutUserInput
+  reportedDamages?: Prisma.DamageReportUncheckedCreateNestedManyWithoutReportedByInput
+  reviewedDamages?: Prisma.DamageReportUncheckedCreateNestedManyWithoutReviewedByInput
+  requestedReturns?: Prisma.StockReturnUncheckedCreateNestedManyWithoutRequestedByInput
+  reviewedReturns?: Prisma.StockReturnUncheckedCreateNestedManyWithoutReviewedByInput
+  receivedReturns?: Prisma.StockReturnUncheckedCreateNestedManyWithoutReceivedByInput
 }
 
 export type UserCreateOrConnectWithoutAssignedTaskHistoriesInput = {
@@ -4495,6 +5926,11 @@ export type UserUpdateWithoutAssignedTasksByUserInput = {
   assignedTaskHistories?: Prisma.TaskAssignmentHistoryUpdateManyWithoutAssignedToNestedInput
   notificationRecipients?: Prisma.NotificationRecipientUpdateManyWithoutUserNestedInput
   productOwnerAssignments?: Prisma.UserProductOwnerUpdateManyWithoutUserNestedInput
+  reportedDamages?: Prisma.DamageReportUpdateManyWithoutReportedByNestedInput
+  reviewedDamages?: Prisma.DamageReportUpdateManyWithoutReviewedByNestedInput
+  requestedReturns?: Prisma.StockReturnUpdateManyWithoutRequestedByNestedInput
+  reviewedReturns?: Prisma.StockReturnUpdateManyWithoutReviewedByNestedInput
+  receivedReturns?: Prisma.StockReturnUpdateManyWithoutReceivedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAssignedTasksByUserInput = {
@@ -4532,6 +5968,11 @@ export type UserUncheckedUpdateWithoutAssignedTasksByUserInput = {
   assignedTaskHistories?: Prisma.TaskAssignmentHistoryUncheckedUpdateManyWithoutAssignedToNestedInput
   notificationRecipients?: Prisma.NotificationRecipientUncheckedUpdateManyWithoutUserNestedInput
   productOwnerAssignments?: Prisma.UserProductOwnerUncheckedUpdateManyWithoutUserNestedInput
+  reportedDamages?: Prisma.DamageReportUncheckedUpdateManyWithoutReportedByNestedInput
+  reviewedDamages?: Prisma.DamageReportUncheckedUpdateManyWithoutReviewedByNestedInput
+  requestedReturns?: Prisma.StockReturnUncheckedUpdateManyWithoutRequestedByNestedInput
+  reviewedReturns?: Prisma.StockReturnUncheckedUpdateManyWithoutReviewedByNestedInput
+  receivedReturns?: Prisma.StockReturnUncheckedUpdateManyWithoutReceivedByNestedInput
 }
 
 export type UserUpsertWithoutAssignedTaskHistoriesInput = {
@@ -4579,6 +6020,11 @@ export type UserUpdateWithoutAssignedTaskHistoriesInput = {
   assignedTasksByUser?: Prisma.TaskAssignmentHistoryUpdateManyWithoutAssignedByNestedInput
   notificationRecipients?: Prisma.NotificationRecipientUpdateManyWithoutUserNestedInput
   productOwnerAssignments?: Prisma.UserProductOwnerUpdateManyWithoutUserNestedInput
+  reportedDamages?: Prisma.DamageReportUpdateManyWithoutReportedByNestedInput
+  reviewedDamages?: Prisma.DamageReportUpdateManyWithoutReviewedByNestedInput
+  requestedReturns?: Prisma.StockReturnUpdateManyWithoutRequestedByNestedInput
+  reviewedReturns?: Prisma.StockReturnUpdateManyWithoutReviewedByNestedInput
+  receivedReturns?: Prisma.StockReturnUpdateManyWithoutReceivedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAssignedTaskHistoriesInput = {
@@ -4616,6 +6062,11 @@ export type UserUncheckedUpdateWithoutAssignedTaskHistoriesInput = {
   assignedTasksByUser?: Prisma.TaskAssignmentHistoryUncheckedUpdateManyWithoutAssignedByNestedInput
   notificationRecipients?: Prisma.NotificationRecipientUncheckedUpdateManyWithoutUserNestedInput
   productOwnerAssignments?: Prisma.UserProductOwnerUncheckedUpdateManyWithoutUserNestedInput
+  reportedDamages?: Prisma.DamageReportUncheckedUpdateManyWithoutReportedByNestedInput
+  reviewedDamages?: Prisma.DamageReportUncheckedUpdateManyWithoutReviewedByNestedInput
+  requestedReturns?: Prisma.StockReturnUncheckedUpdateManyWithoutRequestedByNestedInput
+  reviewedReturns?: Prisma.StockReturnUncheckedUpdateManyWithoutReviewedByNestedInput
+  receivedReturns?: Prisma.StockReturnUncheckedUpdateManyWithoutReceivedByNestedInput
 }
 
 export type UserCreateWithoutNotificationRecipientsInput = {
@@ -4652,6 +6103,11 @@ export type UserCreateWithoutNotificationRecipientsInput = {
   assignedTaskHistories?: Prisma.TaskAssignmentHistoryCreateNestedManyWithoutAssignedToInput
   assignedTasksByUser?: Prisma.TaskAssignmentHistoryCreateNestedManyWithoutAssignedByInput
   productOwnerAssignments?: Prisma.UserProductOwnerCreateNestedManyWithoutUserInput
+  reportedDamages?: Prisma.DamageReportCreateNestedManyWithoutReportedByInput
+  reviewedDamages?: Prisma.DamageReportCreateNestedManyWithoutReviewedByInput
+  requestedReturns?: Prisma.StockReturnCreateNestedManyWithoutRequestedByInput
+  reviewedReturns?: Prisma.StockReturnCreateNestedManyWithoutReviewedByInput
+  receivedReturns?: Prisma.StockReturnCreateNestedManyWithoutReceivedByInput
 }
 
 export type UserUncheckedCreateWithoutNotificationRecipientsInput = {
@@ -4689,6 +6145,11 @@ export type UserUncheckedCreateWithoutNotificationRecipientsInput = {
   assignedTaskHistories?: Prisma.TaskAssignmentHistoryUncheckedCreateNestedManyWithoutAssignedToInput
   assignedTasksByUser?: Prisma.TaskAssignmentHistoryUncheckedCreateNestedManyWithoutAssignedByInput
   productOwnerAssignments?: Prisma.UserProductOwnerUncheckedCreateNestedManyWithoutUserInput
+  reportedDamages?: Prisma.DamageReportUncheckedCreateNestedManyWithoutReportedByInput
+  reviewedDamages?: Prisma.DamageReportUncheckedCreateNestedManyWithoutReviewedByInput
+  requestedReturns?: Prisma.StockReturnUncheckedCreateNestedManyWithoutRequestedByInput
+  reviewedReturns?: Prisma.StockReturnUncheckedCreateNestedManyWithoutReviewedByInput
+  receivedReturns?: Prisma.StockReturnUncheckedCreateNestedManyWithoutReceivedByInput
 }
 
 export type UserCreateOrConnectWithoutNotificationRecipientsInput = {
@@ -4741,6 +6202,11 @@ export type UserUpdateWithoutNotificationRecipientsInput = {
   assignedTaskHistories?: Prisma.TaskAssignmentHistoryUpdateManyWithoutAssignedToNestedInput
   assignedTasksByUser?: Prisma.TaskAssignmentHistoryUpdateManyWithoutAssignedByNestedInput
   productOwnerAssignments?: Prisma.UserProductOwnerUpdateManyWithoutUserNestedInput
+  reportedDamages?: Prisma.DamageReportUpdateManyWithoutReportedByNestedInput
+  reviewedDamages?: Prisma.DamageReportUpdateManyWithoutReviewedByNestedInput
+  requestedReturns?: Prisma.StockReturnUpdateManyWithoutRequestedByNestedInput
+  reviewedReturns?: Prisma.StockReturnUpdateManyWithoutReviewedByNestedInput
+  receivedReturns?: Prisma.StockReturnUpdateManyWithoutReceivedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutNotificationRecipientsInput = {
@@ -4778,6 +6244,11 @@ export type UserUncheckedUpdateWithoutNotificationRecipientsInput = {
   assignedTaskHistories?: Prisma.TaskAssignmentHistoryUncheckedUpdateManyWithoutAssignedToNestedInput
   assignedTasksByUser?: Prisma.TaskAssignmentHistoryUncheckedUpdateManyWithoutAssignedByNestedInput
   productOwnerAssignments?: Prisma.UserProductOwnerUncheckedUpdateManyWithoutUserNestedInput
+  reportedDamages?: Prisma.DamageReportUncheckedUpdateManyWithoutReportedByNestedInput
+  reviewedDamages?: Prisma.DamageReportUncheckedUpdateManyWithoutReviewedByNestedInput
+  requestedReturns?: Prisma.StockReturnUncheckedUpdateManyWithoutRequestedByNestedInput
+  reviewedReturns?: Prisma.StockReturnUncheckedUpdateManyWithoutReviewedByNestedInput
+  receivedReturns?: Prisma.StockReturnUncheckedUpdateManyWithoutReceivedByNestedInput
 }
 
 export type UserCreateWithoutProductOwnerAssignmentsInput = {
@@ -4814,6 +6285,11 @@ export type UserCreateWithoutProductOwnerAssignmentsInput = {
   assignedTaskHistories?: Prisma.TaskAssignmentHistoryCreateNestedManyWithoutAssignedToInput
   assignedTasksByUser?: Prisma.TaskAssignmentHistoryCreateNestedManyWithoutAssignedByInput
   notificationRecipients?: Prisma.NotificationRecipientCreateNestedManyWithoutUserInput
+  reportedDamages?: Prisma.DamageReportCreateNestedManyWithoutReportedByInput
+  reviewedDamages?: Prisma.DamageReportCreateNestedManyWithoutReviewedByInput
+  requestedReturns?: Prisma.StockReturnCreateNestedManyWithoutRequestedByInput
+  reviewedReturns?: Prisma.StockReturnCreateNestedManyWithoutReviewedByInput
+  receivedReturns?: Prisma.StockReturnCreateNestedManyWithoutReceivedByInput
 }
 
 export type UserUncheckedCreateWithoutProductOwnerAssignmentsInput = {
@@ -4851,6 +6327,11 @@ export type UserUncheckedCreateWithoutProductOwnerAssignmentsInput = {
   assignedTaskHistories?: Prisma.TaskAssignmentHistoryUncheckedCreateNestedManyWithoutAssignedToInput
   assignedTasksByUser?: Prisma.TaskAssignmentHistoryUncheckedCreateNestedManyWithoutAssignedByInput
   notificationRecipients?: Prisma.NotificationRecipientUncheckedCreateNestedManyWithoutUserInput
+  reportedDamages?: Prisma.DamageReportUncheckedCreateNestedManyWithoutReportedByInput
+  reviewedDamages?: Prisma.DamageReportUncheckedCreateNestedManyWithoutReviewedByInput
+  requestedReturns?: Prisma.StockReturnUncheckedCreateNestedManyWithoutRequestedByInput
+  reviewedReturns?: Prisma.StockReturnUncheckedCreateNestedManyWithoutReviewedByInput
+  receivedReturns?: Prisma.StockReturnUncheckedCreateNestedManyWithoutReceivedByInput
 }
 
 export type UserCreateOrConnectWithoutProductOwnerAssignmentsInput = {
@@ -4903,6 +6384,11 @@ export type UserUpdateWithoutProductOwnerAssignmentsInput = {
   assignedTaskHistories?: Prisma.TaskAssignmentHistoryUpdateManyWithoutAssignedToNestedInput
   assignedTasksByUser?: Prisma.TaskAssignmentHistoryUpdateManyWithoutAssignedByNestedInput
   notificationRecipients?: Prisma.NotificationRecipientUpdateManyWithoutUserNestedInput
+  reportedDamages?: Prisma.DamageReportUpdateManyWithoutReportedByNestedInput
+  reviewedDamages?: Prisma.DamageReportUpdateManyWithoutReviewedByNestedInput
+  requestedReturns?: Prisma.StockReturnUpdateManyWithoutRequestedByNestedInput
+  reviewedReturns?: Prisma.StockReturnUpdateManyWithoutReviewedByNestedInput
+  receivedReturns?: Prisma.StockReturnUpdateManyWithoutReceivedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutProductOwnerAssignmentsInput = {
@@ -4940,6 +6426,11 @@ export type UserUncheckedUpdateWithoutProductOwnerAssignmentsInput = {
   assignedTaskHistories?: Prisma.TaskAssignmentHistoryUncheckedUpdateManyWithoutAssignedToNestedInput
   assignedTasksByUser?: Prisma.TaskAssignmentHistoryUncheckedUpdateManyWithoutAssignedByNestedInput
   notificationRecipients?: Prisma.NotificationRecipientUncheckedUpdateManyWithoutUserNestedInput
+  reportedDamages?: Prisma.DamageReportUncheckedUpdateManyWithoutReportedByNestedInput
+  reviewedDamages?: Prisma.DamageReportUncheckedUpdateManyWithoutReviewedByNestedInput
+  requestedReturns?: Prisma.StockReturnUncheckedUpdateManyWithoutRequestedByNestedInput
+  reviewedReturns?: Prisma.StockReturnUncheckedUpdateManyWithoutReviewedByNestedInput
+  receivedReturns?: Prisma.StockReturnUncheckedUpdateManyWithoutReceivedByNestedInput
 }
 
 export type UserCreateManyOwnerInput = {
@@ -4990,6 +6481,11 @@ export type UserUpdateWithoutOwnerInput = {
   assignedTasksByUser?: Prisma.TaskAssignmentHistoryUpdateManyWithoutAssignedByNestedInput
   notificationRecipients?: Prisma.NotificationRecipientUpdateManyWithoutUserNestedInput
   productOwnerAssignments?: Prisma.UserProductOwnerUpdateManyWithoutUserNestedInput
+  reportedDamages?: Prisma.DamageReportUpdateManyWithoutReportedByNestedInput
+  reviewedDamages?: Prisma.DamageReportUpdateManyWithoutReviewedByNestedInput
+  requestedReturns?: Prisma.StockReturnUpdateManyWithoutRequestedByNestedInput
+  reviewedReturns?: Prisma.StockReturnUpdateManyWithoutReviewedByNestedInput
+  receivedReturns?: Prisma.StockReturnUpdateManyWithoutReceivedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutOwnerInput = {
@@ -5027,6 +6523,11 @@ export type UserUncheckedUpdateWithoutOwnerInput = {
   assignedTasksByUser?: Prisma.TaskAssignmentHistoryUncheckedUpdateManyWithoutAssignedByNestedInput
   notificationRecipients?: Prisma.NotificationRecipientUncheckedUpdateManyWithoutUserNestedInput
   productOwnerAssignments?: Prisma.UserProductOwnerUncheckedUpdateManyWithoutUserNestedInput
+  reportedDamages?: Prisma.DamageReportUncheckedUpdateManyWithoutReportedByNestedInput
+  reviewedDamages?: Prisma.DamageReportUncheckedUpdateManyWithoutReviewedByNestedInput
+  requestedReturns?: Prisma.StockReturnUncheckedUpdateManyWithoutRequestedByNestedInput
+  reviewedReturns?: Prisma.StockReturnUncheckedUpdateManyWithoutReviewedByNestedInput
+  receivedReturns?: Prisma.StockReturnUncheckedUpdateManyWithoutReceivedByNestedInput
 }
 
 export type UserUncheckedUpdateManyWithoutOwnerInput = {
@@ -5072,6 +6573,11 @@ export type UserCountOutputType = {
   assignedTasksByUser: number
   notificationRecipients: number
   productOwnerAssignments: number
+  reportedDamages: number
+  reviewedDamages: number
+  requestedReturns: number
+  reviewedReturns: number
+  receivedReturns: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -5098,6 +6604,11 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   assignedTasksByUser?: boolean | UserCountOutputTypeCountAssignedTasksByUserArgs
   notificationRecipients?: boolean | UserCountOutputTypeCountNotificationRecipientsArgs
   productOwnerAssignments?: boolean | UserCountOutputTypeCountProductOwnerAssignmentsArgs
+  reportedDamages?: boolean | UserCountOutputTypeCountReportedDamagesArgs
+  reviewedDamages?: boolean | UserCountOutputTypeCountReviewedDamagesArgs
+  requestedReturns?: boolean | UserCountOutputTypeCountRequestedReturnsArgs
+  reviewedReturns?: boolean | UserCountOutputTypeCountReviewedReturnsArgs
+  receivedReturns?: boolean | UserCountOutputTypeCountReceivedReturnsArgs
 }
 
 /**
@@ -5271,6 +6782,41 @@ export type UserCountOutputTypeCountProductOwnerAssignmentsArgs<ExtArgs extends 
   where?: Prisma.UserProductOwnerWhereInput
 }
 
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountReportedDamagesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.DamageReportWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountReviewedDamagesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.DamageReportWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountRequestedReturnsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.StockReturnWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountReviewedReturnsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.StockReturnWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountReceivedReturnsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.StockReturnWhereInput
+}
+
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -5309,6 +6855,11 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   assignedTasksByUser?: boolean | Prisma.User$assignedTasksByUserArgs<ExtArgs>
   notificationRecipients?: boolean | Prisma.User$notificationRecipientsArgs<ExtArgs>
   productOwnerAssignments?: boolean | Prisma.User$productOwnerAssignmentsArgs<ExtArgs>
+  reportedDamages?: boolean | Prisma.User$reportedDamagesArgs<ExtArgs>
+  reviewedDamages?: boolean | Prisma.User$reviewedDamagesArgs<ExtArgs>
+  requestedReturns?: boolean | Prisma.User$requestedReturnsArgs<ExtArgs>
+  reviewedReturns?: boolean | Prisma.User$reviewedReturnsArgs<ExtArgs>
+  receivedReturns?: boolean | Prisma.User$receivedReturnsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -5385,6 +6936,11 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   assignedTasksByUser?: boolean | Prisma.User$assignedTasksByUserArgs<ExtArgs>
   notificationRecipients?: boolean | Prisma.User$notificationRecipientsArgs<ExtArgs>
   productOwnerAssignments?: boolean | Prisma.User$productOwnerAssignmentsArgs<ExtArgs>
+  reportedDamages?: boolean | Prisma.User$reportedDamagesArgs<ExtArgs>
+  reviewedDamages?: boolean | Prisma.User$reviewedDamagesArgs<ExtArgs>
+  requestedReturns?: boolean | Prisma.User$requestedReturnsArgs<ExtArgs>
+  reviewedReturns?: boolean | Prisma.User$reviewedReturnsArgs<ExtArgs>
+  receivedReturns?: boolean | Prisma.User$receivedReturnsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -5421,6 +6977,11 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     assignedTasksByUser: Prisma.$TaskAssignmentHistoryPayload<ExtArgs>[]
     notificationRecipients: Prisma.$NotificationRecipientPayload<ExtArgs>[]
     productOwnerAssignments: Prisma.$UserProductOwnerPayload<ExtArgs>[]
+    reportedDamages: Prisma.$DamageReportPayload<ExtArgs>[]
+    reviewedDamages: Prisma.$DamageReportPayload<ExtArgs>[]
+    requestedReturns: Prisma.$StockReturnPayload<ExtArgs>[]
+    reviewedReturns: Prisma.$StockReturnPayload<ExtArgs>[]
+    receivedReturns: Prisma.$StockReturnPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
@@ -5853,6 +7414,11 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   assignedTasksByUser<T extends Prisma.User$assignedTasksByUserArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$assignedTasksByUserArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TaskAssignmentHistoryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   notificationRecipients<T extends Prisma.User$notificationRecipientsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$notificationRecipientsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$NotificationRecipientPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   productOwnerAssignments<T extends Prisma.User$productOwnerAssignmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$productOwnerAssignmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$UserProductOwnerPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  reportedDamages<T extends Prisma.User$reportedDamagesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$reportedDamagesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DamageReportPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  reviewedDamages<T extends Prisma.User$reviewedDamagesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$reviewedDamagesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DamageReportPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  requestedReturns<T extends Prisma.User$requestedReturnsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$requestedReturnsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StockReturnPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  reviewedReturns<T extends Prisma.User$reviewedReturnsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$reviewedReturnsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StockReturnPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  receivedReturns<T extends Prisma.User$receivedReturnsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$receivedReturnsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StockReturnPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -6863,6 +8429,126 @@ export type User$productOwnerAssignmentsArgs<ExtArgs extends runtime.Types.Exten
   take?: number
   skip?: number
   distinct?: Prisma.UserProductOwnerScalarFieldEnum | Prisma.UserProductOwnerScalarFieldEnum[]
+}
+
+/**
+ * User.reportedDamages
+ */
+export type User$reportedDamagesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the DamageReport
+   */
+  select?: Prisma.DamageReportSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the DamageReport
+   */
+  omit?: Prisma.DamageReportOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.DamageReportInclude<ExtArgs> | null
+  where?: Prisma.DamageReportWhereInput
+  orderBy?: Prisma.DamageReportOrderByWithRelationInput | Prisma.DamageReportOrderByWithRelationInput[]
+  cursor?: Prisma.DamageReportWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.DamageReportScalarFieldEnum | Prisma.DamageReportScalarFieldEnum[]
+}
+
+/**
+ * User.reviewedDamages
+ */
+export type User$reviewedDamagesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the DamageReport
+   */
+  select?: Prisma.DamageReportSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the DamageReport
+   */
+  omit?: Prisma.DamageReportOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.DamageReportInclude<ExtArgs> | null
+  where?: Prisma.DamageReportWhereInput
+  orderBy?: Prisma.DamageReportOrderByWithRelationInput | Prisma.DamageReportOrderByWithRelationInput[]
+  cursor?: Prisma.DamageReportWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.DamageReportScalarFieldEnum | Prisma.DamageReportScalarFieldEnum[]
+}
+
+/**
+ * User.requestedReturns
+ */
+export type User$requestedReturnsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the StockReturn
+   */
+  select?: Prisma.StockReturnSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the StockReturn
+   */
+  omit?: Prisma.StockReturnOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.StockReturnInclude<ExtArgs> | null
+  where?: Prisma.StockReturnWhereInput
+  orderBy?: Prisma.StockReturnOrderByWithRelationInput | Prisma.StockReturnOrderByWithRelationInput[]
+  cursor?: Prisma.StockReturnWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.StockReturnScalarFieldEnum | Prisma.StockReturnScalarFieldEnum[]
+}
+
+/**
+ * User.reviewedReturns
+ */
+export type User$reviewedReturnsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the StockReturn
+   */
+  select?: Prisma.StockReturnSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the StockReturn
+   */
+  omit?: Prisma.StockReturnOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.StockReturnInclude<ExtArgs> | null
+  where?: Prisma.StockReturnWhereInput
+  orderBy?: Prisma.StockReturnOrderByWithRelationInput | Prisma.StockReturnOrderByWithRelationInput[]
+  cursor?: Prisma.StockReturnWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.StockReturnScalarFieldEnum | Prisma.StockReturnScalarFieldEnum[]
+}
+
+/**
+ * User.receivedReturns
+ */
+export type User$receivedReturnsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the StockReturn
+   */
+  select?: Prisma.StockReturnSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the StockReturn
+   */
+  omit?: Prisma.StockReturnOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.StockReturnInclude<ExtArgs> | null
+  where?: Prisma.StockReturnWhereInput
+  orderBy?: Prisma.StockReturnOrderByWithRelationInput | Prisma.StockReturnOrderByWithRelationInput[]
+  cursor?: Prisma.StockReturnWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.StockReturnScalarFieldEnum | Prisma.StockReturnScalarFieldEnum[]
 }
 
 /**

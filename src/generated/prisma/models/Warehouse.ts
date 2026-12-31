@@ -219,6 +219,7 @@ export type WarehouseWhereInput = {
   goodsReceipts?: Prisma.GoodsReceiptListRelationFilter
   zones?: Prisma.WarehouseZoneListRelationFilter
   inboundRequests?: Prisma.InboundRequestListRelationFilter
+  stockReturns?: Prisma.StockReturnListRelationFilter
 }
 
 export type WarehouseOrderByWithRelationInput = {
@@ -230,6 +231,7 @@ export type WarehouseOrderByWithRelationInput = {
   goodsReceipts?: Prisma.GoodsReceiptOrderByRelationAggregateInput
   zones?: Prisma.WarehouseZoneOrderByRelationAggregateInput
   inboundRequests?: Prisma.InboundRequestOrderByRelationAggregateInput
+  stockReturns?: Prisma.StockReturnOrderByRelationAggregateInput
 }
 
 export type WarehouseWhereUniqueInput = Prisma.AtLeast<{
@@ -244,6 +246,7 @@ export type WarehouseWhereUniqueInput = Prisma.AtLeast<{
   goodsReceipts?: Prisma.GoodsReceiptListRelationFilter
   zones?: Prisma.WarehouseZoneListRelationFilter
   inboundRequests?: Prisma.InboundRequestListRelationFilter
+  stockReturns?: Prisma.StockReturnListRelationFilter
 }, "id">
 
 export type WarehouseOrderByWithAggregationInput = {
@@ -278,6 +281,7 @@ export type WarehouseCreateInput = {
   goodsReceipts?: Prisma.GoodsReceiptCreateNestedManyWithoutWarehouseInput
   zones?: Prisma.WarehouseZoneCreateNestedManyWithoutWarehouseInput
   inboundRequests?: Prisma.InboundRequestCreateNestedManyWithoutWarehouseInput
+  stockReturns?: Prisma.StockReturnCreateNestedManyWithoutWarehouseInput
 }
 
 export type WarehouseUncheckedCreateInput = {
@@ -289,6 +293,7 @@ export type WarehouseUncheckedCreateInput = {
   goodsReceipts?: Prisma.GoodsReceiptUncheckedCreateNestedManyWithoutWarehouseInput
   zones?: Prisma.WarehouseZoneUncheckedCreateNestedManyWithoutWarehouseInput
   inboundRequests?: Prisma.InboundRequestUncheckedCreateNestedManyWithoutWarehouseInput
+  stockReturns?: Prisma.StockReturnUncheckedCreateNestedManyWithoutWarehouseInput
 }
 
 export type WarehouseUpdateInput = {
@@ -299,6 +304,7 @@ export type WarehouseUpdateInput = {
   goodsReceipts?: Prisma.GoodsReceiptUpdateManyWithoutWarehouseNestedInput
   zones?: Prisma.WarehouseZoneUpdateManyWithoutWarehouseNestedInput
   inboundRequests?: Prisma.InboundRequestUpdateManyWithoutWarehouseNestedInput
+  stockReturns?: Prisma.StockReturnUpdateManyWithoutWarehouseNestedInput
 }
 
 export type WarehouseUncheckedUpdateInput = {
@@ -310,6 +316,7 @@ export type WarehouseUncheckedUpdateInput = {
   goodsReceipts?: Prisma.GoodsReceiptUncheckedUpdateManyWithoutWarehouseNestedInput
   zones?: Prisma.WarehouseZoneUncheckedUpdateManyWithoutWarehouseNestedInput
   inboundRequests?: Prisma.InboundRequestUncheckedUpdateManyWithoutWarehouseNestedInput
+  stockReturns?: Prisma.StockReturnUncheckedUpdateManyWithoutWarehouseNestedInput
 }
 
 export type WarehouseCreateManyInput = {
@@ -400,6 +407,20 @@ export type WarehouseUpdateOneRequiredWithoutGoodsReceiptsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.WarehouseUpdateToOneWithWhereWithoutGoodsReceiptsInput, Prisma.WarehouseUpdateWithoutGoodsReceiptsInput>, Prisma.WarehouseUncheckedUpdateWithoutGoodsReceiptsInput>
 }
 
+export type WarehouseCreateNestedOneWithoutStockReturnsInput = {
+  create?: Prisma.XOR<Prisma.WarehouseCreateWithoutStockReturnsInput, Prisma.WarehouseUncheckedCreateWithoutStockReturnsInput>
+  connectOrCreate?: Prisma.WarehouseCreateOrConnectWithoutStockReturnsInput
+  connect?: Prisma.WarehouseWhereUniqueInput
+}
+
+export type WarehouseUpdateOneRequiredWithoutStockReturnsNestedInput = {
+  create?: Prisma.XOR<Prisma.WarehouseCreateWithoutStockReturnsInput, Prisma.WarehouseUncheckedCreateWithoutStockReturnsInput>
+  connectOrCreate?: Prisma.WarehouseCreateOrConnectWithoutStockReturnsInput
+  upsert?: Prisma.WarehouseUpsertWithoutStockReturnsInput
+  connect?: Prisma.WarehouseWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.WarehouseUpdateToOneWithWhereWithoutStockReturnsInput, Prisma.WarehouseUpdateWithoutStockReturnsInput>, Prisma.WarehouseUncheckedUpdateWithoutStockReturnsInput>
+}
+
 export type WarehouseCreateNestedOneWithoutInboundRequestsInput = {
   create?: Prisma.XOR<Prisma.WarehouseCreateWithoutInboundRequestsInput, Prisma.WarehouseUncheckedCreateWithoutInboundRequestsInput>
   connectOrCreate?: Prisma.WarehouseCreateOrConnectWithoutInboundRequestsInput
@@ -421,6 +442,7 @@ export type WarehouseCreateWithoutZonesInput = {
   createdAt?: Date | string
   goodsReceipts?: Prisma.GoodsReceiptCreateNestedManyWithoutWarehouseInput
   inboundRequests?: Prisma.InboundRequestCreateNestedManyWithoutWarehouseInput
+  stockReturns?: Prisma.StockReturnCreateNestedManyWithoutWarehouseInput
 }
 
 export type WarehouseUncheckedCreateWithoutZonesInput = {
@@ -431,6 +453,7 @@ export type WarehouseUncheckedCreateWithoutZonesInput = {
   createdAt?: Date | string
   goodsReceipts?: Prisma.GoodsReceiptUncheckedCreateNestedManyWithoutWarehouseInput
   inboundRequests?: Prisma.InboundRequestUncheckedCreateNestedManyWithoutWarehouseInput
+  stockReturns?: Prisma.StockReturnUncheckedCreateNestedManyWithoutWarehouseInput
 }
 
 export type WarehouseCreateOrConnectWithoutZonesInput = {
@@ -456,6 +479,7 @@ export type WarehouseUpdateWithoutZonesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   goodsReceipts?: Prisma.GoodsReceiptUpdateManyWithoutWarehouseNestedInput
   inboundRequests?: Prisma.InboundRequestUpdateManyWithoutWarehouseNestedInput
+  stockReturns?: Prisma.StockReturnUpdateManyWithoutWarehouseNestedInput
 }
 
 export type WarehouseUncheckedUpdateWithoutZonesInput = {
@@ -466,6 +490,7 @@ export type WarehouseUncheckedUpdateWithoutZonesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   goodsReceipts?: Prisma.GoodsReceiptUncheckedUpdateManyWithoutWarehouseNestedInput
   inboundRequests?: Prisma.InboundRequestUncheckedUpdateManyWithoutWarehouseNestedInput
+  stockReturns?: Prisma.StockReturnUncheckedUpdateManyWithoutWarehouseNestedInput
 }
 
 export type WarehouseCreateWithoutGoodsReceiptsInput = {
@@ -475,6 +500,7 @@ export type WarehouseCreateWithoutGoodsReceiptsInput = {
   createdAt?: Date | string
   zones?: Prisma.WarehouseZoneCreateNestedManyWithoutWarehouseInput
   inboundRequests?: Prisma.InboundRequestCreateNestedManyWithoutWarehouseInput
+  stockReturns?: Prisma.StockReturnCreateNestedManyWithoutWarehouseInput
 }
 
 export type WarehouseUncheckedCreateWithoutGoodsReceiptsInput = {
@@ -485,6 +511,7 @@ export type WarehouseUncheckedCreateWithoutGoodsReceiptsInput = {
   createdAt?: Date | string
   zones?: Prisma.WarehouseZoneUncheckedCreateNestedManyWithoutWarehouseInput
   inboundRequests?: Prisma.InboundRequestUncheckedCreateNestedManyWithoutWarehouseInput
+  stockReturns?: Prisma.StockReturnUncheckedCreateNestedManyWithoutWarehouseInput
 }
 
 export type WarehouseCreateOrConnectWithoutGoodsReceiptsInput = {
@@ -510,6 +537,7 @@ export type WarehouseUpdateWithoutGoodsReceiptsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   zones?: Prisma.WarehouseZoneUpdateManyWithoutWarehouseNestedInput
   inboundRequests?: Prisma.InboundRequestUpdateManyWithoutWarehouseNestedInput
+  stockReturns?: Prisma.StockReturnUpdateManyWithoutWarehouseNestedInput
 }
 
 export type WarehouseUncheckedUpdateWithoutGoodsReceiptsInput = {
@@ -518,6 +546,65 @@ export type WarehouseUncheckedUpdateWithoutGoodsReceiptsInput = {
   warehouseName?: Prisma.StringFieldUpdateOperationsInput | string
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  zones?: Prisma.WarehouseZoneUncheckedUpdateManyWithoutWarehouseNestedInput
+  inboundRequests?: Prisma.InboundRequestUncheckedUpdateManyWithoutWarehouseNestedInput
+  stockReturns?: Prisma.StockReturnUncheckedUpdateManyWithoutWarehouseNestedInput
+}
+
+export type WarehouseCreateWithoutStockReturnsInput = {
+  active?: boolean
+  warehouseName: string
+  address?: string | null
+  createdAt?: Date | string
+  goodsReceipts?: Prisma.GoodsReceiptCreateNestedManyWithoutWarehouseInput
+  zones?: Prisma.WarehouseZoneCreateNestedManyWithoutWarehouseInput
+  inboundRequests?: Prisma.InboundRequestCreateNestedManyWithoutWarehouseInput
+}
+
+export type WarehouseUncheckedCreateWithoutStockReturnsInput = {
+  active?: boolean
+  id?: number
+  warehouseName: string
+  address?: string | null
+  createdAt?: Date | string
+  goodsReceipts?: Prisma.GoodsReceiptUncheckedCreateNestedManyWithoutWarehouseInput
+  zones?: Prisma.WarehouseZoneUncheckedCreateNestedManyWithoutWarehouseInput
+  inboundRequests?: Prisma.InboundRequestUncheckedCreateNestedManyWithoutWarehouseInput
+}
+
+export type WarehouseCreateOrConnectWithoutStockReturnsInput = {
+  where: Prisma.WarehouseWhereUniqueInput
+  create: Prisma.XOR<Prisma.WarehouseCreateWithoutStockReturnsInput, Prisma.WarehouseUncheckedCreateWithoutStockReturnsInput>
+}
+
+export type WarehouseUpsertWithoutStockReturnsInput = {
+  update: Prisma.XOR<Prisma.WarehouseUpdateWithoutStockReturnsInput, Prisma.WarehouseUncheckedUpdateWithoutStockReturnsInput>
+  create: Prisma.XOR<Prisma.WarehouseCreateWithoutStockReturnsInput, Prisma.WarehouseUncheckedCreateWithoutStockReturnsInput>
+  where?: Prisma.WarehouseWhereInput
+}
+
+export type WarehouseUpdateToOneWithWhereWithoutStockReturnsInput = {
+  where?: Prisma.WarehouseWhereInput
+  data: Prisma.XOR<Prisma.WarehouseUpdateWithoutStockReturnsInput, Prisma.WarehouseUncheckedUpdateWithoutStockReturnsInput>
+}
+
+export type WarehouseUpdateWithoutStockReturnsInput = {
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  warehouseName?: Prisma.StringFieldUpdateOperationsInput | string
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  goodsReceipts?: Prisma.GoodsReceiptUpdateManyWithoutWarehouseNestedInput
+  zones?: Prisma.WarehouseZoneUpdateManyWithoutWarehouseNestedInput
+  inboundRequests?: Prisma.InboundRequestUpdateManyWithoutWarehouseNestedInput
+}
+
+export type WarehouseUncheckedUpdateWithoutStockReturnsInput = {
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  warehouseName?: Prisma.StringFieldUpdateOperationsInput | string
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  goodsReceipts?: Prisma.GoodsReceiptUncheckedUpdateManyWithoutWarehouseNestedInput
   zones?: Prisma.WarehouseZoneUncheckedUpdateManyWithoutWarehouseNestedInput
   inboundRequests?: Prisma.InboundRequestUncheckedUpdateManyWithoutWarehouseNestedInput
 }
@@ -529,6 +616,7 @@ export type WarehouseCreateWithoutInboundRequestsInput = {
   createdAt?: Date | string
   goodsReceipts?: Prisma.GoodsReceiptCreateNestedManyWithoutWarehouseInput
   zones?: Prisma.WarehouseZoneCreateNestedManyWithoutWarehouseInput
+  stockReturns?: Prisma.StockReturnCreateNestedManyWithoutWarehouseInput
 }
 
 export type WarehouseUncheckedCreateWithoutInboundRequestsInput = {
@@ -539,6 +627,7 @@ export type WarehouseUncheckedCreateWithoutInboundRequestsInput = {
   createdAt?: Date | string
   goodsReceipts?: Prisma.GoodsReceiptUncheckedCreateNestedManyWithoutWarehouseInput
   zones?: Prisma.WarehouseZoneUncheckedCreateNestedManyWithoutWarehouseInput
+  stockReturns?: Prisma.StockReturnUncheckedCreateNestedManyWithoutWarehouseInput
 }
 
 export type WarehouseCreateOrConnectWithoutInboundRequestsInput = {
@@ -564,6 +653,7 @@ export type WarehouseUpdateWithoutInboundRequestsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   goodsReceipts?: Prisma.GoodsReceiptUpdateManyWithoutWarehouseNestedInput
   zones?: Prisma.WarehouseZoneUpdateManyWithoutWarehouseNestedInput
+  stockReturns?: Prisma.StockReturnUpdateManyWithoutWarehouseNestedInput
 }
 
 export type WarehouseUncheckedUpdateWithoutInboundRequestsInput = {
@@ -574,6 +664,7 @@ export type WarehouseUncheckedUpdateWithoutInboundRequestsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   goodsReceipts?: Prisma.GoodsReceiptUncheckedUpdateManyWithoutWarehouseNestedInput
   zones?: Prisma.WarehouseZoneUncheckedUpdateManyWithoutWarehouseNestedInput
+  stockReturns?: Prisma.StockReturnUncheckedUpdateManyWithoutWarehouseNestedInput
 }
 
 
@@ -585,12 +676,14 @@ export type WarehouseCountOutputType = {
   goodsReceipts: number
   zones: number
   inboundRequests: number
+  stockReturns: number
 }
 
 export type WarehouseCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   goodsReceipts?: boolean | WarehouseCountOutputTypeCountGoodsReceiptsArgs
   zones?: boolean | WarehouseCountOutputTypeCountZonesArgs
   inboundRequests?: boolean | WarehouseCountOutputTypeCountInboundRequestsArgs
+  stockReturns?: boolean | WarehouseCountOutputTypeCountStockReturnsArgs
 }
 
 /**
@@ -624,6 +717,13 @@ export type WarehouseCountOutputTypeCountInboundRequestsArgs<ExtArgs extends run
   where?: Prisma.InboundRequestWhereInput
 }
 
+/**
+ * WarehouseCountOutputType without action
+ */
+export type WarehouseCountOutputTypeCountStockReturnsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.StockReturnWhereInput
+}
+
 
 export type WarehouseSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   active?: boolean
@@ -634,6 +734,7 @@ export type WarehouseSelect<ExtArgs extends runtime.Types.Extensions.InternalArg
   goodsReceipts?: boolean | Prisma.Warehouse$goodsReceiptsArgs<ExtArgs>
   zones?: boolean | Prisma.Warehouse$zonesArgs<ExtArgs>
   inboundRequests?: boolean | Prisma.Warehouse$inboundRequestsArgs<ExtArgs>
+  stockReturns?: boolean | Prisma.Warehouse$stockReturnsArgs<ExtArgs>
   _count?: boolean | Prisma.WarehouseCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["warehouse"]>
 
@@ -666,6 +767,7 @@ export type WarehouseInclude<ExtArgs extends runtime.Types.Extensions.InternalAr
   goodsReceipts?: boolean | Prisma.Warehouse$goodsReceiptsArgs<ExtArgs>
   zones?: boolean | Prisma.Warehouse$zonesArgs<ExtArgs>
   inboundRequests?: boolean | Prisma.Warehouse$inboundRequestsArgs<ExtArgs>
+  stockReturns?: boolean | Prisma.Warehouse$stockReturnsArgs<ExtArgs>
   _count?: boolean | Prisma.WarehouseCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type WarehouseIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -677,6 +779,7 @@ export type $WarehousePayload<ExtArgs extends runtime.Types.Extensions.InternalA
     goodsReceipts: Prisma.$GoodsReceiptPayload<ExtArgs>[]
     zones: Prisma.$WarehouseZonePayload<ExtArgs>[]
     inboundRequests: Prisma.$InboundRequestPayload<ExtArgs>[]
+    stockReturns: Prisma.$StockReturnPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     active: boolean
@@ -1081,6 +1184,7 @@ export interface Prisma__WarehouseClient<T, Null = never, ExtArgs extends runtim
   goodsReceipts<T extends Prisma.Warehouse$goodsReceiptsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Warehouse$goodsReceiptsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$GoodsReceiptPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   zones<T extends Prisma.Warehouse$zonesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Warehouse$zonesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$WarehouseZonePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   inboundRequests<T extends Prisma.Warehouse$inboundRequestsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Warehouse$inboundRequestsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InboundRequestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  stockReturns<T extends Prisma.Warehouse$stockReturnsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Warehouse$stockReturnsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StockReturnPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1577,6 +1681,30 @@ export type Warehouse$inboundRequestsArgs<ExtArgs extends runtime.Types.Extensio
   take?: number
   skip?: number
   distinct?: Prisma.InboundRequestScalarFieldEnum | Prisma.InboundRequestScalarFieldEnum[]
+}
+
+/**
+ * Warehouse.stockReturns
+ */
+export type Warehouse$stockReturnsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the StockReturn
+   */
+  select?: Prisma.StockReturnSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the StockReturn
+   */
+  omit?: Prisma.StockReturnOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.StockReturnInclude<ExtArgs> | null
+  where?: Prisma.StockReturnWhereInput
+  orderBy?: Prisma.StockReturnOrderByWithRelationInput | Prisma.StockReturnOrderByWithRelationInput[]
+  cursor?: Prisma.StockReturnWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.StockReturnScalarFieldEnum | Prisma.StockReturnScalarFieldEnum[]
 }
 
 /**

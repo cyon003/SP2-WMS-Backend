@@ -2,6 +2,27 @@
 
 Verified 30 December 2026 for backend issue #51 on `51-product-images-categories`.
 
+## PR #59 integration verification: 31 December 2026
+
+The branch now incorporates `origin/main` at `4a8879a`, including PR #60's damage/return schema, routes, permissions and services. The two conflicting generated files were rebuilt with Prisma 7.10.1 from the combined schema. Catalog, image, damage and return models are all retained. No parent history or existing migration SQL was rewritten.
+
+Beginner-friendly comments explain the shared schema, mounted damage/return router, shared authorization adapter, and regression-test setup. Schema checks now expect 51 application tables and 18 migrations, including both catalog and damage/return extensions.
+
+Validation against a fresh disposable PostgreSQL 17 instance on loopback port 55438:
+
+- `prisma validate`, `prisma generate`, the TypeScript build, and deployment of all 18 migrations succeeded.
+- `prisma migrate diff --from-config-datasource --to-schema prisma/schema.prisma --exit-code` reported no modeled difference.
+- `npm test`: 18 passed, including main's three damage/return validation tests.
+- Catalog HTTP/PostgreSQL suite: 15 passed. The added cross-feature case rejects a damage report and cancels a return for a categorized product, then verifies seller-visible relations, its image cover, and unchanged ten-unit stock.
+- Migration/transfer suite: 7 passed. The new returns-first rehearsal deploys main's history without the catalog migration, inserts a pending return, then applies the older-dated catalog migration and compares every original row and field. This specifically covers databases that deployed PR #60 first.
+- Existing auth (26), master data (19), Stage 3 (13), receiving (17), inventory (9), orders (9), expiry (6), adjustments (10), fulfillment (9), and foundation API (3) suites passed.
+- Total: **161 unique backend tests passed with zero failures or skips**. The seven-case migration rerun replaces the earlier six-case result in this total.
+- Every migration from both parents was compared byte-for-byte with its Git version and preserved unchanged. No new migration was needed to resolve the generated-code conflicts.
+
+Tests used only the disposable database. The local demo and other warehouse databases were not migrated for this integration. Frontend source was unchanged; the earlier 162-test frontend result below is historical and was not rerun for this backend merge. These integration checks cover the stated catalog/review/cancellation paths, not full certification of every damage/return stock transition.
+
+The original catalog-only verification follows for historical context.
+
 ## Delivered behavior
 
 The backend accepts image URLs supplied by client/BigSeller data. Authorized internal product editors can create and archive owner-scoped category trees, assign products, and maintain ordered galleries with one primary image. Sellers can read only their assigned owners and remain read-only. Existing product reads include the saved category and image metadata.

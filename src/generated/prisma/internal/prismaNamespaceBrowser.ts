@@ -71,6 +71,8 @@ export const ModelName = {
   GoodsReceiptItem: 'GoodsReceiptItem',
   InventoryLot: 'InventoryLot',
   InventoryBalance: 'InventoryBalance',
+  DamageReport: 'DamageReport',
+  StockReturn: 'StockReturn',
   StockMovement: 'StockMovement',
   PutawayTask: 'PutawayTask',
   InventoryRequest: 'InventoryRequest',
@@ -375,6 +377,47 @@ export const InventoryBalanceScalarFieldEnum = {
 } as const
 
 export type InventoryBalanceScalarFieldEnum = (typeof InventoryBalanceScalarFieldEnum)[keyof typeof InventoryBalanceScalarFieldEnum]
+
+
+export const DamageReportScalarFieldEnum = {
+  id: 'id',
+  ownerId: 'ownerId',
+  balanceId: 'balanceId',
+  source: 'source',
+  quantity: 'quantity',
+  reason: 'reason',
+  status: 'status',
+  reportedById: 'reportedById',
+  reviewedById: 'reviewedById',
+  reportedAt: 'reportedAt',
+  reviewedAt: 'reviewedAt',
+  remarks: 'remarks'
+} as const
+
+export type DamageReportScalarFieldEnum = (typeof DamageReportScalarFieldEnum)[keyof typeof DamageReportScalarFieldEnum]
+
+
+export const StockReturnScalarFieldEnum = {
+  id: 'id',
+  ownerId: 'ownerId',
+  warehouseId: 'warehouseId',
+  locationId: 'locationId',
+  orderId: 'orderId',
+  productId: 'productId',
+  lotId: 'lotId',
+  quantity: 'quantity',
+  reason: 'reason',
+  status: 'status',
+  requestedById: 'requestedById',
+  reviewedById: 'reviewedById',
+  receivedById: 'receivedById',
+  requestedAt: 'requestedAt',
+  reviewedAt: 'reviewedAt',
+  receivedAt: 'receivedAt',
+  remarks: 'remarks'
+} as const
+
+export type StockReturnScalarFieldEnum = (typeof StockReturnScalarFieldEnum)[keyof typeof StockReturnScalarFieldEnum]
 
 
 export const StockMovementScalarFieldEnum = {

@@ -32,13 +32,14 @@ const names = (
   .map((x) => x.name)
   .sort();
 const dir = await mkdtemp(join(tmpdir(), "siamhub-foundation-"));
-// Keep the pre-catalog lineage so the additive upgrade can be checked on populated master records.
+// Keep pre-catalog and returns-first histories so both deployment orders can be tested on existing records.
 for (const kind of [
   "main",
   "feature",
   "foundation",
   "lifecycle",
   "catalog-base",
+  "returns-base",
   "full",
 ]) {
   for (const name of kind === "feature"
@@ -53,7 +54,11 @@ for (const kind of [
             ? names.filter(
                 (n) => n < "20261230010000_product_images_categories",
               )
-            : names) {
+            : kind === "returns-base"
+              ? names.filter(
+                  (n) => n !== "20261230010000_product_images_categories",
+                )
+              : names) {
     await mkdir(join(dir, kind, name), { recursive: true });
     await copyFile(
       join(root, "prisma/migrations", name, "migration.sql"),
@@ -153,10 +158,13 @@ try {
         for (let i = 0; i < rows.length; i++)
           for (const [key, value] of Object.entries(rows[i]))
             assert.deepEqual(after[table][i][key], value);
-      // Two additive catalog tables extend the existing 47-table schema without replacing legacy rows.
-      assert.equal(Object.keys(after).length, 49);
+      // Catalog and damage/return migrations each add two tables to the original 47-table schema.
+      assert.equal(Object.keys(after).length, 51);
       assert.deepEqual(after.product_categories, []);
       assert.deepEqual(after.product_images, []);
+      // Both independently developed features must start empty without changing legacy records.
+      assert.deepEqual(after.damage_reports, []);
+      assert.deepEqual(after.stock_returns, []);
     } finally {
       await c.end();
     }
@@ -179,6 +187,41 @@ try {
         for (let i = 0; i < rows.length; i++)
           for (const [key, value] of Object.entries(rows[i]))
             assert.deepEqual(after[table][i][key], value);
+      assert.equal(after.Products[0].category_id, null);
+      assert.deepEqual(after.product_categories, []);
+      assert.deepEqual(after.product_images, []);
+      // Both independently developed features must start empty without changing legacy records.
+      assert.deepEqual(after.damage_reports, []);
+      assert.deepEqual(after.stock_returns, []);
+    } finally {
+      await c.end();
+    }
+  });
+  await test("catalog migration preserves records when damage and returns were deployed first", async () => {
+    // Main already contains the later-dated returns migration; the older catalog migration must still apply safely.
+    const url = await database();
+    const initial = await deploy("returns-base", url);
+    assert.equal(initial.status, 0, initial.log);
+    const c = await client(url);
+    try {
+      // A pending return records ownership and product links without changing physical stock.
+      await c.query(`INSERT INTO "Product_Owners" (owner_name) VALUES ('Existing return owner');
+        INSERT INTO "Users" (full_name,email,password_hash) VALUES ('Return fixture','return-upgrade@example.invalid','fixture-only');
+        INSERT INTO "WAREHOUSES" (warehouse_name) VALUES ('Existing return warehouse');
+        INSERT INTO "Products" (owner_id,sku,product_name,unit) VALUES (1,'RETURN-UPGRADE','Existing return product','piece');
+        INSERT INTO stock_returns (owner_id,warehouse_id,product_id,quantity,reason,requested_by)
+        VALUES (1,1,1,1,'Existing pending return',1)`);
+      const before = await snapshot(c);
+      const upgrade = await deploy("full", url);
+      assert.equal(upgrade.status, 0, upgrade.log);
+      const after = await snapshot(c);
+      // Compare every old field and row count, including the pending return and its original IDs.
+      for (const [table, rows] of Object.entries(before)) {
+        assert.equal(after[table].length, rows.length);
+        for (let i = 0; i < rows.length; i++)
+          for (const [key, value] of Object.entries(rows[i]))
+            assert.deepEqual(after[table][i][key], value);
+      }
       assert.equal(after.Products[0].category_id, null);
       assert.deepEqual(after.product_categories, []);
       assert.deepEqual(after.product_images, []);

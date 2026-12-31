@@ -417,6 +417,8 @@ export const ModelName = {
   GoodsReceiptItem: 'GoodsReceiptItem',
   InventoryLot: 'InventoryLot',
   InventoryBalance: 'InventoryBalance',
+  DamageReport: 'DamageReport',
+  StockReturn: 'StockReturn',
   StockMovement: 'StockMovement',
   PutawayTask: 'PutawayTask',
   InventoryRequest: 'InventoryRequest',
@@ -461,7 +463,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "role" | "permission" | "userRole" | "rolePermission" | "auditLog" | "approvalRequest" | "productOwner" | "onlineStore" | "product" | "productCategory" | "productImage" | "productBarcode" | "warehouse" | "warehouseZone" | "storageLocation" | "goodsReceipt" | "goodsReceiptItem" | "inventoryLot" | "inventoryBalance" | "stockMovement" | "putawayTask" | "inventoryRequest" | "authSession" | "refreshCredential" | "passwordReset" | "authRateLimit" | "importBatch" | "order" | "orderItem" | "stockAllocation" | "pickTask" | "pickTaskItem" | "packingSession" | "packingItem" | "parcel" | "handoverDocument" | "handoverParcel" | "inboundRequest" | "inboundRequestItem" | "inboundAttachment" | "inboundRequestHistory" | "taskAssignmentHistory" | "notification" | "notificationRecipient" | "integration" | "integrationLog" | "externalReference" | "userProductOwner"
+    modelProps: "user" | "role" | "permission" | "userRole" | "rolePermission" | "auditLog" | "approvalRequest" | "productOwner" | "onlineStore" | "product" | "productCategory" | "productImage" | "productBarcode" | "warehouse" | "warehouseZone" | "storageLocation" | "goodsReceipt" | "goodsReceiptItem" | "inventoryLot" | "inventoryBalance" | "damageReport" | "stockReturn" | "stockMovement" | "putawayTask" | "inventoryRequest" | "authSession" | "refreshCredential" | "passwordReset" | "authRateLimit" | "importBatch" | "order" | "orderItem" | "stockAllocation" | "pickTask" | "pickTaskItem" | "packingSession" | "packingItem" | "parcel" | "handoverDocument" | "handoverParcel" | "inboundRequest" | "inboundRequestItem" | "inboundAttachment" | "inboundRequestHistory" | "taskAssignmentHistory" | "notification" | "notificationRecipient" | "integration" | "integrationLog" | "externalReference" | "userProductOwner"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1942,6 +1944,154 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.InventoryBalanceCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.InventoryBalanceCountAggregateOutputType> | number
+        }
+      }
+    }
+    DamageReport: {
+      payload: Prisma.$DamageReportPayload<ExtArgs>
+      fields: Prisma.DamageReportFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.DamageReportFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DamageReportPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.DamageReportFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DamageReportPayload>
+        }
+        findFirst: {
+          args: Prisma.DamageReportFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DamageReportPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.DamageReportFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DamageReportPayload>
+        }
+        findMany: {
+          args: Prisma.DamageReportFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DamageReportPayload>[]
+        }
+        create: {
+          args: Prisma.DamageReportCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DamageReportPayload>
+        }
+        createMany: {
+          args: Prisma.DamageReportCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.DamageReportCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DamageReportPayload>[]
+        }
+        delete: {
+          args: Prisma.DamageReportDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DamageReportPayload>
+        }
+        update: {
+          args: Prisma.DamageReportUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DamageReportPayload>
+        }
+        deleteMany: {
+          args: Prisma.DamageReportDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.DamageReportUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.DamageReportUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DamageReportPayload>[]
+        }
+        upsert: {
+          args: Prisma.DamageReportUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DamageReportPayload>
+        }
+        aggregate: {
+          args: Prisma.DamageReportAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateDamageReport>
+        }
+        groupBy: {
+          args: Prisma.DamageReportGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.DamageReportGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.DamageReportCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.DamageReportCountAggregateOutputType> | number
+        }
+      }
+    }
+    StockReturn: {
+      payload: Prisma.$StockReturnPayload<ExtArgs>
+      fields: Prisma.StockReturnFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.StockReturnFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StockReturnPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.StockReturnFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StockReturnPayload>
+        }
+        findFirst: {
+          args: Prisma.StockReturnFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StockReturnPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.StockReturnFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StockReturnPayload>
+        }
+        findMany: {
+          args: Prisma.StockReturnFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StockReturnPayload>[]
+        }
+        create: {
+          args: Prisma.StockReturnCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StockReturnPayload>
+        }
+        createMany: {
+          args: Prisma.StockReturnCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.StockReturnCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StockReturnPayload>[]
+        }
+        delete: {
+          args: Prisma.StockReturnDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StockReturnPayload>
+        }
+        update: {
+          args: Prisma.StockReturnUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StockReturnPayload>
+        }
+        deleteMany: {
+          args: Prisma.StockReturnDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.StockReturnUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.StockReturnUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StockReturnPayload>[]
+        }
+        upsert: {
+          args: Prisma.StockReturnUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StockReturnPayload>
+        }
+        aggregate: {
+          args: Prisma.StockReturnAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateStockReturn>
+        }
+        groupBy: {
+          args: Prisma.StockReturnGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.StockReturnGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.StockReturnCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.StockReturnCountAggregateOutputType> | number
         }
       }
     }
@@ -4389,6 +4539,47 @@ export const InventoryBalanceScalarFieldEnum = {
 export type InventoryBalanceScalarFieldEnum = (typeof InventoryBalanceScalarFieldEnum)[keyof typeof InventoryBalanceScalarFieldEnum]
 
 
+export const DamageReportScalarFieldEnum = {
+  id: 'id',
+  ownerId: 'ownerId',
+  balanceId: 'balanceId',
+  source: 'source',
+  quantity: 'quantity',
+  reason: 'reason',
+  status: 'status',
+  reportedById: 'reportedById',
+  reviewedById: 'reviewedById',
+  reportedAt: 'reportedAt',
+  reviewedAt: 'reviewedAt',
+  remarks: 'remarks'
+} as const
+
+export type DamageReportScalarFieldEnum = (typeof DamageReportScalarFieldEnum)[keyof typeof DamageReportScalarFieldEnum]
+
+
+export const StockReturnScalarFieldEnum = {
+  id: 'id',
+  ownerId: 'ownerId',
+  warehouseId: 'warehouseId',
+  locationId: 'locationId',
+  orderId: 'orderId',
+  productId: 'productId',
+  lotId: 'lotId',
+  quantity: 'quantity',
+  reason: 'reason',
+  status: 'status',
+  requestedById: 'requestedById',
+  reviewedById: 'reviewedById',
+  receivedById: 'receivedById',
+  requestedAt: 'requestedAt',
+  reviewedAt: 'reviewedAt',
+  receivedAt: 'receivedAt',
+  remarks: 'remarks'
+} as const
+
+export type StockReturnScalarFieldEnum = (typeof StockReturnScalarFieldEnum)[keyof typeof StockReturnScalarFieldEnum]
+
+
 export const StockMovementScalarFieldEnum = {
   id: 'id',
   productId: 'productId',
@@ -4897,6 +5088,48 @@ export type ListEnumLocationTypeFieldRefInput<$PrismaModel> = FieldRefInputType<
 
 
 /**
+ * Reference to a field of type 'DamageSource'
+ */
+export type EnumDamageSourceFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DamageSource'>
+
+
+
+/**
+ * Reference to a field of type 'DamageSource[]'
+ */
+export type ListEnumDamageSourceFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DamageSource[]'>
+
+
+
+/**
+ * Reference to a field of type 'DamageReportStatus'
+ */
+export type EnumDamageReportStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DamageReportStatus'>
+
+
+
+/**
+ * Reference to a field of type 'DamageReportStatus[]'
+ */
+export type ListEnumDamageReportStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DamageReportStatus[]'>
+
+
+
+/**
+ * Reference to a field of type 'StockReturnStatus'
+ */
+export type EnumStockReturnStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'StockReturnStatus'>
+
+
+
+/**
+ * Reference to a field of type 'StockReturnStatus[]'
+ */
+export type ListEnumStockReturnStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'StockReturnStatus[]'>
+
+
+
+/**
  * Reference to a field of type 'InboundRequestStatus'
  */
 export type EnumInboundRequestStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'InboundRequestStatus'>
@@ -5150,6 +5383,8 @@ export type GlobalOmitConfig = {
   goodsReceiptItem?: Prisma.GoodsReceiptItemOmit
   inventoryLot?: Prisma.InventoryLotOmit
   inventoryBalance?: Prisma.InventoryBalanceOmit
+  damageReport?: Prisma.DamageReportOmit
+  stockReturn?: Prisma.StockReturnOmit
   stockMovement?: Prisma.StockMovementOmit
   putawayTask?: Prisma.PutawayTaskOmit
   inventoryRequest?: Prisma.InventoryRequestOmit

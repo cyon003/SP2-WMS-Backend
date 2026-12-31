@@ -589,3 +589,77 @@ test("classification and images do not change a received product's identity or s
     409,
   );
 });
+
+test("catalog metadata survives damage review and return cancellation after integrating main", async () => {
+  // Store real stock first so both modules refer to the same persisted product and balance.
+  const f = await fixture();
+  await ready(f);
+  const t = await task(f);
+  await ok(
+    `/putaway-tasks/${t.id}/complete`,
+    "POST",
+    completion(f, t),
+    "WAREHOUSE_STAFF",
+  );
+  const c = await category();
+  await request(`/products/${f.product.id}`, "PATCH", { categoryId: c.id });
+  const cover = await image(f.product);
+  const balance = await db.inventoryBalance.findFirstOrThrow({
+    where: { productId: f.product.id },
+  });
+  // Reviewing a rejected report must retain the product's category, gallery, and original stock.
+  const damage = await request(
+    "/damage-reports",
+    "POST",
+    {
+      balanceId: balance.id,
+      source: "AVAILABLE",
+      quantity: 1,
+      reason: "Integration review",
+    },
+    "OFFICE_STAFF",
+    201,
+  );
+  await request(
+    `/damage-reports/${damage.id}/reject`,
+    "POST",
+    { remarks: "No physical damage" },
+    "SUPERVISOR",
+  );
+  const reportPage = await request(
+    "/damage-reports",
+    "GET",
+    undefined,
+    "SELLER_A",
+  );
+  assert.ok(
+    reportPage.rows.some(
+      (row) => row.id === damage.id && row.balance.product.categoryId === c.id,
+    ),
+  );
+  // Cancel a return as its requester: this checks the new product/warehouse relations without receiving stock.
+  const returned = await request(
+    "/returns",
+    "POST",
+    {
+      ownerId: ownerA.id,
+      warehouseId: f.wh.id,
+      productId: f.product.id,
+      quantity: 1,
+      reason: "Integration return",
+    },
+    "OFFICE_STAFF",
+    201,
+  );
+  await request(`/returns/${returned.id}/cancel`, "POST", {}, "OFFICE_STAFF");
+  const returnPage = await request("/returns", "GET", undefined, "SELLER_A");
+  assert.ok(
+    returnPage.rows.some(
+      (row) => row.id === returned.id && row.product.categoryId === c.id,
+    ),
+  );
+  const stored = await request(`/products/${f.product.id}`);
+  assert.equal(stored.category.id, c.id);
+  assert.equal(stored.images[0].id, cover.id);
+  assert.equal(await stock(f), 10);
+});

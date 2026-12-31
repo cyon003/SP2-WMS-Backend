@@ -1,3 +1,7 @@
+# Catalog and damage/return integration: 31 December 2026
+
+PR #59 now incorporates main's PR #60 through a history-preserving integration. The combined schema retains categories, image galleries, damage reports and returns; Prisma Client was regenerated to resolve its conflicts. All 161 backend tests passed, including a returns-first migration rehearsal and a cross-feature catalog regression. Both parent migration histories remain unchanged; the combined schema has 18 migrations and 51 application tables. See the [integration verification](PRODUCT_IMAGES_CATEGORIES_IMPLEMENTATION_REPORT.md#pr-59-integration-verification-31-december-2026). Frontend source and the running demo database were not changed.
+
 # Product images and categories: 30 December 2026
 
 Issue #51 adds owner-scoped category trees, optional product classification, and image URL galleries on `51-product-images-categories`. Nine new routes reuse product permissions, enforce seller isolation, and record transactional audits. All 156 backend tests and 162 frontend tests passed. Migration 17 preserves existing product values; the separate local demo retains 10 stock units. Frontend management-screen wiring remains separate. See the [API contract](PRODUCT_IMAGES_CATEGORIES_API.md) and [verification report](PRODUCT_IMAGES_CATEGORIES_IMPLEMENTATION_REPORT.md).

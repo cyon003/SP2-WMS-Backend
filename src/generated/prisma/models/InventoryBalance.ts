@@ -256,6 +256,7 @@ export type InventoryBalanceWhereInput = {
   location?: Prisma.XOR<Prisma.StorageLocationScalarRelationFilter, Prisma.StorageLocationWhereInput>
   lot?: Prisma.XOR<Prisma.InventoryLotNullableScalarRelationFilter, Prisma.InventoryLotWhereInput> | null
   stockAllocations?: Prisma.StockAllocationListRelationFilter
+  damageReports?: Prisma.DamageReportListRelationFilter
 }
 
 export type InventoryBalanceOrderByWithRelationInput = {
@@ -270,6 +271,7 @@ export type InventoryBalanceOrderByWithRelationInput = {
   location?: Prisma.StorageLocationOrderByWithRelationInput
   lot?: Prisma.InventoryLotOrderByWithRelationInput
   stockAllocations?: Prisma.StockAllocationOrderByRelationAggregateInput
+  damageReports?: Prisma.DamageReportOrderByRelationAggregateInput
 }
 
 export type InventoryBalanceWhereUniqueInput = Prisma.AtLeast<{
@@ -288,6 +290,7 @@ export type InventoryBalanceWhereUniqueInput = Prisma.AtLeast<{
   location?: Prisma.XOR<Prisma.StorageLocationScalarRelationFilter, Prisma.StorageLocationWhereInput>
   lot?: Prisma.XOR<Prisma.InventoryLotNullableScalarRelationFilter, Prisma.InventoryLotWhereInput> | null
   stockAllocations?: Prisma.StockAllocationListRelationFilter
+  damageReports?: Prisma.DamageReportListRelationFilter
 }, "id" | "productId_locationId_lotId">
 
 export type InventoryBalanceOrderByWithAggregationInput = {
@@ -326,6 +329,7 @@ export type InventoryBalanceCreateInput = {
   location: Prisma.StorageLocationCreateNestedOneWithoutInventoryBalancesInput
   lot?: Prisma.InventoryLotCreateNestedOneWithoutInventoryBalancesInput
   stockAllocations?: Prisma.StockAllocationCreateNestedManyWithoutBalanceInput
+  damageReports?: Prisma.DamageReportCreateNestedManyWithoutBalanceInput
 }
 
 export type InventoryBalanceUncheckedCreateInput = {
@@ -337,6 +341,7 @@ export type InventoryBalanceUncheckedCreateInput = {
   quantityAllocated?: number
   updatedAt?: Date | string
   stockAllocations?: Prisma.StockAllocationUncheckedCreateNestedManyWithoutBalanceInput
+  damageReports?: Prisma.DamageReportUncheckedCreateNestedManyWithoutBalanceInput
 }
 
 export type InventoryBalanceUpdateInput = {
@@ -347,6 +352,7 @@ export type InventoryBalanceUpdateInput = {
   location?: Prisma.StorageLocationUpdateOneRequiredWithoutInventoryBalancesNestedInput
   lot?: Prisma.InventoryLotUpdateOneWithoutInventoryBalancesNestedInput
   stockAllocations?: Prisma.StockAllocationUpdateManyWithoutBalanceNestedInput
+  damageReports?: Prisma.DamageReportUpdateManyWithoutBalanceNestedInput
 }
 
 export type InventoryBalanceUncheckedUpdateInput = {
@@ -358,6 +364,7 @@ export type InventoryBalanceUncheckedUpdateInput = {
   quantityAllocated?: Prisma.IntFieldUpdateOperationsInput | number
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   stockAllocations?: Prisma.StockAllocationUncheckedUpdateManyWithoutBalanceNestedInput
+  damageReports?: Prisma.DamageReportUncheckedUpdateManyWithoutBalanceNestedInput
 }
 
 export type InventoryBalanceCreateManyInput = {
@@ -581,6 +588,20 @@ export type InventoryBalanceUncheckedUpdateManyWithoutLotNestedInput = {
   deleteMany?: Prisma.InventoryBalanceScalarWhereInput | Prisma.InventoryBalanceScalarWhereInput[]
 }
 
+export type InventoryBalanceCreateNestedOneWithoutDamageReportsInput = {
+  create?: Prisma.XOR<Prisma.InventoryBalanceCreateWithoutDamageReportsInput, Prisma.InventoryBalanceUncheckedCreateWithoutDamageReportsInput>
+  connectOrCreate?: Prisma.InventoryBalanceCreateOrConnectWithoutDamageReportsInput
+  connect?: Prisma.InventoryBalanceWhereUniqueInput
+}
+
+export type InventoryBalanceUpdateOneRequiredWithoutDamageReportsNestedInput = {
+  create?: Prisma.XOR<Prisma.InventoryBalanceCreateWithoutDamageReportsInput, Prisma.InventoryBalanceUncheckedCreateWithoutDamageReportsInput>
+  connectOrCreate?: Prisma.InventoryBalanceCreateOrConnectWithoutDamageReportsInput
+  upsert?: Prisma.InventoryBalanceUpsertWithoutDamageReportsInput
+  connect?: Prisma.InventoryBalanceWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.InventoryBalanceUpdateToOneWithWhereWithoutDamageReportsInput, Prisma.InventoryBalanceUpdateWithoutDamageReportsInput>, Prisma.InventoryBalanceUncheckedUpdateWithoutDamageReportsInput>
+}
+
 export type InventoryBalanceCreateNestedOneWithoutStockAllocationsInput = {
   create?: Prisma.XOR<Prisma.InventoryBalanceCreateWithoutStockAllocationsInput, Prisma.InventoryBalanceUncheckedCreateWithoutStockAllocationsInput>
   connectOrCreate?: Prisma.InventoryBalanceCreateOrConnectWithoutStockAllocationsInput
@@ -602,6 +623,7 @@ export type InventoryBalanceCreateWithoutProductInput = {
   location: Prisma.StorageLocationCreateNestedOneWithoutInventoryBalancesInput
   lot?: Prisma.InventoryLotCreateNestedOneWithoutInventoryBalancesInput
   stockAllocations?: Prisma.StockAllocationCreateNestedManyWithoutBalanceInput
+  damageReports?: Prisma.DamageReportCreateNestedManyWithoutBalanceInput
 }
 
 export type InventoryBalanceUncheckedCreateWithoutProductInput = {
@@ -612,6 +634,7 @@ export type InventoryBalanceUncheckedCreateWithoutProductInput = {
   quantityAllocated?: number
   updatedAt?: Date | string
   stockAllocations?: Prisma.StockAllocationUncheckedCreateNestedManyWithoutBalanceInput
+  damageReports?: Prisma.DamageReportUncheckedCreateNestedManyWithoutBalanceInput
 }
 
 export type InventoryBalanceCreateOrConnectWithoutProductInput = {
@@ -660,6 +683,7 @@ export type InventoryBalanceCreateWithoutLocationInput = {
   product: Prisma.ProductCreateNestedOneWithoutInventoryBalancesInput
   lot?: Prisma.InventoryLotCreateNestedOneWithoutInventoryBalancesInput
   stockAllocations?: Prisma.StockAllocationCreateNestedManyWithoutBalanceInput
+  damageReports?: Prisma.DamageReportCreateNestedManyWithoutBalanceInput
 }
 
 export type InventoryBalanceUncheckedCreateWithoutLocationInput = {
@@ -670,6 +694,7 @@ export type InventoryBalanceUncheckedCreateWithoutLocationInput = {
   quantityAllocated?: number
   updatedAt?: Date | string
   stockAllocations?: Prisma.StockAllocationUncheckedCreateNestedManyWithoutBalanceInput
+  damageReports?: Prisma.DamageReportUncheckedCreateNestedManyWithoutBalanceInput
 }
 
 export type InventoryBalanceCreateOrConnectWithoutLocationInput = {
@@ -705,6 +730,7 @@ export type InventoryBalanceCreateWithoutLotInput = {
   product: Prisma.ProductCreateNestedOneWithoutInventoryBalancesInput
   location: Prisma.StorageLocationCreateNestedOneWithoutInventoryBalancesInput
   stockAllocations?: Prisma.StockAllocationCreateNestedManyWithoutBalanceInput
+  damageReports?: Prisma.DamageReportCreateNestedManyWithoutBalanceInput
 }
 
 export type InventoryBalanceUncheckedCreateWithoutLotInput = {
@@ -714,6 +740,7 @@ export type InventoryBalanceUncheckedCreateWithoutLotInput = {
   quantityAllocated?: number
   updatedAt?: Date | string
   stockAllocations?: Prisma.StockAllocationUncheckedCreateNestedManyWithoutBalanceInput
+  damageReports?: Prisma.DamageReportUncheckedCreateNestedManyWithoutBalanceInput
 }
 
 export type InventoryBalanceCreateOrConnectWithoutLotInput = {
@@ -742,6 +769,64 @@ export type InventoryBalanceUpdateManyWithWhereWithoutLotInput = {
   data: Prisma.XOR<Prisma.InventoryBalanceUpdateManyMutationInput, Prisma.InventoryBalanceUncheckedUpdateManyWithoutLotInput>
 }
 
+export type InventoryBalanceCreateWithoutDamageReportsInput = {
+  quantityOnHand?: number
+  quantityAllocated?: number
+  updatedAt?: Date | string
+  product: Prisma.ProductCreateNestedOneWithoutInventoryBalancesInput
+  location: Prisma.StorageLocationCreateNestedOneWithoutInventoryBalancesInput
+  lot?: Prisma.InventoryLotCreateNestedOneWithoutInventoryBalancesInput
+  stockAllocations?: Prisma.StockAllocationCreateNestedManyWithoutBalanceInput
+}
+
+export type InventoryBalanceUncheckedCreateWithoutDamageReportsInput = {
+  id?: number
+  productId: number
+  locationId: number
+  lotId?: number | null
+  quantityOnHand?: number
+  quantityAllocated?: number
+  updatedAt?: Date | string
+  stockAllocations?: Prisma.StockAllocationUncheckedCreateNestedManyWithoutBalanceInput
+}
+
+export type InventoryBalanceCreateOrConnectWithoutDamageReportsInput = {
+  where: Prisma.InventoryBalanceWhereUniqueInput
+  create: Prisma.XOR<Prisma.InventoryBalanceCreateWithoutDamageReportsInput, Prisma.InventoryBalanceUncheckedCreateWithoutDamageReportsInput>
+}
+
+export type InventoryBalanceUpsertWithoutDamageReportsInput = {
+  update: Prisma.XOR<Prisma.InventoryBalanceUpdateWithoutDamageReportsInput, Prisma.InventoryBalanceUncheckedUpdateWithoutDamageReportsInput>
+  create: Prisma.XOR<Prisma.InventoryBalanceCreateWithoutDamageReportsInput, Prisma.InventoryBalanceUncheckedCreateWithoutDamageReportsInput>
+  where?: Prisma.InventoryBalanceWhereInput
+}
+
+export type InventoryBalanceUpdateToOneWithWhereWithoutDamageReportsInput = {
+  where?: Prisma.InventoryBalanceWhereInput
+  data: Prisma.XOR<Prisma.InventoryBalanceUpdateWithoutDamageReportsInput, Prisma.InventoryBalanceUncheckedUpdateWithoutDamageReportsInput>
+}
+
+export type InventoryBalanceUpdateWithoutDamageReportsInput = {
+  quantityOnHand?: Prisma.IntFieldUpdateOperationsInput | number
+  quantityAllocated?: Prisma.IntFieldUpdateOperationsInput | number
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  product?: Prisma.ProductUpdateOneRequiredWithoutInventoryBalancesNestedInput
+  location?: Prisma.StorageLocationUpdateOneRequiredWithoutInventoryBalancesNestedInput
+  lot?: Prisma.InventoryLotUpdateOneWithoutInventoryBalancesNestedInput
+  stockAllocations?: Prisma.StockAllocationUpdateManyWithoutBalanceNestedInput
+}
+
+export type InventoryBalanceUncheckedUpdateWithoutDamageReportsInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  productId?: Prisma.IntFieldUpdateOperationsInput | number
+  locationId?: Prisma.IntFieldUpdateOperationsInput | number
+  lotId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  quantityOnHand?: Prisma.IntFieldUpdateOperationsInput | number
+  quantityAllocated?: Prisma.IntFieldUpdateOperationsInput | number
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  stockAllocations?: Prisma.StockAllocationUncheckedUpdateManyWithoutBalanceNestedInput
+}
+
 export type InventoryBalanceCreateWithoutStockAllocationsInput = {
   quantityOnHand?: number
   quantityAllocated?: number
@@ -749,6 +834,7 @@ export type InventoryBalanceCreateWithoutStockAllocationsInput = {
   product: Prisma.ProductCreateNestedOneWithoutInventoryBalancesInput
   location: Prisma.StorageLocationCreateNestedOneWithoutInventoryBalancesInput
   lot?: Prisma.InventoryLotCreateNestedOneWithoutInventoryBalancesInput
+  damageReports?: Prisma.DamageReportCreateNestedManyWithoutBalanceInput
 }
 
 export type InventoryBalanceUncheckedCreateWithoutStockAllocationsInput = {
@@ -759,6 +845,7 @@ export type InventoryBalanceUncheckedCreateWithoutStockAllocationsInput = {
   quantityOnHand?: number
   quantityAllocated?: number
   updatedAt?: Date | string
+  damageReports?: Prisma.DamageReportUncheckedCreateNestedManyWithoutBalanceInput
 }
 
 export type InventoryBalanceCreateOrConnectWithoutStockAllocationsInput = {
@@ -784,6 +871,7 @@ export type InventoryBalanceUpdateWithoutStockAllocationsInput = {
   product?: Prisma.ProductUpdateOneRequiredWithoutInventoryBalancesNestedInput
   location?: Prisma.StorageLocationUpdateOneRequiredWithoutInventoryBalancesNestedInput
   lot?: Prisma.InventoryLotUpdateOneWithoutInventoryBalancesNestedInput
+  damageReports?: Prisma.DamageReportUpdateManyWithoutBalanceNestedInput
 }
 
 export type InventoryBalanceUncheckedUpdateWithoutStockAllocationsInput = {
@@ -794,6 +882,7 @@ export type InventoryBalanceUncheckedUpdateWithoutStockAllocationsInput = {
   quantityOnHand?: Prisma.IntFieldUpdateOperationsInput | number
   quantityAllocated?: Prisma.IntFieldUpdateOperationsInput | number
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  damageReports?: Prisma.DamageReportUncheckedUpdateManyWithoutBalanceNestedInput
 }
 
 export type InventoryBalanceCreateManyProductInput = {
@@ -812,6 +901,7 @@ export type InventoryBalanceUpdateWithoutProductInput = {
   location?: Prisma.StorageLocationUpdateOneRequiredWithoutInventoryBalancesNestedInput
   lot?: Prisma.InventoryLotUpdateOneWithoutInventoryBalancesNestedInput
   stockAllocations?: Prisma.StockAllocationUpdateManyWithoutBalanceNestedInput
+  damageReports?: Prisma.DamageReportUpdateManyWithoutBalanceNestedInput
 }
 
 export type InventoryBalanceUncheckedUpdateWithoutProductInput = {
@@ -822,6 +912,7 @@ export type InventoryBalanceUncheckedUpdateWithoutProductInput = {
   quantityAllocated?: Prisma.IntFieldUpdateOperationsInput | number
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   stockAllocations?: Prisma.StockAllocationUncheckedUpdateManyWithoutBalanceNestedInput
+  damageReports?: Prisma.DamageReportUncheckedUpdateManyWithoutBalanceNestedInput
 }
 
 export type InventoryBalanceUncheckedUpdateManyWithoutProductInput = {
@@ -849,6 +940,7 @@ export type InventoryBalanceUpdateWithoutLocationInput = {
   product?: Prisma.ProductUpdateOneRequiredWithoutInventoryBalancesNestedInput
   lot?: Prisma.InventoryLotUpdateOneWithoutInventoryBalancesNestedInput
   stockAllocations?: Prisma.StockAllocationUpdateManyWithoutBalanceNestedInput
+  damageReports?: Prisma.DamageReportUpdateManyWithoutBalanceNestedInput
 }
 
 export type InventoryBalanceUncheckedUpdateWithoutLocationInput = {
@@ -859,6 +951,7 @@ export type InventoryBalanceUncheckedUpdateWithoutLocationInput = {
   quantityAllocated?: Prisma.IntFieldUpdateOperationsInput | number
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   stockAllocations?: Prisma.StockAllocationUncheckedUpdateManyWithoutBalanceNestedInput
+  damageReports?: Prisma.DamageReportUncheckedUpdateManyWithoutBalanceNestedInput
 }
 
 export type InventoryBalanceUncheckedUpdateManyWithoutLocationInput = {
@@ -885,6 +978,7 @@ export type InventoryBalanceUpdateWithoutLotInput = {
   product?: Prisma.ProductUpdateOneRequiredWithoutInventoryBalancesNestedInput
   location?: Prisma.StorageLocationUpdateOneRequiredWithoutInventoryBalancesNestedInput
   stockAllocations?: Prisma.StockAllocationUpdateManyWithoutBalanceNestedInput
+  damageReports?: Prisma.DamageReportUpdateManyWithoutBalanceNestedInput
 }
 
 export type InventoryBalanceUncheckedUpdateWithoutLotInput = {
@@ -894,6 +988,7 @@ export type InventoryBalanceUncheckedUpdateWithoutLotInput = {
   quantityAllocated?: Prisma.IntFieldUpdateOperationsInput | number
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   stockAllocations?: Prisma.StockAllocationUncheckedUpdateManyWithoutBalanceNestedInput
+  damageReports?: Prisma.DamageReportUncheckedUpdateManyWithoutBalanceNestedInput
 }
 
 export type InventoryBalanceUncheckedUpdateManyWithoutLotInput = {
@@ -911,10 +1006,12 @@ export type InventoryBalanceUncheckedUpdateManyWithoutLotInput = {
 
 export type InventoryBalanceCountOutputType = {
   stockAllocations: number
+  damageReports: number
 }
 
 export type InventoryBalanceCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   stockAllocations?: boolean | InventoryBalanceCountOutputTypeCountStockAllocationsArgs
+  damageReports?: boolean | InventoryBalanceCountOutputTypeCountDamageReportsArgs
 }
 
 /**
@@ -934,6 +1031,13 @@ export type InventoryBalanceCountOutputTypeCountStockAllocationsArgs<ExtArgs ext
   where?: Prisma.StockAllocationWhereInput
 }
 
+/**
+ * InventoryBalanceCountOutputType without action
+ */
+export type InventoryBalanceCountOutputTypeCountDamageReportsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.DamageReportWhereInput
+}
+
 
 export type InventoryBalanceSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -947,6 +1051,7 @@ export type InventoryBalanceSelect<ExtArgs extends runtime.Types.Extensions.Inte
   location?: boolean | Prisma.StorageLocationDefaultArgs<ExtArgs>
   lot?: boolean | Prisma.InventoryBalance$lotArgs<ExtArgs>
   stockAllocations?: boolean | Prisma.InventoryBalance$stockAllocationsArgs<ExtArgs>
+  damageReports?: boolean | Prisma.InventoryBalance$damageReportsArgs<ExtArgs>
   _count?: boolean | Prisma.InventoryBalanceCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["inventoryBalance"]>
 
@@ -992,6 +1097,7 @@ export type InventoryBalanceInclude<ExtArgs extends runtime.Types.Extensions.Int
   location?: boolean | Prisma.StorageLocationDefaultArgs<ExtArgs>
   lot?: boolean | Prisma.InventoryBalance$lotArgs<ExtArgs>
   stockAllocations?: boolean | Prisma.InventoryBalance$stockAllocationsArgs<ExtArgs>
+  damageReports?: boolean | Prisma.InventoryBalance$damageReportsArgs<ExtArgs>
   _count?: boolean | Prisma.InventoryBalanceCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type InventoryBalanceIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1012,6 +1118,7 @@ export type $InventoryBalancePayload<ExtArgs extends runtime.Types.Extensions.In
     location: Prisma.$StorageLocationPayload<ExtArgs>
     lot: Prisma.$InventoryLotPayload<ExtArgs> | null
     stockAllocations: Prisma.$StockAllocationPayload<ExtArgs>[]
+    damageReports: Prisma.$DamageReportPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
@@ -1419,6 +1526,7 @@ export interface Prisma__InventoryBalanceClient<T, Null = never, ExtArgs extends
   location<T extends Prisma.StorageLocationDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.StorageLocationDefaultArgs<ExtArgs>>): Prisma.Prisma__StorageLocationClient<runtime.Types.Result.GetResult<Prisma.$StorageLocationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   lot<T extends Prisma.InventoryBalance$lotArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.InventoryBalance$lotArgs<ExtArgs>>): Prisma.Prisma__InventoryLotClient<runtime.Types.Result.GetResult<Prisma.$InventoryLotPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   stockAllocations<T extends Prisma.InventoryBalance$stockAllocationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.InventoryBalance$stockAllocationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StockAllocationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  damageReports<T extends Prisma.InventoryBalance$damageReportsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.InventoryBalance$damageReportsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DamageReportPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1896,6 +2004,30 @@ export type InventoryBalance$stockAllocationsArgs<ExtArgs extends runtime.Types.
   take?: number
   skip?: number
   distinct?: Prisma.StockAllocationScalarFieldEnum | Prisma.StockAllocationScalarFieldEnum[]
+}
+
+/**
+ * InventoryBalance.damageReports
+ */
+export type InventoryBalance$damageReportsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the DamageReport
+   */
+  select?: Prisma.DamageReportSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the DamageReport
+   */
+  omit?: Prisma.DamageReportOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.DamageReportInclude<ExtArgs> | null
+  where?: Prisma.DamageReportWhereInput
+  orderBy?: Prisma.DamageReportOrderByWithRelationInput | Prisma.DamageReportOrderByWithRelationInput[]
+  cursor?: Prisma.DamageReportWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.DamageReportScalarFieldEnum | Prisma.DamageReportScalarFieldEnum[]
 }
 
 /**
